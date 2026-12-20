@@ -95,7 +95,7 @@ The release node is a list, one bullet per shipped issue, only the number linked
 </ul>
 ```
 
-Four rules go with that list. The bullets are ordered by importance, not by date. They never list the release plumbing, only the real change issues shipped. The release type is "Bug fixes" for a pre-release and "New features" only when a feature ships, and never "Security update", because security releases are human-only. And a project without security advisory coverage must tick "This release will not be covered for security advisories" before pressing Next, or drupal.org refuses a stable release.
+The agent adds three rules. The list never carries the release plumbing (no short description, no heading, no Plan or Back to DEV line), only the real change issues shipped. The release-type checkboxes stay unchecked for a maintenance or compatibility update, and "Security update" is never ticked, because security releases are human-only. And a project without security advisory coverage must tick "This release will not be covered for security advisories" before pressing Next, or drupal.org refuses a stable release. One rule is my own: the bullets are ordered by importance, not by date.
 
 The close cycle depends on where the issues live. On GitLab work items the public agent does it through the API, in two calls per issue:
 
@@ -151,7 +151,7 @@ fi
 
 Then three pipelines, not one: the merge request pipeline, the branch pipeline on the merged head, and the tag pipeline. They run on different commits and sometimes different job sets. A merge request pipeline can read all green while path-filtered jobs sit `manual` and never run; the branch pipeline on the same content runs them all. A `manual` job is not failed, but it is not passed either. I gate the tag on the branch pipeline of the merged head.
 
-Pre-release numbers need care in a recipe train. Each component takes its next unreleased pre-release: an alpha component goes to `beta1`, a component already at `beta2` goes to `beta3`, and the next free number is read from the server with a version-aware sort, because "`beta10` < `beta2` lexically".
+Pre-release numbers need care in a recipe train. Each component takes its next unreleased pre-release: an alpha component goes to `beta1`, a component already at `beta2` goes to `beta3`, and the next free number is read from the server with a version-aware sort, because as plain text `beta10` sorts before `beta2`.
 
 Recipe notes follow the Added, Changed, Fixed form, with one plain sentence on top. The public agent's example:
 
@@ -208,7 +208,7 @@ A patches package is a Composer package that carries no code, only a list of pat
 
 The scheme:
 
-- **One branch per target line.** webship/drupal-patches keeps one branch per Drupal core MAJOR.MINOR (`11.4.x`, `12.0.x`), with SemVer inside the minor (`11.4.0`, `11.4.1`). webship/patches uses `11.0.N` and `12.0.N`, where only the last segment moves.
+- **One branch per target line.** webship/drupal-patches keeps one branch per Drupal core MAJOR.MINOR (`11.4.x`, `11.5.x`, `12.0.x`), with SemVer inside the minor (`11.4.0`, `11.4.1`). webship/patches uses `11.0.N` and `12.0.N`, where only the last segment moves.
 - **The gate is the patches applying.** The `Test patches` workflow checks that the patch files exist and apply with composer-patches. "A red branch usually means a patch no longer applies."
 - **The body is a list, and nothing else.** "No `### Added` / `### Fixed` headings, no summary paragraphs, no 'why this matters' prose." The narrative belongs in CHANGELOG.md and in the issue.
 
@@ -230,7 +230,7 @@ gh release create "$NEXT" --repo "$R" --title "$NEXT" \
 gh release edit "$NEXT" --repo "$R" --latest     # Latest, set on purpose
 ```
 
-The `--latest=false` then `--latest` pair has a reason. On webship/drupal-patches, `12.0.x` tags sort above `11.4.x` tags, "so GitHub's default would wrongly mark a `12.0.x` placeholder tag as Latest". Every release is created without the flag, and Latest is set on the current core line explicitly. In December 2026 the Latest release of webship/drupal-patches is 11.4.1 (2026-10-01), while 12.0.0 (published the same day) is not.
+The `--latest=false` then `--latest` pair has a reason. On webship/drupal-patches, `12.0.x` tags sort above `11.4.x` tags, "so GitHub's default would wrongly mark a `12.0.x` placeholder tag as Latest". Every release is created without the flag, and Latest is set on the current core line explicitly. On webship/drupal-patches, 11.4.1 and 12.0.0 were both published on 2026-10-01, and 11.4.1 was the one set as Latest. On 2026-12-19, 12.0.1 was published and is the Latest release today.
 
 Packagist then has to answer. Both Webship packages publish through the GitHub webhook, and the check reads the p2 metadata, never the CDN page. A package without the webhook needs a manual update call that only the account owner can make. The agent asks the person to run it instead of holding the token.
 
@@ -269,10 +269,10 @@ for name, line in [("drupal/core", "11.4."), ("acme/shopdemo", "3.0.")]:
 
 A distribution profile is released after everything it requires, and its release note gathers the notes of all of them. The Webship 11.0.0-rc1 rollup carried 69 issues. The method, as the public capstone agent writes it:
 
-1. **The Plan issue**, `Plan: Release Webship <version>`, tagged with the release label. Its body holds the install snippet, the notes in Markdown and a copy-ready HTML block, and the Checkpoints.
+1. **The Plan issue**, `Plan: Release Webship <version>`, tagged with the release label. Its body holds the install snippet, the docs link, the notes in Markdown and a copy-ready HTML block, and the Checkpoints.
 2. **The completeness check.** Which closed issues belong? Those not already shipped in a *released* rollup, judged from the actual release-node issue lists (and the CHANGELOG sections), not just from the labels, which are incomplete. Chapter 5 shows a script for it.
 3. **Label every rolled-up issue** with the rollup's release label, enforced by parsing every issue link out of the notes.
-4. **The release-prep merge request**: the profile's component pins from `x-dev` to `~X.Y.0`, the version in `composer.json` and `.info.yml`, the README badges, the CHANGELOG section. Where a committed `version:` trips the coding standard (`Drupal.InfoFiles.AutoAddedKeys`), a `phpcs.xml.dist` lowers that one rule, with a comment.
+4. **The release-prep merge request**: the profile's component pins from `x-dev` to `~X.Y.0`, the README badges, the CHANGELOG section, and a committed `version:` in the `.info.yml` when the maintainer wants one. Where a committed `version:` trips the coding standard (`Drupal.InfoFiles.AutoAddedKeys`), a `phpcs.xml.dist` lowers that one rule, with a comment.
 5. **The owner merges.** Then the merged-commit pipeline, the tag, the tag pipeline, the release node.
 6. **"✅ Released" on every rolled-up issue**, not only on the profile's own.
 7. **Back to DEV**: the version and every pin return to `x-dev`.
@@ -385,7 +385,7 @@ The public Webship agents, one per method:
 
 Four habits make an agent safe to run.
 
-**The human gates are written as hard rules** that no relayed message can lift: the owner says go, the owner merges, security releases stay human, and the two review lines of the Checkpoints are never ticked (Chapter 15, Checkpoints). The one carve-out is narrow and named: the Back to DEV merge request may merge itself on a green pipeline, because its diff is mechanical. It does not widen.
+**The human gates are written as hard rules** that no relayed message can lift: the owner says go, the owner merges, security releases stay human, and the two review lines of the Checkpoints are never ticked (Chapter 15, Checkpoints). There is no carve-out: even the Back to DEV merge request, whose diff is mechanical, is opened, watched to green and left for the owner to merge.
 
 **Only one release agent at a time.** A release agent tags, pushes to two remotes, publishes release nodes and walks issue statuses. Two on one project can move a tag, publish a node twice, or race each other's Back-to-DEV, and the damage is public and hard to reverse.
 

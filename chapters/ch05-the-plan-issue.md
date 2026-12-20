@@ -65,7 +65,7 @@ The rollup for the Webship profile, "Plan: Release Webship 11.0.0-rc1" (work ite
 1. **The install snippet:** how to create a site on exactly this version.
 2. **A documentation link.**
 3. **The release notes, twice:** readable Markdown, and a copy-ready HTML block for the drupal.org release node, which takes HTML.
-4. **The Checkpoints**, the fifteen lines that run from "File an issue about this project" to "Release" (see Chapter 15, Checkpoints).
+4. **The Checkpoints**, from "File an issue" to "Release" (see Chapter 15, Checkpoints).
 
 The notes follow the five-section skeleton of Chapter 4, adapted to work items. The published note for 11.0.0-rc1 begins like this, with the long dash of the original replaced by a comma:
 
@@ -303,7 +303,7 @@ https://example.com/docs/shopdemo
 /milestone %"X.Y.Z"
 ```
 
-The two review lines, "Reviewed by a human" and "Code review by maintainers", are ticked only by the human who did the review. An AI agent that drafts a Plan issue leaves them unticked.
+Both templates carry the book's fifteen-line Checkpoints list (Chapter 15). The Webship `.gitlab` issue templates and the list the agents append to merge and pull requests are longer; Chapter 15 maps them. The two review lines, "Reviewed by a human" and "Code review by maintainers", are ticked only by the human who did the review. An AI agent that drafts a Plan issue leaves them unticked.
 
 ### A label script for the completeness check
 

@@ -4,7 +4,7 @@
 
 I learned the method of this part on one distribution. It has to work on more than one. Since November 2026 Webship has released a steps pack, a Workspace plugin or both for more than a hundred platforms: content management systems, shops, trackers, help desks, frameworks, UI libraries, self-hosted applications and hosted services. Each platform has its own way of releasing, and each Webship package that tests it has to be released too.
 
-This chapter closes Part II with that work. It shows how a small team releases more than 300 packages and keeps the rules of the earlier chapters, and what more than a hundred upstream projects taught me by the way they release. Every number here was read on 2026-12-09 with `gh`, `npm view` and the platforms' own pages, and will move.
+This chapter closes Part II with that work. It shows how a small team releases more than 300 packages and keeps the rules of the earlier chapters, and what more than a hundred upstream projects taught me by the way they release. Every number here was read on 2026-12-09 with `gh`, `npm view` and the platforms' own pages, the inventory again on 2026-12-20, and all of them will move.
 
 ---
 
@@ -23,7 +23,7 @@ On 2026-12-09, when this chapter was first written, the webship organisation on 
 | Workspace plugins | 193 | 184 | 9 |
 | Total | 327 | 317 | 10 |
 
-Together they carry 1,674 GitHub releases, up from 887 eleven days earlier. Many first releases came on 2026-12-19 and 2026-12-20: on those two days 21 packs released `2.0.0` and 25 plugins released `1.0.0`. The first was `diffy-steps` 2.0.0 on 2026-08-01; most came after 2026-11-09. Of the 103 platforms, 97 have both a pack and a plugin. Five hosted services have a pack only, because there is nothing to install locally: Diffy, Shopify, Squarespace, Webflow and HubSpot CMS. Drupal core has both, but its plugin is called `workspace-drupal`.
+Together they carry 1,674 GitHub releases, up from 887 eleven days earlier. Many first releases came on 2026-12-19 and 2026-12-20: on those two days 21 packs released `2.0.0` and 25 plugins released `1.0.0`. The first was `diffy-steps` 2.0.0 on 2026-08-01; most came after 2026-11-09. On 2026-12-09, of the 103 platforms, 97 had both a pack and a plugin. Five hosted services have a pack only, because there is nothing to install locally: Diffy, Shopify, Squarespace, Webflow and HubSpot CMS. Drupal core has both, but its plugin is called `workspace-drupal`.
 
 The other 60 or so plugins add no platform. They add a container runtime (Docker, Lando, Docksal, Podman, Kubernetes), a database engine (MariaDB, MySQL, PostgreSQL, SQLite), a hosting provider, a Git forge, a tracker, a workspace folder or a feature such as screens or the IDE. They release the same way as the platform plugins, so this chapter treats them together.
 
@@ -33,7 +33,7 @@ The unreleased repositories need a sentence. On 2026-12-09, five platforms had e
 merged 2026-12-08, not released (owner: no release for now)
 ```
 
-Merged is not released. A merge says the code is ready. A release says someone decided users should have it now. All ten were released between 2026-12-17 and 2026-12-19, each when I said so. Chapter 7 made that a gate for one project. With more than 300 packages it is the only thing that keeps a release from being an accident.
+Merged is not released. A merge says the code is ready. A release says someone decided users should have it now. All ten were released between 2026-12-17 and 2026-12-19, each when I said so; the ten repositories without a release on 2026-12-20 are other ones. Chapter 7 made that a gate for one project. With more than 300 packages it is the only thing that keeps a release from being an accident.
 
 ## Where every platform sits
 
@@ -89,7 +89,7 @@ A fleet release is where a short note is right. The reader needs one fact, the n
 
 ### npm and GitHub, minutes apart
 
-The npm tarball is the artefact. No pack or plugin release attaches a file on GitHub, and every package is published by hand after the merge, not by a CI job. In all 246 repositories that carry a `package.json`, the version in the repository, the latest GitHub release and the version on npm were the same on the day I checked. The ten packages missing from npm are exactly the ten held ones.
+The npm tarball is the artefact. No pack or plugin release attaches a file on GitHub, and every package is published by hand after the merge, not by a CI job. On 2026-12-09, in all 246 repositories that carried a `package.json`, the version in the repository, the latest GitHub release and the version on npm were the same. The ten packages missing from npm are exactly the ten held ones.
 
 The order of the two changed, and the change is a lesson. In November the GitHub release came first. `drupal-core-steps` 2.0.0 was released on GitHub at 06:16:34 UTC on 2026-11-09 and reached npm at 06:17:29. In December npm came first. `metabase-steps` 2.0.0 reached npm at 20:56:35 UTC on 2026-12-07 and GitHub at 21:00:22, and the plugin followed it to npm at 21:02:05. When npm goes first, the GitHub release never announces a version that cannot be installed yet. For four minutes in November it could.
 
@@ -103,7 +103,7 @@ is on npm)
 
 One more npm habit came from a surprise. The first publish of a new package name waits for review on npm. It shows as `0.0.0-stage`, and `npm view` answers 404 until npm releases it. My rule: never publish again while it waits.
 
-Two things are missing, and the book should say so. Tags are annotated but not signed, and no package carries npm provenance attestations. Chapter 22 shows what signing and provenance give a reader. For Webship they are open work.
+Two things are missing, and the book should say so. Tags are annotated but not signed, and no package carries npm provenance attestations. Chapter 8 shows what signing and provenance give a reader. For Webship they are open work.
 
 ## The proof before the release
 
@@ -115,11 +115,7 @@ A pack is not released because its code looks right. It is released because a re
 4. Run the suite.
 5. On any failure, go back to the browser.
 
-One sentence of that checklist carries the rest:
-
-```text
-A step for a screen you did not open in the MCP browser is not allowed.
-```
+One rule carries the rest: no step is written for a screen I have not first opened in a real browser.
 
 The release gate is written just as plainly: the full suite green against the real install, twice in a row; a dry run with no undefined and no ambiguous steps; every documented example matching a step; CI green on the default branch; and a set of assertions that must fail, confirmed to fail with a helpful message. The suite must also leave the site as it found it:
 

@@ -2,7 +2,7 @@
 
 ---
 
-Every issue and every merge request I open ends with the same list. It starts with "File an issue about this project" and ends with "Release". In between are the steps a change has to pass through before a user can rely on it: the change itself, testing, documentation, design, accessibility, review, credit, the product owner, the release note.
+Every issue and every merge request I open ends with a list of checkpoints. It starts with filing the issue and ends with "Release". In between are the steps a change has to pass through before a user can rely on it: the change itself, testing, documentation, design, accessibility, review, credit, the product owner, the release note.
 
 The list is called the Checkpoints. On drupal.org it sits under Remaining tasks. It is not a form to fill in once. It is the life of the issue on one page, edited as the work moves, so anyone who opens the issue sees in ten seconds what is done, what is waiting and what does not apply. This chapter gives the fifteen lines, the marks, the evidence that earns each tick, the two lines no machine may tick, and the Release line that closes the loop. Then it sets the list beside the release checklists of Fedora, Debian, systemd, Google, Kubernetes and the OpenSSF.
 
@@ -10,7 +10,7 @@ The list is called the Checkpoints. On drupal.org it sits under Remaining tasks.
 
 ## The fifteen lines
 
-The book's standard wording, used on drupal.org issues and in the GitHub templates of the Webship repositories:
+The book's standard wording, as it ships in the GitHub issue and pull request templates of the Webship Workspace repository. The drupal.org issue summary template has the same fifteen lines in shorter words (see "One list, four wordings" below):
 
 1. File an issue about this project
 2. Addition/Change/Update/Fix to this project
@@ -122,6 +122,8 @@ What counts as evidence, line by line:
 | Accessibility | An axe-core run naming the ruleset, plus the accessible names of new controls, read by hand where axe cannot see (inside a shadow DOM) |
 | Developer Documentation | The file and section that changed |
 | User Guide Documentation | The user-facing text, in the order the interface asks for it |
+| Performance | Every interval, observer and poll the change adds, each with its bound; queries and requests added per page |
+| Security | Escaping, CSRF and access rules per route, permissions, and where secrets are not |
 | Update Release Notes | The drafted snippet itself, in the issue |
 
 Two traps are in the rules because they happened. First, a green suite is not coverage: a suite can stay green through a real defect, and then the coverage line stays unticked. Second, an accessibility tool that reads only the light DOM will pass a control with no accessible name inside a shadow root.
@@ -196,19 +198,25 @@ The last line closes the loop between the issue and the release. When a release 
 2. The Release line is ticked and linked to the release node.
 3. A comment says so, in one line, with the link.
 
-On drupal.org the Remaining tasks line becomes, for example:
+On a drupal.org node issue the Remaining tasks line becomes, for example:
 
 ```text
-✅ Release webconfig-11.0.2
+✅ Release <project>-<version>
 ```
 
-with the version linked to the release node, and the comment reads:
+with the version linked to the release node. The comment is HTML, because a drupal.org issue is HTML:
+
+```html
+✅ Released <a href="https://www.drupal.org/project/<project>/releases/<version>"><project>-<version></a>
+```
+
+The status then moves to Fixed through the walk described in Chapter 9.
+
+On a GitLab work item, such as the Web Config issue of Chapter 4, the release adds the labels `webconfig-11.0.2` and `state::fixed`, posts the comment in Markdown and closes the item:
 
 ```markdown
 ✅ Released [webconfig-11.0.2](https://www.drupal.org/project/webconfig/releases/11.0.2)
 ```
-
-On a GitLab work item the same release adds the labels `webconfig-11.0.2` and `state::fixed`, posts the same comment and closes the item. On a drupal.org node issue the status moves to Fixed through the walk described in Chapter 9.
 
 The link is the point. Anyone who finds the issue later, perhaps by searching for its error, sees which release fixed it and opens that release in one click. Anyone who reads the release note can follow the issue number back to the problem, the steps and the evidence. The release note and the issue queue become one record.
 
@@ -231,25 +239,26 @@ By the end of an issue, to make sure that all ❌ are ✅
 
 Three things in that list have not moved since. The first line is "File an issue" and the last is "Release", so the list is the life of the issue. "Credit contributors" and "Update Release Notes" are lines of their own, not afterthoughts for release night. And ➖ is a third state, so a line that does not apply is still answered. For some projects the post gives a finer list, with Performance, Security and a "Release notes snippet" line of their own. That finer list is the ancestor of the longer `.gitlab` lists in the table below. Line 9 of the book's list, "Reviewed by a human", came later, with the AI agents.
 
-## One list, three wordings
+## One list, four wordings
 
 The fifteen lines are this book's standard. In practice, to be honest, the wording still differs by place:
 
 | Where | Lines | How it differs |
 |---|---|---|
-| drupal.org issues, the GitHub repository templates | 15 | The standard wording above |
-| Webship `.gitlab` issue templates | 18 | Unit and functional split; Readability, Accessibility, Performance and Security separate; one Documentation line; "Reviewed by human" |
-| The GitHub pull request list my agents use | 19 | As the `.gitlab` list, with Developer and User Guide Documentation split and "Release notes snippet" |
+| Webship Workspace GitHub issue and pull request templates | 15 | The standard wording above |
+| drupal.org issue summary template (Remaining tasks) | 15 | The same lines, shorter: "File an issue", "Addition/Change/Update/Fix", "Developer Documentation support", "User Guide Documentation support" |
+| Webship `.gitlab` work-item templates (update, addition, change, fix) | 18 | The second line names the kind of change; unit and functional split; Readability, Accessibility, Performance and Security separate; one Documentation line; "Reviewed by human"; "Release Notes" |
+| The list the agents append to every merge and pull request, also shipped as the `default.md` templates in `.gitlab` and `.github` | 19 | As the `.gitlab` list, with "Addition/Change/Update/Fix", Developer and User Guide Documentation split, and "Release notes snippet" |
 
 And one pull request, #1100, used fourteen lines: the UX/UI line was lost in pasting. Lists drift when people copy them by hand, and when agents written at different times copy them.
 
 The longer lists are not wrong. Performance and Security on their own lines ask two questions the fifteen-line list folds into "Testing" and "Full testing and approval". But one list beats three, as one commit format beats three: people learn it once, tools can check it, and a reader compares two issues at a glance. The book standardises on the fifteen lines, for three reasons:
 
-- It is the list that ships in the drupal.org template and in the Webship GitHub repository templates, so it is the one most people see.
+- Its fifteen lines are the lines of the drupal.org template, so it is the one most people see, and it ships in the Workspace GitHub templates.
 - Each line is a step of the work, not a sub-skill, so it fits every kind of project.
 - The extra questions of the longer lists fit inside the evidence: a performance figure and a security note belong in the evidence comment for lines 3 and 11.
 
-I intend to bring the `.gitlab` templates and the pull request list to the same fifteen lines. Until then, this table is the honest map.
+Each list is copied as it is, in its own place. This table is the map: on a drupal.org issue use the fifteen lines; on a merge request or a pull request use the nineteen lines that ship in the `default.md` templates (Chapter 27 and Appendix D hold both).
 
 ## A Checkpoints life
 
@@ -348,32 +357,32 @@ The Webship list is the only one in the table that lives on every issue. That is
 
 ## Templates you can copy
 
-For a drupal.org issue (HTML), as it is filed:
+For a drupal.org issue (HTML), the Remaining tasks of the Webship drupal.org template, as an issue is filed:
 
 ```html
 <h3 id="summary-remaining-tasks">Remaining tasks</h3>
 <ul>
-  <li>✅ File an issue about this project</li>
-  <li>❌ Addition/Change/Update/Fix to this project</li>
-  <li>❌ Testing to ensure no regression</li>
-  <li>➖ Automated unit/functional testing coverage</li>
-  <li>➖ Developer Documentation support on feature change/addition</li>
-  <li>➖ User Guide Documentation support on feature change/addition</li>
-  <li>➖ UX/UI designer responsibilities</li>
-  <li>➖ Accessibility and Readability</li>
-  <li>❌ Reviewed by a human</li>
-  <li>❌ Code review by maintainers</li>
-  <li>❌ Full testing and approval</li>
-  <li>❌ Credit contributors</li>
-  <li>❌ Review with the product owner</li>
-  <li>❌ Update Release Notes</li>
-  <li>❌ Release</li>
+    <li>✅ File an issue</li>
+    <li>❌ Addition/Change/Update/Fix</li>
+    <li>❌ Testing to ensure no regression</li>
+    <li>➖ Automated unit/functional testing coverage</li>
+    <li>➖ Developer Documentation support</li>
+    <li>➖ User Guide Documentation support</li>
+    <li>➖ UX/UI designer responsibilities</li>
+    <li>➖ Accessibility and Readability</li>
+    <li>❌ Reviewed by a human</li>
+    <li>❌ Code review by maintainers</li>
+    <li>❌ Full testing and approval</li>
+    <li>❌ Credit contributors</li>
+    <li>❌ Review with the product owner</li>
+    <li>❌ Update Release Notes</li>
+    <li>❌ Release</li>
 </ul>
 ```
 
-The ➖ lines above are my defaults for a new issue. Change each to ❌ as soon as the work turns out to need it.
+The ➖ lines above are the template's defaults for a new issue. Change each to ❌ as soon as the work turns out to need it.
 
-For GitHub and GitLab (Markdown), the list from Chapter 14, ending every issue and every merge request:
+For GitHub and GitLab (Markdown), the book's standard list, as in the Workspace templates of Chapter 14:
 
 ```markdown
 ### Checkpoints
@@ -394,6 +403,31 @@ For GitHub and GitLab (Markdown), the list from Chapter 14, ending every issue a
 - [ ] Release
 ```
 
+The list the agents append to every merge and pull request, with the first two lines ticked because the issue and the change exist when the request opens:
+
+```markdown
+### Checkpoints:
+- [x] File an issue
+- [x] Addition/Change/Update/Fix
+- [ ] Testing to ensure no regression
+- [ ] Automated unit testing coverage
+- [ ] Automated functional testing coverage
+- [ ] UX/UI designer responsibilities
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Developer Documentation
+- [ ] User Guide Documentation
+- [ ] Reviewed by human
+- [ ] Code review by maintainers
+- [ ] Full testing and approval
+- [ ] Credit contributors
+- [ ] Review with the product owner
+- [ ] Release notes snippet
+- [ ] Release
+```
+
 ## Chapter Summary
 
 - The Checkpoints are fifteen lines, from "File an issue about this project" to "Release", in the order of the work. They end every issue and every merge request.
@@ -401,7 +435,7 @@ For GitHub and GitLab (Markdown), the list from Chapter 14, ending every issue a
 - A tick needs evidence: a named green run, test and assertion counts, scenario and step counts, lint results, an axe run, the drafted snippet. "Comment, then tick." "Never tick from intent."
 - "Reviewed by a human" and "Code review by maintainers" are never ticked by AI, and no text may claim a review that the boxes do not show.
 - The Release line is ticked at close and linked to the release node, with a one-line "✅ Released" comment. The issue and the release note become one record.
-- The wording still differs by place (15 lines on drupal.org and in the GitHub templates, 18 in the Webship `.gitlab` templates, 19 in the list my agents use for GitHub pull requests). The book standardises on 15.
+- The wording still differs by place (15 lines in the Workspace GitHub templates and, in shorter words, in the drupal.org template; 18 in the Webship `.gitlab` work-item templates; 19 in the list the agents append to merge and pull requests). The book standardises on 15.
 - Fedora, Debian, systemd, Google, Kubernetes and the OpenSSF keep their checklists at the release, launch or project level. The Webship list lives on every change, and feeds the release-level gates of Chapter 7.
 
 ## Further reading

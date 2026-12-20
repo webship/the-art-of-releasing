@@ -12,7 +12,7 @@ Each category opens with a short table of release methods, then one block per pr
 |---|---|
 | webship-js | Weekly releases since 2026-12-07; outcome summary, upgrade note, Added/Changed/Fixed |
 | Webship Workspace | Weekly core releases since 2026-12-07; same note shape plus a webship.co page |
-| webship/patches | Tag `11.0.N`, last segment only; body is one bullet per merged PR |
+| webship/patches | Tags `11.0.N` and `12.0.N`, last segment only; body is one bullet per merged PR |
 | webship/drupal-patches | One branch per core minor, SemVer within it; one bullet per PR |
 | The first book | GitHub release with summary, bullets, page count and epubcheck result |
 | Commit format | `type: #issue Summary`, as Drupal core adopted it in November 2025 |

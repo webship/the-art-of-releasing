@@ -20,7 +20,7 @@ Web Config is one of the fourteen `web*` component modules of Webship, a Drupal 
 chore: #3591752 Update Web Config to support Drupal ~11.4.0
 ```
 
-The book's standard type for this kind of change is `task` (see Chapter 16, Commit Messages), so under that standard the line reads `task: #3591752 Update Web Config to support Drupal ~11.4.0`. `chore` is the common Conventional Commits alias for the same thing. The Webship history uses it for the ~11.4.0 updates.
+The book's standard type for this kind of change is `task` (see Chapter 16, Commit Messages), so under that standard the line reads `task: #3591752 Update Web Config to support Drupal ~11.4.0`. `chore` is the Conventional Commits type that Drupal's list replaces with `task`. The Webship history uses it for the ~11.4.0 updates.
 
 **3. The plan.** Before any tag, the round was written down: the release set (fourteen modules and one theme, with two projects deliberately left out), the versions (three components to 11.0.1, the rest to 11.0.2), and the order (components first, then the profile rollup, then the project template). The profile's own Plan issue, "Plan: Release Webship 11.0.0-rc1", later rolled up 69 component issues, this one among them. Chapter 5, The Plan Issue, walks through that issue.
 

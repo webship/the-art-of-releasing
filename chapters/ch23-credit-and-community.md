@@ -21,19 +21,19 @@ On 2026-11-27 I released three lines of the distribution on the same day: 11.0.5
 **4. The commit.** The commit subject is the issue title in the commit-type form, and the trailers list the people:
 
 ```text
-fix: #NNNNNNN The distribution cannot install on Drupal 11.5
+fix: #123 Restore the install of the distribution on Drupal 11.5
 
 By: jane-doe
 By: john-doe
 By: editor1
 ```
 
-My own release commit that day reads `task: #3642043 Release <Distribution> 10.1.5`, with the body `By: rajab natshah`. Six minutes later, `chore: #3642043 Back to DEV.` returned the branch to development (`task` is the type the book recommends; `chore` is the common Conventional Commits alias I used then).
+My own release commit that day reads `task: #3642043 Release <Distribution> 10.1.5`, with the body `By: rajab natshah`. Six minutes later, `chore: #3642043 Back to DEV.` returned the branch to development (`task` is the type the book recommends; `chore`, the Conventional Commits type, is the one I used then).
 
 **5. The release-note line.** The bullet on the release node ends with the credit, linked to each profile:
 
 ```markdown
-- fix: #NNNNNNN The distribution cannot install on Drupal 11.5
+- fix: #123 Restore the install of the distribution on Drupal 11.5
   By: [jane-doe](https://www.drupal.org/u/jane-doe)
 ```
 
@@ -60,7 +60,7 @@ It tells the truth about who did the work. A release note that lists changes wit
 After:
 
 ```markdown
-- fix: #482 Checkout button stays disabled after a coupon is removed
+- fix: #482 Re-enable the checkout button after a coupon is removed
   By: [jane-doe](https://example.com/u/jane-doe),
   [john-doe](https://example.com/u/john-doe)
 ```
@@ -346,7 +346,7 @@ Tools carry these trailers into release notes. Vitest generates its notes from C
 My rule is different, on purpose. `AI-Generated: Yes` belongs in the commit and in the merge request or pull request. It never appears in a release note. A commit in my form:
 
 ```text
-fix: #NNNNNNN Keep the session token after the account step
+fix: #123 Keep the session token after the account step
 
 By: jane-doe
 AI-Generated: Yes

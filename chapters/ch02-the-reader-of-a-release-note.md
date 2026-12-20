@@ -204,7 +204,8 @@ After:   Updated the payment library from 4.2.0 to 4.2.3 (security fix,
          GHSA-xxxx-xxxx-xxxx). Cart pages load in 0.8 s, down from 1.9 s,
          on a cart of 50 items (#123).
 ```
- The distribution's notes have done this for years with lines such as "Updated **OpenAPI for JSON:API** module from `3.0.2` to `3.0.4` and kept needed patches". For a distribution, dependency movement is most of the work, which is why its notes give "Updates" a section of its own (Chapter 4, Thirteen Years of Release Notes).
+
+The distribution's notes have done this for years with lines such as "Updated **OpenAPI for JSON:API** module from `3.0.2` to `3.0.4` and kept needed patches". For a distribution, dependency movement is most of the work, which is why its notes give "Updates" a section of its own (Chapter 4, Thirteen Years of Release Notes).
 
 ## Quantify
 
@@ -287,7 +288,7 @@ Different packages have different readers, so at Webship each package type has i
 | Step pack, plugin | test writer | the same shape, shorter |
 | Book | reader | one sentence, bullets, page count, epubcheck |
 
-A module release node is a single typed bullet, such as `chore: #3591752 Update Web Config to support Drupal ~11.4.0`. Under this book's type list that line would begin with `task:`; `chore` is the common Conventional Commits alias for the same kind of change (see Chapter 16). A patch release on GitHub is a list and nothing else, such as "`fix: Remove the Drupal Core patch for #3465033 from Drupal 11.4.9 on (#14)`". The rule for patch releases is written down: "No `### Added` / `### Fixed` headings, no summary paragraphs, no 'why this matters' prose." The narrative belongs in the changelog and the issue.
+A module release node is a single typed bullet, such as `chore: #3591752 Update Web Config to support Drupal ~11.4.0`. Under this book's type list that line would begin with `task:`, the type Drupal's list uses in place of the Conventional Commits `chore` (see Chapter 16). A patch release on GitHub is a list and nothing else, such as "`fix: Remove the Drupal Core patch for #3465033 from Drupal 11.4.9 on (#14)`". The rule for patch releases is written down: "No `### Added` / `### Fixed` headings, no summary paragraphs, no 'why this matters' prose." The narrative belongs in the changelog and the issue.
 
 One line never appears in any of these notes: `AI-Generated: Yes`. It belongs in commits and in merge or pull requests, where reviewers need it. A release note is for the reader of the release, and it describes the release, not how each change was written.
 

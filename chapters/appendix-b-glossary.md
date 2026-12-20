@@ -46,7 +46,7 @@ These terms are used across the book. Each entry gives the meaning the book uses
 
 **Changesets.** A tool and a practice in which each pull request adds a small file declaring the version bump and the note line. The release collects them.
 
-**Checkpoints.** The fifteen-line checklist that ends every issue and merge or pull request in my practice, from "File an issue about this project" to "Release", marked ✅, ❌ or ➖. The two review lines are never ticked by AI (Chapter 15).
+**Checkpoints.** The checklist that ends every issue and merge or pull request in my practice, from "File an issue" to "Release": fifteen lines marked ✅, ❌ or ➖ in a drupal.org issue summary, nineteen task-list lines in a merge request, a pull request or a GitHub issue. The two review lines are never ticked by AI (Chapter 15).
 
 **CNA.** CVE Numbering Authority: an organisation allowed to assign CVE IDs. GitHub, the PSF and the Linux kernel CVE team are examples.
 
@@ -204,7 +204,7 @@ These terms are used across the book. Each entry gives the meaning the book uses
 
 **Staged rollout.** Increasing the share of users who get an update in steps, watching for problems between them. Google Play's version can be halted but not reversed.
 
-**Step pack.** A package of webship-js step definitions for one platform, such as WordPress, Odoo or Joomla. About a hundred platforms have one.
+**Step pack.** A package of webship-js step definitions for one platform, such as WordPress, Odoo or Joomla. More than a hundred platforms have one.
 
 **Support window.** The period during which a line receives fixes, often split into a bugfix phase and a security-only phase. It should be printed on the release.
 

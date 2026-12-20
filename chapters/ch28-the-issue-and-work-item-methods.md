@@ -136,7 +136,7 @@ The verb you chose in step 4 picks the template. On the Webship GitLab projects 
 | Fix | `fix.md` | Fix bugs in code |
 | Document | `documentation.md` | Add/Change/Fix Documentation |
 
-On GitHub and on drupal.org one default template serves every verb, and the second Checkpoint line reads `Addition/Change/Update/Fix to this project`. Only the fix template carries steps to reproduce, and on the GitLab projects they are written as Gherkin.
+On GitHub and on drupal.org one default template serves every verb, and the second Checkpoint line reads `Addition/Change/Update/Fix`. Only the fix template carries steps to reproduce, and on the GitLab projects they are written as Gherkin.
 
 Keep the template whole. Content from a chat or a mail goes into its sections; it never replaces them.
 
@@ -158,7 +158,7 @@ Disclose AI where it wrote a real part of the text or code. Drupal's credit page
 
 ### Step 7: tick the first Checkpoint only
 
-A new issue has one thing done: it exists. Tick `File an issue about this project` (✅ on drupal.org, `- [x]` elsewhere) and leave every other line open. Mark a line ➖ only once, when it truly does not apply, such as the user guide line for a change in CI. On GitHub, where checkboxes have no third state, strike the line through instead.
+A new issue has one thing done: it exists. Tick `File an issue` (✅ on drupal.org, `- [x]` elsewhere) and leave every other line open. Mark a line ➖ only once, when it truly does not apply, such as the user guide line for a change in CI. On GitHub, where checkboxes have no third state, strike the line through instead.
 
 ### Step 8: propose, then create
 
@@ -205,7 +205,7 @@ gh issue create --repo webship/workspace \
 gh issue view 1093 --repo webship/workspace --json title,state,url
 ```
 
-One detail: the Checkpoints in #1093 have fourteen lines, not fifteen. `UX/UI designer responsibilities` is missing, the same drift Chapter 15 records for #1100. A list typed by hand, or by an agent with an old copy, loses lines. Appendix D carries the file to paste instead.
+One detail: the Checkpoints in #1093 have fourteen lines, in an older wording, where the public GitHub template has nineteen. `UX/UI designer responsibilities` is missing, the same drift Chapter 15 records for #1100. A list typed by hand, or by an agent with an old copy, loses lines. Appendix D carries the file to paste instead.
 
 ### Worked example on drupal.org: a node-queue issue
 
@@ -235,8 +235,8 @@ Editor1 sees a total of 90.00 instead of 100.00 after removing SAVE10.</p>
 <p>Recalculate the order total in <code>CouponRemoveForm::submitForm()</code>.</p>
 <h3 id="summary-remaining-tasks">Remaining tasks</h3>
 <ul>
-  <li>✅ File an issue about this project</li>
-  <li>❌ Addition/Change/Update/Fix to this project</li>
+  <li>✅ File an issue</li>
+  <li>❌ Addition/Change/Update/Fix</li>
   <li>❌ Testing to ensure no regression</li>
 </ul>
 ```

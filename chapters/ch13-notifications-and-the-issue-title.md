@@ -176,7 +176,7 @@ The verb is Add, Change or Remove. The upstream title is copied as it is: not pa
 
 ### The type prefix
 
-On drupal.org work items, the title carries the commit type: `{type}: <Short summary>`. Once the work item has a number, the merge request and the commit use `{type}: #<id> <Short summary>`. The types are Drupal core's nine, adopted in November 2025:
+On the GitLab work items of drupal.org projects, the title carries the commit type: `{type}: <Short summary>`. Once the work item has a number, the merge request and the commit use `{type}: #<id> <Short summary>`. The types are Drupal core's nine, adopted in November 2025:
 
 | Type | Use it for |
 |---|---|
@@ -190,7 +190,7 @@ On drupal.org work items, the title carries the commit type: `{type}: <Short sum
 | `task` | Anything else, such as dependency bumps |
 | `revert` | Reverting a previous commit |
 
-`task` takes the place that `chore` has in plain Conventional Commits. The Webship history still shows `chore` in many titles, for example the work item behind `chore: #3591752 Update Web Config to support Drupal ~11.4.0`. In this book `task` is the standard and `chore` is the common alias you will meet in other projects. Chapter 16 covers the types in full.
+`task` takes the place that `chore` has in plain Conventional Commits. The Webship history still shows `chore` in many titles, for example the work item behind `chore: #3591752 Update Web Config to support Drupal ~11.4.0`. In this book `task` is the standard; `chore` is the Conventional Commits type you will meet in other projects. Chapter 16 covers the types in full.
 
 ### Length, case and punctuation
 
@@ -238,12 +238,13 @@ People miss the difference between Change and Update. Change is about the projec
 The patch packages I keep use the same grammar for their pull requests, with one more core verb for the end of a patch's life:
 
 ```text
-Add a patch for the Redirect module on Drupal 11.4 compatibility (#3607821)
-Change a patch for the Canvas module on feat: #3584713 Add an Edit Global
-  Regions permission
-Update patches for the Redirect module after Redirect 8.x-1.10 was released
-Remove a patch for the Dashboards module on fix: #3542888 PHP 8.4 support
-Remove all patches for the Gin Admin theme after Gin 5.0.12 was released
+Add a patch for the Drupal Canvas module on feat: #3585221 Fall back to
+  active version when stored component version is not available
+Change a patch for the Drupal Canvas module on feat: #3584713 Add Allow Edit
+  Global Regions permission
+Update patches for the Redirect module after redirect 8.x-1.10 was released
+Remove a patch for the Dashboards module on fix: #3542888 PHP 8.4 Support
+Remove all patches for The Gin Admin theme after Gin 5.0.12 was released
 ```
 
 Add when a patch is needed, Change when it is re-rolled or replaced, Update when it is refreshed after an upstream release, Remove when upstream has released the fix. These verbs cover the whole life of a patch, and anyone can read a module's patch history from the titles alone.
@@ -477,7 +478,7 @@ Each good title can become the release-note line with no rewriting. That is the 
 - Imperative, one action, no trailing period, a specific object, a measurable scope.
 - The order's words travel to the commit and the release note, where they sit under a past-tense heading: Added, Changed, Updated, Fixed, Removed. The order tells the robot what to do; the past tense tells the reader what was done.
 - Plan issues use `Plan: Release <Project> <version>`. Patch pull requests copy the upstream title verbatim.
-- Work items carry the type: `type: Summary`, and then `type: #id Summary` in the merge request and the commit. `task` is the standard; `chore` is the common alias.
+- Work items carry the type: `type: Summary`, and then `type: #id Summary` in the merge request and the commit. `task` is the standard, in place of `chore`.
 - Go's `Vulnerability: {package}: {summary}`, MediaWiki's "Fix crash" as a bad subject, and Deno's bad title `fix #7123` show the same lesson from three directions: write for the person who reads only the line.
 
 ## Further reading

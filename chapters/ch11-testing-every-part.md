@@ -76,10 +76,11 @@ My evidence rule for the Checkpoints (Chapter 15) is the same rule in a table. E
 | Checkpoint | The proof it needs |
 |---|---|
 | Testing to ensure no regression | a named green workflow run |
-| Automated unit coverage | phpunit (or runner) counts |
-| Automated functional coverage | scenario and step counts |
-| Accessibility and Readability | phpcs, phpstan, eslint, stylelint, cspell results; an axe run |
-| Update Release Notes | the drafted snippet in the issue |
+| Automated unit testing coverage | phpunit (or runner) test and assertion counts |
+| Automated functional testing coverage | scenario and step counts |
+| Readability | phpcs, phpstan, eslint, stylelint, cspell results |
+| Accessibility | an axe run naming its ruleset |
+| Release notes snippet | the drafted snippet in the issue |
 
 "Comment, then tick." "Never tick from intent."
 
@@ -321,9 +322,9 @@ A round is not a test suite. It is a person, or an agent under a person's direct
 
 ## A human in the browser before every merge
 
-Automated tests check what someone thought to check. A person sees the rest: a misaligned button, a confusing message, a page that passes every assertion and is still wrong. My rule since 2026-11-22: "I check each PR in the MCP browser myself before merging." Release nodes and closed issues are shown in the browser too (Chapter 8 and Chapter 9).
+Automated tests check what someone thought to check. A person sees the rest: a misaligned button, a confusing message, a page that passes every assertion and is still wrong. My rule since 2026-11-22: I check each pull request in the browser myself before merging. Release nodes and closed issues are shown in the browser too (Chapter 8 and Chapter 9).
 
-This is also why two Checkpoints lines are never ticked by an agent: "Reviewed by a human" and "Code review by maintainers". An agent can run every suite and attach every count. It cannot be the human.
+This is also why two Checkpoints lines are never ticked by an agent: "Reviewed by human" ("Reviewed by a human" on drupal.org) and "Code review by maintainers". An agent can run every suite and attach every count. It cannot be the human.
 
 ## Patch packages: the Test patches gate
 

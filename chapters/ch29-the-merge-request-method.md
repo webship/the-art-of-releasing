@@ -166,7 +166,7 @@ Closes #482
 **Tests:** DuplicatorTest 6/6 (2 fail without the change).
 ```
 
-Two things never appear. The first is any claim of review, such as "reviewed by a human before submission". Nothing is reviewed when a merge request opens, and that sentence would sit above an unticked `Reviewed by a human` box: false in public, and contradicted by the page itself. The second is any secret: no token, no password, no internal host name, no forge plumbing such as a numeric project id.
+Two things never appear. The first is any claim of review, such as "reviewed by a human before submission". Nothing is reviewed when a merge request opens, and that sentence would sit above an unticked `Reviewed by human` box: false in public, and contradicted by the page itself. The second is any secret: no token, no password, no internal host name, no forge plumbing such as a numeric project id.
 
 Write literal characters. A GitLab or GitHub description is Markdown and never interprets an HTML entity, so `&gt;` is shown as `&gt;`. And never HTML in a merge request: HTML belongs only in a drupal.org issue node (Chapter 28).
 
@@ -184,7 +184,7 @@ gh pr create --repo acme/shopdemo --base 2.4.x --head janedoe:482-keep-alt-text 
 glab mr create --repo acme/shopdemo --head janedoe/shopdemo \
   --source-branch 482-keep-alt-text --target-branch 2.4.x \
   --title "fix: #482 Keep alt text when a product is duplicated" \
-  --description-file mr.md --draft
+  --description "$(cat mr.md)" --draft
 ```
 
 A draft says "not ready for review"; mark it ready when the pipeline is green and the agent-owned Checkpoints are earned. Then read the merge request back from the forge: the target project, the target branch, the title, the last line of the description. Report its full URL.
@@ -196,16 +196,18 @@ A tick is a claim someone else will rely on. Earn it one line at a time, with na
 | Line | Evidence that earns the tick |
 |---|---|
 | Testing to ensure no regression | A named green pipeline with its job list, and a check on a real site for what the suite cannot see |
-| Automated unit/functional testing coverage | Test and assertion counts; scenario and step counts; the new tests named |
-| Accessibility and Readability | An axe-core run with its ruleset; phpcs, phpstan, eslint, stylelint, cspell results |
-| Developer Documentation support | The file and section changed |
-| Update Release Notes | The drafted line itself |
+| Automated unit testing coverage | Test and assertion counts; the new tests named |
+| Automated functional testing coverage | Scenario and step counts from the functional lanes |
+| Readability | phpcs, phpstan, eslint, stylelint, cspell results |
+| Accessibility | An axe-core run with its ruleset, and the accessible names of the new controls |
+| Developer Documentation | The file and section changed |
+| Release notes snippet | The drafted snippet itself, in the issue |
 
 Two traps from real work. A green suite is not coverage: a suite can stay green through a real defect, and then the coverage line stays unticked, with a sentence saying why. And an accessibility tool that reads only the light DOM passes a control that has no accessible name inside a shadow root; read those by hand.
 
-The evidence goes where the owner reads it: in my merge requests, the Tests line of the description. I write a separate evidence comment only when the maintainer wants one, because a comment notifies every follower.
+The agents post the evidence as a comment of its own, then tick the line. In my own merge requests the evidence goes where the owner reads it, the Tests line of the description, and a separate comment only when the maintainer wants one, because a comment notifies every follower.
 
-Two lines are never ticked by an AI agent, on any forge, for any reason: `Reviewed by a human` and `Code review by maintainers`. The agents leave every other sign-off to people too: the UX/UI line, `Full testing and approval`, `Credit contributors`, `Review with the product owner` and `Release`. When the agent-owned lines are done, it lists the human-owned ones still open, says what is ready for each, and stops. Silence is not approval, and it does not chase.
+Two lines are never ticked by an AI agent, on any forge, for any reason: `Reviewed by human` (`Reviewed by a human` on drupal.org) and `Code review by maintainers`. The agents leave every other sign-off to people too: the UX/UI line, `Full testing and approval`, `Credit contributors`, `Review with the product owner` and `Release`. When the agent-owned lines are done, it lists the human-owned ones still open, says what is ready for each, and stops. Silence is not approval, and it does not chase.
 
 ## Step 11: review in a browser
 
@@ -217,7 +219,7 @@ A diff in a terminal is not the merge request the maintainer sees. Since 2026-11
 4. Open the running application where the change shows, and use it.
 5. Compare the head commit on the page with the commit that passed locally.
 
-An agent can open the page for me, but it cannot do this step for me. The step is the reason `Reviewed by a human` exists.
+An agent can open the page for me, but it cannot do this step for me. The step is the reason `Reviewed by human` exists.
 
 ## Step 12: merge
 
@@ -226,7 +228,7 @@ Agents never merge. Green CI, maintainer rights on a token and an obviously corr
 Merge exactly what was reviewed. Both command-line tools can refuse a merge if the branch moved after the review:
 
 ```bash
-gh pr merge 482 --repo acme/shopdemo --merge --delete-branch \
+gh pr merge 483 --repo acme/shopdemo --merge --delete-branch \
   --match-head-commit 4f2c9e1
 glab mr merge 17 --repo acme/shopdemo --sha 4f2c9e1 --remove-source-branch
 ```
@@ -294,7 +296,7 @@ git push -u origin 482-keep-alt-text
 glab mr create --repo acme/shopdemo --head janedoe/shopdemo \
   --source-branch 482-keep-alt-text --target-branch 2.4.x \
   --title "fix: #482 Keep alt text when a product is duplicated" \
-  --description-file mr.md --draft
+  --description "$(cat mr.md)" --draft
 ```
 
 The description, `mr.md`:
@@ -313,25 +315,29 @@ without the change). axe-core on the product page: 0 violations.
 
 AI-Generated: Yes (drafted the fix and its test)
 
-### Checkpoints
-- [x] File an issue about this project
-- [x] Addition/Change/Update/Fix to this project
+### Checkpoints:
+- [x] File an issue
+- [x] Addition/Change/Update/Fix
 - [x] Testing to ensure no regression
-- [x] Automated unit/functional testing coverage
-- [ ] Developer Documentation support on feature change/addition
-- [ ] User Guide Documentation support on feature change/addition
+- [x] Automated unit testing coverage
+- [ ] Automated functional testing coverage
 - [ ] UX/UI designer responsibilities
-- [ ] Accessibility and Readability
-- [ ] Reviewed by a human
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Developer Documentation
+- [ ] User Guide Documentation
+- [ ] Reviewed by human
 - [ ] Code review by maintainers
 - [ ] Full testing and approval
 - [ ] Credit contributors
 - [ ] Review with the product owner
-- [ ] Update Release Notes
+- [ ] Release notes snippet
 - [ ] Release
 ```
 
-`Accessibility and Readability` stays open although axe-core passed: the line also covers readability, and nobody has run the linters for it yet. An open line with a reason beats a tick that must be taken back.
+`Accessibility` stays open although axe-core passed: the evidence names no ruleset and no accessible names yet. `Readability` waits for the linters. An open line with a reason beats a tick that must be taken back.
 
 When the pipeline on the merge request is green, she marks it ready with `glab mr update 17 --ready`, and a maintainer reviews it in the browser and merges it.
 
@@ -379,7 +385,7 @@ The merge request is created on the fork, but its target must be the canonical p
 
 ## The agent form
 
-The method above is also three agents and one skill in github.com/webship/ai-agents:
+The method above is also two agents and two skills in github.com/webship/ai-agents:
 
 | File | Owns |
 |---|---|
@@ -395,7 +401,7 @@ Each agent follows the twelve steps: confirm the host, ensure the issue, fork an
 - force-push, rebase or reset a branch someone else owns;
 - rewrite the title or description of a merge request it did not open;
 - open a merge request without an issue, or on a closed issue;
-- tick `Reviewed by a human` or `Code review by maintainers`;
+- tick `Reviewed by human` or `Code review by maintainers`;
 - claim a review that has not happened.
 
 Here the titles of Chapter 28 pay off. The issue title is an order in the imperative. The agent turns it into a branch slug, a commit subject and a merge request title with the type and the number added, and the maintainer reads the same words at each step. Nothing is rewritten, so nothing is rewritten wrongly.
