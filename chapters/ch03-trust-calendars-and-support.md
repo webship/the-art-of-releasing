@@ -2,21 +2,21 @@
 
 ---
 
-People do not trust a release because its note says it is good. They trust it because the last ten releases came when they were expected, said what they were, and were supported for as long as promised. Trust is a forecast that keeps coming true.
+People do not trust a release because its note says it is good. They trust it because the last ten releases came when expected, said what they were, and were supported as long as promised. Trust is a forecast that keeps coming true.
 
-This chapter is about the three things that make that forecast possible: a published calendar, a support window printed on the release, and statements that say honestly how stable a release is. It closes with the evidence a release can carry, and with the weekly rhythm I adopted for my own cores in December 2026.
+This chapter covers what makes that forecast possible: a published calendar, a support window printed on the release, and an honest statement of how stable a release is. It closes with the evidence a release can carry, and the weekly rhythm I adopted for my own cores in December 2026.
 
 ---
 
 ## Trust is a record, not a claim
 
-Every reader of Chapter 2 asks, sooner or later, three questions that no single note can answer:
+Every reader of Chapter 2 asks, sooner or later, three questions no single note can answer:
 
 1. **When is the next one?** So they can plan the work to take it.
 2. **How long will this one be supported?** So they know when they must move.
 3. **How far can I rely on it today?** So they can decide whether to take it at all.
 
-The first question is answered by a calendar, the second by a support statement, the third by an honest stability statement. All three are written before the reader needs them, and all three are judged later against what actually happened. A project that publishes a calendar and keeps it earns more trust than one that publishes nothing, and a project that publishes a calendar and misses it loses more. That is why the best projects write their calendars carefully and their exceptions in advance.
+The first question is answered by a calendar, the second by a support statement, the third by an honest stability statement. All three are written before the reader needs them, and judged later against what happened. A project that publishes a calendar and keeps it earns more trust than one that publishes nothing. A project that publishes one and misses it loses more. So the best projects write their calendars carefully and their exceptions in advance.
 
 ## Published calendars
 
@@ -38,7 +38,7 @@ The mature projects in this book publish their dates before the work starts. The
 | PostgreSQL | minors: second Thursday of Feb, May, Aug, Nov | "at least once every three months" |
 | Chrome | every two weeks | since Chrome 153, September 2026 |
 
-The details behind each row are worth reading, because each project shaped its calendar for its readers.
+Each project shaped its calendar for its readers. The details follow.
 
 ### The Drupal Wednesdays
 
@@ -54,11 +54,11 @@ curl writes its rhythm in one sentence: "We normally do releases every 8 weeks o
 
 ### Browsers on faster trains
 
-Browser calendars moved in 2026. Chrome announced: "Starting September 2026, Chrome will move to a two-week release cycle, from the current four-week cycle." The first release on the new cycle was Chrome 153 on 8 September 2026. "Extended Stable will continue with its existing eight-week cycle." Firefox's published calendar, as of December 2026, shows release days 14 days apart (163 on 12 January 2027, 164 on 26 January). The page states no cadence in words; the spacing is read from the dates.
+Browser calendars moved in 2026. Chrome announced: "Starting September 2026, Chrome will move to a two-week release cycle, from the current four-week cycle." The first release on the new cycle was Chrome 153 on 8 September 2026. "Extended Stable will continue with its existing eight-week cycle." Firefox's published calendar, as of December 2026, shows release days 14 days apart (163 on 12 January 2027, 164 on 26 January). The page states no cadence in words. The spacing comes from the dates.
 
 ### A calendar you can compute
 
-A rule such as "the second Tuesday" is easy to state and easy to get wrong in a script. The same small function computes all of them:
+A rule such as "the second Tuesday" is easy to state and easy to get wrong in a script. One small function computes them all:
 
 ```python
 import calendar
@@ -80,20 +80,20 @@ print(nth_weekday(2027, 1, calendar.TUESDAY, 3))     # Oracle CPU: 2027-01-19
 
 ### The date is fixed, the scope is not
 
-A calendar only works if the date wins over the feature. Mark Reinhold, proposing OpenJDK's six-month train in 2017, stated the rule: "Any particular feature, large or small, is merged only when it's nearly finished. If a feature misses the current train then that's unfortunate but it's not the end of the world, since the next train will already be waiting". Rust's book says the same of its train: "every six weeks, a release 'leaves the station'". The Linux kernel has a two-week merge window, and after it closes, "only patches which fix problems should be submitted to the mainline."
+A calendar works only if the date wins over the feature. Mark Reinhold, proposing OpenJDK's six-month train in 2017, stated the rule: "Any particular feature, large or small, is merged only when it's nearly finished. If a feature misses the current train then that's unfortunate but it's not the end of the world, since the next train will already be waiting". Rust's book says the same of its train: "every six weeks, a release 'leaves the station'". The Linux kernel has a two-week merge window, and after it closes, "only patches which fix problems should be submitted to the mainline."
 
-A fixed date still needs judgement at the end. Linus Torvalds' mail for Linux 6.18 shows the judgement in plain words: "there was nothing that made me feel like this needs more time to cook. So 6.18 is tagged and pushed out."
+A fixed date still needs judgement at the end. Linus Torvalds' mail for Linux 6.18 shows it in plain words: "there was nothing that made me feel like this needs more time to cook. So 6.18 is tagged and pushed out."
 
 ### Write the exceptions into the calendar
 
-A calendar that pretends nothing can change will be broken, and the reader will remember. The good ones write the exceptions in:
+A calendar that pretends nothing can change will break, and the reader will remember. Good calendars write the exceptions in:
 
 - Drupal: "Not all core security windows will include a core security release," so sites should be ready whenever one is announced.
 - .NET: patches ship on Patch Tuesday, "however there is no guarantee that there will be a .NET release on any given Patch Tuesday".
 - Microsoft ships out-of-band updates "as needed"; Oracle issues Security Alerts for emergencies.
 - Fedora holds a Go/No-Go meeting against written release criteria. When the answer is no, it says so and gives a new date: "due to outstanding blocker bugs F44 Final was declared NO-GO in today's Go/No-GO meeting".
 
-An announced No-Go is a kept promise of a different kind: the project promised to ship only what met its criteria, and it did.
+An announced No-Go is a kept promise of another kind: the project promised to ship only what met its criteria, and it did.
 
 ## Support windows printed on the release
 
@@ -105,7 +105,7 @@ OpenJDK puts an expiry date on each update: "It is not recommended that this ver
 
 ### Support tables
 
-Several projects publish a table that every release refers to. PHP's supported-versions page, as of 8 December 2026:
+Several projects publish a table every release refers to. PHP's supported-versions page, as of 8 December 2026:
 
 | Branch | Initial release | Active support until | Security support until |
 |---|---|---|---|
@@ -115,7 +115,7 @@ Several projects publish a table that every release refers to. PHP's supported-v
 | 8.5 | 20 Nov 2025 | 31 Dec 2027 | 31 Dec 2029 |
 | 8.6 | 19 Nov 2026 | 31 Dec 2028 | 31 Dec 2030 |
 
-The rule behind it is two sentences: "Each release branch of PHP is fully supported for two years from its initial stable release." After that, "each branch is then supported for two additional years for critical security issues only." Support ends on 31 December, not on the anniversary, which makes the table easy to remember.
+The rule behind it is two sentences: "Each release branch of PHP is fully supported for two years from its initial stable release." After that, "each branch is then supported for two additional years for critical security issues only." Support ends on 31 December, not on the anniversary, so the table is easy to remember.
 
 Other projects state the rule and let the reader work out the dates:
 
@@ -131,7 +131,7 @@ Other projects state the rule and let the reader work out the dates:
 | OpenBSD | "the two most recent OpenBSD releases" |
 | Linux | longterm kernels, each with a projected end of life |
 
-Python's version page names each status in a sentence, which is the clearest support vocabulary I know. **Bugfix**, then **security**: "After two years (18 months for versions before 3.13), only security fixes are accepted and no more binaries are released." Then **end-of-life**: "Five years after a release, support ends."
+Python's version page names each status in a sentence. It is the clearest support vocabulary I know. **Bugfix**, then **security**: "After two years (18 months for versions before 3.13), only security fixes are accepted and no more binaries are released." Then **end-of-life**: "Five years after a release, support ends."
 
 ### A support statement you can copy
 
@@ -163,11 +163,11 @@ For a small project, the support statement can be four lines at the end of each 
 
 ### Several lines at once
 
-Supporting more than one line is a promise that costs work every release. The distribution I release has done it for most of its life. In 2018, three lines were maintained at once (8.x-4, 8.x-5 and 8.x-6), and on 2018-11-01 two of them were released the same day, with the third the next day. In November 2026, three lines were released on one day: 11.0.5, 10.1.5 and 9.2.4, on 2026-11-27. Each line has a reason to exist that its note states. The 9.2 line exists so that older sites can reach Drupal 11.4; its notes say who it is for (Chapter 2).
+Supporting more than one line costs work on every release. The distribution I release has done it for most of its life. In 2018, three lines were maintained at once (8.x-4, 8.x-5 and 8.x-6), and on 2018-11-01 two of them were released the same day, with the third the next day. In November 2026, three lines were released on one day: 11.0.5, 10.1.5 and 9.2.4, on 2026-11-27. Each line has a reason to exist that its note states. The 9.2 line exists so that older sites can reach Drupal 11.4; its notes say who it is for (Chapter 2).
 
 ## Honest stability statements
 
-The third question, "how far can I rely on it today?", is where trust is most easily lost. A release that sounds more stable than it is will be found out. A release that says exactly how stable it is will be forgiven its limits.
+The third question, "how far can I rely on it today?", is where trust is lost most easily. A release that sounds more stable than it is will be found out. A release that says how stable it is will be forgiven its limits.
 
 ### Say what a pre-release is not
 
@@ -184,9 +184,9 @@ The first line says who must not use it. The second says what is missing, and wh
 
 ### Say what a stable release still depends on
 
-A stable release can still rest on parts that are not stable, and the reader deserves to know which. The 11.0.0 note of the distribution has a section titled "Stability of 11.0.0". It explains that the stable release still needs `minimum-stability: dev`, because four upstream packages have no stable release yet. For each one, it names the package, its newest release, and the upstream issue that asks for a stable. A reader who sees `dev` in their lock file knows why, and knows where to follow it.
+A stable release can still rest on parts that are not stable. The reader should know which. The 11.0.0 note of the distribution has a section titled "Stability of 11.0.0". It explains that the stable release still needs `minimum-stability: dev`, because four upstream packages have no stable release yet. For each one, it names the package, its newest release, and the upstream issue that asks for a stable. A reader who sees `dev` in their lock file knows why, and knows where to follow it.
 
-A section of that kind can be copied as it is:
+A section of that kind can be copied as is:
 
 ```markdown
 ### Stability of ShopDemo 3.0.0
@@ -204,13 +204,13 @@ When both have stable releases, a patch release will drop the setting.
 
 ### Say what a release does not include
 
-Drupal's security release 11.4.14 does something uncommon. Its "Important update information" names what the release leaves out: "Symfony has issued a security update today that is not included in this release", "Sites are responsible for managing third-party dependency updates." and "It is recommended that you update Symfony along with this release." Without those three sentences, a site owner would update Drupal and believe they were safe.
+Drupal's security release 11.4.14 does something uncommon. Its "Important update information" names what the release leaves out: "Symfony has issued a security update today that is not included in this release", "Sites are responsible for managing third-party dependency updates." and "It is recommended that you update Symfony along with this release." Without those three sentences, a site owner would update Drupal and think they were safe.
 
 Debian's point releases are equally careful about what they are: "Please note that the point release does not constitute a new version of Debian 13 but only updates some of the packages included."
 
 ### Say when something was taken back
 
-Zoom's release notes for 30 November 2026 (iOS 7.2.6) record a retraction: two new FIPS policies were pulled and "will return in an upcoming release". Foundation's 6.9 note explains why a change was deferred: moving `@include` to `@use` "will need to be moved to the F7 release". Every Windows update article has a Known issues block, with Symptoms, Workaround and Next steps. Each of these admits a limit in public, and each makes the next note more believable.
+Zoom's release notes for 30 November 2026 (iOS 7.2.6) record a retraction: two new FIPS policies were pulled and "will return in an upcoming release". Foundation's 6.9 note explains why a change was deferred: moving `@include` to `@use` "will need to be moved to the F7 release". Every Windows update article has a Known issues block, with Symptoms, Workaround and Next steps. Each admits a limit in public, and each makes the next note more believable.
 
 ### Say which rule you follow
 
@@ -218,7 +218,7 @@ TypeScript says plainly that it does not follow SemVer, and what it promises ins
 
 ## Line-policy statements
 
-When a project keeps more than one line, the reader needs to know what each line will accept. Otherwise they wait for a feature on a line that will never get it.
+When a project keeps more than one line, the reader needs to know what each line accepts. Otherwise they wait for a feature on a line that will never get it.
 
 The 9.0.10 note of the distribution says it in two lines:
 
@@ -230,7 +230,11 @@ No changes on features in this release, All major changes will go into
 the **10.0.x** branch
 ```
 
-The 9.0.15 note repeats it: "No addition. All new additions will be in ~10.0.0".
+The 9.0.15 note repeats it: "No addition. All new additions will be in ~10.0.0". Today I would write the pair as one line:
+
+```markdown
+No new features or feature changes in 9.0.x. They go into 10.0.x.
+```
 
 The large projects write the same policy as a rule:
 
@@ -243,7 +247,7 @@ The rule and the note line do the same job at two distances. The rule tells cont
 
 ## End-of-life notices
 
-The end of support is the one release event that every user of a line will meet. It deserves its own notice, written early, and repeated in the notes of every release that comes before it.
+The end of support is the one release event every user of a line will meet. It needs its own notice, written early and repeated in the notes of every release before it.
 
 The distribution's notes carried end-of-life notices for the platforms beneath it: "Drupal 9 is end of life", with a link to the public service announcement PSA-2023-11-01, "Drush 11 is end of life", and "What to do about Drupal 9's and Drush 11's end of life?". The reader of a distribution often learns about the end of its platform from the distribution, so the distribution must say it.
 
@@ -259,7 +263,7 @@ An end-of-life notice should answer the same three questions as any note: what e
 
 ## Trust and evidence
 
-A calendar, a support window and an honest statement are promises. Evidence is what lets a reader check them. The rule I keep is short: **evidence over badges**.
+A calendar, a support window and an honest statement are promises. Evidence lets a reader check them. The rule I keep is short: **evidence over badges**.
 
 ### The note shows the tests
 
@@ -274,11 +278,11 @@ Then we will have the site update with the new 8.4.05 version
 
 ### A green badge is not a green build
 
-The badge is a summary, and a summary can hide a failure. The release agents carry the rule that came from that lesson: "an overall-green pipeline is not a green build", because some jobs are allowed to fail. Before I tag, the per-job status is read, not the badge. "Re-running one failed job proves nothing (stale dependency lock); trigger a genuinely new pipeline." Chapter 7, Pre-Release: The Gates Before the Tag, sets out the full list.
+The badge is a summary, and a summary can hide a failure. My release checklist carries the rule that came from that lesson: "an overall-green pipeline is not a green build", because some jobs are allowed to fail. Before I tag, I read the per-job status, not the badge. "Re-running one failed job proves nothing (stale dependency lock); trigger a genuinely new pipeline." Chapter 7, Pre-Release: The Gates Before the Tag, sets out the full list.
 
 ### Numbers in the note
 
-Evidence is strongest when it is a number a reader can repeat. Some from the releases in this book:
+Evidence is strongest as a number a reader can repeat. Some from the releases in this book:
 
 - webship-js 2.0.11: every one of the 425 built-in steps through a feature, in Chromium, Firefox and WebKit, on Node 20, 22 and 24.
 - A fix to a project template: "Validated by 5/5 browser installs".
@@ -292,17 +296,17 @@ Webship's version of "test your users' code" is the step packs. A step pack is p
 
 ## Weekly core releases
 
-My own calendar changed in December 2026, and the reason is in the numbers.
+My own calendar changed in December 2026. The reason is in the numbers.
 
-During the 1.0.0 ladder and the ten testing rounds that followed, Webship Workspace published 71 releases in 28 days, from v1.0.0-beta2 on 2026-11-09 to v1.0.68 on 2026-12-06. webship-js went from 2.0.7 to 2.0.20 in 17 days. Every one of those releases was real, tested and documented. But a user who updates on Monday and finds three new versions by Friday cannot plan.
+During the 1.0.0 ladder and the ten testing rounds that followed, Webship Workspace published 71 releases in 28 days, from v1.0.0-beta2 on 2026-11-09 to v1.0.68 on 2026-12-06. webship-js went from 2.0.7 to 2.0.20 in 17 days. Each of those releases was tested and documented. But a user who updates on Monday and finds three new versions by Friday cannot plan.
 
-So since 2026-12-07 the rule is: **webship-js and the Workspace core release once a week; step packs and plugins release when they are ready.** The cores are what everyone installs, and they get a rhythm. A pack or a plugin is used by the people of one platform, and it goes out when its own work is done and proved.
+So since 2026-12-07 the rule is: **webship-js and the Workspace core release once a week; step packs and plugins release when they are ready.** Everyone installs the cores, so they get a rhythm. A pack or a plugin serves the people of one platform, and it goes out when its own work is done and proved.
 
-The first weekly releases show how the rhythm works. On 2026-12-08 the notes for Workspace core 1.0.69 (four merged pull requests since v1.0.68) and webship-js 2.0.21 (29 commits since 2.0.20) were drafted, with the release page body, the banner and the line for `releases.md`. Nothing was tagged that day. Anything merged before release day was added. Workspace 1.0.69 shipped on 2026-12-11 and webship-js 2.0.21 on 2026-12-12. That is a small train: the date is set, and what is ready rides it.
+The first weekly releases show the rhythm. On 2026-12-08 the notes for Workspace core 1.0.69 (four merged pull requests since v1.0.68) and webship-js 2.0.21 (29 commits since 2.0.20) were drafted, with the release page body, the banner and the line for `releases.md`. Nothing was tagged that day. Anything merged before release day was added. Workspace 1.0.69 shipped on 2026-12-11 and webship-js 2.0.21 on 2026-12-12. That is a small train: the date is set, and what is ready rides it.
 
-The record also shows that a rhythm is easier to state than to keep. Between 2026-12-11 and 2026-12-19 the Workspace core published six releases, 1.0.69 to 1.0.74, while webship-js kept to one. A fix that users need does not wait for the train. The rule still holds as the default, and every extra release has its own note.
+The record also shows a rhythm is easier to state than to keep. Between 2026-12-11 and 2026-12-19 the Workspace core published six releases, 1.0.69 to 1.0.74, while webship-js kept to one. A fix that users need does not wait for the train. The rule still holds as the default, and every extra release has its own note.
 
-Weekly is not unusual. In 2026 Chrome moved to two weeks, Firefox's calendar shows two weeks, and Laravel releases minor and patch versions weekly. What matters is not the length of the interval but that it is published and kept.
+Weekly is not unusual. In 2026 Chrome moved to two weeks, Firefox's calendar shows two weeks, and Laravel releases minor and patch versions weekly. The length of the interval matters less than publishing it and keeping it.
 
 ## Webship among the big projects
 

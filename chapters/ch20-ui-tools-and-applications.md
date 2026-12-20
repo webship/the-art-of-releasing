@@ -2,9 +2,9 @@
 
 ---
 
-Languages and CMSs release slowly and formally. The tools in this chapter release fast: a CSS library ships four patches in five weeks, a browser ships a milestone every two weeks, an app store update goes out with 500 characters of text. Speed changes the writing. Some projects answer it with a generator that turns commit subjects into notes; some with a hand-kept changelog; some with a blog post for people and nothing else.
+Languages and CMSs release slowly and formally. The tools in this chapter release fast: a CSS library ships four patches in five weeks, a browser ships a milestone every two weeks, an app store update goes out with 500 characters of text. Speed changes the writing. Some projects answer with a generator that turns commit subjects into notes, some with a hand-kept changelog, some with a blog post for people and nothing else.
 
-This chapter walks through UI libraries, JavaScript frameworks, build and test tools, platform tools, editors and forges, and end-user applications, then the app-store rules, then the generators with a short configuration for each. My own work sits close to several of them: webship-js is built on Playwright and Cucumber-js, and Webship Workspace runs projects on DDEV by default and on Docker Compose, Lando, Docksal, Podman and Kubernetes through its plugins. Facts were read on 2026-12-09; 2026 dates are marked.
+This chapter covers UI libraries, JavaScript frameworks, build and test tools, platform tools, editors and forges, and end-user applications, then the app-store rules, then the generators with a short configuration for each. My own work sits close to several of them: webship-js is built on Playwright and Cucumber-js, and Webship Workspace runs projects on DDEV by default and on Docker Compose, Lando, Docksal, Podman and Kubernetes through its plugins. Facts were read on 2026-12-09; 2026 dates are marked.
 
 ---
 
@@ -16,7 +16,7 @@ Every release note in this chapter belongs to one of three families:
 2. **Generated notes**, built from commit types or pull request labels: Angular, Vite, ESLint, Svelte, webpack, Vitest and npm from Conventional Commits or changesets; Bootstrap, Selenium and Docker Compose from GitHub's generated notes and `.github/release.yml`.
 3. **Editorial posts** for people, not parsers: the Bootstrap and jQuery blogs, the DDEV blog, VS Code "Updates", Playwright's release-notes page, and the release pages of Firefox, Chrome, Slack, Figma, Notion and Discord.
 
-The healthiest projects run two of them at once: a curated or generated changelog for the record and a written post for the highlights. React, Vue, Angular, Vite, ESLint, DDEV, jQuery, Prettier and Bootstrap do this. My own practice has the same two layers: the GitHub release (or the drupal.org release node) for the record, and a page on webship.co for people (see Chapter 6, Writing the Release Notes).
+The best projects run two of them at once: a curated or generated changelog for the record and a written post for the highlights. React, Vue, Angular, Vite, ESLint, DDEV, jQuery, Prettier and Bootstrap do this. My own practice has the same two layers: the GitHub release (or the drupal.org release node) for the record, and a page on webship.co for people (see Chapter 6, Writing the Release Notes).
 
 ## UI libraries
 
@@ -31,13 +31,13 @@ The healthiest projects run two of them at once: a curated or generated changelo
   component leaving a gap if the cover size rounded below the element size
 ```
 
-Commits are Conventional (`chore(release): v3.25.32`), and each release goes through a release branch and pull request. The notes name no contributors and link no issues, and the repository has no `SECURITY.md`. Clean for users, but nothing ties an entry back to its source.
+Commits are Conventional (`chore(release): v3.25.32`), and each release goes through a release branch and pull request. The notes name no contributors and link no issues, and the repository has no `SECURITY.md`. Clean for users. Nothing ties an entry back to its source.
 
 **Bootstrap.** Two layers. GitHub releases are generated from labelled pull requests through `.github/release.yml`, with categories such as Breaking Changes, Highlights, Features, Bug fixes and CSS, and a `skip-changelog` label to drop noise. A blog post accompanies each release. The Bootstrap 6 Alpha 2 post (2026-11-23) ends with "Community appreciation": "A big welcome to the 26 people who made their first contribution to Bootstrap in Alpha 2," followed by all 26 handles. Commits read `Area: Summary (#PR)`.
 
 **Tailwind CSS.** Keep a Changelog and SemVer, declared at the top of `CHANGELOG.md`, with an Unreleased section. Entries describe the symptom and give an example in parentheses ("e.g. with `NAPI_RS_FORCE_WASI=error` or in WebContainers"). Credit is by pull request link only.
 
-**Foundation.** Long editorial notes by the maintainer, in a personal tone, with requirements and migration notes. The 6.9 note explains why work was deferred to the next major. An honest scope note is a pattern worth keeping.
+**Foundation.** Long editorial notes by the maintainer, in a personal tone, with requirements and migration notes. The 6.9 note explains why work was deferred to the next major. An honest scope note is worth keeping.
 
 **Bulma.** `CHANGELOG.md` with New Features and Bug Fixes, each line `#issue: summary`. No names.
 
@@ -75,7 +75,7 @@ The post is a hard gate of the release. The 4.1.0 and 3.8.0 post (2026-11-17) en
 
 **webpack.** Changesets with a custom generator; lines end "(by @author in #PR)", grouped Major, Minor and Patch Changes.
 
-**Storybook.** The most grateful line format in this survey, and the most concrete:
+**Storybook.** The most grateful line format in this survey, and the most concrete one:
 
 ```text
 - Core: Cut the dev server's freeze after a file edit from 39 s to 2.2 s
@@ -92,7 +92,7 @@ The line names the area, quantifies the benefit, links the pull request and than
 
 **Cypress.** The GitHub release is one line pointing to the docs changelog, which is dated ("Released Dec 8, 2026") and grouped (Performance, Bugfixes, Misc, Dependency Updates, Features), each entry ending "Fixes #issue."
 
-**Jest.** A curated `CHANGELOG.md` with `## main` as the Unreleased section, each line prefixed by the package in brackets, plus GitHub's generated "New Contributors" block appended to the release. A good hybrid.
+**Jest.** A curated `CHANGELOG.md` with `## main` as the Unreleased section, each line prefixed by the package in brackets. GitHub's generated "New Contributors" block is added to the release. A good hybrid.
 
 **Vitest.** Generated by changelogithub, with every line naming its authors, including co-authors read from `Co-authored-by` trailers. One 5.1.2 line reads "by @jszumski and **Claude Opus 5.5**": an AI co-author credited in a release note because the tool reads trailers. Release commits must be `chore: release v$VERSION`, or the publish job does not run.
 
@@ -158,17 +158,17 @@ Reward, bug ID, severity, CVE, class of bug, reporter, date. "Access to bug deta
 
 **Firefox.** One page per version with New, Fixed, Changed, Enterprise, Developer, Web Platform and **Community Contributions**, which for 162.0 (2026-12-08) names the 21 people who made their first code change ("brand new volunteers!"). Entries are written in user words: "Right-clicking on text on macOS now selects the word or link under the pointer, matching other macOS apps." Security fixes go to separate advisories.
 
-**Slack.** Desktop notes per version, mostly whimsical: "We tuned up the engine and gave the interiors a thorough clean." Security releases switch to plain words: "This release includes security improvements. Updating is recommended." The playful line tells users nothing; the plain security line is the part worth copying.
+**Slack.** Desktop notes per version, mostly playful: "We tuned up the engine and gave the interiors a thorough clean." Security releases switch to plain words: "This release includes security improvements. Updating is recommended." The playful line tells users nothing. Copy the plain security line.
 
 **Figma.** A filterable feed: date, headline, product tags, a type label, one benefit-first sentence with concrete limits ("You can now attach MP4 videos up to 50 MB to chats in the Figma agent."), RSS.
 
 **Notion.** A "What's New" page with date, sometimes a version, a headline, media and bullets.
 
-**Zoom.** One long support article per app, a block per release date with build numbers per platform, features and resolved issues. The 30 November 2026 block records a retraction: two new policies were pulled and "will return in an upcoming release". Saying what was withdrawn is honest and rare.
+**Zoom.** One long support article per app, a block per release date with build numbers per platform, features and resolved issues. The 30 November 2026 block records a retraction: two new policies were pulled and "will return in an upcoming release". Few projects say what was withdrawn. Zoom does.
 
 **Discord.** "Patch Notes" posts about monthly, grouped by area (Chat, Server Administration, Audio/Video, Accessibility). Bug reporters are invited to a megathread but not credited by name.
 
-**Spotify.** The counter-example. A support reply on the community forum: "we really don't post or share release notes anymore since features are rolled out and changed/improved often." A user answered: "Surely as paying customers we have a right to know what software is being installed on our devices." Feature flags and staged rollouts make per-version notes harder. That is a reason to describe rollouts, not to say nothing.
+**Spotify.** The counter-example. A support reply on the community forum: "we really don't post or share release notes anymore since features are rolled out and changed/improved often." A user answered: "Surely as paying customers we have a right to know what software is being installed on our devices." Feature flags and staged rollouts make per-version notes harder. That is a reason to describe the rollouts, not to say nothing.
 
 ## App-store What's New norms
 
@@ -177,7 +177,15 @@ Mobile and desktop stores set the length and the tone:
 - **Apple** asks for "What's New in This Version", "Limited to 4000 characters", required for every version after the first and localisable. Its guidance: "If you added a feature or fixed a bug based on feedback, use What's New to let users know that you've listened to them. List new features, content, or functionality in order of importance."
 - **Google Play** allows "up to 500 Unicode characters per language", between language tags such as `<en-US>...</en-US>`, and forbids promotion: "Do not use release notes for promotional purposes or to solicit user actions."
 
-The common failure has its own site. Michael Tsai's post on "Bad Release Notes", tagline "Bug fixes and performance improvements", collects years of complaints: "Over 45 updates today and none of them indicate what changes were made." The sentence is true of every release, so it says nothing; it hides security fixes users should hurry to install; and it wastes the one place users read. The cure is in this chapter: name the thing fixed in user words (Firefox, Figma), quantify performance (Storybook), and say security plainly (Slack's security line, Chrome's CVE lines). Within 500 characters:
+The common failure has its own site. Michael Tsai's post on "Bad Release Notes", tagline "Bug fixes and performance improvements", collects years of complaints: "Over 45 updates today and none of them indicate what changes were made." The sentence is true of every release, so it says nothing. It hides security fixes users should hurry to install. It wastes the one place users read. The cure is in this chapter: name the thing fixed in user words (Firefox, Figma), give numbers for performance (Storybook), and say security plainly (Slack's security line, Chrome's CVE lines). A generic before and after. Before:
+
+```text
+<en-US>
+Bug fixes and performance improvements.
+</en-US>
+```
+
+After, within 500 characters:
 
 ```text
 <en-US>
@@ -191,7 +199,7 @@ Chapter 21, Operating Systems, Mobile and Browsers, follows the platform side of
 
 ## The generators, with a short configuration each
 
-A generator turns commit subjects, pull request labels or fragment files into notes. It is only as good as its input and its configuration. Each example below uses generic names and the commit types this book recommends (`fix feat ci docs perf refactor test task revert`; see Chapter 16, Commit Messages).
+A generator turns commit subjects, pull request labels or fragment files into notes. It is as good as its input and its configuration, no better. Each example below uses generic names and the commit types this book recommends (`fix feat ci docs perf refactor test task revert`; see Chapter 16, Commit Messages).
 
 **Drupal's one-liner.** The simplest generator is git itself. Drupal's commit-format page gives it as "the most basic option", grouping commits by type and ordering them by issue:
 
@@ -214,7 +222,7 @@ git log --pretty=format:%s 1.4.0..1.5.0 | sort
 }
 ```
 
-It suits a library where every merge may be released. It removes the human from the release decision, which is why I do not use it for the Webship cores: each release there waits for my explicit go.
+It suits a library where every merge may be released. It removes the human from the release decision. That is why I do not use it for the Webship cores: each release there waits for my explicit go.
 
 **release-please.** Keeps a standing **Release PR** "kept up-to-date as additional work is merged"; merging it updates the changelog and manifest, tags and creates the GitHub release. It "assumes you are using Conventional Commit messages", and `chore` and `build` are "not a releasable unit". A `release-please-config.json` that also knows the `task` type:
 
@@ -294,7 +302,7 @@ categories:
   security: Security
 ```
 
-**Which to choose.** The generators differ in where the human writes: in the commit subject (semantic-release, release-please, the Drupal one-liner), in the pull request label (GitHub), in a trailer (GitLab), or in a fragment file (Changesets, Prettier, Terraform, Kubernetes). When the commit subject is written as a release-note line in the first place (the same summary as the issue title, with a type and the issue number), every one of them works well. When it is not, none of them can repair it.
+**Which to choose.** The generators differ in where the human writes: in the commit subject (semantic-release, release-please, the Drupal one-liner), in the pull request label (GitHub), in a trailer (GitLab), or in a fragment file (Changesets, Prettier, Terraform, Kubernetes). When the commit subject is written as a release-note line from the start (the same summary as the issue title, with a type and the issue number), every one of them works. When it is not, none of them can repair it.
 
 ## Comparison
 
@@ -325,7 +333,7 @@ Where Webship sits among the tools in this chapter.
 | Spotify | None | None | None |
 | Webship cores | Hand-written | Upgrading, Added/Changed/Fixed | Issue and PR numbers |
 
-My notes are curated, two-layered and upgrade-first; Kubernetes, Storybook and Firefox credit people more fully than I do on GitHub today.
+My notes are curated, two-layered and upgrade-first. Kubernetes, Storybook and Firefox credit people more fully than I do on GitHub today.
 
 ## Patterns worth copying
 

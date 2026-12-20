@@ -2,9 +2,9 @@
 
 ---
 
-When I planned this part of the book, I wanted to point readers to "the UN standard" for issue titles and git commits. The idea was simple: if one international standard says how an issue title and a commit message should look, every team could follow it, and every release note could be built from it.
+When I planned this part of the book, I wanted to point readers to "the UN standard" for issue titles and git commits. If one international standard said how an issue title and a commit message should look, every team could follow it, and every release note could be built from it.
 
-So we looked for it, carefully, in the United Nations' own publications, in ISO, IEC and IEEE standards, in management frameworks and in public-sector rules. This chapter reports what we found, honestly. The short answer is that no such standard exists. The longer answer is more useful: the formal standards ask for records, the public sector asks for clear commit messages and changelogs, and the community has written the formats that fill the gap. The chapter ends with the one rule set this book recommends, a table that maps commit types to changelog sections, and a way to meet the ISO information items with a changelog and a release issue.
+So we looked for it in the United Nations' own publications, in ISO, IEC and IEEE standards, in management frameworks and in public-sector rules. The short answer is that no such standard exists. The longer answer is more useful. The formal standards ask for records. The public sector asks for clear commit messages and changelogs. The community has written the formats that fill the gap. The chapter ends with the one rule set this book recommends, a table that maps commit types to changelog sections, and a way to meet the ISO information items with a changelog and a release issue.
 
 ---
 
@@ -12,13 +12,13 @@ So we looked for it, carefully, in the United Nations' own publications, in ISO,
 
 No United Nations body, and no ISO, IEC or IEEE standard, sets the format or wording of issue titles, commit messages or release notes.
 
-The formal standards stop at *recording*. They require that change requests, problem reports, release plans and the status of configuration items be recorded, and in some cases what those records should contain. None of them says how a commit subject or a release-note line should read. Three research passes reached the same finding from different directions, through the UN's open-source publications, through the ISO and IEEE catalogues, and through the public-sector standards of several countries.
+The formal standards stop at *recording*. They require that change requests, problem reports, release plans and the status of configuration items be recorded, and sometimes what those records should contain. None of them says how a commit subject or a release-note line should read. Three research passes reached the same finding: through the UN's open-source publications, through the ISO and IEEE catalogues, and through the public-sector standards of several countries.
 
-That is not a gap to apologise for. It means the formats are set by practice, and practice is something a reader can adopt tomorrow.
+That is not a gap to apologise for. The formats are set by practice, and a reader can adopt a practice tomorrow.
 
 ## What the formal standards do say
 
-The standards below are the ones most often named when people ask about "the standard" for releases. Each covers something real. None covers the format of the record.
+These are the standards people name most often when they ask about "the standard" for releases. Each covers something real. None covers the format of the record.
 
 | Standard | What it covers | Format of commits, titles or notes? |
 |---|---|---|
@@ -51,7 +51,7 @@ ISO/IEC/IEEE 15289:2019 "specifies the purpose and content of all identified sys
 
 There is no "release note" item and no "version description" item. Nothing in the standard addresses commit messages or the wording of titles. Presentation format, delivery media and tooling are out of its scope, and for the format of user documentation it points to ISO/IEC/IEEE 26514.
 
-This is the closest any formal standard comes to our subject, and it is worth reading closely: 15289 tells you which records should exist and what they should contain, and leaves the form to you. We read its scope and table of contents from the publisher's free preview. The full text is sold, and I have not quoted its content clauses.
+This is the closest any formal standard comes to our subject. 15289 tells you which records should exist and what they should contain, and leaves the form to you. We read its scope and table of contents from the publisher's free preview. The full text is sold, and I have not quoted its content clauses.
 
 ### IEEE 828: configuration management
 
@@ -61,7 +61,7 @@ IEEE 828-2012 "establishes the minimum requirements for processes for Configurat
 
 ISO/IEC 20000-1:2018 is the requirements standard for service management systems. Its clause 8.5.1 covers change management and 8.5.3 release and deployment management, with "shall" requirements for a change policy, change approval, and planned, tested releases with a way back. The exact wording is behind the publisher's paywall, and it sets no format for the records.
 
-ITIL 4, a management framework published by a company rather than a standards body, defines release management by its purpose: "to make new and changed services and features available for use." Deployment management is a separate practice. It is a useful vocabulary, and it says nothing about how a commit should read.
+ITIL 4 is a management framework published by a company, not a standards body. It defines release management by its purpose: "to make new and changed services and features available for use." Deployment management is a separate practice. The vocabulary is useful. It says nothing about how a commit should read.
 
 ### The ISO standards at the edges of releasing
 
@@ -75,11 +75,11 @@ Three ISO standards do touch a release, at its edges:
 
 The only binding UN text on software release management that the research found is UN Regulation No. 156, from the UNECE World Forum for Harmonization of Vehicle Regulations (WP.29). In force since 22 January 2021, it requires vehicle manufacturers to run an audited Software Update Management System (SUMS) before type approval. Software relevant to type approval is identified by an RXSWIN, which must change when that software changes.
 
-It is a real release standard, with real identifiers and real audits. It applies to road vehicles, and it says nothing about issue titles or commit messages. Another UN body, UN/CEFACT, is sometimes named in this context; its standards cover trade documents, such as orders and payments, not software change records.
+It is a real release standard, with real identifiers and real audits. It applies to road vehicles, and it says nothing about issue titles or commit messages. Another UN body, UN/CEFACT, is sometimes named here. Its standards cover trade documents, such as orders and payments, not software change records.
 
 ## What the UN does publish about software
 
-The United Nations has published principles and frameworks for open-source software in recent years. They are worth knowing, and they are worth quoting exactly, because they show what the UN asks of software projects.
+In recent years the United Nations has published principles and frameworks for open-source software. I quote them exactly, because they show what the UN asks of software projects.
 
 ### The UN Open Source Principles
 
@@ -94,7 +94,7 @@ The UN Open Source Principles were approved by the Digital and Technology Networ
 7. RISE (recognize, incentivize, support, empower)
 8. Sustain and scale
 
-Several of them speak to the practice in this book. "Provide documentation" is what a release note and a changelog are. "RISE (recognize, incentivize, support, empower)" is what credit in commits and release notes does (Chapter 23). "Contribute back" is what an upstream patch with a copied title does (Chapter 13). But the principles stay at the level of principle. They do not say how to write any of it.
+Several of them match the practice in this book. "Provide documentation" is what a release note and a changelog are. "RISE (recognize, incentivize, support, empower)" is what credit in commits and release notes does (Chapter 23). "Contribute back" is what an upstream patch with a copied title does (Chapter 13). The principles stay principles. They do not say how to write any of it.
 
 ### The Open Source United Common Policy Framework
 
@@ -106,7 +106,7 @@ The annexes of the Common Policy Framework (a July 2025 PDF) give UN entities st
 - "Manage merge request approvals by designated UN project leads" (CH10)
 - "Enable collaborative tools (discussions, issues, milestones)" (CH12)
 
-These ask for issues, merge requests, approvals and CI. They set no format for the issue title, the commit or the release note. The annexes credit their own contributors by agency, which is a good habit in any document.
+These ask for issues, merge requests, approvals and CI. They set no format for the issue title, the commit or the release note. The annexes credit their own contributors by agency, a good habit in any document.
 
 ### The Digital Public Goods Standard
 
@@ -114,11 +114,11 @@ The Digital Public Goods Standard, maintained by the DPG Alliance (UNICEF and UN
 
 ### The finding
 
-The research searched the UN open-source site, the Common Policy Framework annexes, the DPG Standard and UNICEF's innovation pages. None of them contains a rule for commit messages, issue titles or release notes. That is the honest answer to the question this chapter began with.
+The research searched the UN open-source site, the Common Policy Framework annexes, the DPG Standard and UNICEF's innovation pages. None of them has a rule for commit messages, issue titles or release notes. That is the answer to the question this chapter began with.
 
 ## The public-sector texts that come closest
 
-Outside the UN, two public-sector texts do speak to commits and changelogs directly. They are national or independent, not international, and they are the closest normative texts we found.
+Outside the UN, two public-sector texts speak to commits and changelogs directly. They are national or independent, not international. They are the closest normative texts we found.
 
 ### The Standard for Public Code
 
@@ -145,7 +145,7 @@ The UK Government Digital Service publishes the GDS Way, its engineering standar
 - "Commit messages should start with a one-line summary no longer than 50 characters... with a leading capital and no full stop. The Git convention is to write these in the imperative mood."
 - "A link to a ticket in an issue tracker should not be seen as an alternative to writing a commit message."
 
-The GDS Way's 50-character summary is shorter than the 72 characters this book allows, because the type and the issue number take space. Its other rules match: a capital, no full stop, the imperative, and the "why" in the body. Its last rule is one every team should print: the ticket link is not the message.
+The GDS Way's 50-character summary is shorter than the 72 characters this book allows, because the type and the issue number take space. Its other rules match: a capital, no full stop, the imperative, and the "why" in the body. Every team should print its last rule: the ticket link is not the message.
 
 ### publiccode.yml
 
@@ -158,7 +158,7 @@ releaseDate: "2026-12-09"
 developmentStatus: stable
 ```
 
-It is not a release-note format, but it is a place where the version and the date are recorded in a machine-readable way, in ISO 8601, which a release checklist should update.
+It is not a release-note format. It records the version and the date in a machine-readable way, in ISO 8601, and a release checklist should update it.
 
 ## The community standards that fill the gap
 
@@ -173,11 +173,11 @@ Where the formal standards stop, the community standards begin. None has a stand
 | Git trailers | Credit and references in commits | Linux kernel, Git, Drupal |
 | GNU Coding Standards, Change Logs | The GNU change log form | GNU projects |
 
-Conventional Commits calls itself "a lightweight convention on top of commit messages", and that is its strength. A team can adopt it in an afternoon, check it with a hook (Chapter 16), and generate a draft of its release notes from it. When Drupal core adopted it in November 2025, it showed that a large community with fifteen years of its own format can move to it, and its page explains every choice it made.
+Conventional Commits calls itself "a lightweight convention on top of commit messages", and that is its strength. A team can adopt it in an afternoon, check it with a hook (Chapter 16), and draft its release notes from it. Drupal core adopted it in November 2025. A large community with fifteen years of its own format moved to it, and its page explains every choice it made.
 
 ## The recommendation: one rule set
 
-So, instead of a UN standard, the book recommends one rule set, built from the community standards above and from the practice of the earlier chapters. It has seven rules.
+Instead of a UN standard, the book recommends one rule set, built from the community standards above and the practice of the earlier chapters. It has seven rules.
 
 **1. One summary in three places.** The same summary serves as the issue title, the commit subject and the release-note line. In the tracker the title is `type: Summary`, and the tracker adds the number. In the merge request title and the commit subject it is `type: #issue Summary`. In the release note it is the same line, with the issue linked.
 
@@ -195,7 +195,13 @@ So, instead of a UN standard, the book recommends one rule set, built from the c
 
 ### One change, all the way through
 
-A sample change, written once and used everywhere. The issue title, in the tracker:
+A sample change, written once and used everywhere. First, the commit a hurried developer might write:
+
+```text
+fixed checkout bug
+```
+
+It names no type, no issue and no behaviour. Nobody can build a release note from it. The issue title, in the tracker:
 
 ```text
 fix: Checkout button stays disabled after a coupon is removed
@@ -235,7 +241,7 @@ The line in the short post for people:
 disabled.
 ```
 
-Four places, one summary. A reader of the post can follow the changelog to the issue, and a developer reading `git blame` five years later reads the same words.
+Four places, one summary. A reader of the post can follow the changelog to the issue. A developer reading `git blame` five years later reads the same words.
 
 ### Mapping types to changelog sections
 
@@ -254,7 +260,7 @@ The type of a commit decides where its line goes. The table below maps each type
 | `ci`, `test` | Hidden | Added (for new tests) | None |
 | Any type with `!` | Changed or Removed, flagged at the top | Highlighted | MAJOR |
 
-Three cases need a word more:
+Three cases need more:
 
 - **Security fixes** are `fix` commits whose line goes in the Security section, with the advisory ID, and at the top of the note. My own notes name the advisory inside Highlighted, with its link (Chapter 24).
 - **Deprecations** have no type of their own. Write them as `feat` or `refactor` with a "Deprecate" summary, and list them under Deprecated. Keep a Changelog: "If you do nothing else, list deprecations, removals, and any breaking changes in your changelog."
@@ -262,7 +268,7 @@ Three cases need a word more:
 
 ## Meeting ISO/IEC/IEEE 15289 with a changelog and a release issue
 
-An organisation that must show conformance to a life-cycle standard may ask whether this practice is enough. From the scope and contents of 15289, the information items that touch releasing can each be met by records this book already keeps:
+An organisation that must show conformance to a life-cycle standard may ask whether this practice is enough. Going by the scope and contents of 15289, each information item that touches releasing is met by a record this book already keeps:
 
 | 15289 item | What it records | What meets it in this practice |
 |---|---|---|
@@ -275,11 +281,11 @@ Two more items are met by the release itself. 10.68 User notification is the rel
 
 The Release line of the Checkpoints ties the four items together. When it is ticked and linked to the release node, the change request (the issue), the problem report (its steps), the release plan (the Plan issue that lists it) and the configuration status (the changelog entry and the tag) point at one another. An auditor can start anywhere and reach everything else in a click.
 
-One caution. We read the scope and the table of contents of 15289, not its full content clauses, which are sold separately. An organisation that must certify conformance should check each item's required content against the full text. The mapping above shows where the records live; it does not replace that check.
+One caution. We read the scope and the table of contents of 15289, not its full content clauses, which are sold separately. An organisation that must certify conformance should check each item's required content against the full text. The mapping shows where the records live. It does not replace that check.
 
 ## Why not wait for a standard
 
-A formal standard for commit messages may come one day. Waiting for it costs every release until then. The community formats are already what most projects use, they are free to read, they change through public discussion, and tools check them. The Standard for Public Code, the GDS Way and the UN Open Source Principles ask for what those formats deliver: decisions in commits, links to issues, tagged releases, a changelog, documentation and credit.
+A formal standard for commit messages may come one day. Waiting for it costs every release until then. Most projects already use the community formats. They are free to read, they change through public discussion, and tools check them. The Standard for Public Code, the GDS Way and the UN Open Source Principles ask for what those formats deliver: decisions in commits, links to issues, tagged releases, a changelog, documentation and credit.
 
 So the answer to "which standard should we follow?" is: the one you can follow today, consistently, everywhere. Conventional Commits with Drupal's nine types for the summary, git trailers for the people, Keep a Changelog for the record, SemVer or CalVer for the number, and a short post for the reader.
 

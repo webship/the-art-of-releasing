@@ -2,9 +2,9 @@
 
 ---
 
-A commit message is the only release document that travels with the code. Release notes live on a web page, issues live in a tracker, and both can move, be migrated or disappear. The commit stays in every clone, on every mirror, for as long as the history exists. When someone runs `git blame` on a line five years from now, the commit message is what they will read.
+A commit message is the only release document that travels with the code. Release notes live on a web page, issues in a tracker, and both can move, be migrated or disappear. The commit stays in every clone and on every mirror for as long as the history exists. When someone runs `git blame` on a line five years from now, the commit message is what they read.
 
-This chapter starts with my own commit history: nine years of drupal.org's `Issue #N by A, B: Summary`, the release bookkeeping commits I make on every release, and the switch to typed subjects in November 2025. Then come Conventional Commits, Drupal's adoption of it, git trailers, AI disclosure, thirteen other projects' rules, and tooling you can copy.
+This chapter starts with my own commit history: nine years of drupal.org's `Issue #N by A, B: Summary`, the bookkeeping commits I make on every release, and the switch to typed subjects in November 2025. Then come Conventional Commits, Drupal's adoption of it, git trailers, AI disclosure, thirteen other projects' rules, and tooling you can copy.
 
 ---
 
@@ -33,7 +33,7 @@ end year in COPYRIGHT.txt
 Issue #3421371 by Spokje: Security update composer/composer (CVE-2023-43655)
 ```
 
-The pattern is `Issue #[number] by [usernames]: [summary]`. It put the credit in the first line, so `git log --oneline` read like a roll of honour. I used the same form from my first commits on the distribution. 3,253 of its commit subjects follow it. Two of mine:
+The pattern is `Issue #[number] by [usernames]: [summary]`. It put the credit in the first line, so `git log --oneline` read like a roll of honour. I used the same form from my first commits on the distribution, and 3,253 of its subjects follow it. Two of mine:
 
 ```text
 Issue #2932881: Added the [ Feature: Pre-check important administrator and
@@ -50,7 +50,7 @@ The form had two weaknesses. It said who and what, but not what kind of change: 
 
 ### The release bookkeeping commits
 
-Every release I make adds two commits that no feature work produces. The release commit pins the sibling packages in `composer.json` from the development constraint (`X.Y.x-dev`) to the released one (`~X.Y.0`). The tag is made on that commit. A few minutes later a "Back to DEV" commit returns the branch to the development constraints. Chapter 8 and Chapter 9 describe the mechanics; here is what the history looks like.
+Every release I make adds two commits that no feature work produces. The release commit pins the sibling packages in `composer.json` from the development constraint (`X.Y.x-dev`) to the released one (`~X.Y.0`). The tag is made on that commit. Minutes later a "Back to DEV" commit returns the branch to the development constraints. Chapters 8 and 9 describe the mechanics. Here is the history.
 
 The first "Back to DEV" commit is from 2017-08-20:
 
@@ -75,7 +75,7 @@ b1cfbf6  07:21  task: #3642043 Release <Distribution> 10.1.5
 751aa08  07:27  chore: #3642043 Back to DEV.
 ```
 
-The release commit carries one trailer, `By: rajab natshah`. Each commit changes 22 lines in `composer.json`. The tag keeps the pinned state; the branch returns to development six minutes later. Both commits name the Plan issue (#3642043), so the release and its undo are found by the same search.
+The release commit carries one trailer, `By: rajab natshah`. Each commit changes 22 lines in `composer.json`. The tag keeps the pinned state, and the branch returns to development six minutes later. Both commits name the Plan issue (#3642043), so one search finds the release and its undo.
 
 Older pairs show the form settling: `Issue #3401791: Release <Distribution> 10.0.0-rc1`, then `feat: #3562611 Release <Distribution> 10.1.0` and `#3562611 Back to DEV`, still without a type.
 
@@ -98,7 +98,7 @@ AI-Generated: Yes
 
 The merge request title is the same string as the subject. Since the switch, the typed subjects in that history break down as 59 `chore`, 40 `feat`, 37 `task`, 21 `fix`, 2 `docs` and 1 `ci`.
 
-I have to be honest about the first number. Drupal's list of types has no `chore`: its place is taken by `task`. My written rules say `task`, and my practice used `chore` 59 times, mostly for updates and for "Back to DEV". In this book `task` is the standard, and `chore` is the common Conventional Commits alias you will meet in other projects. If your project already uses `chore`, keep it consistent; if you are starting, use `task`.
+I have to be honest about the first number. Drupal's list of types has no `chore`: `task` takes its place. My written rules say `task`, and my practice used `chore` 59 times, mostly for updates and "Back to DEV". In this book `task` is the standard, and `chore` is the common Conventional Commits alias you will meet elsewhere. If your project already uses `chore`, keep it consistent. If you are starting, use `task`.
 
 ### On GitHub: the same summary, with trailers
 
@@ -120,7 +120,7 @@ AI-Generated: Yes (written with Claude Code.)
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
 
-The subject still uses the legacy `Issue #N:` form, the body says what changed and what did not, and two trailers record that AI took part. Under the rule of this book the subject would be `fix: #1095 Start the generic web container again when its application stops on its own`. The body and the trailers would stay as they are.
+The subject still uses the legacy `Issue #N:` form. The body says what changed and what did not, and two trailers record that AI took part. Under this book's rule the subject would be `fix: #1095 Start the generic web container again when its application stops on its own`. The body and the trailers would stay as they are.
 
 ## Conventional Commits 1.0.0
 
@@ -143,7 +143,7 @@ The rules that matter most:
 
 Other types are recommended, not required: `build`, `chore`, `ci`, `docs`, `style`, `refactor`, `perf`, `test` and others, from the Angular convention through `@commitlint/config-conventional`.
 
-The link to versioning is direct. A `fix` means a PATCH release, a `feat` means a MINOR release, and any breaking change means a MAJOR release under Semantic Versioning. Tools can read the history since the last tag and compute the next version.
+The link to versioning is direct. Under Semantic Versioning a `fix` means a PATCH release, a `feat` a MINOR release, and any breaking change a MAJOR release. Tools can read the history since the last tag and compute the next version.
 
 The specification calls itself "a lightweight convention on top of commit messages", and no standards body stands behind it. It spread from the JavaScript world (Angular, Vue, Vite, ESLint, Svelte, Playwright) to tools such as DDEV and to Drupal core. Chapter 17 explains why the book recommends it.
 
@@ -208,7 +208,7 @@ Chapter 29 shows the merge request method step by step, including where the comm
 
 ## Git trailers
 
-A trailer is a `Key: value` line at the end of the message, after a blank line. Git parses them with `git interpret-trailers`, and forges, changelog tools and statistics read them. The common ones:
+A trailer is a `Key: value` line at the end of the message, after a blank line. Git parses trailers with `git interpret-trailers`, and forges, changelog tools and statistics read them. The common ones:
 
 | Trailer | Meaning | Where it comes from |
 |---|---|---|
@@ -234,19 +234,19 @@ git interpret-trailers \
   < message.txt > message-with-trailers.txt
 ```
 
-Trailers are the cheapest credit there is: one line, in every clone, and tools turn them into release-note credits (Vitest names co-authors from `Co-authored-by`, AI co-authors included). Chapter 23 covers credit in full.
+Trailers are the cheapest credit there is: one line, in every clone. Tools turn them into release-note credits (Vitest names co-authors from `Co-authored-by`, AI co-authors included). Chapter 23 covers credit in full.
 
 ## Disclosing AI
 
-AI now writes part of many changes. The question is no longer whether to say so, but where and how. My rule has three parts:
+AI now writes part of many changes. The question is where and how to say so. My rule has three parts:
 
 - **In the commit:** one line, `AI-Generated: Yes`, optionally with what the AI did. Where a tool adds a `Co-Authored-By:` trailer for the model, keep it.
 - **In the merge request or pull request description:** the same line.
 - **Never in the release note.** The release note is for users, and the disclosure is for reviewers and maintainers. It belongs where the review happens.
 
-Never add a sentence saying a human reviewed the change. At the moment of committing, nobody has, and the claim would sit above an unticked `Reviewed by a human` box (Chapter 15).
+Never add a sentence saying a human reviewed the change. At commit time nobody has, and the claim would sit above an unticked `Reviewed by a human` box (Chapter 15).
 
-Other projects have reached their own rules, and they differ:
+Other projects reached their own rules, and they differ:
 
 | Project | Rule or practice |
 |---|---|
@@ -262,7 +262,7 @@ TYPO3's rule has a reason: `Signed-off-by:` certifies the right to submit the co
 
 ## The world: how others write commit messages
 
-Every mature project has written down its commit format, and they agree on more than they differ.
+Every mature project has written down its commit format, and they agree more than they differ.
 
 ### Linux kernel
 
@@ -271,6 +271,21 @@ The kernel asks for the imperative mood ("Describe your changes in imperative mo
 ### Git
 
 Git's SubmittingPatches: "The first line of the commit message should be a short description (50 characters is the soft limit ...), and should skip the full stop. It is also conventional in most cases to prefix the first line with "area: "." The body "explains the problem the change tries to solve", "justifies the way the change solves the problem", and lists "alternate solutions considered but discarded". Those three questions are the best short guide to a commit body I know. `Signed-off-by:` is mandatory: "Without sign-off, we cannot accept your patches."
+
+The same commit for a sample shop, before and after those three questions:
+
+```text
+Before:
+fix: #488 Fix refund bug
+
+After:
+fix: #488 Show the cart total in the store currency after a refund
+
+A refund recalculated the total with the default currency, so a shop
+selling in EUR showed a USD total. Read the currency from the order, not
+from the site settings. Converting at display time was discarded: it hid
+the wrong value in the database.
+```
 
 ### Go
 
@@ -380,7 +395,7 @@ The UK Government Digital Service publishes its own rules for commit messages. V
 - "Commit messages should start with a one-line summary no longer than 50 characters... with a leading capital and no full stop."
 - "A link to a ticket in an issue tracker should not be seen as an alternative to writing a commit message."
 
-The last rule is the one most often broken. A ticket can move or become private; the commit message stays with the code.
+The last rule is the one most often broken. A ticket can move or be closed to the public. The commit message stays with the code.
 
 ### A comparison
 
@@ -472,7 +487,7 @@ if grep -qE '^(By|Co-authored-by|Reported-by|Reviewed-by|Tested-by): @' \
 fi
 ```
 
-If your project uses `chore`, add it to `types`; if it does not number issues, make the issue-number part of the pattern optional. A message rejected before the commit exists is the cheapest mistake to fix.
+If your project uses `chore`, add it to `types`. If it does not number issues, make the issue-number part optional. A message rejected before the commit exists is the cheapest mistake to fix.
 
 ### Drafting release notes from the history
 
@@ -522,7 +537,7 @@ section "Fixed"   '^fix(\(.*\))?!?: '
 section "Removed" '^revert(\(.*\))?!?: '
 ```
 
-The "Updates" section is the one my own notes have kept since 2017 for version bumps of core and dependencies. In a distribution, dependency movement is most of the work, so it earns its own heading. Chapter 17 maps every type to a section.
+My notes have kept an "Updates" section since 2017 for version bumps of core and dependencies. In a distribution, dependency movement is most of the work, so it earns its own heading. Chapter 17 maps every type to a section.
 
 ### Generators, in brief
 
@@ -534,7 +549,7 @@ When a project wants the whole step automated, several tools read typed commits 
 - **git-cliff** is another changelog generator in the same family, driven by a template and the commit types.
 - **GitLab changelog trailers** (`Changelog: fixed`, `added`, `security` and others) let GitLab generate the changelog.
 
-I use none of these to publish. I use the one-liner to draft and write the notes myself, because the reader of a release note did not see the commits. Generators suit libraries with many small releases; a written note suits a reader who must decide whether to upgrade a production site.
+I use none of these to publish. I draft with the one-liner and write the notes myself, because the reader of a release note did not see the commits. Generators suit libraries with many small releases. A written note suits a reader who must decide whether to upgrade a production site.
 
 ## Examples in several languages
 
@@ -616,7 +631,7 @@ Reported-by: Jane Doe <jane@example.com>
 Reviewed-by: John Doe <john@example.com>
 ```
 
-In a project with its own rules, follow its rules: a patch to the Linux kernel uses `subsystem: summary` and `Signed-off-by:`, a change to Go uses the package prefix, a change to CPython uses `gh-NNNNN:`. The house rule is for your own repositories, where you choose.
+In a project with its own rules, follow its rules: a patch to the Linux kernel uses `subsystem: summary` and `Signed-off-by:`, a change to Go the package prefix, a change to CPython `gh-NNNNN:`. The book's rule is for your own repositories, where you choose.
 
 ## Chapter Summary
 

@@ -2,18 +2,18 @@
 
 ---
 
-These are the texts behind the book, grouped by subject. Each one is worth reading in full. All links were checked on 2026-12-09; when one moves, start from the publisher's home page.
+These are the texts behind the book, grouped by subject. Each is worth reading in full. All links were checked on 2026-12-09; if one moves, start from the publisher's home page.
 
 ## Release engineering and delivery
 
-- **Site Reliability Engineering, "Release Engineering"**: how Google treats releasing as its own engineering discipline, with hermetic builds and repeatable release processes. https://sre.google/sre-book/release-engineering/
+- **Site Reliability Engineering, "Release Engineering"**: how Google treats releasing as its own discipline, with hermetic builds and repeatable release processes. https://sre.google/sre-book/release-engineering/
 - **Site Reliability Engineering, "Reliable Product Launches at Scale"**: launch checklists and the questions to answer before anything goes out. https://sre.google/sre-book/reliable-product-launches/
 - **The Site Reliability Workbook, "Canarying Releases"**: how to expose a change to a small share of traffic first and judge it before promotion. https://sre.google/workbook/canarying-releases/
 - **Site Reliability Engineering, "Postmortem Culture"**: the blameless review after a release goes wrong. https://sre.google/sre-book/postmortem-culture/
 - **Martin Fowler, "CanaryRelease"**: the short definition of a canary release and when to use it. https://martinfowler.com/bliki/CanaryRelease.html
 - **Martin Fowler, "BlueGreenDeployment"**: two identical environments and a switch, for a release and a rollback in one step. https://martinfowler.com/bliki/BlueGreenDeployment.html
 - **"Feature Toggles" (martinfowler.com)**: the kinds of toggles, how to manage them, and the carrying cost of leaving them in. https://martinfowler.com/articles/feature-toggles.html
-- **DORA metrics guide**: the measures of a release system, so that improvement is visible rather than claimed. https://dora.dev/guides/dora-metrics/
+- **DORA metrics guide**: the measures of a release system, so improvement is shown, not claimed. https://dora.dev/guides/dora-metrics/
 
 ## Versioning and changelogs
 

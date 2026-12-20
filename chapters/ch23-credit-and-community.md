@@ -2,9 +2,9 @@
 
 ---
 
-A release is the work of more people than the one who tags it. Someone reported the bug. Someone reproduced it on a clean install. Someone wrote the fix, someone reviewed it, someone tested it in a browser, someone fixed the wording of the issue so the next reader understood it. When the release note names only the release, all of that work disappears.
+A release is the work of more people than the one who tags it. Someone reported the bug. Someone reproduced it on a clean install. Someone wrote the fix, someone reviewed it, someone tested it in a browser, someone fixed the wording of the issue so the next reader understood it. When the release note names only the release, all that work disappears.
 
-This chapter opens Part V, Credit and Community. It follows credit through one of my releases, from the first comment to the last, then looks at how the Drupal community built the most complete credit system in open source, and how WordPress, Rust, curl, PostgreSQL, the Linux kernel, Python, Django, Firefox, Bootstrap, VS Code, GitLab, Joomla, TYPO3, Chrome and Apple each say thank you. It ends with the courtesy rules I follow, and with a new question every project now faces: how to disclose the help of AI without letting it take credit that belongs to people.
+This chapter opens Part V, Credit and Community. It follows credit through one of my releases, from the first comment to the last. Then it looks at how the Drupal community built the most complete credit system in open source, and how WordPress, Rust, curl, PostgreSQL, the Linux kernel, Python, Django, Firefox, Bootstrap, VS Code, GitLab, Joomla, TYPO3, Chrome and Apple each say thank you. It ends with the courtesy rules I follow, and a new question for every project: how to disclose AI help without letting it take credit that belongs to people.
 
 ---
 
@@ -14,7 +14,7 @@ On 2026-11-27 I released three lines of the distribution on the same day: 11.0.5
 
 **1. The issue.** Jane reports that the distribution cannot install on a new Drupal minor. She writes the issue in the drupal.org template: Problem/Motivation, Steps to reproduce, Proposed resolution, Remaining tasks. The Remaining tasks hold the fifteen Checkpoints. Line 12, "Credit contributors", starts as ❌. On drupal.org, "Whenever you comment on an issue, your contribution will automatically be credited to you as an individual." Jane's report is already on the record.
 
-**2. The work.** John Doe reproduces the bug, a maintainer opens a merge request from the issue fork, and editor1 tests the fix with a fresh install in the browser. Each of them comments with what they did. Comments that move the issue forward are the raw material of credit.
+**2. The work.** John Doe reproduces the bug, a maintainer opens a merge request from the issue fork, and editor1 tests the fix with a fresh install in the browser. Each of them comments with what they did. Comments that move the issue forward are what credit is made from.
 
 **3. The Contribution Record.** Before the merge, each person opens the issue's Contribution Record and says whom the work was for: an organisation, a customer, or "I'm volunteering my own time". A maintainer reviews the suggested credit and saves it. This step is human. My agents follow one rule: "Issue credit lives on www.drupal.org … If crediting there is not possible, report it; do not work around it." Then line 12 becomes ✅.
 
@@ -45,13 +45,25 @@ My own release commit that day reads `task: #3642043 Release <Distribution> 10.1
 
 Jane gets a notification that her report shipped, with a link she can show to anyone.
 
-**The count.** Across the distribution's 231 release notes there are 619 contributor-credit links. My own name carries 48 of them. The other 571 name some fifty other people, most of them colleagues who did the work the notes describe. That ratio is the point of this chapter.
+**The count.** The distribution's 231 release notes carry 619 contributor-credit links. My own name carries 48 of them. The other 571 name some fifty other people, most of them colleagues who did the work the notes describe. That ratio is the point of this chapter.
 
 ## Why credit belongs in the release
 
 Credit is not decoration. It does three jobs.
 
-It tells the truth about who did the work. A release note that lists changes without people suggests that the release manager did everything.
+It tells the truth about who did the work. A release note that lists changes without people suggests that the release manager did everything. A generic before and after. Before:
+
+```markdown
+- Fixed the coupon bug.
+```
+
+After:
+
+```markdown
+- fix: #482 Checkout button stays disabled after a coupon is removed
+  By: [jane-doe](https://example.com/u/jane-doe),
+  [john-doe](https://example.com/u/john-doe)
+```
 
 It brings people back. Firefox, Bootstrap and Git name first-time contributors in the release itself. A newcomer who sees their name in a release note is more likely to send a second patch.
 
@@ -68,7 +80,7 @@ approach than others, we will let them know early, document our work and
 inform others regularly of our progress.
 ```
 
-Working in the open, upstream and early is what gives the credit record something to record.
+Work done in the open, upstream and early gives the credit record something to record.
 
 ## The Drupal credit system
 
@@ -111,7 +123,7 @@ Usually not credited:
 - reposted patches and unhelpful screenshots;
 - "AI-generated comments or code that does not state the AI used and that has not been reviewed and/or tested locally."
 
-The last item matters now. AI help is not banned. Undisclosed and untested AI output earns no credit.
+The last item matters now. AI help is not banned. Undisclosed, untested AI output earns no credit.
 
 ### Abuse rules
 
@@ -119,7 +131,7 @@ Credit that ranks companies invites gaming, so Drupal wrote an abuse policy. It 
 
 ### The Novice tag and mentoring
 
-Credit is also an on-ramp. "Issues tagged with the 'Novice' special issue tag have been identified by experienced contributors" as having "some aspect that should be easy for a new contributor to do". At mentored contribution events, "mentors will have located issues ahead of time that include tasks suitable for new contributors". Mentoring itself earns credit. Other tags name the missing release artefacts: *Needs tests*, *Needs change record*, *Needs release note*. Each is a work order that a newcomer can pick up and be credited for.
+Credit is also a way in for newcomers. "Issues tagged with the 'Novice' special issue tag have been identified by experienced contributors" as having "some aspect that should be easy for a new contributor to do". At mentored contribution events, "mentors will have located issues ahead of time that include tasks suitable for new contributors". Mentoring itself earns credit. Other tags name the missing release artefacts: *Needs tests*, *Needs change record*, *Needs release note*. Each is a work order that a newcomer can pick up and be credited for.
 
 ### Security advisories: three named roles
 
@@ -127,7 +139,7 @@ Every Drupal security advisory ends with three credit sections: **Reported By**,
 
 ### Thank you, Drupal community
 
-I have released software on drupal.org since 2013, more than five thousand release nodes. Much of what this book recommends I learned there first.
+I have released software on drupal.org since 2013, more than five thousand release nodes. I learned much of what this book recommends there first.
 
 Thank you for the issue summary template, whose "Release notes snippet" section asks for the note while the change is fresh, by the people who made it. Thank you for the credit system, which records a reviewer, a tester and a mentor as carefully as the person who wrote the patch, and which says plainly what does not count. Thank you for fifteen years of "Issue #NNN by …:" commit lines that made `git log` a roll of honour, and for the move in November 2025 to typed subjects with `By:` trailers, which this book adopts as its standard. Thank you for the Novice tag and the mentors who sit beside newcomers at contribution days. Thank you for advisories that name the reporter, the fixer and the coordinator. Every release note I write carries that inheritance.
 
@@ -210,7 +222,7 @@ Security reporters are thanked per CVE in the security-release post.
 
 ## Firefox: first-time contributors
 
-Firefox release notes have a section called Community Contributions. It names the people whose first code change shipped in that release, "brand new volunteers!", each with a Bugzilla link. Firefox 162 (December 2026) named 21 of them. It is the best first-contributor practice among applications. Wagtail does the same in its repository: a first-time contributor is added to `CONTRIBUTORS.md` under their preferred name, and "If in doubt … ask them how they want to be named."
+Firefox release notes have a section called Community Contributions. It names the people whose first code change shipped in that release, "brand new volunteers!", each with a Bugzilla link. Firefox 162 (December 2026) named 21 of them. Among applications, it is the best first-contributor practice I found. Wagtail does the same in its repository: a first-time contributor is added to `CONTRIBUTORS.md` under their preferred name, and "If in doubt … ask them how they want to be named."
 
 ## Bootstrap: Community appreciation
 
@@ -245,7 +257,7 @@ TYPO3 also has an AI rule for trailers: `Signed-off-by:` is recommended as a sig
 
 ## Chrome: the bounty line
 
-Chrome credits each external security fix in one line: bounty, bug ID, severity, CVE, title, reporter and date (Chapter 21 quotes one). Internal finds are "Reported by Google". Putting the amount paid next to the name makes recognition concrete and checkable.
+Chrome credits each external security fix in one line: bounty, bug ID, severity, CVE, title, reporter and date (Chapter 21 quotes one). Internal finds are "Reported by Google". The amount paid next to the name makes the credit concrete and checkable.
 
 ## Apple: Additional recognition
 
@@ -317,7 +329,7 @@ Credit can be taken as well as given. The rules I and my agents follow are writt
 - **Do not re-credit a closed Plan issue.** Credit was settled when it closed.
 - **Never claim a human reviewed something.** The two review lines of the Checkpoints, "Reviewed by a human" and "Code review by maintainers", are never ticked by AI. "A review claim sitting above an unticked review checkbox is false on its face."
 
-These rules match Drupal's abuse policy from the other side. The policy says what a project will not reward; the rules say what a contributor will not do.
+These rules match Drupal's abuse policy from the other side. The policy says what a project will not reward. The rules say what a contributor will not do.
 
 ## AI disclosure trailers
 
@@ -331,7 +343,7 @@ AI assistance now shows up in commit history, and projects have started to write
 
 Tools carry these trailers into release notes. Vitest generates its notes from Conventional Commits, and every line names its authors, including co-authors from `Co-authored-by:` trailers. Its 5.1.2 release has a line credited "by @jszumski and Claude Opus 5.5". The tool read the trailer and did what it was built to do.
 
-My rule is different, and it is deliberate. `AI-Generated: Yes` belongs in the commit and in the merge request or pull request. It never appears in a release note. A commit in my form:
+My rule is different, on purpose. `AI-Generated: Yes` belongs in the commit and in the merge request or pull request. It never appears in a release note. A commit in my form:
 
 ```text
 fix: #NNNNNNN Keep the session token after the account step
@@ -340,7 +352,7 @@ By: jane-doe
 AI-Generated: Yes
 ```
 
-The commit and the merge request are the audit trail, and they say honestly how the change was made. The release note is for the reader who installs it, and its credit lines name people. If a project uses a generator that reads `Co-authored-by:` trailers, as Vitest does, it should decide on purpose whether tools appear in the notes, and configure the generator to match.
+The commit and the merge request are the audit trail. They say how the change was made. The release note is for the reader who installs it, and its credit lines name people. If a project uses a generator that reads `Co-authored-by:` trailers, as Vitest does, it should decide on purpose whether tools appear in the notes, and configure the generator to match.
 
 ## Credit styles compared
 
@@ -374,11 +386,11 @@ Who is credited besides authors:
 | Apple | (not covered) | (not covered) | (not covered) | CVE name; Additional recognition |
 | curl | helpers | helpers | (not covered) | reporter and fixer |
 
-Two honest observations follow.
+Two observations follow.
 
 On drupal.org, the distribution's credit chain is complete: the record, the trailer, the linked name on the release line and the closing comment. Its 619 links are the evidence.
 
-On GitHub, the Webship cores are behind the best practice in these tables. The Workspace and webship-js notes link every issue and pull request, and every pull request carries the "Credit contributors" checkpoint, but the notes do not yet name people or welcome first-time contributors the way Firefox and Bootstrap do. GitHub's generated "New Contributors" block, or a short thank-you section in the weekly release, would close that gap.
+On GitHub, the Webship cores are behind the best practice in these tables. The Workspace and webship-js notes link every issue and pull request, and every pull request carries the "Credit contributors" checkpoint. The notes do not yet name people or welcome first-time contributors the way Firefox and Bootstrap do. GitHub's generated "New Contributors" block, or a short thank-you section in the weekly release, would close that gap.
 
 ## Chapter Summary
 

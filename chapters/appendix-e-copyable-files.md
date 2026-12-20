@@ -2,9 +2,9 @@
 
 ---
 
-This appendix holds the files that Chapters 28 to 30 refer to, ready to copy into a repository, a project's settings or a tracker. Each section is headed by the path where the file lives. The sample names are generic (ShopDemo, acme/shopdemo, Jane Doe); replace them with your own. Every file ends with, or follows, the same fifteen Checkpoints of Chapter 15, so an issue opened from a form, a merge request opened by hand and one opened by an AI agent read the same.
+This appendix holds the files Chapters 28 to 30 refer to, ready to copy into a repository, a project's settings or a tracker. Each section is headed by the file's path. The sample names are generic (ShopDemo, acme/shopdemo, Jane Doe); replace them with your own. Every file ends with, or follows, the fifteen Checkpoints of Chapter 15, so an issue from a form, a merge request opened by hand and one opened by an AI agent read the same.
 
-The public originals, from which these were adapted, are in the `webship-issue-templates` skill of github.com/webship/ai-agents. Copy the files rather than retyping them: a list typed by hand loses lines, as Chapter 15 shows.
+The public originals are in the `webship-issue-templates` skill of github.com/webship/ai-agents. Copy the files instead of retyping them: a list typed by hand loses lines, as Chapter 15 shows.
 
 ---
 
@@ -15,7 +15,7 @@ The public originals, from which these were adapted, are in the `webship-issue-t
 | `docs/checkpoints.md` | Any | The fifteen lines in three forms |
 | `.github/ISSUE_TEMPLATE/fix.md` | GitHub | A bug report with steps |
 | `.github/ISSUE_TEMPLATE/addition.md` | GitHub | Add, Change, Update and Remove orders |
-| `.github/ISSUE_TEMPLATE/config.yml` | GitHub | Turns off blank issues, sends security reports to private reporting |
+| `.github/ISSUE_TEMPLATE/config.yml` | GitHub | Turns off blank issues, sends security reports to vulnerability reporting |
 | `.github/pull_request_template.md` | GitHub | The pull request body |
 | `.gitlab/issue_templates/Fix.md` | GitLab | A bug report with Gherkin steps |
 | `.gitlab/issue_templates/Addition.md` | GitLab | The other orders |
@@ -86,7 +86,7 @@ A line that does not apply, on a forge whose checkboxes have no third state:
 
 ## `.github/ISSUE_TEMPLATE/fix.md`
 
-The title is pre-filled with the order's verb, so the reporter starts with "Fix" and adds the object.
+The title starts with the order's verb, so the reporter begins with "Fix" and adds the object.
 
 ```markdown
 ---
@@ -180,19 +180,19 @@ assignees: ''
 
 ## `.github/ISSUE_TEMPLATE/config.yml`
 
-No blank issues, and a link that sends security reports to the repository's private vulnerability reporting instead of the public queue (Chapter 28).
+No blank issues, and a link that sends security reports to the repository's vulnerability reporting instead of the public queue (Chapter 28).
 
 ```yaml
 blank_issues_enabled: false
 contact_links:
   - name: Report a security vulnerability
     url: https://github.com/acme/shopdemo/security/advisories/new
-    about: Never in a public issue. Report it privately here.
+    about: Never in a public issue. Report it in confidence here.
 ```
 
 ## `.github/pull_request_template.md`
 
-The description shape of Chapter 29: summary, issue link, notes, tests, AI line, Checkpoints last. The first two Checkpoints are ticked, because a pull request exists only after its issue and its change.
+The description shape of Chapter 29: summary, issue link, notes, tests, AI line, Checkpoints last. The first two Checkpoints are ticked: a pull request exists only after its issue and its change.
 
 ```markdown
 <!-- One paragraph: what changes and why. -->
@@ -227,7 +227,7 @@ AI-Generated: Yes
 
 ## `.gitlab/issue_templates/Fix.md`
 
-GitLab renders the task items as real checkboxes. The steps to reproduce are a Gherkin skeleton, so they can become the automated test of the fix.
+GitLab shows the task items as real checkboxes. The steps to reproduce are a Gherkin skeleton, so they can become the fix's automated test.
 
 ~~~markdown
 ### Problem/Motivation
@@ -350,7 +350,7 @@ AI-Generated: Yes
 
 ## `issue-summary-template.html`
 
-For a project on the drupal.org node queue: paste it into the project's edit form, Issue settings, **Custom issue summary template**. It is HTML because a drupal.org issue node is HTML. The marks start with only the first line done.
+For a project on the drupal.org node queue: paste it into the project's edit form, Issue settings, **Custom issue summary template**. It is HTML because a drupal.org issue node is HTML. Only the first mark starts done.
 
 ```html
 <h3 id="summary-problem-motivation">Problem/Motivation</h3>
@@ -432,7 +432,7 @@ For the same edit form, **Submission guidelines**, shown above the issue form. K
 
 ## `.gitmessage`
 
-A commit template that puts the format in front of the person writing. Install it once per clone with `git config commit.template .gitmessage`. Git drops the lines that start with `#`.
+A commit template that shows the format to the person writing. Install it once per clone with `git config commit.template .gitmessage`. Git drops the lines that start with `#`.
 
 ```text
 type: #id Summary in the imperative, under 72 characters
@@ -492,7 +492,7 @@ A ticket body for a tracker such as Jira. The body is the request; findings, ver
 * N/A
 ```
 
-Some trackers turn Markdown checkboxes into plain bullets that read `[x] Foo`. Convert them to the tracker's own task list after creating the ticket, and never send the body as Markdown again afterwards, or the ticked states are lost.
+Some trackers turn Markdown checkboxes into plain bullets that read `[x] Foo`. Convert them to the tracker's own task list after creating the ticket, and never send the body as Markdown again, or the ticked states are lost.
 
 ## `tracker/comment.md`
 
@@ -590,7 +590,7 @@ The fourth ticket prompt, "Tell me", is read-only and is printed in full in Chap
 
 ## Release templates
 
-The files below are the release side of the same method: the Plan issue, the release note for each kind of package, the release page fields, the closing comment and the Back to DEV merge request. Chapters 5, 6, 8, 9 and 30 explain them; here they are as files. Replace ShopDemo, the versions and the issue numbers with your own.
+The files below are the release side of the same method: the Plan issue, the release note for each kind of package, the release page fields, the closing comment and the Back to DEV merge request. Chapters 5, 6, 8, 9 and 30 explain them. Replace ShopDemo, the versions and the issue numbers with your own.
 
 ## `release/plan-issue.md`
 
@@ -763,4 +763,4 @@ No behaviour changes. The pipeline must be green before merge.
 - Webship AI agents: the agents that use them. https://github.com/webship/ai-agents
 - Drupal, The format of the Git commit message: the commit types. https://www.drupal.org/node/3586390
 - Conventional Commits 1.0.0. https://www.conventionalcommits.org/en/v1.0.0/
-- GitHub, Repository security advisories: private reporting. https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/repository-security-advisories
+- GitHub, Repository security advisories: reporting out of public view. https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/repository-security-advisories

@@ -2,9 +2,9 @@
 
 ---
 
-An issue is an order. The merge request is the answer to it: the change, the proof that it works, and the list of what is still open, offered to the people who decide whether it belongs in the product. GitHub calls it a pull request, GitLab a merge request, and drupal.org builds it from an issue fork. The method is the same on all three, and this chapter gives it as twelve steps, then walks a real GitHub pull request, a GitLab merge request and a drupal.org issue-fork merge request through them with the commands I use.
+An issue is an order. The merge request answers it: the change, the proof that it works, and the list of what is still open, offered to the people who decide whether it belongs in the product. GitHub calls it a pull request, GitLab a merge request, and drupal.org builds it from an issue fork. The method is the same on all three. This chapter gives it as twelve steps, then walks a real GitHub pull request, a GitLab merge request and a drupal.org issue-fork merge request through them, with the commands I use.
 
-Chapter 7 explained why the gates exist, Chapter 15 what the Checkpoints mean and Chapter 16 how a commit message is built. This chapter is the procedure that joins them. Like the issue methods of Chapter 28, it is written twice: once here for a person, and once as AI agents in the public repository github.com/webship/ai-agents, so a contributor and a robot open, describe, flip and hand over a merge request in the same way.
+Chapter 7 explained why the gates exist, Chapter 15 what the Checkpoints mean and Chapter 16 how a commit message is built. This chapter joins them in one procedure. Like the issue methods of Chapter 28, it is written twice: here for a person, and as AI agents in the public repository github.com/webship/ai-agents. A contributor and a robot open, describe, flip and hand over a merge request the same way.
 
 ---
 
@@ -25,11 +25,11 @@ The steps, in order:
 11. **Review in a browser** before the merge.
 12. **Merge** what was reviewed, by a person, in a style that keeps the subject.
 
-Each step has a reason that cost someone a real mistake. The reasons are given briefly with each step.
+Each step exists because someone made a real mistake. The reasons follow, briefly, with each step.
 
 ## Step 1: issue first
 
-A merge request with no issue has no order behind it. Nobody can tell whether it was wanted, which release it belongs to, or what "done" means. So the order is fixed: the issue (Chapter 28), then the branch, then the merge request. When an agent is asked to open a merge request and there is no issue, it files the issue first, or hands that job to the issue agent, and waits for the number.
+A merge request with no issue has no order behind it. Nobody can tell whether it was wanted, which release it belongs to, or what "done" means. So the sequence is fixed: the issue (Chapter 28), then the branch, then the merge request. When an agent must open a merge request and there is no issue, it files the issue first, or hands that to the issue agent, and waits for the number.
 
 Before creating anything, search the open and merged merge requests for the same change and target branch. The reuse rule decides what comes next:
 
@@ -44,7 +44,7 @@ One issue, one merge request. A merge request that mixes two fixes tells two sto
 
 ## Step 2: the vehicle
 
-Nobody pushes to a release branch. The change travels on a branch that the reviewer can see, discuss and reject:
+Nobody pushes to a release branch. The change travels on a branch the reviewer can see, discuss and reject:
 
 | Forge | Vehicle | Who can push |
 |---|---|---|
@@ -54,7 +54,7 @@ Nobody pushes to a release branch. The change travels on a branch that the revie
 
 On the repositories I maintain on GitHub, I use a feature branch in the same repository; pull request #1094 below is one. On a repository I do not maintain, I fork. The agents always fork, because they work for whoever runs them and that person may not maintain the repository.
 
-The drupal.org issue fork is created from a button on the issue page, **Create issue fork**. It is an AJAX submit, so an agent uses a real click, not a script. When someone else already created the fork, your account is not yet a member, and every push answers 403. The fix is the **Get push access** button beside the fork on the same page; once the page shows "You have push access", the push works. A fork made out of band in the `issue` group is wrong even when it works: drupal.org does not know about it.
+The drupal.org issue fork is created from a button on the issue page, **Create issue fork**. It is an AJAX submit, so an agent uses a real click, not a script. When someone else created the fork, your account is not yet a member, and every push answers 403. The fix is the **Get push access** button beside the fork; once the page shows "You have push access", the push works. A fork made out of band in the `issue` group is wrong even when it works: drupal.org does not know about it.
 
 ## Step 3: sync the base
 
@@ -76,7 +76,7 @@ The branch name starts with the issue number, then a short slug of the order:
 | GitHub (Workspace #1093) | `1093-refresh-step-pack-versions` |
 | GitLab | `482-keep-alt-text` |
 | drupal.org issue fork | `3600001-coupon-total` |
-| A private security fix | `2.4.x-security` |
+| A security fix | `2.4.x-security` |
 
 The number makes the branch findable from the issue and the issue findable from the branch. On the forge the branch name is public, so it carries the forge's issue number only, never an internal tracker key (Chapter 28).
 
@@ -102,11 +102,11 @@ Three rules sit around the message:
 - **`By:` lines use drupal.org usernames,** plain, never `@name`: a mirror may turn `@name` into a mention of a stranger.
 - **The AI line goes in the commit and the merge request,** and never in the release note.
 
-Keep the commit to the issue. A refactor that "rode along" doubles the review and hides the fix.
+Keep the commit to the issue. A refactor that rides along doubles the review and hides the fix.
 
 ## Step 6: green before every push
 
-A red pipeline after a push costs a full CI run, a notification to everyone watching and a second push. Drupal's AI policy names "posting an MR whose automated checks fail and leaving others to fix it" as a contribution that does not meet its standard. So the pipeline runs on my machine first, and I push only when every job passes:
+A red pipeline after a push costs a full CI run, a notification to everyone watching and a second push. Drupal's AI policy names "posting an MR whose automated checks fail and leaving others to fix it" as a contribution that does not meet its standard. So the pipeline runs on my machine first. I push only when every job passes:
 
 ```bash
 # GitLab CI, run locally (drupal.org projects and any GitLab project)
@@ -118,7 +118,7 @@ node --test core/workspace-app/tests/unit/*.test.js
 bash core/scripts/tests/cmd-smoke-test.sh
 ```
 
-Two rules make the gate a gate. Every job stays `allow_failure: false`; a lint job that may fail is not checked by anyone. And no command is masked with `|| true`. Chapter 7 gives the full gate and the variables `gitlab-ci-local` needs for the drupal.org templates.
+Two rules make the gate real. Every job stays `allow_failure: false`; nobody checks a lint job that may fail. And no command is masked with `|| true`. Chapter 7 gives the full gate and the variables `gitlab-ci-local` needs for the drupal.org templates.
 
 After the push, read the result per job, not from the badge. A pipeline can show green while a lint job marked as allowed to fail is red.
 
@@ -133,7 +133,7 @@ The merge request title is the commit subject. One string, used three times:
 | GitHub, recommended form | `task: #1093 Refresh the shipped list's step pack versions` |
 | GitHub, Webship history | `Issue #1093: Refresh the shipped list's step pack versions` |
 
-The last row is honest history: the Webship GitHub repositories still carry the `Issue #N:` prefix inherited from the drupal.org commit form of 2016 to 2025 (Chapter 13). The recommended form is the third row. The GitHub agent today writes a third variant, the imperative title with a `(#<issue>)` suffix; Chapter 15 records the same kind of drift for the Checkpoints, and the fix is the same: one form.
+The last row is history: the Webship GitHub repositories still carry the `Issue #N:` prefix from the drupal.org commit form of 2016 to 2025 (Chapter 13). The recommended form is the third row. The GitHub agent today writes a third variant, the imperative title with a `(#<issue>)` suffix; Chapter 15 records the same kind of drift for the Checkpoints, and the fix is the same: one form.
 
 Use human-readable names in the title, never machine names. A merge request that ports a change to several branches keeps one title and adds the branch as a suffix, the same on each.
 
@@ -148,9 +148,25 @@ A reviewer should know in ten seconds whether to merge. The shape is fixed:
 5. **The AI line:** `AI-Generated: Yes`, optionally naming what the AI did.
 6. **The Checkpoints,** always last.
 
-The whole description stays under about fifteen lines above the Checkpoints. No measurement tables, no account of how the bug was found, no "this MR aims to". One sentence of evidence beats a pasted log.
+The description stays under about fifteen lines above the Checkpoints. No measurement tables, no story of how the bug was found, no "this MR aims to". One sentence of evidence beats a pasted log.
 
-Two sentences never appear. The first is any claim of review, such as "reviewed by a human before submission". Nothing has been reviewed when a merge request is opened, and that sentence would sit directly above an unticked `Reviewed by a human` box: false in public, and contradicted by the page itself. The second is any secret: no token, no password, no internal host name, no forge plumbing such as a numeric project id.
+Before and after, on the sample project:
+
+```text
+Before:
+This MR aims to address the issue where alt text is lost. I looked into the
+duplicator and, after a lot of testing, it seems to work well now. Reviewed by
+a human before submission.
+
+After:
+Duplicating a product now copies the alt text with each image.
+
+Closes #482
+
+**Tests:** DuplicatorTest 6/6 (2 fail without the change).
+```
+
+Two things never appear. The first is any claim of review, such as "reviewed by a human before submission". Nothing is reviewed when a merge request opens, and that sentence would sit above an unticked `Reviewed by a human` box: false in public, and contradicted by the page itself. The second is any secret: no token, no password, no internal host name, no forge plumbing such as a numeric project id.
 
 Write literal characters. A GitLab or GitHub description is Markdown and never interprets an HTML entity, so `&gt;` is shown as `&gt;`. And never HTML in a merge request: HTML belongs only in a drupal.org issue node (Chapter 28).
 
@@ -175,7 +191,7 @@ A draft says "not ready for review"; mark it ready when the pipeline is green an
 
 ## Step 10: flip the Checkpoints honestly
 
-A tick is a claim that someone else will rely on. It is earned one line at a time, with named evidence, never from intent and never in a batch:
+A tick is a claim someone else will rely on. Earn it one line at a time, with named evidence, never from intent and never in a batch:
 
 | Line | Evidence that earns the tick |
 |---|---|
@@ -187,13 +203,13 @@ A tick is a claim that someone else will rely on. It is earned one line at a tim
 
 Two traps from real work. A green suite is not coverage: a suite can stay green through a real defect, and then the coverage line stays unticked, with a sentence saying why. And an accessibility tool that reads only the light DOM passes a control that has no accessible name inside a shadow root; read those by hand.
 
-The evidence goes where the owner reads it. In my merge requests it is the Tests line of the description. A separate evidence comment is written only when the maintainer wants one, because a comment notifies every follower.
+The evidence goes where the owner reads it: in my merge requests, the Tests line of the description. I write a separate evidence comment only when the maintainer wants one, because a comment notifies every follower.
 
 Two lines are never ticked by an AI agent, on any forge, for any reason: `Reviewed by a human` and `Code review by maintainers`. The agents leave every other sign-off to people too: the UX/UI line, `Full testing and approval`, `Credit contributors`, `Review with the product owner` and `Release`. When the agent-owned lines are done, it lists the human-owned ones still open, says what is ready for each, and stops. Silence is not approval, and it does not chase.
 
 ## Step 11: review in a browser
 
-A diff in a terminal is not the merge request the maintainer sees. Since 2026-11-22 my rule is to check each pull request in the browser myself before merging. The check, in order:
+A diff in a terminal is not the merge request the maintainer sees. Since 2026-11-22 I check each pull request in the browser myself before merging. In order:
 
 1. Open the merge request page and read the title and the description as a stranger would.
 2. Read the diff in the forge's view, every file, including the ones that "only" change configuration.
@@ -205,7 +221,7 @@ An agent can open the page for me, but it cannot do this step for me. The step i
 
 ## Step 12: merge
 
-Agents never merge. Green CI, maintainer rights on a token and an obviously correct diff are none of them permission. The merge is a separate, irreversible act, and one instruction authorises one merge, on the one merge request named.
+Agents never merge. Green CI, maintainer rights on a token and an obviously correct diff are not permission. The merge is a separate act that cannot be undone. One instruction authorises one merge, on the one merge request named.
 
 Merge exactly what was reviewed. Both command-line tools can refuse a merge if the branch moved after the review:
 
@@ -259,7 +275,7 @@ gh pr view 1094 --repo webship/workspace --web
 gh pr merge 1094 --repo webship/workspace --merge
 ```
 
-Twenty-six minutes from the pull request to the merge, and nothing in between was skipped: the issue existed first, the gate ran before the push, the Checkpoints claimed three lines with evidence and left eleven open, and a person read it in a browser and merged it.
+Twenty-six minutes from the pull request to the merge, and nothing was skipped: the issue existed first, the gate ran before the push, the Checkpoints claimed three lines with evidence and left eleven open, and a person read it in a browser and merged it.
 
 ## Worked example: a GitLab merge request
 
@@ -315,7 +331,7 @@ AI-Generated: Yes (drafted the fix and its test)
 - [ ] Release
 ```
 
-`Accessibility and Readability` stays open although axe-core passed, because the line also covers readability and nobody has run the linters for it yet. An honest unticked line with a reason beats a tick that has to be walked back.
+`Accessibility and Readability` stays open although axe-core passed: the line also covers readability, and nobody has run the linters for it yet. An open line with a reason beats a tick that must be taken back.
 
 When the pipeline on the merge request is green, she marks it ready with `glab mr update 17 --ready`, and a maintainer reviews it in the browser and merges it.
 
@@ -344,10 +360,10 @@ git push fork 3600001-coupon-total
 ```bash
 TOKEN="$(tr -d '\r\n' < ~/.config/gitlab/token)"   # never echo it
 API="https://git.drupalcode.org/api/v4"
-TARGET="$(curl -s --header "PRIVATE-TOKEN: $TOKEN" \
+TARGET="$(curl -s --header "Authorization: Bearer $TOKEN" \
   "$API/projects/project%2Fshopdemo_coupons" | jq .id)"
 TITLE="fix: #3600001 Fix the checkout total when a coupon is removed"
-curl -s --request POST --header "PRIVATE-TOKEN: $TOKEN" \
+curl -s --request POST --header "Authorization: Bearer $TOKEN" \
   --data-urlencode "source_branch=3600001-coupon-total" \
   --data-urlencode "target_branch=2.4.x" \
   --data-urlencode "target_project_id=$TARGET" \
@@ -357,7 +373,7 @@ curl -s --request POST --header "PRIVATE-TOKEN: $TOKEN" \
   | jq '{iid, web_url, target_project_id}'
 ```
 
-The merge request is created on the fork, but its target must be the canonical project. With the fork as the target, GitLab makes a merge request into the fork's own copy of the branch: it looks real, cannot usefully merge, and clutters someone else's queue. Read `target_project_id` from the answer and check it.
+The merge request is created on the fork, but its target must be the canonical project. With the fork as the target, GitLab opens a merge request into the fork's own copy of the branch. It looks real, cannot usefully merge, and clutters someone else's queue. Read `target_project_id` from the answer and check it.
 
 **Back on the issue page:** flip the issue's Remaining tasks to match the merge request (✅ for the change and the testing), and set the status to Needs review. On drupal.org the issue, not the merge request, is where the community watches the work, and the maintainer's merge later moves it to Fixed.
 
@@ -372,7 +388,7 @@ The method above is also three agents and one skill in github.com/webship/ai-age
 | `agents/drupalcode-mr-manager.md` | Issue forks and merge requests on git.drupalcode.org |
 | `skills/webship-issue-templates` | The Checkpoints and the templates both load |
 
-Each agent carries the same workflow as the twelve steps: confirm the host, ensure the issue, fork and branch, green-gate before the push, compose the description, open, maintain the Checkpoints, return the URL and the lines still open. Each also carries the list of what it never does:
+Each agent follows the twelve steps: confirm the host, ensure the issue, fork and branch, green-gate before the push, compose the description, open, maintain the Checkpoints, return the URL and the lines still open. Each also carries the list of what it never does:
 
 - merge, approve or dismiss a review;
 - push to a canonical or protected branch;
@@ -382,11 +398,11 @@ Each agent carries the same workflow as the twelve steps: confirm the host, ensu
 - tick `Reviewed by a human` or `Code review by maintainers`;
 - claim a review that has not happened.
 
-This is where the titles of Chapter 28 pay off. The issue title is an order in the imperative; the agent turns it into a branch slug, a commit subject and a merge request title with the type and the number added, and the maintainer reads the same words at each step. Nothing had to be rewritten, and so nothing could be rewritten wrongly.
+Here the titles of Chapter 28 pay off. The issue title is an order in the imperative. The agent turns it into a branch slug, a commit subject and a merge request title with the type and the number added, and the maintainer reads the same words at each step. Nothing is rewritten, so nothing is rewritten wrongly.
 
 ## Beside the world
 
-Every large project has its own path from a change to the main branch. The pieces differ; the shape is the one above:
+Every large project has its own path from a change to the main branch. The pieces differ; the shape is the same:
 
 | Project | Vehicle | What the project adds at merge |
 |---|---|---|
@@ -397,7 +413,7 @@ Every large project has its own path from a change to the main branch. The piece
 | Django | Pull request | Backport commits made "exclusively by mergers" |
 | Webship | Fork or issue fork | Checkpoints; a local green gate; a person merges after a browser check |
 
-Deno's template states the AI rule most bluntly: "PRs will be rejected if there is suspicion of undisclosed AI usage." The Webship method reaches the same place from the other side: the AI line is always there when AI wrote part of the change, so there is nothing to suspect.
+Deno's template states the AI rule most plainly: "PRs will be rejected if there is suspicion of undisclosed AI usage." The Webship method reaches the same place from the other side: the AI line is always there when AI wrote part of the change, so there is nothing to suspect.
 
 ## Chapter Summary
 

@@ -2,9 +2,9 @@
 
 ---
 
-Chapters 7 to 9 follow one release from gate to Back to DEV. This chapter steps back and looks at releases in the plural: how a new major climbs from a development snapshot to a stable version, how several maintained lines are released on the same day, in what order a family of packages must go out, and how a fixed rhythm (a train) replaces the question "is it ready?" with the question "is it on this train or the next?".
+Chapters 7 to 9 follow one release from gate to Back to DEV. This chapter looks at releases in the plural: how a new major climbs from a development snapshot to stable, how several maintained lines release on the same day, in what order a family of packages goes out, and how a fixed rhythm (a train) turns "is it ready?" into "this train or the next?".
 
-Three shapes recur in my own work. The **ladder**: a `-dev` release, then alphas, betas and release candidates, then the stable release, each rung with an honest statement of what it promises. The **lines**: up to three maintained versions of one product, released together when a shared dependency moves. The **train**: since 2026-12-07, a weekly release for the two cores, webship-js and the Workspace core, with packs and plugins released when they are ready. The world uses the same three shapes at every scale, from Rust's six weeks to Chrome's two and Kubernetes' three releases a year.
+Three shapes recur in my work. The **ladder**: a `-dev` release, then alphas, betas and release candidates, then stable, each rung saying honestly what it promises. The **lines**: up to three maintained versions of one product, released together when a shared dependency moves. The **train**: since 2026-12-07, a weekly release for the two cores, webship-js and the Workspace core, with packs and plugins released when they are ready. The world uses the same three shapes at every scale, from Rust's six weeks to Chrome's two and Kubernetes' three releases a year.
 
 ---
 
@@ -18,7 +18,7 @@ Every new major of the distribution I have released since 2016 climbs the same l
 4. **Release candidates**: nothing changes unless it must.
 5. **`X.Y.0`**, then patch releases on the line.
 
-The dev node comes first so that people can follow the line from its first day: `9.0.x-dev` on 2020-06-04, `10.0.x-dev` on 2022-05-05, `11.0.x-dev` on 2026-01-11. The 11.0 line then took eight months to reach its stable release on 2026-09-08.
+The dev node comes first so people can follow the line from its first day: `9.0.x-dev` on 2020-06-04, `10.0.x-dev` on 2022-05-05, `11.0.x-dev` on 2026-01-11. The 11.0 line then took eight months to reach its stable release on 2026-09-08.
 
 ### Real counts
 
@@ -36,7 +36,7 @@ Across all 231 release nodes of the distribution, from 2012 to 2026, the stabili
 
 ### Each rung says what it promises
 
-A pre-release that does not say what it is will be installed in production by someone. The early 10.0 notes said it at the top:
+A pre-release that does not say what it is will end up in production somewhere. The early 10.0 notes said it at the top:
 
 ```markdown
 ### Only for testing!. Do not use in production or live sites yet!.
@@ -45,13 +45,26 @@ A pre-release that does not say what it is will be installed in production by so
 when the stable 10.0.0 goes out!.
 ```
 
+The same promise, before and after, for a sample product:
+
+```markdown
+Before:
+## ShopDemo 3.0.0-beta1
+- Many improvements.
+
+After:
+## ShopDemo 3.0.0-beta1
+For testing only. Do not use on production sites.
+No update path from 2.x yet. It comes with 3.0.0-rc1.
+```
+
 On drupal.org the release type of every pre-release is "Bug fixes", and "New features" is used only when a release adds one. The ladder is visible in the type as well as in the name.
 
 Drupal core states the same rungs as policy. For a minor, "alpha, beta and RC each last about two weeks, with alpha1 about six weeks before release"; for a major, beta "lasts two months once all beta blockers are done, and RC lasts one month". WordPress names the rule of each rung: Beta means "No more commits for new enhancements or feature requests", and the Release Candidate brings "a string freeze from this point on". FreeBSD's first build after the freeze is `BETA1`, and its `releng/` branch is created when the first `RC` is ready.
 
 ## Numbering pre-releases so they sort
 
-Ten betas are not unusual. The eleventh exposes a trap: compared as strings, `beta10` sorts before `beta2`. The recipe release agent carries the rule in capitals: "do NOT string-sort, `beta10` < `beta2` lexically."
+Ten betas are not unusual. The tenth exposes a trap: compared as strings, `beta10` sorts before `beta2`. My release rule says it in capitals: do NOT string-sort tags.
 
 ```bash
 $ printf '%s\n' 1.0.0-beta2 1.0.0-beta10 | sort
@@ -71,18 +84,18 @@ Tools differ in what they do with the name. Semantic Versioning compares pre-rel
 - In tools that parse the stability word and its number (Composer, drupal.org), `beta10` works, but scripts that sort tags must still use version sort.
 - Never pick "the latest beta" with a plain `sort` or `max()` over strings.
 
-Other projects design the scheme so that it sorts itself. systemd writes release candidates with a tilde (`256~rc1`) so that "RCs sort lower", following the UAPI.10 version format. LLVM never releases `X.0.0`: the release branch bumps the version to `X.1.0git`, and `X.1.0` is the first release of major X. GCC does the same with `N.1`: `N.0.0` is the experimental trunk and `N.0.1` the pre-release.
+Other projects design the scheme so it sorts itself. systemd writes release candidates with a tilde (`256~rc1`) so that "RCs sort lower", following the UAPI.10 version format. LLVM never releases `X.0.0`: the release branch bumps the version to `X.1.0git`, and `X.1.0` is the first release of major X. GCC does the same with `N.1`: `N.0.0` is the experimental trunk and `N.0.1` the pre-release.
 
 ## Several maintained lines, one day
 
-A distribution with sites in production cannot ask every site to move to the newest major the day it ships. So several lines live at once, and when a shared dependency moves (a Drupal core release, a security advisory in a contrib module), every line moves on the same day.
+A distribution with sites in production cannot ask every site to move to the newest major the day it ships. So several lines live at once. When a shared dependency moves (a Drupal core release, a security advisory in a contrib module), every line moves the same day.
 
 Two days from the distribution's history:
 
 - **2018-11-01**: 8.x-4.27 and 8.x-5.3, then 8.x-6.1 the next day. 2018 had 32 release nodes, with three lines maintained at once.
 - **2026-11-27**: 11.0.5, 10.1.5 and 9.2.4, on the same day. Each got its own release commit and its own Back to DEV.
 
-Each line has a stated purpose, and the notes say it. When a line is closed to new work, its notes say where the work goes:
+Each line has a stated purpose, and the notes say it. When a line is closed to new work, the notes say where the work goes:
 
 ```markdown
 No additions in this release, All new features will go into the **10.0.x** branch
@@ -121,13 +134,13 @@ Then came 71 releases in 28 days, from v1.0.0-beta2 on 2026-11-09 to v1.0.68 on 
 
 The busiest day was 2026-11-28, with eight. webship-js moved at a similar pace: 2.0.7 to 2.0.20 in 17 days (2026-11-12 to 2026-11-28). Its own 2.0.0 ladder took 17 days in March 2026: 2.0.0-alpha1 on 03-08, beta1 on 03-12, rc1 on 03-23 and 2.0.0 on 03-25.
 
-A ladder in a day and a distribution's eight-month ladder are not in conflict. The rungs exist to protect users from an unfinished product. A new product with few installs, covered by unit and browser suites, can climb quickly and fix forward the same afternoon. A distribution with sites in production gives each rung weeks, because each rung is what those sites test against. The burst also had a purpose of its own: it covered the 1.0.0 ladder and the ten testing rounds of Chapter 11 (Testing Every Part). The index entries of 1.0.16, 1.0.17 and 1.0.18 say so in their own words: "fixes from the first testing rounds of the plugin lifecycle and the pages", "fixes from the rounds on the platform plugins and the AI items", "fixes from the round on tests, lint and CI".
+A ladder in a day and an eight-month ladder do not conflict. The rungs protect users from an unfinished product. A new product with few installs, covered by unit and browser suites, can climb fast and fix forward the same afternoon. A distribution with sites in production gives each rung weeks, because those sites test against each rung. The burst had its own purpose: it covered the 1.0.0 ladder and the ten testing rounds of Chapter 11 (Testing Every Part). The index entries of 1.0.16, 1.0.17 and 1.0.18 say so in their own words: "fixes from the first testing rounds of the plugin lifecycle and the pages", "fixes from the rounds on the platform plugins and the AI items", "fixes from the round on tests, lint and CI".
 
-The burst also showed its cost. The 1.0.0 round pushed every version commit before any package was published and left the regenerated lock files uncommitted, and every plugin's CI stayed red until 1.0.2. Speed is safe only when the order is right.
+The burst also had a cost. The 1.0.0 round pushed every version commit before any package was published and left the regenerated lock files uncommitted. Every plugin's CI stayed red until 1.0.2. Speed is safe only when the order is right.
 
 ## Topological order
 
-A family of packages that depend on each other must be released from the roots up. "Releasing out of order publishes packages that cannot be installed": the dependant's metadata names a version the registry does not have yet.
+A family of packages that depend on each other is released from the roots up. Out of order, you publish packages that cannot be installed: the dependant names a version the registry does not have yet.
 
 The orders I follow:
 
@@ -165,18 +178,18 @@ Others write the order into the calendar. The Eclipse Simultaneous Release ships
 
 ## Trains: the date is fixed, the scope is not
 
-A release train leaves on a date. A change that is ready rides it; a change that is not waits for the next one. Nobody argues on release day about whether one more fix should go in, because the next train is close. Rust's book describes the model: "every six weeks, a release 'leaves the station', but still has to take a journey through the beta channel before it arrives as a stable release."
+A release train leaves on a date. A change that is ready rides it. A change that is not waits for the next one. Nobody argues on release day about one more fix, because the next train is close. Rust's book describes the model: "every six weeks, a release 'leaves the station', but still has to take a journey through the beta channel before it arrives as a stable release."
 
 ### The Webship weekly train
 
-Since 2026-12-07 the owner's rule is: "webship-js and the Workspace core release once a week; packs/plugins when ready." The first weekly releases came on 2026-12-11 (Workspace core 1.0.69) and 2026-12-12 (webship-js 2.0.21). Their drafts were prepared on 2026-12-08 without tagging anything:
+Since 2026-12-07 my rule is: webship-js and the Workspace core release once a week; packs and plugins when ready. The first weekly releases came on 2026-12-11 (Workspace core 1.0.69) and 2026-12-12 (webship-js 2.0.21). Their drafts were prepared on 2026-12-08 without tagging anything:
 
 - **Workspace core 1.0.69**: four pull requests merged into `1.0.x` since v1.0.68.
 - **webship-js 2.0.21**: 29 commits merged into `2.0.x` since 2.0.20, all of them loading another step pack in the pack check.
 
-The drafts carry their own instruction: "Re-check both lists on release day: any PR merged after 2026-12-08 must be added." A train's notes are a snapshot of the branch on the day it leaves, not of the day the notes were written.
+The drafts carry their own instruction: "Re-check both lists on release day: any PR merged after 2026-12-08 must be added." A train's notes show the branch on the day it leaves, not the day the notes were written.
 
-Why weekly for the cores and "when ready" for the rest? The cores are what every pack and plugin builds on. A fixed day lets pack and plugin authors plan, and it keeps each core release small enough to read. A pack or a plugin depends on its platform's own releases (a new version of the CMS, a renamed field) and on its own install proof, so it leaves when that proof is done. Listing pull requests (a new platform added to the catalogue) keep merging during the week and ride the next core train; they do not each get a release of their own.
+The cores are weekly because every pack and plugin builds on them. A fixed day lets pack and plugin authors plan, and keeps each core release small enough to read. A pack or a plugin depends on its platform's releases (a new CMS version, a renamed field) and on its own install proof, so it leaves when that proof is done. Listing pull requests (a new platform in the catalogue) keep merging during the week and ride the next core train. They do not each get a release.
 
 ### The world's trains
 
@@ -200,7 +213,7 @@ As of December 2026:
 | Strapi | weekly minors | 5.56 to 5.65, 30 Sep to 2 Dec 2026 |
 | Go | February and August | minors roughly monthly |
 
-A few of these deserve their own words.
+A few need their own words.
 
 **Chrome.** "Starting September 2026, Chrome will move to a two-week release cycle, from the current four-week cycle." The reason given is the train's own argument: "While releases will be more frequent, their smaller scope minimizes disruption and simplifies post-release debugging." A Beta for each version ships three weeks before stable, and "Extended Stable will continue with its existing eight-week cycle" for those who cannot move every two weeks.
 
@@ -226,7 +239,7 @@ The rhythm follows the reader, not the team's taste:
 - **Leaves of the tree** (packs, plugins, themes): "when ready", each with its own proof.
 - **Security**: outside the train, always (Chapter 24, Security Releases).
 
-Whatever the choice, publish it. The projects in the tables above publish their rhythm as a policy page, a schedule or a calendar before the work starts.
+Whatever the choice, publish it. Every project in the tables above publishes its rhythm as a policy page, a schedule or a calendar before the work starts.
 
 Chapter 30 gives the release train across runtime and framework versions as a method, step by step.
 

@@ -2,15 +2,15 @@
 
 ---
 
-Chapters 5 to 9 walk the stages of one release: the Plan issue, the notes, the gates, the tag, the close. They describe what every release shares. This chapter is about what differs. A module, a theme, a recipe, a library, a distribution, a patches package and a project template are released by the same skeleton, but each kind has its own trap: where the version lives, what the registry reads, which pipeline proves it, whether the branch must come back to development afterwards.
+Chapters 5 to 9 walk the stages of one release: the Plan issue, the notes, the gates, the tag, the close. That is what every release shares. This chapter is about what differs. A module, a theme, a recipe, a library, a distribution, a patches package and a project template share one skeleton, but each kind has its own trap: where the version lives, what the registry reads, which pipeline proves it, and whether the branch must return to development afterwards.
 
-I write each method down twice. Once as a runbook a person can follow, and once as an AI agent that follows the same runbook. The public agents live in github.com/webship/ai-agents, one file per package kind, and the steps below follow them. When a person and a robot read the same steps, the method stops living in one head.
+I write each method twice: as a runbook a person can follow, and as an AI agent that follows the same runbook. The public agents live in github.com/webship/ai-agents, one file per package kind, and the steps below follow them. When a person and a robot read the same steps, the method no longer lives in one head.
 
 ---
 
 ## One skeleton, seven kinds
 
-Every method in this chapter runs the same eleven steps. Only the details change:
+Every method here runs the same eleven steps. Only the details change:
 
 1. **Ask before you start.** The owner says go for this package and this version. "Confirm with the user before each release. He releases one at a time."
 2. **Release only what changed.** A package with no code change since its last tag gets no release. A CI-only change, such as a `.gitlab-ci.yml` tweak, does not need a release: say so and stop.
@@ -40,9 +40,9 @@ The notes take a different shape for each kind, as Chapter 6, Writing the Releas
 
 ## Tag-only or version in the file
 
-The first question of every method is where the version lives. The answer decides whether the release needs commits of its own.
+Every method starts with one question: where does the version live? The answer decides whether the release needs commits of its own.
 
-A **tag-only** package carries no version string in its tree. The registry reads the version from the tag. On drupal.org, the packager injects the version into the archive and classifies the release from the tag string: an alpha, beta or rc tag becomes a pre-release, a plain `X.Y.Z` becomes a supported release. The method is short: tag, release page, close cycle. There is no release commit and no Back to DEV. The rule my agents carry is blunt: "Do NOT add a `version` field".
+A **tag-only** package carries no version string in its tree. The registry reads the version from the tag. On drupal.org, the packager injects the version into the archive and classifies the release from the tag string: an alpha, beta or rc tag becomes a pre-release, a plain `X.Y.Z` becomes a supported release. The method is short: tag, release page, close cycle. There is no release commit and no Back to DEV. The rule my agents carry is short: "Do NOT add a `version` field".
 
 A **version-in-file** package carries its version in `composer.json`, an `.info.yml`, a `package.json`, a `Cargo.toml` or a `pyproject.toml`. The tag and the file must agree, so the release needs a commit that sets the version and, in a family of packages, pins the siblings. After the tag, a second commit returns the branch to development.
 
@@ -63,7 +63,7 @@ done
 [ "$found" -eq 0 ] && echo "tag-only: the registry reads the version from the tag"
 ```
 
-When a project carries the version in two files, both move. A Drupal installation profile, for example, has it in `composer.json` and in its `.info.yml`, and both are easy to miss: confirm each against the previous release tag's commit.
+When a project carries the version in two files, both move. A Drupal installation profile has it in `composer.json` and in its `.info.yml`, and either is easy to miss: check each against the previous release tag's commit.
 
 ## Method: a module
 
@@ -83,7 +83,7 @@ git push drupal "$VER" && git push github "$VER"
 git ls-remote drupal "refs/tags/$VER"; git ls-remote github "refs/tags/$VER"
 ```
 
-Then wait for the tag pipeline. I hold a stricter rule than the minimum and recommend it: the release is not done until that tag's pipeline reports success with every job finished green, including the last job that publishes the functional-test report, which can land long after the test jobs pass. If the tag's pipeline goes red, that tag does not become a release: fix it and cut the next one.
+Then wait for the tag pipeline. I hold a stricter rule than the minimum, and recommend it: the release is not done until the tag's pipeline reports success with every job green. That includes the last job, which publishes the functional-test report and can finish long after the tests. If the tag's pipeline goes red, that tag does not become a release: fix it and cut the next one.
 
 The release node is a list, one bullet per shipped issue, only the number linked. The public Webship agent's house example, from webconfig 11.0.2:
 
@@ -95,24 +95,24 @@ The release node is a list, one bullet per shipped issue, only the number linked
 </ul>
 ```
 
-Four rules sit around that list. The bullets are ordered by importance, not by date. They never list the release plumbing: the release notes list only the real change issues shipped in the release. The release type is "Bug fixes" for a pre-release and "New features" only when a feature ships, and never "Security update", because security releases are human-only. And a project without security advisory coverage must tick "This release will not be covered for security advisories" before pressing Next, or drupal.org refuses a stable release.
+Four rules go with that list. The bullets are ordered by importance, not by date. They never list the release plumbing, only the real change issues shipped. The release type is "Bug fixes" for a pre-release and "New features" only when a feature ships, and never "Security update", because security releases are human-only. And a project without security advisory coverage must tick "This release will not be covered for security advisories" before pressing Next, or drupal.org refuses a stable release.
 
 The close cycle depends on where the issues live. On GitLab work items the public agent does it through the API, in two calls per issue:
 
 ```bash
 API=https://git.drupalcode.org/api/v4; proj="project%2F$P"
 REL="https://www.drupal.org/project/$P/releases/$VER"
-curl -s -X PUT -H "PRIVATE-TOKEN: $GITLAB_TOKEN" \
+curl -s -X PUT -H "Authorization: Bearer $GITLAB_TOKEN" \
   --data-urlencode "add_labels=$P-$VER,state::fixed" \
   --data-urlencode "state_event=close" "$API/projects/$proj/issues/$IID"
-curl -s -X POST -H "PRIVATE-TOKEN: $GITLAB_TOKEN" \
+curl -s -X POST -H "Authorization: Bearer $GITLAB_TOKEN" \
   --data-urlencode "body=✅ Released [$P-$VER]($REL)" \
   "$API/projects/$proj/issues/$IID/notes"
 ```
 
 On the drupal.org node queue there is no write API, so the same cycle runs in the browser: the `<p>-<VER>` issue tag, the one-line comment, and the status walk through the maintainers' review to Fixed and Unassigned (Chapter 9 shows it in full). A version-style module adds a version-bump merge request before the tag and a Back to DEV merge request after it, both on the issue fork of the release's main change issue.
 
-The last step is credit. The release is not done until every issue in it has a saved contribution record. The rule for who gets one is worth copying anywhere: credit follows participation that is visible on the public issue. Being on the team is not participation.
+The last step is credit. The release is not done until every issue in it has a saved contribution record. The rule for who gets one works anywhere: credit follows participation visible on the public issue. Being on the team is not participation.
 
 ## Method: a theme
 
@@ -129,7 +129,7 @@ In a family, the theme is released before the recipe that requires it: a site te
 
 ## Method: a recipe or site template
 
-A Drupal recipe is a Composer package of type `drupal-recipe` that installs and configures a set of modules. A site template is a recipe that builds a whole site. Both exist as tag-only and as version-style packages, and the method differs with that choice.
+A Drupal recipe is a Composer package of type `drupal-recipe` that installs and configures a set of modules. A site template is a recipe that builds a whole site. Both exist as tag-only and as version-style packages, and the method follows that choice.
 
 The tag-only form is the Webship one. cucumber_starter carries "no `version:` field anywhere in the tree; packaging injects the version from the tag. There is no Back-to-DEV step." Its gate has one job that matters more than the rest: a `recipe` job that "installs Drupal from this recipe and asserts the Cucumber content came up". A recipe that passes lint and fails to install is not releasable.
 
@@ -149,9 +149,9 @@ if grep -nE '"[^"]+": *"[^"]*x-dev"' composer.json; then
 fi
 ```
 
-Then three pipelines, not one. The merge request pipeline, the branch pipeline on the merged head, and the tag pipeline. They are different commits and sometimes different job sets. A merge request pipeline can read all green while path-filtered jobs sit `manual` and never run; the branch pipeline on the same content runs them all. A `manual` job is not failed, but it is not passed either. I gate the tag on the branch pipeline of the merged head.
+Then three pipelines, not one: the merge request pipeline, the branch pipeline on the merged head, and the tag pipeline. They run on different commits and sometimes different job sets. A merge request pipeline can read all green while path-filtered jobs sit `manual` and never run; the branch pipeline on the same content runs them all. A `manual` job is not failed, but it is not passed either. I gate the tag on the branch pipeline of the merged head.
 
-Pre-release numbers need care in a recipe train. Each component's first not-yet-released pre-release: an alpha component goes to `beta1`, a component already at `beta2` goes to `beta3`, and the next free number is read from the server with a version-aware sort, because "`beta10` < `beta2` lexically".
+Pre-release numbers need care in a recipe train. Each component takes its next unreleased pre-release: an alpha component goes to `beta1`, a component already at `beta2` goes to `beta3`, and the next free number is read from the server with a version-aware sort, because "`beta10` < `beta2` lexically".
 
 Recipe notes follow the Added, Changed, Fixed form, with one plain sentence on top. The public agent's example:
 
@@ -165,11 +165,11 @@ view-mode entities the recipe depends on</li>
 </ul>
 ```
 
-One more rule earns a place here: release notes carry the known caveats. A known installer issue and its workaround belong in the notes. A caveat the maintainer already knows about is not a reason to delay a release, but hiding it from the notes means every installer hits it cold.
+One more rule: release notes carry the known caveats. A known installer issue and its workaround belong in the notes. A known caveat is no reason to delay a release, but leave it out of the notes and every installer hits it unwarned.
 
 ## Method: a library
 
-A front-end library repackaged for Composer is the one kind whose version is not mine to choose. The method begins with that rule: **the version is the upstream version.**
+A front-end library repackaged for Composer is the one kind whose version I do not choose. The method begins with that rule: **the version is the upstream version.**
 
 - **Upstream released a new version:** tag that version verbatim.
 - **Only the packaging changed:** add a fourth segment. `47.6.2` becomes `47.6.2.1`, then `47.6.2.2`. Consumers write `~47.6.2`, which admits the fourth-segment revisions and refuses the next minor.
@@ -184,7 +184,7 @@ The package itself has four rules, each learned from a failure:
 | no `require` of `drupal/core` | one such line can pull a whole framework into an install that only needed to place one file |
 | `replace` when repackaging a public name | both packages install and one silently wins |
 
-The licence is part of the release gate. Keep the upstream licence, exactly, and read it again before every upstream bump, because a licence change upstream is a release blocker, not a detail. A library that moves from an open licence to a commercial one at some version stops following upstream at the last open release.
+The licence is part of the release gate. Keep the upstream licence exactly, and read it again before every upstream bump: a licence change upstream blocks the release. A library that moves from an open licence to a commercial one at some version stops following upstream at the last open release.
 
 A green tag proves nothing about whether the library can be found. The proof runs in a real project:
 
@@ -200,7 +200,7 @@ grep -rhoE "/libraries/[A-Za-z0-9._/-]+\.(js|css)" \
     done
 ```
 
-The release itself is a GitHub tag with the version as its name, a GitHub release whose title is the tag only, and a Packagist entry. If it does not have the webhook, a human has to submit or update it. An agent that cannot verify the publish says so; it never claims one.
+The release itself is a GitHub tag named for the version, a GitHub release whose title is the tag only, and a Packagist entry. Without the webhook, a person must submit or update it. An agent that cannot verify the publish says so; it never claims one.
 
 ## Method: a patches package
 
@@ -230,26 +230,26 @@ gh release create "$NEXT" --repo "$R" --title "$NEXT" \
 gh release edit "$NEXT" --repo "$R" --latest     # Latest, set on purpose
 ```
 
-The `--latest=false` then `--latest` pair is not ceremony. On webship/drupal-patches, `12.0.x` tags sort above `11.4.x` tags, "so GitHub's default would wrongly mark a `12.0.x` placeholder tag as Latest". Every release is created without the flag, and Latest is set on the current core line explicitly. In December 2026 the Latest release of webship/drupal-patches is 11.4.1 (2026-10-01), while 12.0.0 (published the same day) is not.
+The `--latest=false` then `--latest` pair has a reason. On webship/drupal-patches, `12.0.x` tags sort above `11.4.x` tags, "so GitHub's default would wrongly mark a `12.0.x` placeholder tag as Latest". Every release is created without the flag, and Latest is set on the current core line explicitly. In December 2026 the Latest release of webship/drupal-patches is 11.4.1 (2026-10-01), while 12.0.0 (published the same day) is not.
 
-Packagist then has to answer. Both Webship packages publish through the GitHub webhook, and the check reads the p2 metadata, never the CDN page. A package without the webhook needs a manual update call that only the account owner can make; the agent asks the person to run it rather than holding the token.
+Packagist then has to answer. Both Webship packages publish through the GitHub webhook, and the check reads the p2 metadata, never the CDN page. A package without the webhook needs a manual update call that only the account owner can make. The agent asks the person to run it instead of holding the token.
 
-Two rules I recommend to anyone with long-lived branches. A red end-of-life branch is released only with an explicit go, and the notes note the red status and the tracking issue. And housekeeping entries such as a changelog update are dropped from the list: the list may legitimately have zero patch-content bullets.
+Two rules for anyone with long-lived branches. A red end-of-life branch is released only with an explicit go, and the notes state the red status and the tracking issue. And housekeeping entries such as a changelog update are dropped from the list: the list may legitimately have zero patch-content bullets.
 
 ## Method: a project template
 
 A project template is the package people run `composer create-project` on. It owns the root `composer.json`, the shipped DDEV configuration, the README's install steps and CI. The Webship templates (webship_project, website, webships_project, cucumber_project) are tag-only packages of type `project`, released by four public agents that differ in little more than their names.
 
-What is special about a template:
+What makes a template different:
 
 - **Release it only when the template changed.** Never cut a release to move locks or to pick up new releases of its dependencies; `composer create-project` already resolves the current releases.
 - **Some settings look wrong and are deliberate.** "`minimum-stability: dev` + `prefer-stable: true` stays: never 'fix' it as part of a release", because a dependency still has no stable release.
 - **Packaging lags.** packages.drupal.org can be up to an hour behind the tag. "After tagging, confirm the new version is actually resolvable before telling the user the release is live."
 - **The mirror gets a pre-release.** An rc, alpha or beta tag gets a GitHub release marked pre-release on the mirror.
 
-Locks are the template's real decision, and I have used both answers. For the Webship project template's 11.0.0-rc1, the tag carried `composer.lock` and `patches.lock.json`, and Back to DEV removed them from the branch: "the tag keeps the pinned state and the locks, the branch returns to dev." For a large distribution's project template, since 2026-10-11 neither the branch nor the tag carries a lock: a site built from the template commits its own. The first gives a reproducible install of the tag. The second removes a whole round of lock regeneration from every release. Choose one and write it in the agent.
+Locks are the template's real decision. I have used both answers. For the Webship project template's 11.0.0-rc1, the tag carried `composer.lock` and `patches.lock.json`, and Back to DEV removed them from the branch: "the tag keeps the pinned state and the locks, the branch returns to dev." For a large distribution's project template, since 2026-10-11 neither the branch nor the tag carries a lock: a site built from the template commits its own. The first gives a reproducible install of the tag. The second removes a whole round of lock regeneration from every release. Choose one and write it in the agent.
 
-A template has a cousin that lags silently: a deployment template for a hosting platform, with its own committed locks. Nothing in the release touches it, and its constraints already allow the new versions, so only the lock goes stale. After each release in the family I compare its lock with the newest release of each package:
+A template has a cousin that falls behind quietly: a deployment template for a hosting platform, with its own committed locks. No release touches it, and its constraints already allow the new versions, so only the lock goes stale. After each release in the family I compare its lock with the newest release of each package:
 
 ```python
 import json, urllib.request
@@ -277,7 +277,7 @@ A distribution profile is released after everything it requires, and its release
 6. **"✅ Released" on every rolled-up issue**, not only on the profile's own.
 7. **Back to DEV**: the version and every pin return to `x-dev`.
 
-Two checks belong in every rollup method, because both failures are silent.
+Two checks belong in every rollup, because both failures are silent.
 
 **The mirror is what Composer resolves.** The distribution's Packagist package reads its GitHub mirror, not the canonical GitLab. Once, Back to DEV was merged on the canonical branch but never mirrored. The `-dev` branch went on silently resolving to the release tag's tree: every development consumer got the rc, and nobody noticed, because the build was green. After each Back to DEV, I read both remotes, and I push the mirror fast-forward only:
 
@@ -293,7 +293,7 @@ A `+` or `...` in the dry-run output means you are about to rewrite history: sto
 
 ## Method: an application that stamps its own version
 
-Some applications update themselves from their own releases. The Webship Workspace dashboard is one: a machine runs a release, reads a version file to say which one, and links to its notes. Its release has one rule that every self-updating application needs: **stamp first, tag second.**
+Some applications update themselves from their own releases. The Webship Workspace dashboard is one: a machine runs a release, reads a version file to say which one, and links to its notes. Every self-updating application needs one rule: **stamp first, tag second.**
 
 If the tag comes first and the stamp fails, the release exists while machines still report the one before it. The public `core/scripts/release.sh` writes the stamp, then tags, then publishes, so that "a machine can never be on a release while still reporting the one before it". It is also confirm-gated:
 
@@ -306,9 +306,9 @@ bash core/scripts/release.sh --confirm  # cut it
 
 ## A release train across PHP and Drupal versions
 
-The hardest release is not one package but forty, moved together because the ground moved: a new default PHP, a new Drupal minor, a new Node.js LTS. The method below comes from moving a family of projects to a new default PHP version in November 2026. It applies unchanged to a Python version across Django packages or a Node.js version across npm packages.
+The hardest release is forty packages moved together because the ground moved: a new default PHP, a new Drupal minor, a new Node.js LTS. The method below comes from moving a family of projects to a new default PHP version in November 2026. It applies unchanged to a Python version across Django packages or a Node.js version across npm packages.
 
-**Scope first.** A default runtime moves only on the lines whose framework supports it. A new PHP version goes only to the lines whose Drupal core supports it, and never to a line whose core stops at the version before. Check both support tables before opening a single issue: PHP's supported versions page and Drupal core's release schedule.
+**Scope first.** A default runtime moves only on the lines whose framework supports it. A new PHP version goes only to the lines whose Drupal core supports it, and never to a line whose core stops at the version before. Check both support tables before opening any issue: PHP's supported versions page and Drupal core's release schedule.
 
 **Every file that pins the runtime changes, in one merge request per branch:**
 
@@ -332,7 +332,7 @@ Within a level, dependencies first: a theme before the recipe that pins it, a re
 
 **After each release**, a fixed list: the notes carry the change; every shipped issue is closed with its release label; contribution records saved; one line in the tracking record with the date and the release link; a Back to DEV merge request with every job green; the project page badges updated; and at the end of the round, every supported branch and tag mirrored, fast-forward only.
 
-**Infrastructure is not code.** A train of forty pipelines meets every flaky dependency of the internet. The table from that round:
+**Infrastructure is not code.** A train of forty pipelines meets every unreliable service on the internet. The table from that round:
 
 | Failure | Action |
 |---|---|
@@ -345,11 +345,11 @@ Within a level, dependencies first: a theme before the recipe that pins it, a re
 
 **Merge order has traps.** Sibling merge requests edit the same CHANGELOG lines, so the second rebase fails after the first merge; rebase it by hand, keeping both entries. After each merge, check every remaining MR of that project: a green merge request that fell behind is not ready. And merge the enabling MR first: the CI fix before the merge request it unblocks, the fix merge requests before the release merge request that ships them.
 
-Chapter 25, Long-Term Support and Release Trains, compares this to how Rust, Chrome and Firefox run trains on a calendar. A runtime train runs on an event instead of a date, but its discipline is the same: a fixed order, a fixed checklist after every stop, and nothing tagged on a red branch.
+Chapter 25, Long-Term Support and Release Trains, compares this to how Rust, Chrome and Firefox run trains on a calendar. A runtime train runs on an event instead of a date, with the same discipline: a fixed order, a fixed checklist after every stop, and nothing tagged on a red branch.
 
 ## The same steps, written as an agent
 
-Each method above exists as a Markdown file with a short header. The header tells the AI tool when to use the agent and which tools it may touch; the body is the runbook. The skeleton of every release agent I keep:
+Each method above is also a Markdown file with a short header. The header tells the AI tool when to use the agent and which tools it may touch; the body is the runbook. The skeleton of every release agent I keep:
 
 ```markdown
 ---
@@ -387,13 +387,13 @@ Four habits make an agent safe to run.
 
 **The human gates are written as hard rules** that no relayed message can lift: the owner says go, the owner merges, security releases stay human, and the two review lines of the Checkpoints are never ticked (Chapter 15, Checkpoints). The one carve-out is narrow and named: the Back to DEV merge request may merge itself on a green pipeline, because its diff is mechanical. It does not widen.
 
-**Only one release agent at a time.** A release agent tags, pushes to two remotes, publishes release nodes and walks issue statuses: two of them on one project can move a tag, double-publish a node, or race each other's Back-to-DEV, and the damage is public and hard to reverse.
+**Only one release agent at a time.** A release agent tags, pushes to two remotes, publishes release nodes and walks issue statuses. Two on one project can move a tag, publish a node twice, or race each other's Back-to-DEV, and the damage is public and hard to reverse.
 
 **Rules carry their origin.** The public API-line agent does not say "check per-job status"; it says why: "Several drupalci jobs are `allow_failure: true` ... so a pipeline reports success while those jobs are red." The next person, or the next model, keeps a rule whose reason they can read.
 
 **Evidence before "done".** "A redirect is not a saved node." "A mirror script's own summary is not proof." "Verify before claiming done (API pipeline status, tag in both remotes, release node renders, work item closed with labels + comment)." The agent's report gives the tag and its commit, the push confirmations, the release URL and the closed issues, each as a full link.
 
-Other projects encode their release method in tools rather than prose. release-please keeps a standing Release PR "kept up-to-date as additional work is merged"; merging it tags and releases. semantic-release reads the commits since the last tag, computes the bump and publishes. Changesets lets each pull request declare its own bump in a small file. Each is a release method written for a machine. An agent file is the same idea for the steps that no tool covers: the browser-only release form, the status walk, the judgement about a red end-of-life branch, and the question to the owner.
+Other projects write their release method into tools instead of prose. release-please keeps a standing Release PR "kept up-to-date as additional work is merged"; merging it tags and releases. semantic-release reads the commits since the last tag, computes the bump and publishes. Changesets lets each pull request declare its own bump in a small file. Each is a release method written for a machine. An agent file is the same idea for the steps that no tool covers: the browser-only release form, the status walk, the judgement about a red end-of-life branch, and the question to the owner.
 
 ## Chapter Summary
 

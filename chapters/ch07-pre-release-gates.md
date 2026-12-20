@@ -2,15 +2,15 @@
 
 ---
 
-A tag is cheap to create and impossible to take back. Packagist rejects a moved tag, and a site that installed the release keeps it. A second try is a new tag, never `git tag -f`. So the work of a release is mostly done before the tag, at a series of gates. Each gate is a question with a yes or no answer, and the tag waits until every answer is yes.
+A tag is cheap to create and impossible to take back. Packagist rejects a moved tag, and a site that installed the release keeps it. A second try is a new tag, never `git tag -f`. So most of the work of a release happens before the tag, at a series of gates. Each gate is a yes or no question. The tag waits until every answer is yes.
 
-This chapter walks through the gates I keep, in the order a change meets them: an issue first, a merge request from a fork, honest Checkpoints, a green gate run locally before pushing, a merge by the human owner only, the Plan issue, the completeness check, the release-prep merge request, install and update tests on a real site, topological order for a release train, and the owner's go before every release. Beside them stand the gates of Fedora, Debian, FreeBSD, GCC, SQLite, the Apache Software Foundation, OpenSSL and Ubuntu. The chapter ends with a pre-release checklist and CI configuration for GitHub Actions and GitLab CI.
+This chapter goes through the eleven gates I keep, in the order a change meets them, from an issue first to the owner's go. Beside them are the gates of Fedora, Debian, FreeBSD, GCC, SQLite, the Apache Software Foundation, OpenSSL and Ubuntu. The chapter ends with a pre-release checklist and CI configuration for GitHub Actions and GitLab CI.
 
 ---
 
 ## The gates in order
 
-Each gate below states its rule, the reason it exists, and how it is checked.
+Each gate below gives its rule, its reason, and how it is checked.
 
 | Gate | Rule | Checked by |
 |---|---|---|
@@ -30,7 +30,7 @@ Each gate below states its rule, the reason it exists, and how it is checked.
 
 "No MR without an issue." Every change, however small, starts with an issue that states the fact: what is wrong or missing, for whom, and what the change will do. The issue gives the change its number, and the number travels into the commit subject, the merge request title and the release-note line (see Chapter 13, Notifications and the Issue Title).
 
-The reason is traceability. A release note is a list of issues. A change with no issue cannot be listed, so either it is left out of the note, which hides it, or it is listed with no link, which leaves the reader nowhere to go.
+The reason is traceability. A release note is a list of issues. A change with no issue cannot be listed properly. Left out, it is hidden. Listed with no link, it leaves the reader nowhere to go.
 
 ## Gate 2: a merge request from a fork
 
@@ -44,7 +44,7 @@ all runtime-*.test.js and dashboard-runtime.test.js 182/182;
 cmd-smoke-test.sh 308/308.
 ```
 
-"2 fail without the change" is the important part. It shows the new test fails on the old code and passes on the new, so the test proves the change and not only itself.
+"2 fail without the change" is the key part. The new test fails on the old code and passes on the new, so it proves the change and not only itself.
 
 ## Gate 3: honest Checkpoints
 
@@ -57,11 +57,11 @@ The fifteen Checkpoints run from "File an issue about this project" to "Release"
 | Accessibility and Readability | An axe run; phpcs, phpstan, eslint, stylelint, cspell results |
 | Update Release Notes | The drafted snippet in the issue |
 
-"Comment, then tick." "Never tick from intent." Two lines are never ticked by an AI agent: "Reviewed by a human" and "Code review by maintainers". On pull request #1100 the first five lines are ticked and the rest are not, including both review lines. A review claim above an unticked review box would be false on its face, so the description makes none.
+"Comment, then tick." "Never tick from intent." Two lines are never ticked by an AI agent: "Reviewed by a human" and "Code review by maintainers". On pull request #1100 the first five lines are ticked and the rest are not, including both review lines. A review claim above an unticked review box would be false, so the description makes none.
 
 ## Gate 4: green locally before pushing
 
-A red pipeline after a push costs a CI run, a notification to everyone watching, and a second push. So the gate runs locally first.
+A red pipeline after a push costs a CI run, a notification to everyone watching, and a second push. So I run the gate locally first.
 
 For projects on git.drupalcode.org, I run the GitLab pipeline on my own machine with `gitlab-ci-local`, pinned to a version, with the variables that point the Drupal CI templates at their repository:
 
@@ -85,13 +85,13 @@ bash core/scripts/tests/cmd-smoke-test.sh
 ddev test-dashboard browser
 ```
 
-The rule has two halves: "Never ask for a merge on a red pipeline." And: "Never mask a failure. No `|| true` … no `allow_failure: true` to make a red job 'pass'." A gate that can be switched off by the person it gates is not a gate.
+The rule has two halves: "Never ask for a merge on a red pipeline." And: "Never mask a failure. No `|| true` … no `allow_failure: true` to make a red job 'pass'." A gate that the person it gates can switch off is not a gate.
 
 ## Gate 5: the human owner merges
 
-Agents never merge a merge request. They open it ready for review, list its address, open it in the browser, and stop. The owner reads it, checks it in the browser, and merges. My own rule since 2026-11-22: I check each pull request in the browser myself before merging.
+Agents never merge. They open the merge request ready for review, give its address, open it in the browser, and stop. The owner reads it, checks it in the browser, and merges. My own rule since 2026-11-22: I check each pull request in the browser myself before merging.
 
-This gate is the one place where the release process insists on a person. Everything before it can be automated, and much of it is. The merge is the decision that this change belongs in the product, and that decision has an owner.
+This is the one gate that insists on a person. Everything before it can be automated, and much of it is. The merge decides that this change belongs in the product, and that decision has an owner.
 
 ## Gate 6: the Plan issue
 
@@ -103,7 +103,7 @@ For a rollup, every closed issue since the last released rollup is either in the
 
 ## Gate 8: the release-prep merge request
 
-Packages that carry their own version, the distribution profile and the recipes, need a commit that turns the development branch into a release. It is a merge request of its own, made of small, separate commits:
+Packages that carry their own version, such as the distribution profile and the recipes, need a commit that turns the development branch into a release. It is a merge request of its own, made of small, separate commits:
 
 1. **`composer.json`:** the version, and the sibling pins from `x-dev` to `~X.Y.0`.
 2. **`README.md`:** the badges: pipeline status, the version shield, Automated Functional Testing.
@@ -128,11 +128,11 @@ One detail shows how small gates catch real failures. A committed `version:` key
 
 ## Gate 9: install and update on a real site
 
-A green unit suite does not prove that a site can be installed. The last technical gate is a real install, in a real browser, from the packages as they will be released.
+A green unit suite does not prove a site can be installed. The last technical gate is a real install, in a real browser, from the packages as they will ship.
 
 For the Webship distribution I build a fresh project with the workspace builder (a `cmd-*.sh` script over DDEV), run the Drupal installer in the browser, and check the result. Repeat rounds drop the database (`ddev drush sql-drop -y`) and run `/core/install.php` again. Site templates prove every change twice, on a plain Drupal base and on a Drupal CMS base.
 
-The gate has caught what CI did not. The Webship project template once shipped `allow-plugins.symfony/runtime: false` in `composer.json`. CI was green. But no `autoload_runtime.php` was generated, so every request failed and the installer could not load. The fix was one boolean, and the release record says how it was proved: "Validated by 5/5 browser installs."
+This gate has caught what CI missed. The Webship project template once shipped `allow-plugins.symfony/runtime: false` in `composer.json`. CI was green. But no `autoload_runtime.php` was generated, so every request failed and the installer could not load. The fix was one boolean, and the release record says how it was proved: "Validated by 5/5 browser installs."
 
 Update paths get their own gate. Each line of the distribution has an UPDATE.md, early notes wrote the update steps in Gherkin, and pre-releases say plainly when there is no update path yet. The 9.2 line exists only as an upgrade bridge, and its note tells the reader to "Plan an upgrade and QA window, and regression-test the existing flows".
 
@@ -147,7 +147,7 @@ Chapter 11, Testing Every Part, describes these suites in full.
 
 ## Gate 10: topological order for trains
 
-When a release covers several packages that depend on each other, the order matters. "Releasing out of order publishes packages that cannot be installed." A profile that requires `~1.2.0` of a recipe cannot be installed until that recipe's 1.2.0 exists on the package server.
+When a release covers packages that depend on each other, order matters. "Releasing out of order publishes packages that cannot be installed." A profile that requires `~1.2.0` of a recipe cannot be installed until that recipe's 1.2.0 exists on the package server.
 
 The orders I follow are written down:
 
@@ -159,13 +159,13 @@ Between steps, the next package waits until the previous one is really available
 
 ## Gate 11: the owner says go
 
-"Confirm with the user before each release. He releases one at a time." "Never release without explicit approval." Every release, including a one-line component release, waits for the owner's go. A train of fifteen components is fifteen confirmations.
+My rule for the agents that help me: confirm with me before each release, one release at a time, and never release without explicit approval. Every release, including a one-line component release, waits for the owner's go. A train of fifteen components is fifteen confirmations.
 
-This gate looks slow, and it is meant to. It is the last moment to say "not today", and it costs a few seconds per release. It also means no release ever surprises the person who answers for it.
+This gate looks slow, on purpose. It is the last moment to say "not today", and it costs a few seconds per release. No release ever surprises the person who answers for it.
 
 ## Beside the world
 
-Large projects have built gates of their own, some much stricter. Each one below adds something worth copying.
+Large projects have their own gates, some much stricter. Each below adds something worth copying.
 
 | Project | Gate | What it adds |
 |---|---|---|
@@ -208,11 +208,21 @@ OpenSSL's release criteria include: "All open GitHub issues/PRs older than 2 wee
 
 ### Ubuntu: the SRU template
 
-A Stable Release Update to Ubuntu needs a bug with four sections: **[ Impact ]**, **[ Test Plan ]** with "detailed instructions how to reproduce the bug", **[ Where problems could occur ]**, and **[ Other Info ]**. In "Where problems could occur", the risk must never be written as "None" or "Low". The author must think about "what the upload changes in the software" and say where it could break.
+A Stable Release Update to Ubuntu needs a bug with four sections: **[ Impact ]**, **[ Test Plan ]** with "detailed instructions how to reproduce the bug", **[ Where problems could occur ]**, and **[ Other Info ]**. In "Where problems could occur", the risk must never be written as "None" or "Low". The author must think about "what the upload changes in the software" and say where it could break. A generic before and after:
+
+```text
+Before:  [ Where problems could occur ]
+         Low risk.
+
+After:   [ Where problems could occur ]
+         The change touches session renewal. A site with a custom session
+         handler could lose the cart on renewal. To check, renew a session
+         with items in the cart and confirm the items stay.
+```
 
 ### What to take from them
 
-Three ideas stand out, and each fits a small project as well as a large one:
+Three ideas stand out. Each fits a small project as well as a large one:
 
 1. **Write the criteria down before the release.** Fedora, GCC and OpenSSL judge against a list, so the decision does not depend on who is in the room.
 2. **Give exceptions a path that leaves a record.** Debian's unblock bugs and FreeBSD's `Approved by: re` make the exception visible later.
@@ -254,7 +264,7 @@ This is the checklist I work through, written generically. Chapter 27, Templates
 
 ## CI that gates the tag
 
-The configuration below makes the gates mechanical where they can be. The jobs that matter cannot fail quietly, the pipeline also runs on tags, and the tag pipeline must be green before anything is published.
+The configuration below makes the gates mechanical where it can. The jobs that matter cannot fail quietly, the pipeline also runs on tags, and the tag pipeline must be green before anything is published.
 
 ### GitHub Actions
 
@@ -358,7 +368,7 @@ On GitLab, the same question reads the jobs of a pipeline, not its badge. A pipe
 set -euo pipefail
 api="https://gitlab.example.com/api/v4"
 proj="$(printf %s "$1" | sed 's#/#%2F#g')"
-curl -sf --header "PRIVATE-TOKEN: $(cat ~/.config/gitlab-token)" \
+curl -sf --header "Authorization: Bearer $(cat ~/.config/gitlab-token)" \
   "$api/projects/$proj/pipelines/$2/jobs?per_page=100" \
   | jq -r '.[] | "\(.name)\t\(.status)\t\(.allow_failure)"' \
   | tee /dev/stderr \
@@ -366,7 +376,7 @@ curl -sf --header "PRIVATE-TOKEN: $(cat ~/.config/gitlab-token)" \
                END {exit bad}'
 ```
 
-The script prints each job and fails if any job, allowed to fail or not, is anything but a success. A job allowed to fail is still a job that failed, and the person deciding on the tag should see it.
+The script prints each job and fails if any job, allowed to fail or not, is anything but a success. A job allowed to fail is still a job that failed. The person deciding on the tag should see it.
 
 ## Chapter Summary
 

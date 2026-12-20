@@ -2,9 +2,9 @@
 
 ---
 
-A release note has one job: to let a reader decide what to do about this version, and then do it. Install it, update to it, wait for the next one, or read further. Everything in the note serves that decision, or it goes.
+A release note has one job: to let a reader decide what to do about this version, and then do it. Install it, update to it, wait for the next one, or read further. Every line in the note serves that decision, or it goes.
 
-This chapter is the craft of the note itself. It starts with the five sections I have used since 2017, and why "Updates" is a section of its own. Then it gives the other forms: Added, Changed and Fixed for templates; the bare list for patch packages; the narrative with "Upgrading from" for the Workspace and webship-js; one bullet for a component. Then the parts around the list: the install block, "Who is this release for?", "At a glance", the footer that links the tests, the credits. Beside each part stands what other projects do: Keep a Changelog, Kubernetes, PostgreSQL, GCC, Redis, curl, Go and Terraform. The chapter ends with worked notes for a PHP package, a Python package, a Rust crate, an npm package, a Go module and a Java library.
+This chapter is about the note itself. It starts with the five sections I have used since 2017, and why "Updates" has a section of its own. Then it gives the form for each other kind of package, and the parts around the list: the install block, "Who is this release for?", "At a glance", the test footer and the credits. Beside each part is what other projects do. The chapter ends with worked notes in PHP, Python, Rust, npm, Go and Java.
 
 ---
 
@@ -20,7 +20,7 @@ Three readers come to a note, and each reads a different part:
 | The person doing the update | "Upgrading from", the install block | Steps, or "Nothing to do." |
 | The person tracing a change | The bullets | Issue number, type, who |
 
-So the note is written top down: the decision first, the steps next, the record last. Chapter 2, The Reader of a Release Note, describes these readers at length.
+So I write the note top down: the decision first, the steps next, the record last. Chapter 2, The Reader of a Release Note, describes these readers in full.
 
 ## The five sections
 
@@ -48,7 +48,7 @@ Each heading has a fixed meaning:
 
 ### Why "Updates" is its own section
 
-In a distribution, dependency movement is most of the work. A typical patch release of a Drupal distribution moves core, a dozen contributed modules, some JavaScript libraries and the patches that sit on top of them. If those lines go under "Changed", they bury the two behaviour changes a site builder must know. If they go nowhere, the site builder cannot tell why a module's behaviour shifted after the update.
+In a distribution, dependency movement is most of the work. A typical patch release of a Drupal distribution moves core, a dozen contributed modules, some JavaScript libraries and the patches on top of them. Under "Changed", those lines bury the two behaviour changes a site builder must know. Left out, they leave the site builder unable to tell why a module behaves differently after the update.
 
 So every bump is a named line, in a fixed grammar:
 
@@ -57,9 +57,9 @@ Updated **Password Policy** module from ~3.0 to ~4.0 and removed committed patch
 Updated **OpenAPI for JSON:API** module from `3.0.2` to `3.0.4` and kept needed patches
 ```
 
-The name is bold, the versions are code, and the "from A to B" makes the size of the move visible. The tail does the patch bookkeeping. "Removed committed patches" tells a reader with local copies of those patches to remove them. "Kept needed patches" tells them nothing upstream changed for their patches.
+The name is bold, the versions are code, and "from A to B" shows the size of the move. The tail does the patch bookkeeping. "Removed committed patches" tells a reader with local copies of those patches to remove them. "Kept needed patches" tells them nothing upstream changed for their patches.
 
-Security advisories ride in the same line. When a dependency had an advisory, the advisory is named in the bump and linked:
+Security advisories ride in the same line. When a dependency had an advisory, the bump names and links it:
 
 ```text
 Updated [Custom Permissions] module from 8.1.0 to 8.1.1, as [Custom Permissions
@@ -80,11 +80,11 @@ recipes key as a flat list; the browser installer keeps its session token after 
 account step.
 ```
 
-Four empty headings around one line would tell the reader nothing they could not see from the line.
+Four empty headings around one line tell the reader nothing the line does not.
 
 ## The form for each kind of package
 
-Webship releases several kinds of packages, and each has a note form written into its release agent. The forms differ because their readers differ.
+Webship releases several kinds of packages, and each has a note form written into its release checklist. The forms differ because their readers differ.
 
 ### One bullet for a component
 
@@ -96,7 +96,7 @@ A Webship component module or theme is released when one or two of its issues ar
 
 Only `#<iid>` is a link, to the work item. There is no heading, no short description and no Plan or Back to DEV line. Chapter 4 walks through one such release, Web Config 11.0.2.
 
-The reader of a component note is usually a maintainer of a site that uses it, who arrived from the update report. One line with a type and an issue number is what they need: is it a fix, a feature or an update, and where do I read more.
+The reader of a component note is usually a site maintainer who arrived from the update report. One line with a type and an issue number is enough: is it a fix, a feature or an update, and where do I read more.
 
 ### Added, Changed, Fixed for templates
 
@@ -167,7 +167,7 @@ Install or update: `npm install -g @webship.co/workspace@1.0.29`, then
 `webship-workspace update ~/workspace`.
 ```
 
-The "Upgrading from" section of webship-js 2.0.20 (2026-11-28) is two short lines: "Nothing to do. A scenario that failed on a strict match where only one field was visible now passes." Nothing to do is a real answer, and it is the one the reader hopes for. The note says it plainly instead of leaving the reader to infer it.
+The "Upgrading from" section of webship-js 2.0.20 (2026-11-28) is two short lines: "Nothing to do. A scenario that failed on a strict match where only one field was visible now passes." "Nothing to do" is a real answer, and the one the reader hopes for. The note says it plainly instead of leaving the reader to guess.
 
 When a release does change behaviour, the note gives it a heading of its own. webship-js 2.0.6 has `### Behaviour change for a11y gates`: "The impact gate is now cumulative: … Suites that gated on serious alone get stricter".
 
@@ -208,7 +208,7 @@ When a stable release still depends on unstable upstream packages, the note says
 
 ### The footer that links the tests
 
-From 2017 to 2026 the distribution's notes ended with four headings: how to update from the previous version, the updated CHANGELOG, the automated functional testing suite, and its Gherkin features. 127 notes link the tests. The reader who wants to know what was checked before the release can open the features and read them in plain language:
+From 2017 to 2026 the distribution's notes ended with four headings: how to update from the previous version, the updated CHANGELOG, the automated functional testing suite, and its Gherkin features. 127 notes link the tests. A reader who wants to know what was checked can open the features and read them in plain language:
 
 ```markdown
 ### Updating <Distribution> 10.1.4 to 10.1.5
@@ -240,11 +240,11 @@ The credit of record stays where the platform keeps it, the drupal.org contribut
 
 ### Never "AI-Generated" in a note
 
-I disclose AI help in the commit and in the merge request, with one line, `AI-Generated: Yes`. I never put that line in a release note. The note describes the release for its reader. The commit and the merge request record how the change was made, for the reviewer and for history. Putting process lines in the note adds a sentence that no reader acts on. The release agents state the rule in the same words: never an "AI-Generated" line in a release note.
+I disclose AI help in the commit and the merge request, with one line: `AI-Generated: Yes`. I never put that line in a release note. The note describes the release for its reader. The commit and the merge request record how the change was made, for the reviewer and for history. A process line in the note is a sentence no reader acts on. My release checklist states the rule the same way: never an "AI-Generated" line in a release note.
 
 ### Written for the reader, not copied from the pull request
 
-The pull request and the release note are written for two different people. The pull request is for the reviewer who decides whether to merge: it carries the proof, the tables of local runs, the questions, `Closes #N`, the AI disclosure and the Checkpoints. The release note is for the user who decides whether to upgrade. It is tempting, on a busy night, to paste the first into the second. A few of the newest Webship pack releases did exactly that, and Chapter 12 shows what came out: a note of sixty lines, with sentences addressed to a reviewer and process lines no user can act on.
+The pull request and the release note are written for two different people. The pull request is for the reviewer who decides whether to merge: it carries the proof, the tables of local runs, the questions, `Closes #N`, the AI disclosure and the Checkpoints. The release note is for the user who decides whether to upgrade. On a busy night it is tempting to paste the first into the second. A few of the newest Webship pack releases did that, and Chapter 12 shows the result: a note of sixty lines, with sentences addressed to a reviewer and process lines no user can act on.
 
 The cure is a short edit, not a new text:
 
@@ -254,9 +254,26 @@ The cure is a short edit, not a new text:
 - Turn each order into the record: the issue said "Fix", the note says it under "Fixed" (Chapter 13).
 - End with how to install or upgrade.
 
+A generic before and after:
+
+```markdown
+Before:
+  Closes #124. As discussed in your review, I moved the token check into
+  the session service. Local runs: 212 scenarios green on Chromium.
+  AI-Generated: Yes
+  - [x] Testing to ensure no regression
+
+After:
+  ### Fixed
+  - fix: #124 Keep the cart when a session token is renewed. Tested on
+    Chromium, Firefox and WebKit (#131).
+
+  Install: `composer require acme/shopdemo:^2.4`
+```
+
 ## Beside the world
 
-The parts above have counterparts in many projects. The table names the ones most worth copying, each with what it adds.
+The parts above have counterparts in many projects. The table names the ones most worth copying.
 
 | Project | Part | What it adds |
 |---|---|---|
@@ -279,7 +296,7 @@ The five sections of this chapter map onto it closely: Added and Fixed are the s
 
 Kubernetes asks authors to "Write your release notes in the past tense" and to "Keep your release notes relevant to the end user". Upgrade steps carry "action required". The guide's example: "Fixed a bug that prevents dry-run from being honored for the pod/eviction sub-resource." Each line in the compiled CHANGELOG credits its pull request, author and SIG.
 
-Past tense or imperative is a house choice. Webship bullets use the imperative of the commit subject, because the bullet is the commit subject. What matters is to choose one and keep it.
+Past tense or imperative is a house choice. Webship bullets use the imperative of the commit subject, because the bullet is the commit subject. Choose one and keep it.
 
 ### PostgreSQL: Migration first
 
@@ -304,7 +321,7 @@ Every Redis release note opens with an urgency level, such as LOW, MODERATE, HIG
 Update urgency: `SECURITY`: There are security fixes in the release.
 ```
 
-An operator with forty services can triage from that one line. It is the most compact form of "Who is this release for?".
+An operator with forty services can triage from that one line. It is the shortest form of "Who is this release for?".
 
 ### curl: counters and credits
 
@@ -324,7 +341,7 @@ It is the shortest complete note in this chapter: what kind, which areas, and wh
 
 ### Terraform: a precise "nothing to see"
 
-Terraform 1.17.3 had nothing a user would notice. Its note still says exactly what changed: "This patch release contains dependency bumps ([#39564]) and upgrades the version of Go used to build the Terraform binary to Go 1.26.11 ([#39540])." That is the opposite of "Bug fixes and performance improvements", the phrase a whole site exists to collect from app stores. A release with nothing to see still has something to say, and the precise sentence costs no more than the empty one.
+Terraform 1.17.3 had nothing a user would notice. Its note still says exactly what changed: "This patch release contains dependency bumps ([#39564]) and upgrades the version of Go used to build the Terraform binary to Go 1.26.11 ([#39540])." That is the opposite of "Bug fixes and performance improvements", the phrase a whole site exists to collect from app stores. A release with nothing to see still has something to say. The precise sentence costs no more than the empty one.
 
 ## From commit type to section
 
@@ -340,7 +357,7 @@ When the commit subjects are typed, the sorting is mostly mechanical. This is th
 | `docs` | Added or Changed, when user-facing | hidden |
 | `revert` | Changed | Removed or Changed |
 
-The mapping drafts the note. A person finishes it: picks the Highlighted lines, rewrites a bullet that only makes sense to the author, and drops the lines no reader needs.
+The mapping drafts the note. A person finishes it: picks the Highlighted lines, rewrites any bullet that only its author understands, and drops the lines no reader needs.
 
 ## Worked examples in several ecosystems
 

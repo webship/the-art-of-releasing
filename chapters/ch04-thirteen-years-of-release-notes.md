@@ -2,15 +2,15 @@
 
 ---
 
-My first release node on drupal.org is dated 2013-10-02. Since then I have authored about 5,262 of them, more than five thousand pages that each tell a reader what changed in one version of one project. Most are a single line. Some run to several screens, with an install block, five sections of changes, screenshots, update steps and links to the tests that ran.
+My first release node on drupal.org is dated 2013-10-02. Since then I have authored about 5,262 of them. Each tells a reader what changed in one version of one project. Most are a single line. Some run to several screens, with an install block, five sections of changes, screenshots, update steps and links to the tests that ran.
 
-This chapter opens Part II, The Method. It starts with one small release walked from the first issue to the last comment. Then it shows the numbers behind thirteen years of notes, and the timeline of the note style from 2012 to 2026: how it grew from commit dumps into a fixed skeleton, took in testing, security, credits and install instructions, and became short again when short was enough. Each era is shown with a verbatim example. Where the product name appears in a quoted example, it is replaced by "the distribution".
+This chapter opens Part II, The Method. It follows one small release from the first issue to the last comment. Then it gives the numbers behind thirteen years of notes, and the timeline of the note style from 2012 to 2026. The style grew from commit dumps into a fixed skeleton, took in testing, security, credits and install instructions, and became short again when short was enough. Each era has a verbatim example. Where a quoted example names the product, "the distribution" replaces it.
 
 ---
 
 ## Case study: one bullet for Web Config 11.0.2
 
-Web Config is one of the fourteen `web*` component modules of Webship, a Drupal distribution. In July 2026 the whole Webship line moved to Drupal ~11.4.0. Web Config 11.0.2 was the first component released in that round. Its release note is one bullet long, and every step behind that bullet left a record.
+Web Config is one of the fourteen `web*` component modules of Webship, a Drupal distribution. In July 2026 the whole Webship line moved to Drupal ~11.4.0. Web Config 11.0.2 was the first component released in that round. Its release note is one bullet. Every step behind that bullet left a record.
 
 **1. The issue.** On 2026-07-23 at 00:27 UTC I opened work item #3591752 on the project's GitLab queue: "Update Web Config to support Drupal ~11.4.0". The body states the fact first: the module "declares `core_version_requirement: ~11.3.0` and requires `drupal/core: ~11.3.0`". The proposed resolution is two bumps, one in `webconfig.info.yml` and one in `composer.json`. API and data model changes are "None". The last section is the release-notes snippet: "Web Config now supports Drupal ~11.4.0."
 
@@ -20,7 +20,7 @@ Web Config is one of the fourteen `web*` component modules of Webship, a Drupal 
 chore: #3591752 Update Web Config to support Drupal ~11.4.0
 ```
 
-The book's standard type for this kind of change is `task` (see Chapter 16, Commit Messages), so under that standard the line reads `task: #3591752 Update Web Config to support Drupal ~11.4.0`. `chore` is the common Conventional Commits alias for the same thing, and it is what the Webship history shows for the ~11.4.0 updates.
+The book's standard type for this kind of change is `task` (see Chapter 16, Commit Messages), so under that standard the line reads `task: #3591752 Update Web Config to support Drupal ~11.4.0`. `chore` is the common Conventional Commits alias for the same thing. The Webship history uses it for the ~11.4.0 updates.
 
 **3. The plan.** Before any tag, the round was written down: the release set (fourteen modules and one theme, with two projects deliberately left out), the versions (three components to 11.0.1, the rest to 11.0.2), and the order (components first, then the profile rollup, then the project template). The profile's own Plan issue, "Plan: Release Webship 11.0.0-rc1", later rolled up 69 component issues, this one among them. Chapter 5, The Plan Issue, walks through that issue.
 
@@ -37,13 +37,13 @@ The book's standard type for this kind of change is `task` (see Chapter 16, Comm
 </ul>
 ```
 
-Only the number is a link, and it points to the work item, never to a short link that resolves to another project. There is no short description and no heading. The box "This release will not be covered for security advisories" is ticked. The tag message also listed "Speed up the eslint/stylelint CI jobs", but that change had no tracked issue of its own, so it is not in the note.
+Only the number is a link. It points to the work item, never to a short link that resolves to another project. There is no short description and no heading. The box "This release will not be covered for security advisories" is ticked. The tag message also listed "Speed up the eslint/stylelint CI jobs". That change had no issue of its own, so it is not in the note.
 
-**7. The close.** The work item received two labels, `webconfig-11.0.2` and `state::fixed`, then the comment `✅ Released [webconfig-11.0.2](https://www.drupal.org/project/webconfig/releases/11.0.2)`, and was closed at 12:21 UTC, twelve minutes after the tag. I opened the closed item in the browser and took a screenshot so the product owner could see the labels, the comment and the state.
+**7. The close.** The work item received two labels, `webconfig-11.0.2` and `state::fixed`, then the comment `✅ Released [webconfig-11.0.2](https://www.drupal.org/project/webconfig/releases/11.0.2)`, and was closed at 12:21 UTC, twelve minutes after the tag. I opened the closed item in the browser and took a screenshot, so the product owner could see the labels, the comment and the state.
 
 **8. The rollup.** The same evening, at 19:16 UTC, the profile's 11.0.0-rc1 release was published. The work item now carries a third label, `webship-11.0.0-rc1`, so a reader of either release can find it.
 
-One bullet, eight steps, and nothing in the note that a reader cannot trace back to an issue, a commit and a tag.
+One bullet, eight steps. Every word of the note traces back to an issue, a commit and a tag.
 
 ## The numbers
 
@@ -51,7 +51,7 @@ The numbers below come from the drupal.org release nodes, the git history and th
 
 ### Across drupal.org
 
-The drupal.org API query for release nodes I authored runs to about 5,262 nodes, from 2013-10-02 to December 2026. The spread follows the work. The early pages are the distribution and a few small modules. By 2021 they are media, layout and theme components. In 2026 they are site templates, recipes, an API module and its starter, and the Webship components.
+The drupal.org API query for release nodes I authored runs to about 5,262 nodes, from 2013-10-02 to December 2026. The spread follows the work. The early nodes are the distribution and a few small modules. By 2021 they are media, layout and theme components. In 2026 they are site templates, recipes, an API module and its starter, and the Webship components.
 
 A typical component release node is a single bullet. A distribution release node can be a long page.
 
@@ -86,7 +86,7 @@ By stability, the 231 nodes are 152 stable, 31 alpha, 26 beta, 8 rc and 14 devel
 | 2018 | 32 | 2026 | 26 |
 | 2019 | 19 | | |
 
-The peaks have reasons. 2016 is the alpha and beta ladder of the 8.x-4 line. 2018 is three lines maintained at once. 2026 is the ladder of the 11.0 line plus three maintained lines released on the same day, up to three lines in one day.
+The peaks have reasons. 2016 is the alpha and beta ladder of the 8.x-4 line. 2018 is three lines maintained at once. 2026 is the ladder of the 11.0 line plus three maintained lines, released up to three in one day.
 
 The distribution also has 41 GitHub releases, 13 of them empty or only GitHub's automatic "Full Changelog" link. After 11.0.0-beta1 no GitHub release was cut at all. The drupal.org release node is the release of record. GitHub is a mirror.
 
@@ -105,7 +105,7 @@ Since 2026-12-07 webship-js and the Workspace core release once a week. Step pac
 
 ## The timeline of the note style
 
-The style did not arrive whole. Each era added something a reader needed, and a few eras removed what the reader did not. The sections below follow the eras in order, each with a verbatim example.
+The style did not arrive whole. Each era added something a reader needed, and a few removed what the reader did not need. The sections below follow the eras in order.
 
 ### Before me: 2012 to 2016
 
@@ -121,11 +121,20 @@ Issue #2752719 by KWANGSUNG CHOI: Have a build <distribution> make file
 
 That is the first bullet of 8.x-4.0-alpha2 (2016-06-26), with the product name replaced. The notes of this era used bracketed project names (`[Entity Browser]`), a branch prefix (`[8.4.x]`), and "from A to B" for every version move. New automated tests were already release items: "Added the [ Feature: … ] Automated testing feature." Seventeen alphas and betas came out in eight months, then rc1, then the stable 8.x-4.0 on 2017-03-21.
 
-A commit log is honest but noisy. It lists the work in the order it happened, not in the order a reader cares about.
+A commit log is honest but noisy. It lists the work in the order it happened, not in the order a reader cares about. One line from that era, and how I would write it today:
+
+```text
+Before:  Issue #2752719 by KWANGSUNG CHOI: Have a build <distribution> make file
+After:   feat: #2752719 Add a build make file for the distribution
+
+         By: KWANGSUNG CHOI
+```
+
+The type tells the reader the kind of change, and the credit moves to a trailer (Chapter 16, Commit Messages).
 
 ### The five-section skeleton: since 2017-07
 
-8.x-4.05 (2017-07-09) introduced the structure that every major note of the distribution has kept for nine years:
+8.x-4.05 (2017-07-09) introduced the structure every major note of the distribution has kept for nine years:
 
 ```markdown
 ### Highlighted important changes since <previous>:
@@ -135,7 +144,7 @@ A commit log is honest but noisy. It lists the work in the order it happened, no
 ### Fixes since <previous>:
 ```
 
-Its first heading read `### 8.4.05 Highlighted important changes since the last release:`. The counts over all 231 nodes show how steady the skeleton has been:
+Its first heading read `### 8.4.05 Highlighted important changes since the last release:`. The counts over all 231 nodes show how steady the skeleton is:
 
 | Heading | Notes |
 |---|---|
@@ -151,7 +160,7 @@ From about 8.x-8.4 (2020), "since \<previous>" became a link to the previous rel
 
 ### The footer that links the tests: since 2017-08
 
-Two releases later, 8.x-4.06 (2017-08-09), a fixed footer of four headings appeared, and it stayed until 2026:
+Two releases later, 8.x-4.06 (2017-08-09) added a fixed footer of four headings. It stayed until 2026:
 
 | Footer heading | Links to | Notes |
 |---|---|---|
@@ -160,7 +169,7 @@ Two releases later, 8.x-4.06 (2017-08-09), a fixed footer of four headings appea
 | Automated Functional Testing | tests/README.md | 127 |
 | Gherkin features | tests/features README | 127 |
 
-For eight years, every note links the automated functional test suite and its Gherkin features. Testing is part of the release note, not a separate story.
+For eight years, every note linked the automated functional test suite and its Gherkin features. Testing is part of the release note, not a separate story.
 
 The update instructions themselves were written in Gherkin. 8.x-4.05 ends with steps like these:
 
@@ -182,7 +191,7 @@ Updated [Custom Permissions] module from 8.1.0 to 8.1.1, as [Custom Permissions
 module had a - Moderately critical - Access bypass - SA-CONTRIB-2017-083]
 ```
 
-The project never cut a release node of the type "Security update". A dependency's advisory rides in a routine patch release, and the advisory is linked in the body. The release agents encode the same rule today: never tick "Security update", list the advisory links in the body. Chapter 24, Security Releases, discusses this choice.
+The project never cut a release node of the type "Security update". A dependency's advisory rides in a routine patch release, with the advisory linked in the body. My release checklist keeps the same rule today: never tick "Security update", list the advisory links in the body. Chapter 24, Security Releases, discusses this choice.
 
 One note may stack two "Highlighted" blocks when it covers a skipped release: 8.x-4.12 lists the changes since 8.4.11 and since 8.4.10.
 
@@ -203,7 +212,7 @@ In this era the bullets gained bold names and code versions, and a tail that kee
 Updated **OpenAPI for JSON:API** module from `3.0.2` to `3.0.4` and kept needed patches
 ```
 
-"And removed committed patches" and "and kept needed patches" became fixed phrases. A reader who maintains a site with local patches learns from one line whether to remove theirs.
+"And removed committed patches" and "and kept needed patches" became fixed phrases. A reader with local patches learns from one line whether to remove theirs.
 
 The notes also learned to say what a release is not:
 
@@ -229,7 +238,7 @@ Since November 2025 it is `By: [name](https://www.drupal.org/u/<name>)` at the e
 
 10.1.0-beta1 (2025-11-04) is the first note whose bullets carry commit types and the drupal.org "By:" credit form, in the order `[#N] type: Summary`. From 11.0.0-alpha3 the order is `type: [#N] Summary`, the form used today. The git history switched to typed subjects on 2025-11-19, in line with the format Drupal core adopted in November 2025.
 
-The point is the one rule that runs through Part III of this book: the issue title, the commit subject and the release-note line are the same sentence with the same type.
+This is the one rule that runs through Part III: the issue title, the commit subject and the release-note line are the same sentence with the same type.
 
 ### Reader-first notes: 2026
 
@@ -251,7 +260,7 @@ recipes key as a flat list; the browser installer keeps its session token after 
 account step.
 ```
 
-The five sections are dropped when there are one or two changes. The CHANGELOG uses a single `### Changes since 11.0.3` list for them. A skeleton with four empty headings is noise, and the notes now say so by leaving them out.
+The five sections are dropped when there are one or two changes. The CHANGELOG uses a single `### Changes since 11.0.3` list for them. A skeleton with four empty headings is noise, so the notes leave them out.
 
 ## The eras at a glance
 
@@ -270,7 +279,7 @@ The five sections are dropped when there are one or two changes. The CHANGELOG u
 
 ## One documented form per package type
 
-Webship releases many kinds of packages, and each kind has its own note form, written down in its release agent so that it does not drift. The forms are deliberately different, because the readers are different.
+Webship releases many kinds of packages. Each kind has its own note form, written down in its release checklist so it does not drift. The forms differ on purpose, because the readers differ.
 
 | Package type | Note form | Example |
 |---|---|---|
@@ -314,7 +323,7 @@ the sum of all the parts, whether created by humans or machines, comes
 together in a successful, well-executed release.
 ```
 
-I called it my dream job in the same post, and thirteen years of notes are the record of why. The notes changed form many times. What they were for did not: to tell the people who depend on the work what changed, so they can trust the next release.
+I called it my dream job in the same post. Thirteen years of notes are the record of why. The notes changed form many times. Their purpose did not: to tell the people who depend on the work what changed, so they can trust the next release.
 
 ## Beside the world
 
@@ -329,11 +338,11 @@ Other projects reached fixed shapes too, some much earlier. The comparison shows
 | Kubernetes | By kind and SIG, "action required" | Release Signal role | Author and SIG per line |
 | Drupal core | Important update information… | Not in the note | Blog counts, `By:` in commits |
 
-Two things stand out. First, the projects with the longest-lived skeletons chose the section names early and then refused to rename them: Rust's "Compatibility Notes", PostgreSQL's "Migration to Version N", curl's counters block. Second, almost nobody links the test suite from the release note itself. Rust's Crater and Kubernetes' Release Signal role are strong gates, but the reader of the note does not see them. Linking the tests in the note was an early choice here and it has held.
+Two things stand out. First, the projects with the longest-lived skeletons chose the section names early and then refused to rename them: Rust's "Compatibility Notes", PostgreSQL's "Migration to Version N", curl's counters block. Second, almost nobody links the test suite from the release note itself. Rust's Crater and Kubernetes' Release Signal role are strong gates, but the reader of the note does not see them. Linking the tests in the note was an early choice here, and it has held.
 
 ## Chapter Summary
 
-- About 5,262 release nodes since 2013-10-02; 204 of the distribution's 231 nodes; 1,091 Webship GitHub releases across 256 repositories, as of December 2026.
+- About 5,262 release nodes since 2013-10-02; 204 of the distribution's 231 nodes; 1,893 Webship GitHub releases across 338 repositories, as of 2026-12-20.
 - A one-bullet component release still has an issue, a typed commit, a plan, a green gate, an annotated tag, a release node and a "✅ Released" comment, all traceable.
 - The note style moved from commit dumps (2016) to the five-section skeleton (2017), a footer that links the tests (2017 to 2026), install-first visual notes (2018 to 2024), commit-type bullets (2025) and reader-first notes (2026), then short again when short was enough.
 - "Updates" has been its own section since 2017, and security advisories ride inside it with their links.

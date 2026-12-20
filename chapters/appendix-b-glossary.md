@@ -2,7 +2,7 @@
 
 ---
 
-The terms below are used across the book. Each entry gives the meaning in which the book uses the word; where projects differ, the entry says so. Chapter numbers point to the fuller treatment.
+These terms are used across the book. Each entry gives the meaning the book uses; where projects differ, the entry says so. Chapter numbers point to the fuller treatment.
 
 ## A
 
@@ -12,11 +12,11 @@ The terms below are used across the book. Each entry gives the meaning in which 
 
 **AI-Generated.** A one-line trailer, `AI-Generated: Yes`, that discloses AI help in a commit or a merge or pull request. It belongs there, never in a release note.
 
-**Alpha.** The first pre-release rung. Features are still arriving and anything may change; it is for early testers only.
+**Alpha.** The first pre-release rung. Features are still arriving and anything may change. It is for early testers only.
 
 **Annotated tag.** A git tag stored as its own object, with a message, the tagger's name and a date. Releases should use annotated tags, not lightweight ones.
 
-**Artefact.** A file that a release delivers for people to install: a tarball, a package in a registry, a binary, a PDF. Good artefacts come with checksums and, where possible, signatures.
+**Artefact.** A file a release delivers for people to install: a tarball, a package in a registry, a binary, a PDF. Good artefacts come with checksums and, where possible, signatures.
 
 ## B
 
@@ -60,7 +60,7 @@ The terms below are used across the book. Each entry gives the meaning in which 
 
 **Conventional Commits.** A specification for commit subjects of the form `type(scope): description`, with `!` or a `BREAKING CHANGE:` footer for breaking changes. Version 1.0.0 is the base of the commit standard this book recommends.
 
-**Coordinated disclosure.** Fixing a vulnerability in private and publishing the fix and the advisory together, on an agreed date. The waiting period is the embargo.
+**Coordinated disclosure.** Fixing a vulnerability out of public view and publishing the fix and the advisory together, on an agreed date. The waiting period is the embargo.
 
 **Critical Patch Update.** Oracle's quarterly security release, on the third Tuesday of January, April, July and October.
 
@@ -84,7 +84,7 @@ The terms below are used across the book. Each entry gives the meaning in which 
 
 ## E
 
-**Embargo.** The period during which a vulnerability is known to a few people and kept private while a fix is prepared. Published ceilings range from 7 days (Linux kernel, extendable to 14) to 90 days (Project Zero).
+**Embargo.** The period in which a vulnerability is known to a few people and kept confidential while a fix is prepared. Published ceilings range from 7 days (Linux kernel, extendable to 14) to 90 days (Project Zero).
 
 **End of life.** The date after which a line receives no more fixes, not even for security. Also written EOL.
 
@@ -200,7 +200,7 @@ The terms below are used across the book. Each entry gives the meaning in which 
 
 **SRU.** Stable Release Update: Ubuntu's process for changing a released version. Its template requires Impact, Test Plan and "Where problems could occur", and never accepts "None" as the risk.
 
-**Stability statement.** A section of a note that says honestly how far a release can be relied on: "Only for testing!", or which upstream packages a stable release still depends on (Chapter 3).
+**Stability statement.** A section of a note that says how far a release can be relied on: "Only for testing!", or which upstream packages a stable release still depends on (Chapter 3).
 
 **Staged rollout.** Increasing the share of users who get an update in steps, watching for problems between them. Google Play's version can be halted but not reversed.
 

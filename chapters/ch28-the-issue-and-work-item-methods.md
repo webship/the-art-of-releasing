@@ -2,29 +2,29 @@
 
 ---
 
-Part III explained what an issue is made of: the title (Chapter 13), the body and its templates (Chapter 14), and the Checkpoints (Chapter 15). This chapter turns those parts into methods: numbered steps a reader can follow on any forge, from the moment a problem is noticed to the moment the issue is closed. There are four. The issue method works on GitHub, GitLab and the drupal.org node queue. The work-item method is its GitLab form, driven through the API. The security method is the one where the first rule is to file nothing in public. The ticket method is how I work from a tracker with an AI agent at my side.
+Part III explained what an issue is made of: the title (Chapter 13), the body and its templates (Chapter 14), and the Checkpoints (Chapter 15). This chapter turns those parts into methods: numbered steps you can follow on any forge, from the moment a problem is noticed to the moment the issue is closed. There are four. The issue method works on GitHub, GitLab and the drupal.org node queue. The work-item method is its GitLab form, driven through the API. In the security method, the first rule is to file nothing in public. The ticket method is how I work from a tracker with an AI agent.
 
-Each method is also written down a second time, as an AI agent, in the public repository github.com/webship/ai-agents. That is deliberate. A person and a robot follow the same steps, read the same templates and stop at the same lines. The issue title is written as an order, "Add", "Change", "Update" or "Fix", because today the first reader of that order is often an agent that will act on it.
+Each method is also written a second time, as an AI agent, in the public repository github.com/webship/ai-agents. A person and a robot follow the same steps, read the same templates and stop at the same lines. The issue title is an order, "Add", "Change", "Update" or "Fix", because its first reader is often an agent that will act on it.
 
 ---
 
 ## The methods at a glance
 
-Four methods, each with a place where it runs, an agent that runs it the same way, and a clear end:
+Each method has a place where it runs, an agent that runs it the same way, and a clear end:
 
 | Method | Where | Agent in webship/ai-agents | Ends with |
 |---|---|---|---|
 | Issue | drupal.org node queue | `drupal-issue-manager` | Issue URL, marks still open |
 | Issue | github.com | `github-pr-manager` | Issue URL, Checkpoints still open |
 | Work item | GitLab, git.drupalcode.org | `drupalcode-workitem-manager` | Work-item URL, verified by API |
-| Security | A private channel | (kept out of public repos) | A scheduled release |
+| Security | A confidential channel | (none) | A scheduled release |
 | Ticket | A tracker such as Jira | (a tracker plugin of the Workspace) | A comment, a worklog, a branch |
 
-The templates live in one place, the `webship-issue-templates` skill in the same repository. An agent loads it when it files and never carries its own copy, because copies drift.
+The templates live in one place: the `webship-issue-templates` skill in the same repository. An agent loads it when it files and never carries its own copy, because copies drift.
 
 ## One method, two readers
 
-When I write a method down for an agent, I learn where my own steps were vague. "Check for duplicates" becomes "search by symptom, by error text, by the class in the trace, closed issues included". The agent needs that precision. So does a new contributor.
+Writing a method down for an agent shows me where my own steps were vague. "Check for duplicates" becomes "search by symptom, by error text, by the class in the trace, closed issues included". The agent needs that precision. So does a new contributor.
 
 Three boundaries hold for the person and the agent alike:
 
@@ -34,7 +34,7 @@ Three boundaries hold for the person and the agent alike:
 
 ### The title is an order
 
-Chapter 13 gives the rules of a title. In the methods below, one more rule decides the first word: the title is an order, written in the imperative, as if to a robot that will do exactly one thing. The verb comes first, then the object, then the scope.
+Chapter 13 gives the rules of a title. Here one more rule decides the first word: the title is an order, in the imperative, as if to a robot that will do exactly one thing. The verb comes first, then the object, then the scope.
 
 | Order | Variants | Commit type | Release-note heading |
 |---|---|---|---|
@@ -47,7 +47,7 @@ Chapter 13 gives the rules of a title. In the methods below, one more rule decid
 
 The order tells the robot what to do. When the change ships, the same words move to the past tense under the matching heading, and the reader learns what was done. "Fix the login redirect loop after a password reset" becomes "Fixed: the login redirect loop after a password reset". One line, three places, no rewriting (Chapter 17).
 
-An order is not a request. Chapter 13 asks titles to state the fact, not the request, and the two rules agree. "Please look at the login" is a request: it says what someone wants. "Fix the login redirect loop after a password reset" is an order whose object is the fact. The agents carry the same contrast: "Fix the null pointer in X" over "Do what the user asked for X".
+An order is not a request. Chapter 13 asks titles to state the fact, not the request; the two rules agree. "Please look at the login" is a request: it says what someone wants. "Fix the login redirect loop after a password reset" is an order whose object is the fact. The agents carry the same contrast: "Fix the null pointer in X" over "Do what the user asked for X".
 
 ## The issue method
 
@@ -55,7 +55,7 @@ Nine steps, in order. The worked examples after them show the same steps on GitH
 
 ### Step 1: know which queue you are in
 
-The same project can have a canonical repository on one forge, a mirror on another, and its issues on a third. The issue lives in one queue only. File it there, and never file the same issue twice to cover two hosts.
+One project can have its canonical repository on one forge, a mirror on another, and its issues on a third. The issue lives in one queue only. File it there, and never file it twice to cover two hosts.
 
 Open the project's issue list and look at a real issue URL before writing a word:
 
@@ -69,7 +69,7 @@ The format decides everything after this step. The drupal.org HTML template past
 
 ### Step 2: search before you file
 
-Somebody else has often found the problem first. A duplicate costs a volunteer maintainer time and splits the discussion. Search the queue:
+Often somebody found the problem first. A duplicate costs a volunteer maintainer time and splits the discussion. Search the queue:
 
 - by the symptom, in the words a user would use;
 - by the exact error text;
@@ -86,7 +86,7 @@ Then act on what you find:
 | An open issue with a fix for another branch | Test whether that fix applies to your branch first |
 | Nothing | Go on to step 3 |
 
-The third row has a test, because "it is for another branch" is not on its own a reason to open a second fix. Fetch the existing change as a diff and try it against a clean copy of the exact release you target:
+The third row needs a test: "it is for another branch" is not, alone, a reason for a second fix. Fetch the existing change as a diff and try it on a clean copy of the exact release you target:
 
 ```bash
 curl -sL "https://git.example.com/acme/shopdemo/-/merge_requests/12.diff" \
@@ -96,7 +96,7 @@ git -C shopdemo-2.4.1 apply --check ../mr-12.diff && echo "applies as it is"
 
 If it applies, there is nothing to port. Use that change, credit it, and let the maintainers decide on a backport. Only when it does not apply is a port justified, and its description says so: a port of which change, why the original does not apply, and what changed.
 
-Run the duplicate search once more just before you create the issue. Other people, and other agents, work the same queue at the same time.
+Run the duplicate search again just before you create the issue. Other people, and other agents, work the same queue at the same time.
 
 ### Step 3: reproduce on the latest development branch
 
@@ -142,7 +142,7 @@ Keep the template whole. Content from a chat or a mail goes into its sections; i
 
 ### Step 6: fill the body, short
 
-A reviewer should understand the problem in seconds. The house rules, which I also follow when I write by hand:
+A reviewer should understand the problem in seconds. The house rules, which I follow by hand too:
 
 - **Problem/Motivation:** two to four sentences, with the exact error text or the exact wrong value in a code block.
 - **Steps to reproduce:** two or three numbered steps, from a clean install, that someone else can follow.
@@ -152,7 +152,7 @@ A reviewer should understand the problem in seconds. The house rules, which I al
 - **Literal characters.** Write `&&`, `<` and `>` as they are. drupal.org escapes on save, so a typed `&amp;` reaches the reader as `&amp;amp;`, and a shell line in a code block can no longer be copied and run.
 - **Draft it, then cut it by half** before posting.
 
-Some things never go into an issue at all: tokens, keys, passwords, session cookies and connection strings; generated install passwords; design-file identifiers; internal identifiers such as a forge's numeric project ids; customer names and internal host names. Assume every queue is public, because most are, and mirrors copy the rest.
+Some things never go into an issue at all: tokens, keys, passwords, session cookies and connection strings; generated install passwords; design-file identifiers; internal identifiers such as a forge's numeric project ids; customer names and internal host names. Assume every queue is public: most are, and mirrors copy the rest.
 
 Disclose AI where it wrote a real part of the text or code. Drupal's credit page lists, among contributions usually not credited, "AI-generated comments or code that does not state the AI used and that has not been reviewed and/or tested locally."
 
@@ -162,7 +162,7 @@ A new issue has one thing done: it exists. Tick `File an issue about this projec
 
 ### Step 8: propose, then create
 
-Before anything is created, the proposal is shown: the queue, the title, the template, the sections, the version. Creation follows a yes. For an agent this is a hard rule; for a person it is a habit that catches the wrong project and the machine name in the title.
+Before anything is created, show the proposal: the queue, the title, the template, the sections, the version. Create after a yes. For an agent this is a hard rule. For a person it is a habit that catches the wrong project and the machine name in the title.
 
 After creating, read the issue back from the forge, not from your own copy, and confirm the number, the title and the marks. Report the full URL. A bare `#482` means nothing outside the queue it belongs to.
 
@@ -180,7 +180,7 @@ On drupal.org, "Reviewed & tested by the community" (RTBC) means the issue is "c
 
 My own walk on the drupal.org node queue, at release time, is three saves: Needs review and assigned to a first reviewer, reassigned to a second reviewer, then Fixed and unassigned with the Release line ticked and linked. Who reviews is the maintainer's choice for each project; an agent never names a reviewer from memory. Chapter 9 shows the closing comments on each forge.
 
-Three rules apply on every forge while the issue walks:
+Two rules apply on every forge while the issue walks:
 
 - **Never rewrite someone else's issue.** Only issues you opened may have their title or body edited. On anyone else's, add a comment.
 - **Verify the save.** On drupal.org a refused edit still answers HTTP 200; a saved one redirects to the issue page, a refused one stays on `/edit`, often for an empty Version field. Read the page, never a cached API copy.
@@ -189,7 +189,7 @@ Three rules apply on every forge while the issue walks:
 
 This is a real Webship Workspace issue, filed on 2026-12-07. Every time is UTC, read from github.com/webship/workspace.
 
-**20:27:38, the issue.** The title is an order with an Update variant: "Refresh the shipped list's step pack versions". The body follows the repository template. Problem/Motivation gives the fact with numbers: "53 of the 91 packs have had a release since", with two examples (`@webship-js/drupal-core-steps` 2.2.6 against 2.2.7 on npm, `@webship-js/prestashop-steps` 2.0.3 against 2.0.5). It also says when nothing is wrong: with npm reachable, all 91 packs show the npm version. Steps to reproduce are two commands. Proposed resolution is two bullets, the second of which states what does not change. Only the first Checkpoint is ticked.
+**20:27:38, the issue.** The title is an order, an Update variant: "Refresh the shipped list's step pack versions". The body follows the repository template. Problem/Motivation gives the fact with numbers: "53 of the 91 packs have had a release since", with two examples (`@webship-js/drupal-core-steps` 2.2.6 against 2.2.7 on npm, `@webship-js/prestashop-steps` 2.0.3 against 2.0.5). It also says when nothing is wrong: with npm reachable, all 91 packs show the npm version. Steps to reproduce are two commands. Proposed resolution is two bullets, the second of which states what does not change. Only the first Checkpoint is ticked.
 
 **20:28:00, the pull request.** Twenty-two seconds later, pull request #1094 opened with `Closes #1093`. The issue and the pull request were prepared together and filed in order: issue first, then the change that refers to it (Chapter 29 follows that half).
 
@@ -205,11 +205,11 @@ gh issue create --repo webship/workspace \
 gh issue view 1093 --repo webship/workspace --json title,state,url
 ```
 
-One honest detail: the Checkpoints in #1093 have fourteen lines, not fifteen. `UX/UI designer responsibilities` is missing, the same drift Chapter 15 records for #1100. A list typed by hand, or by an agent with an old copy, loses lines. Appendix D carries the file to paste instead.
+One detail: the Checkpoints in #1093 have fourteen lines, not fifteen. `UX/UI designer responsibilities` is missing, the same drift Chapter 15 records for #1100. A list typed by hand, or by an agent with an old copy, loses lines. Appendix D carries the file to paste instead.
 
 ### Worked example on drupal.org: a node-queue issue
 
-drupal.org has no write API for issues, so every step is done in the browser, by a person or by an agent driving one, with a few seconds between page loads and saves.
+drupal.org has no write API for issues, so every step happens in the browser, by a person or an agent driving one, with a few seconds between page loads and saves.
 
 The steps, for an illustrative module ShopDemo Coupons:
 
@@ -262,7 +262,7 @@ The create call:
 ```bash
 TOKEN="$(tr -d '\r\n' < ~/.config/gitlab/token)"   # never echo it
 API="https://git.drupalcode.org/api/v4"
-curl -s --request POST --header "PRIVATE-TOKEN: $TOKEN" \
+curl -s --request POST --header "Authorization: Bearer $TOKEN" \
   --data-urlencode "title=fix: Keep alt text when a product is duplicated" \
   --data-urlencode "description@body.md" \
   "$API/projects/project%2Fshopdemo/issues" | jq '{iid, web_url}'
@@ -272,7 +272,7 @@ On any other GitLab instance, `glab issue list --search`, `glab issue create` an
 
 ### Where the API stops
 
-On git.drupalcode.org three things still need the browser, and it is better to know them before a run than to discover them in one:
+On git.drupalcode.org three things still need the browser. Know them before a run:
 
 - The endpoint that creates or recolours labels is blocked. A new label added with `add_labels` appears with a default colour; fixing the colour is a browser step.
 - Creating an issue fork is a button on the issue page, an AJAX submit (Chapter 29).
@@ -280,30 +280,30 @@ On git.drupalcode.org three things still need the browser, and it is better to k
 
 ### The close cycle
 
-A work item closes with a label pair, one comment and the close, all over the API. Chapter 9 gives the commands. I then open the closed item in the browser and look at it: the Closed state, the two labels and the `✅ Released` comment. An API answer says the call worked; the page says the reader will see it.
+A work item closes with a label pair, one comment and the close, all over the API. Chapter 9 gives the commands. Then I open the closed item in the browser and look: the Closed state, the two labels and the `✅ Released` comment. An API answer says the call worked; the page shows what the reader will see.
 
 ## The security issue method
 
-A security problem is the one issue that must not be filed in public. Chapter 24 explains coordinated disclosure, embargo ceilings and advisory formats. This section is the step-by-step method, from both sides.
+A security problem is the one issue never filed in public. Chapter 24 explains coordinated disclosure, embargo ceilings and advisory formats. This section gives the steps, from both sides.
 
 ### When you find it
 
-Do not open a public issue. Find the project's private channel (its `SECURITY.md`, GitHub's private vulnerability reporting, or a security team such as Drupal's), and write the report like an issue: a title that names the package and the effect, then the version, the steps and the impact. Go asks for the subject `Vulnerability: {package name}: {one-line summary}`. Then wait for the maintainer: no hint in a public issue, no "a fix is coming" comment.
+Do not open a public issue. Find the project's confidential channel (its `SECURITY.md`, GitHub's vulnerability reporting, or a security team such as Drupal's), and write the report like an issue: a title that names the package and the effect, then the version, the steps and the impact. Go asks for the subject `Vulnerability: {package name}: {one-line summary}`. Then wait for the maintainer: no hint in a public issue, no "a fix is coming" comment.
 
 ### When you maintain the project
 
 The maintainer's side, as I work it:
 
-1. **Read the whole private issue** first: the report, every note, the labels and the supported branches the security team lists.
-2. **Validate.** Reproduce on the latest release of each supported branch, on a clean site, and read the code path yourself. Look one step further than the report: the same flaw often has a second entry, another parameter or another route. Rate it honestly; no data exposure and no code execution bound the severity.
-3. **Open an internal tracker item with no details.** Its title is the project and the words "security issue", its body says the details stay in the private tracker, and it links there. No description of the flaw, no route, no type, no score.
-4. **Fix in the private fork,** one merge request per supported branch, from a branch such as `2.4.x-security`. Keep the patch to the fix and its test: no refactor, no CI change, nothing else riding along. The private pipeline must be green.
+1. **Read the whole confidential issue** first: the report, every note, the labels and the supported branches the security team lists.
+2. **Validate.** Reproduce on the latest release of each supported branch, on a clean site, and read the code path yourself. Look one step further than the report: the same flaw often has a second entry, another parameter or another route. Rate it honestly: no data exposure and no code execution limit the severity.
+3. **Open an internal tracker item with no details.** Its title is the project and the words "security issue". Its body says the details stay in the security team's tracker, and links there. No description of the flaw, no route, no type, no score.
+4. **Fix in the security fork,** one merge request per supported branch, from a branch such as `2.4.x-security`. Keep the patch to the fix and its test: no refactor, no CI change, nothing else. The security fork's pipeline must be green.
 5. **Test before and after** on a site per supported line: reproduce on the released version, switch to the fix, repeat, then prove that normal use still works and that data saved before the fix is still handled.
 6. **Draft the advisory** in the form the security team provides: what the project does, what it does not do sufficiently, the mitigating factors, one "upgrade to" line per supported branch naming the next patch version, and the credit.
-7. **Release only in the scheduled window.** Start from each branch's latest released tag, apply the private fix as a plain diff, commit with a neutral message, push, wait for the public pipeline, tag the next patch version, and create the release marked as a security update. Ordinary releases never carry that mark.
-8. **Confirm in the private issue** with the release links, and leave the private merge requests for the team to close.
+7. **Release only in the scheduled window.** Start from each branch's latest released tag, apply the fix as a plain diff, commit with a neutral message, push, wait for the public pipeline, tag the next patch version, and create the release marked as a security update. Ordinary releases never carry that mark.
+8. **Confirm in the confidential issue** with the release links, and leave the security fork's merge requests for the team to close.
 
-Every outward action in this list waits for a person's go: a comment in the private issue, a label, the advisory, the push, the tag. Merging in the private fork does not fix the public project, so nothing is merged early.
+Every outward action here waits for a person's go: a comment in the confidential issue, a label, the advisory, the push, the tag. Merging in the security fork does not fix the public project, so nothing is merged early.
 
 ### What never goes in a public issue
 
@@ -313,14 +313,14 @@ Until the advisory is out, none of these appear anywhere public, including commi
 - the steps to reproduce, or a proof of concept;
 - the severity or risk score;
 - a test that demonstrates the flaw;
-- a link to the private issue from a public page;
+- a link to the confidential issue from a public page;
 - a hint such as "a security fix is coming in the next release".
 
-The commit messages say nothing either: `fix: #<id> Security improvements` in the private fork, and a neutral release-preparation line in the public one, so the fix rides a routine patch release (Chapter 24). The advisory, published with the release, says the rest. Tests that would reveal the flaw are held back and added in public after the advisory.
+The commit messages say nothing either: `fix: #<id> Security improvements` in the security fork, and a neutral release-preparation line in the public one, so the fix rides a routine patch release (Chapter 24). The advisory, published with the release, says the rest. Tests that would reveal the flaw are held back and added in public after the advisory.
 
 ## Working from tickets with an AI agent
 
-Much of my work starts from a ticket in a tracker such as Jira, written by a product owner, a project manager or a client. The tracker is internal; the code often goes to a public forge. The method keeps the two apart, and it gives an AI agent four narrow jobs, each a separate prompt with its own stop condition:
+Much of my work starts from a ticket in a tracker such as Jira, written by a product owner, a project manager or a client. The tracker is internal; the code often goes to a public forge. The method keeps the two apart and gives an AI agent four narrow jobs, each a separate prompt with its own stop condition:
 
 | Prompt | What it does | It may write | It stops when |
 |---|---|---|---|
@@ -351,7 +351,7 @@ Stop when nothing in the ticket or its comments is unaccounted for.
 
 **Comment** writes exactly one comment, for people who are not engineers: what changed, where to see it, what is next. No jargon, no file paths, no command output, and no other write.
 
-**Worklog** writes one entry: short points, each on its own line starting with `- `, readable by a product owner. It is the person's own record of their work, so the time is the time the person states, never a guess, and the entry names no tool. The disclosure of AI belongs where the code is, in the commit and the merge request (Chapter 16), not in a timesheet line, just as it never belongs in a release note.
+**Worklog** writes one entry: short points, each on its own line starting with `- `, readable by a product owner. It is the person's own record, so the time is the time the person states, never a guess, and the entry names no tool. AI disclosure belongs with the code, in the commit and the merge request (Chapter 16). It does not belong in a timesheet line, nor in a release note.
 
 ### The rules of the tracker
 
@@ -369,22 +369,22 @@ grep -nE '\b[A-Z][A-Z0-9]+-[0-9]+\b|atlassian\.net' title.txt body.md \
 
 ### The same method in the Workspace
 
-The Webship Workspace carries this method as a tracker plugin family, one provider per service, and writes the rules into the software:
+The Webship Workspace carries this method as a tracker plugin family, one provider per service, with the rules written into the software:
 
 - The ticket is read once into a file, "framed as data", with hidden text made visible.
 - The agent's session holds no token. The dashboard makes every write, after a preview a person can edit, and only when writes are turned on (`allow_writes`, off by default).
 - A draft request carries `Closes #N`, the notes, `AI-Generated: Yes`, and the Checkpoints "with the two human-review boxes never ticked".
 
-Its README states the residual risk plainly: "Do the work only on items you trust, and read the diff before any write."
+Its README states the remaining risk plainly: "Do the work only on items you trust, and read the diff before any write."
 
 ## Chapter Summary
 
-- Four methods: the issue method on GitHub, GitLab and drupal.org; the work-item method over the GitLab API; the security method that starts in private; the ticket method for working from a tracker with an AI agent.
+- Four methods: the issue method on GitHub, GitLab and drupal.org; the work-item method over the GitLab API; the security method that starts out of public view; the ticket method for working from a tracker with an AI agent.
 - Each method is written twice, as steps for a person and as an agent in github.com/webship/ai-agents, and both stop at the same lines: the agent files, it never decides, comments only when asked, and does not wait on people.
 - The title is an order: Add, Change, Update, Fix and Remove, with their variants, map to a commit type and to the past-tense release-note heading.
 - The nine steps of the issue method: know the queue, search, reproduce, title, template, short body, first Checkpoint only, propose then create, walk the status.
 - The work-item method creates and verifies through the API and knows where the API stops.
-- A security issue is never public until the advisory: validate, fix in the private fork, test before and after, release in the scheduled window, with nothing about the flaw in any public text.
+- A security issue is never public until the advisory: validate, fix in the security fork, test before and after, release in the scheduled window, with nothing about the flaw in any public text.
 - With a tracker, four narrow prompts (tell me, work on it, comment, worklog), ticket text treated as data, and no tracker key on a public forge.
 
 ## Further reading
@@ -404,4 +404,4 @@ Its README states the residual risk plainly: "Do the work only on items you trus
 - Drupal, Getting credit for work on issues: what is and is not credited. https://www.drupal.org/docs/develop/issues/fields-and-other-parts-of-an-issue/getting-credit-for-work-on-issues
 - Drupal, Security advisory process and permissions policy. https://www.drupal.org/drupal-security-team/security-advisory-process-and-permissions-policy
 - Go, Security policy: the report subject line. https://go.dev/doc/security/policy
-- GitHub, Repository security advisories: private discussion before publishing. https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/repository-security-advisories
+- GitHub, Repository security advisories: discussion out of public view before publishing. https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/repository-security-advisories

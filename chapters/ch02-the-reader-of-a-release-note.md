@@ -2,15 +2,15 @@
 
 ---
 
-A release note is written once and read many times, by people the writer will never meet. Most of them read only the first lines. Each of them came with one question: do I need to do something?
+A release note is written once and read many times, by people the writer will never meet. Most read only the first lines. Each comes with one question: do I need to do something?
 
-This chapter is about those readers. It names who they are, shows how the large projects write for several of them at once in layers, sets out the one rule that serves all of them (write for the next action), names the most common way notes fail, and shows how my own notes changed over thirteen years as I learned who was reading.
+This chapter is about those readers. It names them and shows how large projects write for several at once, in layers. It sets out one rule that serves them all: write for the next action. It names the most common way notes fail, and shows how my own notes changed over thirteen years as I learned who was reading.
 
 ---
 
 ## Who reads a release note
 
-The writer of a note usually pictures one reader: someone like themselves, who knows the code. That reader matters least. They can read the commits. The note exists for everyone else.
+The writer of a note usually pictures one reader: someone like themselves, who knows the code. That reader matters least. They can read the commits. The note is for everyone else.
 
 | Reader | First question | What serves them |
 |---|---|---|
@@ -22,7 +22,7 @@ The writer of a note usually pictures one reader: someone like themselves, who k
 | Security team | Which advisory, which version fixes it? | IDs, severity, fixed versions |
 | App-store user | Why should I install this? | a few plain sentences |
 
-The projects that write well have found a form for each of these readers.
+Projects that write well have a form for each of these readers.
 
 ### Users
 
@@ -34,7 +34,7 @@ A site owner needs to know whether to act today. Drupal's security release 11.4.
 
 ### Administrators
 
-An administrator rolls a release out to many machines and needs to know what might go wrong. Every Windows update article has a Known issues block with Symptoms, Workaround and Next steps. The December 2026 article lists "Files synced through Autodesk Desktop Connector might become unreadable" beside its fixes. Apple's developer release notes give known issues with a **Workaround:** line. Android's platform notes add a sentence every tracker owner should copy: "These issues are already known, so there's no need to file additional reports."
+An administrator rolls a release out to many machines and needs to know what might break. Every Windows update article has a Known issues block with Symptoms, Workaround and Next steps. The December 2026 article lists "Files synced through Autodesk Desktop Connector might become unreadable" beside its fixes. Apple's developer release notes give known issues with a **Workaround:** line. Android's platform notes add a sentence every tracker owner should copy: "These issues are already known, so there's no need to file additional reports."
 
 ### Developers
 
@@ -42,7 +42,7 @@ A developer needs the breaking changes and a path through them. PHP's release an
 
 ### Packagers
 
-A packager rebuilds the release for a distribution and cares what moved underneath. Terraform's 1.17.3 note says exactly that and nothing more: "This patch release contains dependency bumps ([#39564]) and upgrades the version of Go used to build the Terraform binary to Go 1.26.11 ([#39540])." Debian's point-release announcement says what it is not: "Please note that the point release does not constitute a new version of Debian 13 but only updates some of the packages included."
+A packager rebuilds the release for a distribution and cares what moved underneath. Terraform's 1.17.3 note says that and nothing more: "This patch release contains dependency bumps ([#39564]) and upgrades the version of Go used to build the Terraform binary to Go 1.26.11 ([#39540])." Debian's point-release announcement says what it is not: "Please note that the point release does not constitute a new version of Debian 13 but only updates some of the packages included."
 
 ### Security teams
 
@@ -54,11 +54,11 @@ The app-store reader has the least space and the least patience. Apple allows 4,
 
 ### The next maintainer
 
-One more reader is easy to forget: the person who opens the note a year later to find out when something changed and why. Often that person is me. A note that links its issues and names its versions serves that reader for as long as the project lives.
+One more reader is easy to forget: the person who opens the note a year later to find when and why something changed. Often that person is me. A note that links its issues and names its versions serves that reader for the life of the project.
 
 ## Three layers for three distances
 
-No single page can serve all those readers. The strongest projects write three layers, each for a different distance from the code: a highlight post for everyone, a reference note for the person upgrading, and the full log for the record.
+No single page serves all those readers. The strongest projects write three layers, each for a different distance from the code: a highlight post for everyone, a reference note for the person upgrading, and the full log for the record.
 
 | Project | Highlight post | Reference note | Full log |
 |---|---|---|---|
@@ -105,7 +105,7 @@ WordPress adds a layer before the release. During beta, the team publishes dev n
 
 ## Two layers at the least
 
-A small project does not need three layers. It needs two: a complete record, and a short post for people. Keep a Changelog states the first principle plainly: "Changelogs are _for humans_, not machines." Its tagline warns against the shortcut: "Don't let your friends dump git logs into changelogs."
+A small project needs two layers, not three: a complete record, and a short post for people. Keep a Changelog states the first principle plainly: "Changelogs are _for humans_, not machines." Its tagline warns against the shortcut: "Don't let your friends dump git logs into changelogs."
 
 jQuery makes the second layer impossible to skip. Its release tool refuses to run without a blog post:
 
@@ -117,13 +117,13 @@ if ( !blogURL || !blogURL.startsWith( "https://blog.jquery.com/" ) ) {
 
 The post is a release gate, not a courtesy. Bootstrap pairs generated GitHub release notes with a blog post per release. VS Code publishes a monthly "Updates" page while its GitHub release is a single link. DDEV writes a GitHub release with installation commands and highlights, then a blog post that thanks people by name.
 
-My own practice fits the same pattern. For the distribution, the drupal.org release node is the release of record, and GitHub is a mirror: of 41 GitHub releases on its mirror, 13 are empty or carry only GitHub's automatic "Full Changelog" link, and after 11.0.0-beta1 no GitHub release was cut at all. For webship-js and the Workspace core, the GitHub release is the record, and the webship.co release page, with its banner and the home page's "latest releases" list, is the post for people. Each Workspace release also gets a one-clause line in the project's own `releases.md`, for example "1.0.28 (the core: a help guide for using plugins, Nextcloud in the catalogue, ...)".
+My own practice follows the same pattern. For the distribution, the drupal.org release node is the release of record, and GitHub is a mirror: of 41 GitHub releases on its mirror, 13 are empty or carry only GitHub's automatic "Full Changelog" link, and after 11.0.0-beta1 no GitHub release was cut at all. For webship-js and the Workspace core, the GitHub release is the record, and the webship.co release page, with its banner and the home page's "latest releases" list, is the post for people. Each Workspace release also gets a one-clause line in the project's own `releases.md`, for example "1.0.28 (the core: a help guide for using plugins, Nextcloud in the catalogue, ...)".
 
-A thin GitHub release that only points elsewhere is a known complaint. TypeScript issue #65844, opened on 2026-12-08, says: "GitHub Releases doesn't contain what's new ... Just a link to npm". If a reader is likely to look in a place, the note should be there.
+A thin GitHub release that only points elsewhere is a known complaint. TypeScript issue #65844, opened on 2026-12-08, says: "GitHub Releases doesn't contain what's new ... Just a link to npm". If readers look in a place, put the note there.
 
 ## Write for the next action
 
-One rule serves every reader in the table above. Drupal states it best, in its guide to writing core release notes. Each snippet should "explain what changed, who is affected, and what (if anything) the affected users need to do as a result."
+One rule serves every reader in the table. Drupal states it best, in its guide to writing core release notes. Each snippet should "explain what changed, who is affected, and what (if anything) the affected users need to do as a result."
 
 That is three questions:
 
@@ -131,13 +131,13 @@ That is three questions:
 2. **Who is affected?** So everyone else can stop reading.
 3. **What do they need to do?** Including "nothing", said plainly.
 
-Other projects arrive at the same rule from different directions. Kubernetes asks every pull request, "Does this PR introduce a user-facing change?", and requires a release-note block or `NONE`. Its guide says: "Write your release notes in the past tense", "Keep your release notes relevant to the end user", and include "action required" when an upgrade needs action. Its example reads like a finished note: "Fixed a bug that prevents dry-run from being honored for the pod/eviction sub-resource."
+Other projects reach the same rule by other routes. Kubernetes asks every pull request, "Does this PR introduce a user-facing change?", and requires a release-note block or `NONE`. Its guide says: "Write your release notes in the past tense", "Keep your release notes relevant to the end user", and include "action required" when an upgrade needs action. Its example reads like a finished note: "Fixed a bug that prevents dry-run from being honored for the pod/eviction sub-resource."
 
 OpenJDK writes the note inside the bug tracker, as a sub-task of the fix, and makes the engineer who owns the issue responsible for it: "The release note should be generated before the fix is reviewed". The note "should describe changes that are important for a user to take into account when they are upgrading", and its one-sentence summary should "succinctly describe what has actually changed, not be the original bug title". The guide warns that "the release notes are often copied verbatim (including typos)", so the wording gets "rather picky review comments".
 
 ### From issue title to note line
 
-The last OpenJDK rule is the one most often missed. An issue title describes a problem. A note line describes the result. Here is the pair from the webship-js case study in Chapter 1:
+The last OpenJDK rule is the one most often missed. An issue title describes a problem. A note line describes the result. Here is the pair from the Chapter 1 case study:
 
 ```text
 Issue #363 (the problem):
@@ -150,7 +150,7 @@ Release note line in 2.0.11 (the result):
   timeout (#363).
 ```
 
-The note keeps the subject of the title, so a reader can trace it, and replaces the complaint with what now happens. It names the old behaviour once ("instead of a raw 45-second timeout"), so a reader who saw that error knows this line is about them.
+The note keeps the subject of the title, so a reader can trace it, and replaces the complaint with what now happens. It names the old behaviour once ("instead of a raw 45-second timeout"), so a reader who saw that error knows the line is for them.
 
 The same discipline works in any tracker. An OpenJDK release-note sub-task might read:
 
@@ -194,9 +194,17 @@ The phrase fails for three reasons:
 - **It hides security fixes** that users should hurry to install.
 - **It wastes the one place** where users read about the product.
 
-Whimsy fails the same way. Slack's desktop note for 4.53.304 reads: "We tuned up the engine and gave the interiors a thorough clean." Slack's security releases, though, switch to plain words: "This release includes security improvements. Updating is recommended." That second sentence is the part worth copying.
+Whimsy fails the same way. Slack's desktop note for 4.53.304 reads: "We tuned up the engine and gave the interiors a thorough clean." Slack's security releases, though, switch to plain words: "This release includes security improvements. Updating is recommended." Copy that second sentence.
 
-A release with nothing visible to users can still be described precisely. Terraform's note above is the model: two changes, named, with their pull requests. When a release only moves dependencies, say which and to what. The distribution's notes have done this for years with lines such as "Updated **OpenAPI for JSON:API** module from `3.0.2` to `3.0.4` and kept needed patches". For a distribution, dependency movement is most of the work, which is why its notes give "Updates" a section of its own (Chapter 4, Thirteen Years of Release Notes).
+A release with nothing visible to users can still be described precisely. Terraform's note above is the model: two changes, named, with their pull requests. When a release only moves dependencies, say which and to what. A generic before and after:
+
+```text
+Before:  Bug fixes and performance improvements.
+After:   Updated the payment library from 4.2.0 to 4.2.3 (security fix,
+         GHSA-xxxx-xxxx-xxxx). Cart pages load in 0.8 s, down from 1.9 s,
+         on a cart of 50 items (#123).
+```
+ The distribution's notes have done this for years with lines such as "Updated **OpenAPI for JSON:API** module from `3.0.2` to `3.0.4` and kept needed patches". For a distribution, dependency movement is most of the work, which is why its notes give "Updates" a section of its own (Chapter 4, Thirteen Years of Release Notes).
 
 ## Quantify
 
@@ -204,11 +212,11 @@ A number turns a claim into a fact the reader can check. Storybook writes: "Core
 
 I try to write the same way. The webship-js 2.0.11 note says "425 of 425 are now exercised by a feature (275 before)." The Workspace 1.0.29 note gives a contrast ratio: "Their code box keeps the code colours: 12.7 to 1, where it was 1.14 to 1". The release of the first book, *Automated Functional Testing Recipes*, gives its page count and the result of the EPUB check: "The EPUB passes epubcheck with no errors or warnings."
 
-Before and after is the most useful pair of numbers. "Faster" asks the reader to believe. "From 39 s to 2.2 s" asks them to measure.
+Before and after is the most useful pair of numbers. "Faster" asks the reader to believe. "From 39 s to 2.2 s" lets them measure.
 
 ## Reader-first notes in my own practice
 
-My notes did not start reader-first. They became so, one reader at a time. Chapter 4 tells the full history; here is the part that concerns the reader.
+My notes did not start reader-first. They got there one reader at a time. Chapter 4 tells the full history. Here is the part about the reader.
 
 In 2016 the notes of the distribution were the commit log: one line per commit, in drupal.org's `Issue #N by X: Summary` form. From 8.x-4.05, in July 2017, they had five sections: Highlighted important changes, Added, Changed, Updates and Fixes. From 2018 every note opened with how to install that exact version. In 2025 the bullets took commit types and the drupal.org "By:" credit form. In 2026 they began to answer the reader's first questions before anything else.
 
@@ -224,7 +232,7 @@ sites to Drupal ~11.4. It is not for starting new projects: start a new
 project on the latest ~11.0.0.
 ```
 
-Six notes carry that section. A reader who is starting a new project stops reading after the second sentence, which is the point.
+Six notes carry that section. A reader starting a new project stops after the second sentence. That is the point.
 
 ### At a glance
 
@@ -232,7 +240,7 @@ The 9.2.0, 9.2.1 and 11.0.0 notes carry "At a glance": five or six plain sentenc
 
 ### Upgrading from
 
-Every Workspace and webship-js 2.x note has an "Upgrading from" section right after the summary. Often its whole text is "Nothing to do." When there is something to do, it says exactly what. From Workspace 1.0.29:
+Every Workspace and webship-js 2.x note has an "Upgrading from" section right after the summary. Often its whole text is "Nothing to do." When there is something to do, it says what. From Workspace 1.0.29:
 
 ```markdown
 ## What changed since 1.0.28
@@ -252,11 +260,11 @@ The summary is one sentence of outcomes, written for a person, not a list of com
 
 ### A behaviour change gets its own heading
 
-When a release makes an existing suite behave differently, the reader who maintains that suite must not miss it. webship-js 2.0.6 gave it a heading of its own, "Behaviour change for a11y gates", and said: "The impact gate is now cumulative: ... Suites that gated on serious alone get stricter". This is the same idea as Rust's "Compatibility Notes" and Kubernetes' "action required", applied to a test tool.
+When a release changes how an existing suite behaves, the person who maintains that suite must not miss it. webship-js 2.0.6 gave it a heading of its own, "Behaviour change for a11y gates", and said: "The impact gate is now cumulative: ... Suites that gated on serious alone get stricter". This is the same idea as Rust's "Compatibility Notes" and Kubernetes' "action required", applied to a test tool.
 
 ### Then short again
 
-Reader-first does not mean long. In November 2026 the patch releases of the distribution (11.0.1 to 11.0.5, 10.1.3 to 10.1.5, 9.2.2 to 9.2.4) went back to a minimal form: a row of badges, the install block, and one to three bullets. When a release has one change, the five-section skeleton is dropped. One example:
+Reader-first does not mean long. In November 2026 the patch releases of the distribution (11.0.1 to 11.0.5, 10.1.3 to 10.1.5, 9.2.2 to 9.2.4) went back to a minimal form: a row of badges, the install block, and one to three bullets. When a release has one change, I drop the five-section skeleton. One example:
 
 ```text
 fix: #3641667 The distribution cannot install on Drupal 11.5: core reads
@@ -268,7 +276,7 @@ The rule is not "write more". The rule is "write what this reader needs, and sto
 
 ## One note for each kind of package
 
-Different packages have different readers, so at Webship each package type has its own documented form. The forms are kept in the release agents, so every release of a type looks the same.
+Different packages have different readers, so at Webship each package type has its own written form. The forms live in my release checklists, so every release of a type looks the same.
 
 | Package type | Main reader | Note form |
 |---|---|---|
@@ -285,7 +293,7 @@ One line never appears in any of these notes: `AI-Generated: Yes`. It belongs in
 
 ## Readers and the projects that serve them
 
-The table brings the chapter together: each reader, what they need first, a project that serves them well, and where my own notes stand.
+The table sums up the chapter: each reader, what they need first, a project that serves them well, and where my own notes stand.
 
 | Reader | Needs first | Good example | Webship practice |
 |---|---|---|---|

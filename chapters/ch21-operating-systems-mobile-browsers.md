@@ -2,9 +2,9 @@
 
 ---
 
-Operating systems, phones and browsers run on more machines than any other software. Their release teams cannot ask every user to read a changelog, cannot test every device, and cannot take back an update once it is installed. So they have built the most explicit release rules in the industry: merge windows, staged freezes, fixed patch days, risk paragraphs, known-issue blocks, staged rollouts and permanent credit pages.
+Operating systems, phones and browsers run on more machines than any other software. Their release teams cannot ask every user to read a changelog, cannot test every device, and cannot take back an installed update. So they have the most explicit release rules in the industry: merge windows, staged freezes, fixed patch days, risk paragraphs, known-issue blocks, staged rollouts and permanent credit pages.
 
-This chapter reads those rules from the projects' own pages, as they stood on 2026-12-09. Several of them changed during 2026, and the text marks those facts. At the end, a comparison table places the way I release, and the way the Webship team releases, among them. The point is not that a distribution or a test framework is an operating system. The point is that the same questions come up at every scale: when does the train leave, what may still board, who says go, what do we tell the reader, and who gets the credit.
+This chapter reads those rules from the projects' own pages, as they stood on 2026-12-09. Several changed during 2026, and the text marks those facts. At the end, a comparison table places the way I and the Webship team release among them. A distribution or a test framework is not an operating system. The same questions still come up at every scale: when does the train leave, what may still board, who says go, what do we tell the reader, and who gets the credit.
 
 ---
 
@@ -14,13 +14,13 @@ The kernel is the reference for a release process that runs on a calendar, not o
 
 ### Merge window and release candidates
 
-The process document says it plainly: "The merge window lasts for approximately two weeks." After it closes, "Over the next six to ten weeks, only patches which fix problems should be submitted to the mainline." Linus Torvalds tags a release candidate (`-rc1`, `-rc2`, and so on) about once a week, and the final release usually follows rc6 to rc9. A mainline release comes every 9 to 10 weeks.
+The process document: "The merge window lasts for approximately two weeks." After it closes, "Over the next six to ten weeks, only patches which fix problems should be submitted to the mainline." Linus Torvalds tags a release candidate (`-rc1`, `-rc2`, and so on) about once a week, and the final release usually follows rc6 to rc9. A mainline release comes every 9 to 10 weeks.
 
-Features do not set the date. A feature that misses the merge window waits for the next one, about ten weeks later.
+Features do not set the date. A feature that misses the merge window waits about ten weeks for the next one.
 
 ### Stable rules
 
-Fixes for released kernels go through the stable team, and its rules fit on one screen. Verbatim:
+Fixes for released kernels go through the stable team. Its rules fit on one screen. Verbatim:
 
 - "It or an equivalent fix must already exist in Linux mainline (upstream)."
 - "It must be obviously correct and tested."
@@ -40,7 +40,7 @@ Achim Gratz (1):
       iio: pressure: bmp280: correct meas_time_us calculation
 ```
 
-The stable maintainers write even shorter mails. Greg Kroah-Hartman's 6.12.12 announcement says who must act before anything else: "All users of the 6.12 kernel series must upgrade."
+The stable maintainers write shorter mails. Greg Kroah-Hartman's 6.12.12 announcement says first who must act: "All users of the 6.12 kernel series must upgrade."
 
 ### Trailers
 
@@ -70,7 +70,7 @@ Long-term support is not promised in advance. A kernel becomes "long term" when 
 
 ## Debian
 
-Debian shows how to close the door slowly, and how to leave a written way through it.
+Debian closes the door slowly and leaves a written way through it.
 
 ### Freezes in stages
 
@@ -86,11 +86,11 @@ An exception is a bug with a diff. The maintainer prepares a source debdiff betw
 reportbug release.debian.org
 ```
 
-The record of why a package moved during a freeze is therefore public, searchable and permanent.
+So the record of why a package moved during a freeze is public, searchable and permanent.
 
 ### The release notes as a book
 
-The Debian 13 (trixie) release notes have eight chapters: Introduction; What's new; Installation System; Upgrades from Debian 12; Issues to be aware of for trixie; More information; Managing your bookworm system before the upgrade; Contributors to the Release Notes. The introduction asks readers to file errors as bugs against the `release-notes` package. The notes are a maintained document, with their own tracker and their own credits ("Many thanks to all the translators!").
+The Debian 13 (trixie) release notes have eight chapters: Introduction; What's new; Installation System; Upgrades from Debian 12; Issues to be aware of for trixie; More information; Managing your bookworm system before the upgrade; Contributors to the Release Notes. The introduction asks readers to file errors as bugs against the `release-notes` package. The notes are a maintained document with their own tracker and credits ("Many thanks to all the translators!").
 
 The release team also keeps a public checklist. It opens "The following things need to be done for a release:" and lists items such as "Ensure that updates to the release-notes appear on the website" and "Notify the Mirror team of an upcoming Release".
 
@@ -104,7 +104,7 @@ A Debian Security Advisory is a signed mail. DSA-6693-1 for glibc (8 December 20
 
 ### Cadence and support
 
-"Ubuntu releases a new version every six months." "LTS are released every two years and receive 5 years of standard security maintenance." Ubuntu Pro's Expanded Security Maintenance extends the Main repository to ten years, and a Legacy add-on covers five more. Interim releases get "only 9 months of updates". April and October, every year, are dates a company can plan around.
+"Ubuntu releases a new version every six months." "LTS are released every two years and receive 5 years of standard security maintenance." Ubuntu Pro's Expanded Security Maintenance extends the Main repository to ten years, and a Legacy add-on covers five more. Interim releases get "only 9 months of updates". A company can plan around April and October.
 
 Point releases follow hardware enablement. 24.04.3 moved the HWE kernel from 6.11 to 6.14, and its notes begin: "This is a brief summary of bugs fixed between Ubuntu 24.04.2 and 24.04.3." Tables by area follow, with Launchpad bug numbers.
 
@@ -127,7 +127,21 @@ What the upload changes, and what could break because of it.
 Anything else the reviewer should know.
 ```
 
-The third heading is the one to copy. The template says "Think about what the upload changes in the software", and the risk must never be written as "None" or "Low". An author who has to name where problems could occur has to think about it.
+Copy the third heading. The template says "Think about what the upload changes in the software", and the risk must never be written as "None" or "Low". An author who must name where problems could occur has to think about it. A generic before and after, for a sample package. Before:
+
+```markdown
+[ Where problems could occur ]
+None, it is a small fix.
+```
+
+After:
+
+```markdown
+[ Where problems could occur ]
+The fix changes how shopdemo parses dates in imported orders. An
+import with a date in another format could now be rejected instead
+of saved. Watch the import log for "invalid date" after the update.
+```
 
 Ubuntu Security Notices close the same loop for security. USN-8095-2 (16 March 2026) names the finder where known ("Qualys discovered that several vulnerabilities existed in the AppArmor…"), says "After a standard system update you need to reboot your computer to make all the necessary changes", and warns that "due to an unavoidable ABI change" third-party modules must be rebuilt.
 
@@ -147,7 +161,7 @@ Arch has no versions. It rolls. The rule for users is short: "Avoid doing partia
 pacman -Syu
 ```
 
-Release notes become news items, issued only when needed: "An appropriate news post will be made when updates require out-of-the-ordinary user intervention." Tools can block an upgrade until the user has read the news. In a rolling model, the note is written by exception and says only what the user must do by hand.
+Release notes become news items, issued only when needed: "An appropriate news post will be made when updates require out-of-the-ordinary user intervention." Tools can block an upgrade until the user has read the news. In a rolling model the note is written by exception and says only what the user must do by hand.
 
 ## FreeBSD
 
@@ -180,7 +194,7 @@ Windows publishes its rhythm as a table:
 - Out-of-band updates "as needed".
 - An annual feature update in the second half of the year, which starts 24 months of support for Home and Pro, or 36 months for Enterprise and Education.
 
-The fixed day and hour are themselves a feature. An administrator can staff for them. The D-week preview turns willing customers into an acceptance-test ring two weeks before the real release.
+The fixed day and hour are a feature in themselves. An administrator can staff for them. The D-week preview turns willing customers into an acceptance-test ring two weeks before the real release.
 
 ### Insider channels
 
@@ -204,17 +218,17 @@ the order list holds more than 10,000 rows.
 when it is available.
 ```
 
-Publishing what is still broken costs a little pride and buys a lot of trust. The release health hub gathers known and resolved issues per Windows version on one public page.
+Publishing what is still broken costs a little pride and earns a lot of trust. The release health hub gathers known and resolved issues per Windows version on one public page.
 
 ### Known Issue Rollback
 
-"A KIR rolls back a specific change that was applied as part of a nonsecurity Windows Update release. All other changes that were made as a part of that release remain intact." Consumers get it automatically; enterprises apply it through Group Policy. This only works because the change was shipped behind a switch. Rolling back one change instead of the release is a design decision taken long before the bad day.
+"A KIR rolls back a specific change that was applied as part of a nonsecurity Windows Update release. All other changes that were made as a part of that release remain intact." Consumers get it automatically; enterprises apply it through Group Policy. This works only because the change shipped behind a switch. Rolling back one change instead of the release is a design decision made long before the bad day.
 
 Credit sits elsewhere. KB articles name no one; security researchers are credited by CVE on the Security Update Guide's Acknowledgements page.
 
 ## macOS
 
-Apple writes two documents for two readers. The user-facing update notes are short: "macOS Sonoma 14 updates improve the stability, performance, or compatibility of your Mac", with a heading and one sentence or a short list per version. Developers get full release notes, with Known Issues and Workaround lines, in the same system as iOS. Security content pages and betas also follow the iOS process described below.
+Apple writes two documents for two readers. The update notes for users are short: "macOS Sonoma 14 updates improve the stability, performance, or compatibility of your Mac", with a heading and one sentence or a short list per version. Developers get full release notes, with Known Issues and Workaround lines, in the same system as iOS. Security content pages and betas also follow the iOS process described below.
 
 ## Android
 
@@ -222,7 +236,7 @@ Apple writes two documents for two readers. The user-facing update notes are sho
 
 Android builds are tied to quarterly platform releases (QPR). The build-numbers table maps each version to an API level and a quarter, for example "Android17 | 17 | API level 37 | 17 | 26Q2".
 
-In 2026 the source cadence slowed. From 2026, the Android Open Source Project publishes source only in Q2 and Q4, in line with its trunk-stable development model. Security patches continue on a security-only branch. Development stays continuous; the public source drop became twice a year.
+In 2026 the source cadence slowed. From 2026, the Android Open Source Project publishes source only in Q2 and Q4, in line with its trunk-stable development model. Security patches continue on a security-only branch. Development is continuous. The public source drop is now twice a year.
 
 ### Platform release notes
 
@@ -260,7 +274,7 @@ Map()
     .simultaneousGesture(TapGesture().onEnded { handleTap() })
 ```
 
-The Workaround line turns a release note into a support document. The reader does not need to open a ticket to keep working.
+The Workaround line turns a release note into a support document. The reader can keep working without a ticket.
 
 Betas run through a published process. "Apple beta software, also referred to as a preview, seed, or release candidate, is for developers". Feedback goes through Feedback Assistant ("submit feedback right away to increase the likelihood that the issue will be addressed by the public release"), and TestFlight takes "up to 10,000 testers". Apple's version numbers became year-based in 2025 (iOS 26, then iOS 27), and on 2026-12-07 Apple posted iOS 27.3 RC and Xcode 27.3 RC.
 
@@ -273,7 +287,7 @@ Each release has its own security content page, listed on an index that begins: 
 - Description: "This issue was addressed through improved state management."
 - Credit: the CVE and the researcher's name.
 
-Impact says what an attacker could do, in the user's terms. Description says how it was fixed, in one sentence, with no exploit detail. It is the most reusable advisory pattern in this chapter. A sample in that shape:
+Impact says what an attacker could do, in the user's terms. Description says how it was fixed, in one sentence, with no exploit detail. It is the advisory pattern I reuse most from this chapter. A sample in that shape:
 
 ```markdown
 **ShopDemo checkout**
@@ -290,11 +304,11 @@ CVE-2026-00000: Jane Doe
 
 ### Additional recognition
 
-After the CVE entries, the page has a section headed "Additional recognition": "We would like to acknowledge … for their assistance." Help that did not produce a CVE is still named. Chapter 23 places this beside other credit styles.
+After the CVE entries comes "Additional recognition": "We would like to acknowledge … for their assistance." Help that produced no CVE is still named. Chapter 23 places this beside other credit styles.
 
 ## App-store text
 
-Store notes are a different genre. Apple: "When you update your app, you can use What's New to communicate changes to users. This text appears on your product page and on the Updates tab." And: "If you added a feature or fixed a bug based on feedback, use What's New to let users know that you've listened to them. List new features, content, or functionality in order of importance". Promotional text, 170 characters, can change without a new version. The 4,000-character limit for What's New is reported by third parties and by Mozilla's Firefox for iOS release script; Apple's own help page was not read for this book.
+Store notes are a different kind of text. Apple: "When you update your app, you can use What's New to communicate changes to users. This text appears on your product page and on the Updates tab." And: "If you added a feature or fixed a bug based on feedback, use What's New to let users know that you've listened to them. List new features, content, or functionality in order of importance". Promotional text, 170 characters, can change without a new version. The 4,000-character limit for What's New is reported by third parties and by Mozilla's Firefox for iOS release script; Apple's own help page was not read for this book.
 
 Google Play is stricter: "You can enter release notes using up to 500 Unicode characters per language." Release notes should not be used for promotions or to ask users to take action. Each language goes between its own tags, on separate lines:
 
@@ -324,7 +338,7 @@ The lesson is the same in all three. Staging is a pause button, not an undo butt
 
 Martin Fowler's definition: "Feature Toggles (often also refered to as Feature Flags) are a powerful technique, allowing teams to modify system behavior" without changing code. He names four kinds (release, experiment, ops and permissioning toggles) and warns that "Savvy teams view their Feature Toggles as inventory which comes with a carrying cost." Google's SRE book describes flag frameworks that "roll out many changes in parallel, each to a few servers, users, entities, or datacenters" and can "independently revert each such change immediately".
 
-The operating systems in this chapter all use the idea. Windows has CFR and a Feature flags page for Insiders, and KIR for rollback. Rust gates unstable features behind flags that only work on nightly. A minimal release toggle in TypeScript, with a date for its removal written next to it:
+The platforms in this chapter all use the idea. Windows has CFR and a Feature flags page for Insiders, and KIR for rollback. Rust gates unstable features behind flags that only work on nightly. A minimal release toggle in TypeScript, with a date for its removal written next to it:
 
 ```typescript
 // Release toggle: new checkout for ShopDemo.
@@ -346,7 +360,7 @@ The process document: "Chrome ships a new milestone (major version) to the stabl
 
 ### Extended Stable
 
-Not everyone can move every two weeks. "Extended Stable will continue with its existing eight-week cycle." "Chrome Browser also maintains every fourth milestone branch for six additional weeks". A fast train with a slow lane beside it serves both the user who wants the newest build and the enterprise that must test before it moves.
+Not everyone can move every two weeks. "Extended Stable will continue with its existing eight-week cycle." "Chrome Browser also maintains every fourth milestone branch for six additional weeks". A fast train with a slow lane beside it serves the user who wants the newest build and the enterprise that must test before it moves.
 
 ### Security lines with bounty
 
@@ -357,17 +371,17 @@ Chrome's release posts give each external security fix one line with the bounty 
 Writing Assistance. Reported by Team Allied (...) on 2026-10-06
 ```
 
-The post adds a standing sentence: "Note: Access to bug details and links may be kept restricted until a majority of users are updated with a fix." And a general thanks to "all security researchers that worked with us during the development cycle to prevent security bugs from ever reaching the stable channel." Internal finds are credited as "Reported by Google". The money, the date and the name on one line make the recognition verifiable.
+The post adds a standing sentence: "Note: Access to bug details and links may be kept restricted until a majority of users are updated with a fix." And a general thanks to "all security researchers that worked with us during the development cycle to prevent security bugs from ever reaching the stable channel." Internal finds are credited as "Reported by Google". The money, the date and the name on one line make the credit checkable.
 
 ## Firefox
 
 ### The calendar
 
-Firefox runs Nightly, Beta, Release and ESR. On 9 December 2026 they stood at Release 162, Beta 163, Nightly 164 and ESR 153 and 115, with the next merge day on 7 January. The published calendar shows release days 14 days apart: 163 on 12 January 2027, 164 on 26 January, 165 on 9 February, 166 on 23 February. The page does not state the cadence in words; the spacing is read from the dates. A public page, whattrainisitnow.com, answers the question every user asks.
+Firefox runs Nightly, Beta, Release and ESR. On 9 December 2026 they stood at Release 162, Beta 163, Nightly 164 and ESR 153 and 115, with the next merge day on 7 January. The published calendar shows release days 14 days apart: 163 on 12 January 2027, 164 on 26 January, 165 on 9 February, 166 on 23 February. The page does not state the cadence in words. The spacing is read from the dates. A public page, whattrainisitnow.com, answers the question every user asks.
 
 ### Community Contributions
 
-The release notes have fixed sections: New, Fixed, Changed, Enterprise, Developer, Web Platform, and Community Contributions. The last one names every person whose first code change shipped in that release, "brand new volunteers!", each with a Bugzilla link. Firefox 162 named 21 of them. Thanking first-time contributors in the release note itself costs one section and tells every newcomer that their work was seen.
+The release notes have fixed sections: New, Fixed, Changed, Enterprise, Developer, Web Platform, and Community Contributions. The last one names every person whose first code change shipped in that release, "brand new volunteers!", each with a Bugzilla link. Firefox 162 named 21 of them. Thanking first-time contributors in the release note costs one section. It tells every newcomer that their work was seen.
 
 ### MFSA
 
@@ -389,7 +403,7 @@ and closes with credit: "Many people came together to create Rust 1.100.1. We co
 
 ## Where Webship sits among them
 
-The projects above ship to billions of devices. A distribution and a test framework ship to far fewer people, but the same parts appear in both. The tables below set my practice, and the Webship team's, beside them. The Webship rows come from our own records (Chapter 4, Thirteen Years of Release Notes, and Chapter 10, Ladders, Lines and Weekly Trains).
+The projects above ship to billions of devices. A distribution and a test framework ship to far fewer people. The parts are the same. The tables below set my practice, and the Webship team's, beside them. The Webship rows come from our own records (Chapter 4, Thirteen Years of Release Notes, and Chapter 10, Ladders, Lines and Weekly Trains).
 
 Cadence and gate:
 
@@ -421,9 +435,9 @@ Notes and credit:
 | The distribution | five sections, install first | "Stability of" section | `By:` links; issue credit |
 | Webship cores | What changed; Upgrading from | "Behaviour change for" | Credit contributors checkpoint |
 
-Three honest observations come from the tables.
+Three observations come from the tables.
 
-First, my release notes already carry several of these patterns. The distribution's notes have opened with install instructions since 2018, like Rust's upgrade command. The 11.0.0 note had a section on its own stability that named four upstream packages without a stable release, which is a Known issues block under another name. The Workspace and webship-js notes have an "Upgrading from" section that often says "Nothing to do", the short form of the kernel's "who must upgrade" line.
+First, my release notes already carry several of these patterns. The distribution's notes have opened with install instructions since 2018, like Rust's upgrade command. The 11.0.0 note had a section on its own stability that named four upstream packages without a stable release: a Known issues block under another name. The Workspace and webship-js notes have an "Upgrading from" section that often says "Nothing to do", the short form of the kernel's "who must upgrade" line.
 
 Second, the release identity is a version, not a date. Android's patch level and Debian's point release show that a date can be easier for a reader to check. For weekly trains, the date is part of the plan: webship-js and the Workspace core release once a week, and packs and plugins when they are ready.
 

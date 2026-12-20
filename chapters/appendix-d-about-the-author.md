@@ -2,7 +2,7 @@
 
 ---
 
-Rajab Natshah writes and releases open-source software, and has done Drupal release work since 2013. Since his first drupal.org release node on 2013-10-02, he has authored about 5,262 release nodes there, across modules, themes, distributions, recipes and site templates.
+Rajab Natshah writes and releases open-source software, and has done Drupal release work since 2013. Since his first drupal.org release node on 2013-10-02, he has written about 5,262 release nodes there, across modules, themes, distributions, recipes and site templates.
 
 Since 2016 he has released a large Drupal distribution. Every one of its releases from 8.x-4.0-alpha2 (2016-06-26) on is his: 204 of its 231 release nodes. Its notes have kept the same five-section structure since July 2017, and 127 of them link the automated functional tests and Gherkin features that ran before the release.
 

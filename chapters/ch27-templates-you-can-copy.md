@@ -2,13 +2,13 @@
 
 ---
 
-This chapter opens Part VII and is meant to be used, not read through. It starts with one small release walked from its first commit to its published assets, and then gives every template the book has described, each short and complete, each introduced by one sentence that says when to use it. Copy them, replace the sample names (ShopDemo, acme/shopdemo, Jane Doe, John Doe, editor1, example.com), and keep what fits your project. The reasoning behind each one lives in the chapter named next to it.
+This chapter opens Part VII. It is for use, not for reading through. It walks one small release from its first commit to its published assets, then gives every template the book describes, each short and complete, each with one sentence on when to use it. Copy them, replace the sample names (ShopDemo, acme/shopdemo, Jane Doe, John Doe, editor1, example.com), and keep what fits. The reasons for each one are in the chapter named next to it.
 
 ---
 
 ## Case study: Automated Functional Testing Recipes 1.1.2
 
-*Automated Functional Testing Recipes* is my book on webship-js, written in Markdown and published as PDF and EPUB from github.com/webship/automated-functional-testing-recipes. Four releases came out on 2026-12-08: 1.0.86 at 19:32 UTC, 1.1.0 at 19:55, 1.1.1 at 20:12 and 1.1.2 at 20:19. A book release is a useful case because every gate is visible: the text, the build, the page layout, the EPUB validator, and the release with its two assets.
+*Automated Functional Testing Recipes* is my book on webship-js, written in Markdown and published as PDF and EPUB from github.com/webship/automated-functional-testing-recipes. Four releases came out on 2026-12-08: 1.0.86 at 19:32 UTC, 1.1.0 at 19:55, 1.1.1 at 20:12 and 1.1.2 at 20:19. A book release makes a good case because every gate is visible: the text, the build, the page layout, the EPUB validator, and the release with its two assets.
 
 ### From commits to the release
 
@@ -16,22 +16,22 @@ The compare view from 1.1.1 to 1.1.2 shows four commits:
 
 1. **The work.** "Proofread the chapters and check the steps against webship-js 2.0.x": 55 files, 907 lines added and 935 removed. The body lists what changed, and the trailers disclose the tool: `AI-Generated: Yes (written with Claude Code.)` and a `Co-Authored-By:` line.
 2. **The merge** of the proofread into the `1.1.x` branch.
-3. **A follow-up fix.** "Fix two stale API facts after the proofread", two files. The proofread itself found the last two errors, and they were fixed before the tag, not after.
-4. **The release commit.** "Release 1.1.2: proofread and step checks", with the body "Release 1.1.2 of the book: Markdown, PDF and EPUB." The complete Markdown file is committed with it, so the tag holds the text that the assets were built from.
+3. **A follow-up fix.** "Fix two stale API facts after the proofread", two files. The proofread found the last two errors, and they were fixed before the tag.
+4. **The release commit.** "Release 1.1.2: proofread and step checks", with the body "Release 1.1.2 of the book: Markdown, PDF and EPUB." The complete Markdown file is committed with it, so the tag holds the text the assets were built from.
 
-An honest note: these subjects carry no type prefix. In the standard of Chapter 16, Commit Messages, they would read `docs: Proofread the chapters ...`, `fix: Correct two stale API facts ...` and `task: Release 1.1.2 ...`. The book repository has no issue queue, so there is no `#issue` either. I record the gap here rather than hide it; the next book round uses the prefixes.
+These subjects carry no type prefix. In the standard of Chapter 16, Commit Messages, they would read `docs: Proofread the chapters ...`, `fix: Correct two stale API facts ...` and `task: Release 1.1.2 ...`. The book repository has no issue queue, so there is no `#issue` either. I record the gap here; the next book round uses the prefixes.
 
 ### The build checks
 
 The book has three gates before a tag, run in order:
 
-1. **The text against the code.** Every webship-js step quoted in the book was checked against the webship-js 2.0.x step definitions; steps that do not exist were replaced, and custom steps were marked as custom.
+1. **The text against the code.** Every webship-js step in the book was checked against the webship-js 2.0.x step definitions. Steps that do not exist were replaced; custom steps were marked as custom.
 2. **The page layout.** The PDF is built, and every page start and end is checked twice: a geometric scan for widows and orphans, then by eye. 1.1.1 fixed 39 widows; 1.1.2 checked the pages "again after the text changes".
 3. **The EPUB validator.** epubcheck must report no errors and no warnings.
 
 ### The release
 
-The release is an annotated tag on `1.1.x` and a GitHub release with two assets uploaded at 20:18 UTC: the PDF (42,207,035 bytes) and the EPUB (12,536,338 bytes). The note opens with one summary sentence, lists what changed, and ends with the two numbers a reader of a book release needs:
+The release is an annotated tag on `1.1.x` and a GitHub release with two assets uploaded at 20:18 UTC: the PDF (42,207,035 bytes) and the EPUB (12,536,338 bytes). The note opens with one summary sentence, lists what changed, and ends with the two numbers a book reader needs:
 
 ```markdown
 A full proofread, with every webship-js step in the book checked against the
@@ -46,7 +46,7 @@ webship-js 2.0.x step definitions.
 The EPUB passes epubcheck with no errors or warnings.
 ```
 
-Three things carry over to any release. The note states the evidence (page count, validator result), not adjectives. The line policy is written down: 1.1.0's note says "The 1.0.x branch keeps 1.0.86 as it was." And four releases in one evening were fine, because each one had its own complete gate.
+Three things carry over to any release. The note states evidence (page count, validator result), not adjectives. The line policy is written down: 1.1.0's note says "The 1.0.x branch keeps 1.0.86 as it was." And four releases in one evening were fine, because each had its own complete gate.
 
 ## Release notes in five shapes
 
@@ -157,7 +157,7 @@ composer create-project acme/shopdemo-project:~3.0.0 PROJECT_DIR_NAME
 
 ## The Plan issue
 
-Use this to open a release, as Chapter 5, The Plan Issue, describes; it collects the snippet, the order and the Checkpoints in one place.
+Use this to open a release, as Chapter 5, The Plan Issue, describes. It holds the snippet, the order and the Checkpoints in one place.
 
 ### On GitHub
 
@@ -186,7 +186,7 @@ Title: Plan: Release ShopDemo 2.0.7
 
 ### On GitLab
 
-The same body works in a GitLab issue; add the quick actions at the end so the issue is labelled and scheduled when it is created:
+The same body works in a GitLab issue. Add the quick actions at the end, so the issue is labelled and scheduled on creation:
 
 ```markdown
 /label ~"type::release" ~"state::planned"
@@ -261,7 +261,7 @@ The comment on each issue, one line with the link:
 
 ## The Back to DEV commit
 
-Use this after each release of a branch that pins exact versions on its tag, so the branch returns to development constraints.
+Use this after each release of a branch that pins exact versions on its tag, to return the branch to development constraints.
 
 ```text
 task: #1234600 Back to DEV.
@@ -327,7 +327,7 @@ Use this as the last section of a GitHub issue or PR body.
 
 ## Issue forms and templates
 
-Use these so that every issue arrives with the same shape, as Chapter 14, The Issue Body and Its Templates, describes.
+Use these so every issue arrives in the same shape, as Chapter 14, The Issue Body and Its Templates, describes.
 
 ### GitHub issue form
 
@@ -401,7 +401,7 @@ Appendix D holds these, and the rest of the templates, as repository files.
 
 ## Commit messages by ecosystem
 
-Use these as models for the one standard of Chapter 16, Commit Messages, `type: #issue Summary`, in the language you work in. Each repository's own convention (the PHP `GH-` prefix, the Python `gh-` prefix, Go's package prefix, the kernel's subsystem prefix) still applies where a project requires it.
+Use these as models for the one standard of Chapter 16, Commit Messages, `type: #issue Summary`, in your language. Where a project requires its own convention (the PHP `GH-` prefix, the Python `gh-` prefix, Go's package prefix, the kernel's subsystem prefix), that convention applies.
 
 ### PHP and Composer
 
@@ -475,7 +475,7 @@ AI-Generated: Yes
 
 ## CHANGELOG.md
 
-Use this as the record of every release, in the Keep a Changelog format; Chapter 6 explains why the record and the post for people are two different things.
+Use this as the record of every release, in the Keep a Changelog format. Chapter 6 explains why the record and the post for people are two different things.
 
 ```markdown
 # Changelog
@@ -512,7 +512,7 @@ The format follows Keep a Changelog 1.1.0, and the project uses Semantic Version
 
 ## SECURITY.md
 
-Use this in every repository that ships releases; the full version with the advisory template is in Chapter 24, Security Releases.
+Use this in every repository that ships releases. The full version, with the advisory template, is in Chapter 24, Security Releases.
 
 ```markdown
 # Security Policy
@@ -567,7 +567,7 @@ Use this to publish your release process, in the shape the CNCF asks graduating 
 
 ## A GitHub Actions release workflow
 
-Use this to make the tag itself unable to produce a release unless the tests pass on the tagged commit.
+Use this so a tag produces a release only when the tests pass on the tagged commit.
 
 ```yaml
 name: Release
@@ -637,7 +637,7 @@ release:
 
 ## .github/release.yml
 
-Use this when GitHub generates the first draft of the notes, so the draft is already grouped and the noise is already removed.
+Use this when GitHub drafts the notes, so the draft comes grouped and without the noise.
 
 ```yaml
 changelog:
@@ -683,9 +683,9 @@ export default {
 };
 ```
 
-To accept the alias in a repository whose history uses it, add `"chore"` to the list; the release-note tooling then treats it as `task`.
+In a repository whose history uses the alias, add `"chore"` to the list; the release-note tooling treats it as `task`.
 
-Chapters 28 to 31 set out the methods behind these templates, and Appendix D holds them, and the release templates, as files.
+Chapters 28 to 31 set out the methods behind these templates. Appendix D holds them, with the release templates, as files.
 
 ## Chapter Summary
 

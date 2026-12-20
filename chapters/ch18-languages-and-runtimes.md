@@ -4,13 +4,13 @@
 
 Part IV leaves my own practice and looks at how the rest of the world releases. It is a survey of patterns, not an encyclopedia. For each ecosystem I ask the same five questions: how it releases (cadence, version scheme, pre-releases, support, freezes, who signs off), where its release notes live and which headings they keep, how it credits people, how its commits and issues are written, and where its security fixes are announced.
 
-Languages and runtimes come first because they carry the heaviest promises. A language release reaches every program written in it. The projects in this chapter have had decades to learn what that weight demands, and most of what I do on a smaller scale has a clearer, older form somewhere among them. All facts were read from the projects' own pages on 2026-12-09; anything tied to a 2026 date is marked as such, because it may have changed by the time you read it.
+Languages and runtimes come first because they carry the heaviest promises. A language release reaches every program written in it. These projects have had decades to learn what that demands. Most of what I do on a smaller scale has an older, clearer form somewhere among them. All facts were read from the projects' own pages on 2026-12-09. Anything tied to a 2026 date is marked, because it may have changed by the time you read it.
 
 ---
 
 ## Case study: a weekly train beside a six-week train
 
-The same parts appear in every release, whatever its size. To show that, here is one webship-js release set beside one Rust release, step by step. Since 2026-12-07 webship-js and the Workspace core release once a week; 2.0.20 came just before that rule, and its shape is the shape the weekly train keeps.
+Every release has the same parts, whatever its size. Here is one webship-js release beside one Rust release, step by step. Since 2026-12-07 webship-js and the Workspace core release once a week. 2.0.20 came just before that rule, and the weekly train keeps its shape.
 
 | Step | webship-js 2.0.20 | Rust 1.100.0 |
 |---|---|---|
@@ -23,15 +23,15 @@ The same parts appear in every release, whatever its size. To show that, here is
 | Publish | GitHub release 00:57 UTC, then npm | Thursday, 75 to 90 minutes |
 | Credit | Issue and PR numbers in each line | Thanks page, 447 names |
 
-I opened issue #667 because a step failed on a real page: a form kept closed dialogs in its markup, each with a copy of the same field under the same label, and `I fill in "Friendly Name" with "Shop"` refused to act. The pull request, #668, was titled `Issue #667: Fill the one visible field when a label names several, as on a page with hidden dialogs`. Its body stated the rule in three cases (one visible, two or more visible, none visible), listed every step it touched and every step it left alone.
+I opened issue #667 because a step failed on a real page: a form kept closed dialogs in its markup, each with a copy of the same field under the same label, and `I fill in "Friendly Name" with "Shop"` refused to act. The pull request, #668, was titled `Issue #667: Fill the one visible field when a label names several, as on a page with hidden dialogs`. Its body stated the rule in three cases (one visible, two or more visible, none visible) and listed every step it touched and every step it left alone.
 
 Then came the plan issue, #669. Its Problem/Motivation said what had merged since 2.0.19 and not been released. Its "Steps to reproduce" was one line: `npm view webship-js version` answers 2.0.19. The release pull request, #670, changed `package.json` and nothing else. Its body ended with the fifteen Checkpoints; the two review lines stayed unticked, because they belong to a human (see Chapter 15, Checkpoints). The `AI-Generated: Yes` line sat in the pull request, not in the release note.
 
 The GitHub release went out 79 minutes after the first issue was opened. Its body has the four parts every Workspace and webship-js note keeps: "What changed since 2.0.19" in bold one-sentence outcomes, "Upgrading from 2.0.19" (here: "Nothing to do."), then "Changed" and "Added" with `(#667, #668)` pairs on each line.
 
-Rust 1.100.0 shipped on 2026-11-12. Its notes were drafted over weeks in auto-filed tracking issues, one per labelled pull request, then generated into `RELEASES.md` and reviewed. On release day, the release itself takes the release team 75 to 90 minutes, and only authorised members can run it. The blog post closes with a link to a page that names all 447 contributors.
+Rust 1.100.0 shipped on 2026-11-12. Its notes were drafted over weeks in auto-filed tracking issues, one per labelled pull request, then generated into `RELEASES.md` and reviewed. On release day the release takes the release team 75 to 90 minutes, and only authorised members can run it. The blog post closes with a link to a page that names all 447 contributors.
 
-The scale differs by orders of magnitude. The parts do not: a change tied to an issue, a plan, a version bump that does nothing else, a gate, notes with a fixed shape, a publish step, and credit. By 2026-12-08, 28 more pull requests had merged into `2.0.x` since 2.0.20, each loading one more step pack into the pack check; they wait for the first weekly train, as Rust's stabilisations wait for theirs.
+The scale differs by orders of magnitude. The parts do not: a change tied to an issue, a plan, a version bump that does nothing else, a gate, notes with a fixed shape, a publish step, and credit. By 2026-12-08, 28 more pull requests had merged into `2.0.x` since 2.0.20, each loading one more step pack into the pack check. They wait for the first weekly train, as Rust's stabilisations wait for theirs.
 
 ## What to look for in each ecosystem
 
@@ -87,7 +87,7 @@ The changelog is assembled from one file per change in `Misc/NEWS.d/next/<sectio
 
 **Commits.** Pull request titles carry `gh-NNNNN:`. The repository accepts only squashes, so the commit is the title plus the PR number: `gh-163101: Reject NaN deadlines in asyncio.timeout (#163113)`.
 
-**Security.** Private reports to the Python Security Response Team; advisories to the security-announce list and an OSV advisory database. Security fixes have their own `Security/` section in `NEWS`.
+**Security.** Confidential reports to the Python Security Response Team; advisories to the security-announce list and an OSV advisory database. Security fixes have their own `Security/` section in `NEWS`.
 
 ## Java and OpenJDK
 
@@ -113,7 +113,7 @@ Backouts reuse the form: `8280996: [BACKOUT] Make the JDK mine`. Roles are publi
 
 **Method.** "Rust development operates on a train schedule." Nightly builds come from the main branch; every six weeks the beta branch forks; "Six weeks after the first beta was created, it's time for a stable release!" Features ride only when stabilised. Release day is a Thursday. Breaking changes are opt-in through editions. Major features go through an RFC with a final comment period of "ten calendar days, so that it is open for at least 5 business days". There is no LTS.
 
-**Notes.** The release-note process is the clearest I know of notes written with the change. Triagebot labels pull requests `relnotes`; each gets a tracking issue, "Tracking issue for release notes of #xxxx", where the text is drafted; a tool generates `RELEASES.md`; and "The source of truth is the issue, not the local output of the tool." The headings are fixed: Compatibility Notes, Library, Stabilized APIs, Const Stabilized APIs, Rustdoc, Language, Compiler, Platform Support, Internal Changes, Other. **Compatibility Notes** is the breaking-change section, and it never changes its name.
+**Notes.** This is the clearest process I know for writing the note with the change. Triagebot labels pull requests `relnotes`; each gets a tracking issue, "Tracking issue for release notes of #xxxx", where the text is drafted; a tool generates `RELEASES.md`; and "The source of truth is the issue, not the local output of the tool." The headings are fixed: Compatibility Notes, Library, Stabilized APIs, Const Stabilized APIs, Rustdoc, Language, Compiler, Platform Support, Internal Changes, Other. **Compatibility Notes** is the breaking-change section, and it never changes its name.
 
 ```markdown
 Version 1.100.0 (2026-11-12)
@@ -148,7 +148,7 @@ Go publishes no GitHub releases.
 
 **Commits.** The subject is prefixed by the package and completes the sentence "This change modifies Go to ___": `math: improve Sin, Cos and Tan precision for very large arguments`. `Fixes #12345` closes an issue; `Updates #12345` links it.
 
-**Security.** Every issue gets a CVE, but Go assigns no severity labels and no CVSS scores: "we fundamentally disagree with the applicability of the scoring system to Go". Private fixes ship in the next minor release, with a pre-announcement on golang-announce three to seven days ahead.
+**Security.** Every issue gets a CVE, but Go assigns no severity labels and no CVSS scores: "we fundamentally disagree with the applicability of the scoring system to Go". Fixes made under embargo ship in the next minor release, with a pre-announcement on golang-announce three to seven days ahead.
 
 ## Node.js
 
@@ -177,7 +177,7 @@ Go publishes no GitHub releases.
 
 **Credit.** Paper author lists. ISO itself credits only the committee.
 
-The lesson is twofold. The papers system is a model for "every change is a numbered, versioned, public document". And the DIS ballot shows that a release can stall after the engineers are done, on governance rather than technical grounds.
+Two lessons. The papers system is a model for "every change is a numbered, versioned, public document". The DIS ballot shows that a release can stall after the engineers are done, on governance and not on technical grounds.
 
 ## GCC and LLVM
 
@@ -231,7 +231,7 @@ This release fixes seven vulnerabilities.
 
 **Commits.** A short subject, with `Fixes [Bug #1234]` or `Implements [Feature #3456]`.
 
-**Security.** HackerOne or a private list; advisories on ruby-lang.org and as GHSA entries.
+**Security.** HackerOne or a closed security list; advisories on ruby-lang.org and as GHSA entries.
 
 ## .NET
 
@@ -246,7 +246,7 @@ This release fixes seven vulnerabilities.
 
 **Credit.** Preview notes end with "Community contributors", "Thank you contributors!", with linked handles. The GA blog gives an aggregate: ".NET 11 is the work of over 7,000 contributors."
 
-**Security.** Private reports to MSRC; advisories as issues in dotnet/announcements and a `cve.md` per GA.
+**Security.** Confidential reports to MSRC; advisories as issues in dotnet/announcements and a `cve.md` per GA.
 
 ## Kotlin
 
@@ -300,9 +300,9 @@ TypeScript is **not SemVer**, and says so. In issue #14116: "TypeScript never cl
 - BREAKING(check): error on `export =` when targeting ES modules (#35868)
 ```
 
-Minor releases get a long blog post with an "Acknowledgments" section naming community contributors. The pull request template asks for `type(scope): message` titles and warns: "PRs will be rejected if there is suspicion of undisclosed AI usage." Security reports go through GitHub private advisories.
+Minor releases get a long blog post with an "Acknowledgments" section naming community contributors. The pull request template asks for `type(scope): message` titles and warns: "PRs will be rejected if there is suspicion of undisclosed AI usage." Security reports go through GitHub security advisories.
 
-**Bun.** No published cadence and no LTS; canary builds come from every commit to main (`bun upgrade --canary`). Every release ends with "Thanks to N contributors!". The blog post for 1.4.5 is factual: "This is a security release. It updates lsquic, c-ares, SQLite, llhttp and BoringSSL." It also shows a small risk of two channels: the GitHub release says 3 contributors, the blog says 4. Commits have no enforced format. Reports go to a security address, acknowledged within five days.
+**Bun.** No published cadence and no LTS. Canary builds come from every commit to main (`bun upgrade --canary`). Every release ends with "Thanks to N contributors!". The blog post for 1.4.5 is plain: "This is a security release. It updates lsquic, c-ares, SQLite, llhttp and BoringSSL." It also shows a small risk of two channels: the GitHub release says 3 contributors, the blog says 4. Commits have no enforced format. Reports go to a security address, acknowledged within five days.
 
 ## Comparison: process
 
@@ -340,7 +340,7 @@ Where Webship sits among the languages, by method. The Webship row is my own pra
 | Swift | Blog post | Not fixed | Git only, by policy |
 | Webship cores | GitHub release + webship.co page | "Upgrading from ..." | Issue and PR numbers |
 
-My GitHub notes credit by issue and pull request number, not by name. The drupal.org notes of the distribution I have released since 2016 carry 619 contributor-credit links; on GitHub I have not yet carried that habit over, and the table shows it. Chapter 23, Credit Where It Is Due, returns to this.
+My GitHub notes credit by issue and pull request number, not by name. The drupal.org notes of the distribution I have released since 2016 carry 619 contributor-credit links. I have not yet carried that habit over to GitHub, and the table shows it. Chapter 23, Credit Where It Is Due, returns to this.
 
 ## Comparison: commits and security
 
@@ -352,14 +352,14 @@ My GitHub notes credit by issue and pull request number, not by name. The drupal
 | Go | `pkg: lowercase change` | Pre-announcement, CVE, no CVSS |
 | Node.js | `subsystem: message` + `Signed-off-by:` | "Security Releases" blog posts |
 | Swift | `[tag] Summary (#PR)` | GitHub Security Advisories |
-| Deno | `type(scope): message` | GitHub private advisories |
+| Deno | `type(scope): message` | GitHub security advisories |
 | Webship (my practice) | `type: #issue Summary` | Advisory links in routine releases |
 
 The Webship format is the one this book recommends: Conventional Commits 1.0.0 with the issue number, as Drupal core adopted it in November 2025, and the same summary as the issue title and the release-note line (see Chapter 16, Commit Messages).
 
 ## Patterns worth copying
 
-1. **Publish the calendar before the work starts.** PHP's first Tuesday of July, Python's October, Go's February and August, Rust's six-week Thursday, Ruby's 25 December, .NET's November. A fixed date turns each release from news into an expected event.
+1. **Publish the calendar before the work starts.** PHP's first Tuesday of July, Python's October, Go's February and August, Rust's six-week Thursday, Ruby's 25 December, .NET's November. A fixed date makes each release an expected event, not news.
 2. **Let the train leave without the late feature.** Reinhold's rule, Rust's nightly and beta, Go's three-month freeze and GCC's stages all fix the date and let the scope move.
 3. **Write the note with the change, by its author.** OpenJDK's release-note sub-task "before the fix is reviewed", Rust's tracking issues, Python's `blurb` fragments, LLVM's in-tree notes, CMake and Meson fragments. Nobody reconstructs intent at release time.
 4. **Give breaking changes a heading that never moves.** Rust's Compatibility Notes, GCC's Caveats, Python's "Porting to", .NET's "Breaking changes and migration".
@@ -367,7 +367,7 @@ The Webship format is the one this book recommends: Conventional Commits 1.0.0 w
 6. **Say what the minor release fixed in one sentence.** Go's Release History line separates security fixes from bug fixes and names the packages.
 7. **Credit on the line, and in one place per release.** PHP and Node.js name the author on every line; Rust names everyone on one page; Python keeps `Misc/ACKS`.
 8. **Name the people who ship.** PHP elects its release managers; Python's schedule PEP names one; Node.js puts the releaser in the title; Swift names its release managers in the process post.
-9. **Be honest about the version scheme.** TypeScript says it is not SemVer and tells users what to pin. That is better than a SemVer claim that is not kept.
+9. **Be honest about the version scheme.** TypeScript says it is not SemVer and tells users what to pin. That beats a SemVer claim that is not kept.
 10. **State the AI policy where contributors see it.** Deno's template, the typescript-go guide, and the `Assisted-by:` trailer on Node.js commits. In my own practice the disclosure is `AI-Generated: Yes` in commits and pull requests, never in a release note.
 
 ## Chapter Summary

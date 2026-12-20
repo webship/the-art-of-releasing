@@ -2,9 +2,9 @@
 
 ---
 
-A content management system (CMS) and a web framework release to two audiences at once. Site owners need to know whether to update today; developers need to know what will break in their code. The projects in this chapter answer both, each in its own way, and the variety is wide: a release node with a Composer command, a dated field guide, a plain-text file in the repository, an emoji-headed GitHub release, a seasonal blog post.
+A content management system (CMS) and a web framework release to two audiences at once. Site owners need to know whether to update today. Developers need to know what will break in their code. The projects in this chapter answer both, each in its own way: a release node with a Composer command, a dated field guide, a plain-text file in the repository, an emoji-headed GitHub release, a seasonal blog post.
 
-Drupal gets the most space here, because it is where I learned to release and because its standards (the calendar windows, the release node, the issue summary snippet, the credit system, the commit format) are the closest relatives of the method in Part II. It is not the only good way. WordPress, TYPO3, MediaWiki, Wagtail, Django, Symfony, Rails and the others solve the same problems with different tools, and several solve some of them better. Each project gets the same five questions as in Chapter 18: method, notes, credit, commits and issues, security. Facts were read on 2026-12-09; 2026 dates are marked.
+Drupal gets the most space, because it is where I learned to release. Its standards (the calendar windows, the release node, the issue summary snippet, the credit system, the commit format) are the closest relatives of the method in Part II. It is not the only good way. WordPress, TYPO3, MediaWiki, Wagtail, Django, Symfony, Rails and the others solve the same problems with different tools, and several solve some of them better. Each project gets the same five questions as in Chapter 18: method, notes, credit, commits and issues, security. Facts were read on 2026-12-09; 2026 dates are marked.
 
 ---
 
@@ -26,7 +26,7 @@ revert: #3605262 Database write optimizations result in inconsistent
 
 A security release is short and urgent ("Sites are urged to update immediately"), and the 11.4.14 node names what it does not include: "Symfony has issued a security update today that is not included in this release."
 
-**Who writes the notes.** The handbook page on core release notes asks each snippet to "explain what changed, who is affected, and what (if anything) the affected users need to do as a result." The snippet is born in the issue: the issue summary template has a "Release notes snippet" section, and "Major and critical issues should have a snippet that can be pulled into the release notes." A *Needs release note* tag is a work order for it. Notes link a **change record**, one page per API or behaviour change, not the issue thread. Minors also get a blog post. Drupal core therefore runs three layers: the blog post for everyone, the release node for site owners, the change records for developers.
+**Who writes the notes.** The handbook page on core release notes asks each snippet to "explain what changed, who is affected, and what (if anything) the affected users need to do as a result." The snippet starts in the issue: the issue summary template has a "Release notes snippet" section, and "Major and critical issues should have a snippet that can be pulled into the release notes." A *Needs release note* tag is a work order for it. Notes link a **change record**, one page per API or behaviour change, not the issue thread. Minors also get a blog post. So Drupal core runs three layers: the blog post for everyone, the release node for site owners, the change records for developers.
 
 **Contrib notes.** Maintainers write their own release node. The common tool is drupal-mrn, which "Extracts contributor information from Drupal.org's commit format for recognition" and groups issues by type. Its output puts a one-line summary first, then "Contributors (N)" with every name linked, then the changes:
 
@@ -38,9 +38,9 @@ A security release is short and urgent ("Sites are urged to update immediately")
 <ul><li>#3445829 by Berdir, ankitv18, deepakkm: Drupal 11 compatibility</li></ul>
 ```
 
-The contributor list comes before any change. My own Webship module notes are shorter still, one bullet per shipped work item: `chore: #3591752 Update Web Config to support Drupal ~11.4.0` (webconfig 11.0.2). Today I write `task` there; `chore` is the common Conventional Commits alias that my older notes still show.
+The contributor list comes before any change. My own Webship module notes are shorter, one bullet per shipped work item: `chore: #3591752 Update Web Config to support Drupal ~11.4.0` (webconfig 11.0.2). Today I write `task` there. `chore` is the common Conventional Commits alias, and my older notes still show it.
 
-**The commit format change.** For about fifteen years a core commit read `Issue #3412422 by dww, catch, longwave: Use 'present' for end year in COPYRIGHT.txt`. Credit sat in the subject. "As of November 2025, the Drupal Core project adopted Git commit messages formatted to comply with the Conventional Commits specification":
+**The commit format change.** For about fifteen years a core commit read `Issue #3412422 by dww, catch, longwave: Use 'present' for end year in COPYRIGHT.txt`. Credit sat in the subject, and the summary came last. "As of November 2025, the Drupal Core project adopted Git commit messages formatted to comply with the Conventional Commits specification":
 
 ```text
 feat: #3582769 Add clickLink() to HttpKernelUiHelperTrait
@@ -57,7 +57,7 @@ The types are `fix feat ci docs perf refactor test task revert`, from convention
 
 **Security.** Advisories are `SA-CORE-YYYY-NNN`, `SA-CONTRIB-YYYY-NNN`, and `PSA-YYYY-MM-DD` for advance notice. Risk is scored on a 25-point scale from six factors (access complexity, authentication, confidentiality, integrity, exploit, target distribution). Every advisory has Description, Solution, and three credit sections: **Reported By**, **Fixed By**, **Coordinated By**. Coverage applies to stable releases of projects that opted in; alpha, beta and RC releases are not covered.
 
-I owe these standards a great deal. The five-section notes I have written since 2017 grew from them; Chapter 23, Credit Where It Is Due, says so properly.
+I owe these standards a lot. The five-section notes I have written since 2017 grew from them. Chapter 23, Credit Where It Is Due, says so in full.
 
 ## WordPress
 
@@ -221,7 +221,7 @@ A short news article announces each release, and the core changelog has one page
 
 **Commits.** "Short summary (ideally 50 characters or less)", body at 72. `[ci skip]` for documentation changes.
 
-**Security.** GitHub private reporting or HackerOne, a named coordinator, no advance notice: "We regret that we cannot make exceptions."
+**Security.** GitHub vulnerability reporting or HackerOne, a named coordinator, no advance notice: "We regret that we cannot make exceptions."
 
 ## Spring Boot
 
@@ -309,13 +309,13 @@ The Webship row is my practice (see Part II).
 
 ## What to avoid (observed)
 
-These are real, recent, and small. Each is easy to make.
+These are real, recent and small. Anyone can make them.
 
 - **A release that only points elsewhere.** DokuWiki's GitHub release says only "Please see https://www.dokuwiki.org/changes for what's new." Readers on GitHub learn nothing, and the link refused automated readers on the research date.
-- **Template carry-over.** The CakePHP 5.4.5 release text says "changes in 5.4.4" and "Contributors to 5.4.4". The Drupal 11.3.0 and 11.4.0 nodes both read "a a feature minor release". Copying last release's note is the right start; reading it before saving is the step that catches this. I read every release node back after saving it for the same reason.
+- **Template carry-over.** The CakePHP 5.4.5 release text says "changes in 5.4.4" and "Contributors to 5.4.4". The Drupal 11.3.0 and 11.4.0 nodes both read "a a feature minor release". Copying the last release's note is the right start. Reading it before saving catches this. I read every release node back after saving it for the same reason.
 - **Removing first-time-contributor credit from generated notes.** Laravel's release workflow deletes GitHub's "New Contributors" block. The rest of each line still credits by handle, but the welcome for first-timers is gone.
 - **Long notes with no people in them.** Magento's 2.4.9 notes fix 580 issues and link hundreds of contributions, yet carry no named contributor table; Craft cites numbers only. The work is visible, the workers are not.
-- **No pre-release channel for a weekly train.** Laravel ships minors weekly with no public beta or RC. That can work for small, safe changes, but it leaves no place to try a risky one first. My own weekly train keeps the alpha, beta and rc ladder for anything larger than a patch (see Chapter 10, Ladders, Lines and Weekly Trains).
+- **No pre-release channel for a weekly train.** Laravel ships minors weekly with no public beta or RC. That works for small, safe changes. It leaves no place to try a risky one first. My own weekly train keeps the alpha, beta and rc ladder for anything larger than a patch (see Chapter 10, Ladders, Lines and Weekly Trains).
 
 ## Patterns worth copying
 

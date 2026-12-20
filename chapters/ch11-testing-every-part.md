@@ -2,15 +2,15 @@
 
 ---
 
-A release note can only promise what a test has shown. Every other chapter of this part rests on that sentence: the green pipeline of Chapter 8 is green because tests ran, the "Nothing to do" of an upgrade section is true because an update was tried, and the "✅ Released" comment of Chapter 9 closes an issue whose fix was proven before it merged.
+A release note can only promise what a test has shown. The rest of this part rests on that sentence. The pipeline of Chapter 8 is green because tests ran. The "Nothing to do" of an upgrade section is true because an update was tried. The "✅ Released" comment of Chapter 9 closes an issue whose fix was proven before it merged.
 
-This chapter is about how every part of what I release is tested, from a unit test of one function to a browser that installs a whole site from scratch and walks through it as a person would. It is also about the gates around the tests: lint jobs that really block, a 30-minute runner limit that a long suite must fit inside, and a human who opens each pull request in a browser before it is merged. The detail of writing the functional tests themselves belongs to my first book, *Automated Functional Testing Recipes*, which is this book's companion. Here the subject is the release: which tests gate it, how they are run, and how the release itself reports them.
+This chapter covers how every part of what I release is tested, from a unit test of one function to a browser that installs a whole site from scratch and walks through it as a person would. It also covers the gates around the tests: lint jobs that really block, a 30-minute runner limit a long suite must fit inside, and a human who opens each pull request in a browser before merge. How to write the functional tests belongs to my first book, *Automated Functional Testing Recipes*, this book's companion. Here the subject is the release: which tests gate it, how they run, and how the release reports them.
 
 ---
 
 ## Testing is a release item
 
-In the distribution I have released since 2016, tests were never a private matter of the developers. From the first 8.x-4 alphas, a new automated test was listed in the release notes as a change in its own right:
+In the distribution I have released since 2016, tests were never left to the developers alone. From the first 8.x-4 alphas, a new automated test was listed in the release notes as a change of its own:
 
 ```text
 Added the [ Feature: User Management - ... ] automated functional testing feature.
@@ -25,11 +25,11 @@ Found and fixed in a testing round that took every one of the 425 built-in steps
 through a feature, in Chromium, Firefox and WebKit, on Node 20, 22 and 24.
 ```
 
-A test that shipped is news for the people who depend on the product: it is a behaviour they can now count on.
+A shipped test is news for the people who depend on the product. It is a behaviour they can now count on.
 
 ### Tests are the exit criteria
 
-AI agents now write much of the code in the projects I release, and that makes tests more important, not less. I wrote it down in November 2025, in "TDD & BDD in the Age of AI":
+AI agents now write much of the code in the projects I release. That makes tests more important. I wrote it down in November 2025, in "TDD & BDD in the Age of AI":
 
 ```text
 TDD provides deterministic exit criteria for AI agents. Instead of relying on
@@ -37,11 +37,11 @@ the AI's judgment about when code is 'done,' tests force agents to iterate
 until all requirements pass.
 ```
 
-The order I follow is test first: turn the requirement into acceptance tests in Given-When-Then, let people refine the tests, let the agent work until every test passes, then add unit, functional and visual tests, and end with a human sign-off. The same post names the release reason for all of it: tests that catch regressions at commit time keep "main branches reliably releasable". A branch that is always releasable is what makes a weekly train (Chapter 10) possible.
+I work test first. Turn the requirement into acceptance tests in Given-When-Then. Let people refine the tests. Let the agent work until every test passes. Then add unit, functional and visual tests, and end with a human sign-off. The same post gives the release reason: tests that catch regressions at commit time keep "main branches reliably releasable". A branch that is always releasable makes a weekly train (Chapter 10) possible.
 
 ## The layers
 
-Each layer answers a different question, and none of them answers the others':
+Each layer answers its own question, and none answers another's:
 
 | Layer | The question it answers | Where it runs |
 |---|---|---|
@@ -55,7 +55,7 @@ Each layer answers a different question, and none of them answers the others':
 
 ## Unit tests
 
-Unit tests are the fastest layer and the one every ecosystem already has a runner for. The command is part of the project, never part of a person's memory:
+Unit tests are the fastest layer, and every ecosystem has a runner for them. The command lives in the project, not in a person's memory:
 
 ```bash
 node --test core/workspace-app/tests/unit/*.test.js   # Node.js, the Workspace core
@@ -69,9 +69,9 @@ ctest --output-on-failure                              # C and C++ with CMake
 
 The Workspace core runs Node's own runner. Its plugin system has its own test file, which drives the plugin script against a temporary tree with `WORKSPACE_PLUGINS_NO_RESTART=1`, "so a test never restarts the dashboard that serves this machine". A test that can damage the machine it runs on is not a unit test.
 
-What a pull request reports about its tests is evidence, so it carries numbers. Workspace pull request #1100 lists them in its Tests section: "`runtime-services.test.js` 14/14 (2 fail without the change); ... `cmd-smoke-test.sh` 308/308". "2 fail without the change" is the important half: a test that passes with and without the fix proves nothing about the fix.
+What a pull request reports about its tests is evidence, so it carries numbers. Workspace pull request #1100 lists them in its Tests section: "`runtime-services.test.js` 14/14 (2 fail without the change); ... `cmd-smoke-test.sh` 308/308". "2 fail without the change" is the important half. A test that passes with and without the fix proves nothing about the fix.
 
-The evidence rule my agents follow for the Checkpoints (Chapter 15) is the same rule in a table. Each box an agent may tick needs named proof:
+My evidence rule for the Checkpoints (Chapter 15) is the same rule in a table. Each box an agent may tick needs named proof:
 
 | Checkpoint | The proof it needs |
 |---|---|
@@ -85,7 +85,7 @@ The evidence rule my agents follow for the Checkpoints (Chapter 15) is the same 
 
 ## Lint gates that really gate
 
-A lint job that is allowed to fail is a suggestion. The shared Drupal GitLab CI templates provide phpcs, phpstan, cspell, eslint and stylelint jobs, and some can be set to `allow_failure`. In every project I release they are real gates:
+A lint job that may fail is a suggestion. The shared Drupal GitLab CI templates provide phpcs, phpstan, cspell, eslint and stylelint jobs, and some can be set to `allow_failure`. In every project I release they are real gates:
 
 ```yaml
 include:
@@ -108,18 +108,18 @@ stylelint:
   allow_failure: false
 ```
 
-The templates' ref is pinned, so a change upstream cannot change the gate between two releases without a commit of mine. The rule against cheating the gate is written in the agents: "Never mask a failure. No `|| true` ... no `allow_failure: true` to make a red job 'pass'."
+The templates' ref is pinned, so an upstream change cannot alter the gate between two releases without a commit of mine. The rule against cheating the gate is written down: "Never mask a failure. No `|| true` ... no `allow_failure: true` to make a red job 'pass'."
 
-The same rule on GitHub Actions is simply the absence of an escape:
+On GitHub Actions the same rule is the absence of an escape:
 
 ```yaml
 - run: npm run lint            # not: npm run lint || true
 - run: npx cspell "**/*.md"    # not: continue-on-error: true
 ```
 
-The pipeline is run locally before it is run on the server. For drupalcode projects that means `npx gitlab-ci-local@4.73.0` with a slim `.gitlab-ci-local.yml`, and one rule: "Never ask for a merge on a red pipeline."
+The pipeline runs locally before it runs on the server. For drupalcode projects that means `npx gitlab-ci-local@4.73.0` with a slim `.gitlab-ci-local.yml`, and one rule: "Never ask for a merge on a red pipeline."
 
-A lint gate catches small things, and small things are what slip into a release at the last minute. Where a committed `version:` line would trip phpcs (`Drupal.InfoFiles.AutoAddedKeys`), the release-prep merge request adds a `phpcs.xml.dist` override rather than turning the check off.
+A lint gate catches small things, and small things slip into a release at the last minute. Where a committed `version:` line would trip phpcs (`Drupal.InfoFiles.AutoAddedKeys`), the release-prep merge request adds a `phpcs.xml.dist` override rather than turning the check off.
 
 ## Install from scratch, in a real browser
 
@@ -130,7 +130,7 @@ ddev drush sql-drop -y
 # then open https://<project>.ddev.site/core/install.php in the browser again
 ```
 
-A fix to the installer is not done after one good install. The `symfony/runtime` fix was recorded as "Validated by 5/5 browser installs". Five rounds catch what one round does not: a cached file, a session that survived, an order that depended on timing.
+A fix to the installer is not done after one good install. The `symfony/runtime` fix was recorded as "Validated by 5/5 browser installs". Five rounds catch what one does not: a cached file, a surviving session, an order that depended on timing.
 
 Every change to a Webship site template is proven twice: on a plain Drupal base and on a Drupal CMS base. A recipe package goes further and gets a CI job of its own that installs Drupal from the recipe and asserts its content (the cucumber_starter `recipe` job).
 
@@ -153,7 +153,7 @@ Then we will have the site update with the new 8.4.05 version
 
 **Honesty when there is no path.** Pre-releases state it: "No Update/Upgrade path at this time yet!".
 
-The Workspace and webship-js write the same promise as a section of every release, "Upgrading from \<previous>", which is often "Nothing to do." and sometimes a precise instruction. The Workspace's own `update` command is itself tested: it must keep every settings file and the machine's own values.
+The Workspace and webship-js write the same promise as a section of every release, "Upgrading from \<previous>". It is often "Nothing to do." and sometimes a precise instruction. The Workspace's own `update` command is tested too: it must keep every settings file and the machine's own values.
 
 ## Automated functional acceptance testing: Behat since 2016, webship-js today
 
@@ -166,7 +166,7 @@ Issue #2932881: Added the [ Feature: Pre-check important administrator and
 development pages. ] automated functional test ...
 ```
 
-Test users were given the same names as the manual testing users, so a failing scenario and a manual check talk about the same person.
+Test users had the same names as the manual testing users, so a failing scenario and a manual check talk about the same person.
 
 ### webship-js, 2025 to today
 
@@ -227,7 +227,7 @@ functional:
       - tests/reports/
 ```
 
-The split, by scenario count rather than by file count, so that one long feature does not make one job slow:
+The split goes by scenario count, not file count, so one long feature does not slow one job:
 
 ```javascript
 // Share the feature files between CI_NODE_TOTAL jobs by scenario count.
@@ -298,7 +298,7 @@ Second, through that reusable workflow, which lives once in the core repository.
 # its tests.
 ```
 
-One workflow, called by every plugin, means a change to how plugins are tested is made once and applies everywhere on the next run. The core's own CI does the same for the base: its `browser` job starts the dashboard with node and runs the base features on every pull request. On a developer's machine, `ddev test-dashboard browser` runs the base features and every installed plugin's features against the live dashboard. "A change lands through an issue and a pull request ... and is reviewed once the browser suite passes on a dashboard with the plugins installed from npm."
+With one workflow called by every plugin, a change to how plugins are tested is made once and applies everywhere on the next run. The core's own CI does the same for the base: its `browser` job starts the dashboard with node and runs the base features on every pull request. On a developer's machine, `ddev test-dashboard browser` runs the base features and every installed plugin's features against the live dashboard. "A change lands through an issue and a pull request ... and is reviewed once the browser suite passes on a dashboard with the plugins installed from npm."
 
 ## Step packs, proven from their tarball
 
@@ -317,11 +317,11 @@ Testing the tarball, not the folder, catches the classic packaging mistakes: a f
 
 Before Workspace core 1.0.21, ten testing rounds ran between 2026-11-16 and 2026-11-18. Each round's findings became issues, pull requests and releases, and the release index says so in its own words: 1.0.16 brought "fixes from the first testing rounds of the plugin lifecycle and the pages", 1.0.17 "fixes from the rounds on the platform plugins and the AI items", and 1.0.18 "fixes from the round on tests, lint and CI".
 
-A round is not a test suite. It is a person, or an agent under a person's direction, taking one area and trying everything in it on a real install, with the suites running alongside. Rounds find what nobody thought to write a test for; the fix then adds the test.
+A round is not a test suite. It is a person, or an agent under a person's direction, taking one area and trying everything in it on a real install, with the suites running alongside. Rounds find what nobody thought to test. The fix then adds the test.
 
 ## A human in the browser before every merge
 
-Automated tests check what someone thought to check. A person sees the rest: a misaligned button, a confusing message, a page that passes every assertion and is still wrong. The owner's rule since 2026-11-22: "I check each PR in the MCP browser myself before merging." Release nodes and closed issues are shown in the browser too (Chapter 8 and Chapter 9).
+Automated tests check what someone thought to check. A person sees the rest: a misaligned button, a confusing message, a page that passes every assertion and is still wrong. My rule since 2026-11-22: "I check each PR in the MCP browser myself before merging." Release nodes and closed issues are shown in the browser too (Chapter 8 and Chapter 9).
 
 This is also why two Checkpoints lines are never ticked by an agent: "Reviewed by a human" and "Code review by maintainers". An agent can run every suite and attach every count. It cannot be the human.
 
@@ -339,7 +339,7 @@ The project templates set `composer-exit-on-patch-failure: true`, so a stale pat
 }
 ```
 
-The fix is never to loosen the flag. It is a new webship/patches tag that drops or re-rolls the patch, then a lock regeneration in the template.
+The fix is never to loosen the flag. It is a new webship/patches tag that drops or re-rolls the patch, then a new lock in the template.
 
 ## How the world tests before release
 
@@ -369,7 +369,7 @@ The strongest gates in the world test more than the project's own code.
 
 **GCC** writes the gate into its release criteria: on primary platforms, "All regressions open in Bugzilla have been analyzed", and the DejaGNU testsuite must show "no regressions" against the previous release. FFmpeg's release checklist asks to "Ensure that the FATE regression suite still passes".
 
-The lesson I take is the one the research on these gates states directly: test downstream users' code, not only your own. For webship-js, the equivalent of Crater is running each step pack's feature files against the new core before tagging. The pack check already loads all 65 packs together against each core release; running every pack's features on its platform is the next step, and the reusable plugin workflow above already does it for every Workspace plugin.
+The lesson I take from these gates: test your downstream users' code as well as your own. For webship-js, the equivalent of Crater is running each step pack's feature files against the new core before tagging. The pack check already loads all 65 packs together against each core release; running every pack's features on its platform is the next step, and the reusable plugin workflow above already does it for every Workspace plugin.
 
 ## The testing checklist you can copy
 

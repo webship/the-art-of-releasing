@@ -4,13 +4,13 @@
 
 The release itself is the shortest part of the work. The Plan issue is open, the notes are written and reviewed, the gates of Chapter 7 are green. What is left is an hour of small, ordered acts: confirm the exact commit, write the tag, push it to every remote, wait for the package to exist, write the release page, and publish to the registry. Each act is easy. Each one, done out of order or assumed instead of checked, has cost me a release at least once.
 
-This chapter walks that hour step by step, with the commands I run and the checks that follow each of them. Beside my practice stand the projects that have made the release day a written runbook: Rust's Thursday, curl's signed tag and reproducible tarballs, the Apache Software Foundation's signed source and `KEYS` file, LLVM's signed tags on Tuesdays, and the supply-chain work (Sigstore, npm provenance, SLSA, OpenSSF Scorecard) that turns "I released it" into something a stranger can verify.
+This chapter goes through that hour step by step, with the commands I run and the check after each. Beside my practice are the projects that made release day a written runbook: Rust's Thursday, curl's signed tag and reproducible tarballs, the Apache Software Foundation's signed source and `KEYS` file, LLVM's signed tags on Tuesdays, and the supply-chain tools (Sigstore, npm provenance, SLSA, OpenSSF Scorecard) that turn "I released it" into something a stranger can verify.
 
 ---
 
 ## The hour in seven steps
 
-My release agents and I follow the same seven steps for every package, whatever the forge or the registry:
+I follow the same seven steps for every package, whatever the forge or the registry, and so do the agents that help me:
 
 1. **Green CI on the exact commit to be tagged.** Per-job status, not the badge.
 2. **An annotated tag** on that commit, pushed to the canonical remote and to the mirror, and read back from both with `git ls-remote`.
@@ -20,11 +20,11 @@ My release agents and I follow the same seven steps for every package, whatever 
 6. **The GitHub release** where the repository is GitHub-first: title equal to the tag, "Latest" set on purpose.
 7. **The registry publish**, one package at a time, after the lock file is committed.
 
-Two rules sit above all seven. I ask the owner before every release ("Confirm with the user before each release. He releases one at a time."), and a tag that has been pushed is never moved. A re-release is a new tag.
+Two rules sit above all seven. The owner says go before every release, one release at a time. And a pushed tag never moves: a re-release is a new tag.
 
 ## Green CI on the exact commit
 
-"The pipeline is green" is the sentence that has misled me most often. A pipeline badge is green when every job that is not allowed to fail has passed. In a Drupal project built on the shared GitLab CI templates, phpcs, phpstan and stylelint can be marked `allow_failure`, so the badge can be green while the code fails its own standards. The rule my agents carry says it plainly: "an overall-green pipeline is not a green build".
+"The pipeline is green" is the sentence that has misled me most. A pipeline badge is green when every job that is not allowed to fail has passed. In a Drupal project built on the shared GitLab CI templates, phpcs, phpstan and stylelint can be marked `allow_failure`, so the badge can be green while the code fails its own standards. My release checklist says it plainly: "an overall-green pipeline is not a green build".
 
 So I read the jobs, not the badge. On GitLab:
 
@@ -33,11 +33,11 @@ SHA=$(git rev-parse origin/1.4.x)
 API="https://gitlab.example.com/api/v4/projects/42"
 
 # The pipeline for this exact commit.
-curl -s --header "PRIVATE-TOKEN: $GITLAB_TOKEN" "$API/pipelines?sha=$SHA" \
+curl -s --header "Authorization: Bearer $GITLAB_TOKEN" "$API/pipelines?sha=$SHA" \
   | jq '.[0] | {id, status, ref}'
 
 # Every job, with its allow_failure flag.
-curl -s --header "PRIVATE-TOKEN: $GITLAB_TOKEN" "$API/pipelines/$PIPELINE_ID/jobs" \
+curl -s --header "Authorization: Bearer $GITLAB_TOKEN" "$API/pipelines/$PIPELINE_ID/jobs" \
   | jq -r '.[] | "\(.status)\t\(.allow_failure)\t\(.name)"'
 ```
 
@@ -60,14 +60,14 @@ A new pipeline is one command:
 
 ```bash
 # GitLab: a fresh pipeline on the branch.
-curl -s --request POST --header "PRIVATE-TOKEN: $GITLAB_TOKEN" \
+curl -s --request POST --header "Authorization: Bearer $GITLAB_TOKEN" \
   "$API/pipeline?ref=1.4.x" | jq '{id, status}'
 
 # GitHub: a fresh run of the CI workflow.
 gh workflow run ci.yml --repo acme/shopdemo --ref 1.4.x
 ```
 
-The world has the same instinct and gives it a name. Kubernetes has a "Release Signal" role in its release team, whose only job is to say whether CI is green. Chromium's Commit Queue "runs a curated set of test suites across a curated set of platforms" and submits a change only when "there are no new regressions introduced". GCC writes the gate into release criteria per series: for primary platforms, the DejaGNU testsuite must show "no regressions" against the previous release. The common lesson is that green must be defined before release day, in writing, so that nobody negotiates it in the moment.
+Other projects share the instinct and give it a name. Kubernetes has a "Release Signal" role in its release team, whose only job is to say whether CI is green. Chromium's Commit Queue "runs a curated set of test suites across a curated set of platforms" and submits a change only when "there are no new regressions introduced". GCC writes the gate into release criteria per series: for primary platforms, the DejaGNU testsuite must show "no regressions" against the previous release. The common lesson: define green before release day, in writing, so nobody negotiates it in the moment.
 
 ## The annotated tag
 
@@ -83,7 +83,7 @@ git ls-remote origin refs/tags/1.4.0
 git ls-remote github refs/tags/1.4.0
 ```
 
-`git ls-remote` asks the server, not my local copy. A push that printed no error can still have gone to the wrong remote, and a tag that exists only on the mirror will not be packaged by the canonical host. The check costs two seconds.
+`git ls-remote` asks the server, not my local copy. A push with no error can still have gone to the wrong remote, and a tag only on the mirror will not be packaged by the canonical host. The check costs two seconds.
 
 A real one, from the Webship profile's 11.0.0-rc1. The release-prep commit set the released module versions at 17:47 UTC on 2026-07-25, and the tag was written on that commit six minutes later:
 
@@ -99,11 +99,11 @@ commit 3912e78bbcf0fb15879a29f3c886288a0dd8cac4
 When there is no local clone, the forge's API writes the same tag. On GitLab:
 
 ```bash
-curl -s --request POST --header "PRIVATE-TOKEN: $GITLAB_TOKEN" \
+curl -s --request POST --header "Authorization: Bearer $GITLAB_TOKEN" \
   "$API/repository/tags?tag_name=1.4.0&ref=$SHA&message=shopdemo%201.4.0"
 ```
 
-On GitHub, the annotated tag is a tag object first, then a ref that points to it. This is how the webship/patches release agent writes its tags:
+On GitHub, the annotated tag is a tag object first, then a ref that points to it. This is how I write the webship/patches tags:
 
 ```bash
 tagobj=$(gh api repos/acme/shopdemo/git/tags --method POST \
@@ -115,11 +115,11 @@ gh api repos/acme/shopdemo/git/refs --method POST \
 
 ### Tag names follow the registry
 
-The tag name is not a matter of taste; each registry reads it in its own way. Drupal projects and Composer packages at Webship use bare tags (`11.0.2`). webship/patches uses `11.0.N`, where only the last segment moves. webship/drupal-patches keeps one branch per Drupal core MAJOR.MINOR, with SemVer inside the minor (`11.4.0`, `11.4.1`). The npm packages (the Workspace, its plugins, the step packs) use a `v` prefix (`v1.0.68`). Go modules require the `v` prefix. LLVM writes `llvmorg-23.1.7`; curl writes `curl-8_24_0`. Whatever the scheme, write it down once and keep it.
+The tag name is not a matter of taste. Each registry reads it in its own way. Drupal projects and Composer packages at Webship use bare tags (`11.0.2`). webship/patches uses `11.0.N`, where only the last segment moves. webship/drupal-patches keeps one branch per Drupal core MAJOR.MINOR, with SemVer inside the minor (`11.4.0`, `11.4.1`). The npm packages (the Workspace, its plugins, the step packs) use a `v` prefix (`v1.0.68`). Go modules require the `v` prefix. LLVM writes `llvmorg-23.1.7`; curl writes `curl-8_24_0`. Whatever the scheme, write it down once and keep it.
 
 ### Tags never move
 
-A pushed tag is a promise to everyone who has already fetched it. "Re-release = a NEW tag, never `git tag -f`", and the reason is practical as well as moral: "Packagist rejects moved tags". Semantic Versioning says the same about a broken release: fix it, release a new version, and never modify the released version. If 1.4.0 is wrong, the answer is 1.4.1.
+A pushed tag is a promise to everyone who has fetched it. "Re-release = a NEW tag, never `git tag -f`", and the reason is practical as well as moral: "Packagist rejects moved tags". Semantic Versioning says the same about a broken release: fix it, release a new version, and never modify the released version. If 1.4.0 is wrong, the answer is 1.4.1.
 
 ### The tag pipeline
 
@@ -148,7 +148,7 @@ I poll the pipeline for the tag (`pipelines?ref=1.4.0`) until it reports `succes
 
 ## Packaging: verified, not assumed
 
-Between the tag and the user stands a packager I do not control. The rule is to ask the packager, not to trust the clock.
+Between the tag and the user is a packager I do not control. The rule: ask the packager, do not trust the clock.
 
 - **packages.drupal.org** can be up to an hour behind the tag. A recipe that requires a sibling released ten minutes ago may not resolve yet.
 - **Packagist**: read the p2 metadata (`repo.packagist.org/p2/<vendor>/<package>.json`), not a CDN-cached page.
@@ -190,7 +190,7 @@ For a Drupal project, the release of record is the release node on drupal.org, n
 5. Save. If drupal.org warns that the node was "changed by another user", it is the packaging daemon writing the archive hashes at the same moment; re-apply the body and save again.
 6. **Read the node back.** "A redirect is not a saved node." I open `/project/<p>/releases/<VER>` and check the body, the links and the tag.
 
-The owner watches this step in a real browser ("He wants to see it."). A release node is public the moment it is saved, and it is the page people link to for years.
+I watch this step in a real browser. A release node is public the moment it is saved, and people link to it for years.
 
 A component release node at Webship is a single bullet per shipped work item. The webconfig 11.0.2 node, in full:
 
@@ -226,7 +226,7 @@ gh release create 1.5.0-rc1 --repo acme/shopdemo --title "1.5.0-rc1" \
 GitLab has the same object. With the API or `glab`:
 
 ```bash
-curl -s --request POST --header "PRIVATE-TOKEN: $GITLAB_TOKEN" \
+curl -s --request POST --header "Authorization: Bearer $GITLAB_TOKEN" \
   --header "Content-Type: application/json" \
   --data '{"tag_name":"1.4.0","name":"1.4.0","description":"See CHANGELOG.md"}' \
   "$API/releases"
@@ -249,7 +249,7 @@ The body follows the package type (Chapter 6, Writing the Release Notes). For th
 
 For webship/patches the body is a list and nothing else: one bullet per merged pull request, starting with Add, Change or Remove. The narrative lives in CHANGELOG.md and the issue.
 
-Together, the release node (or the CHANGELOG) and the GitHub release form the two layers that jQuery, Bootstrap and VS Code also keep: a complete record for the reader who needs every line, and a short page for the person deciding whether to upgrade.
+Together, the release node (or the CHANGELOG) and the GitHub release are the two layers jQuery, Bootstrap and VS Code also keep: a complete record for the reader who needs every line, and a short page for the person deciding whether to upgrade.
 
 ## npm: one package at a time, after the lock
 
@@ -260,7 +260,7 @@ The Workspace and its plugins are versioned together and published to npm in a f
 3. Push the branch with the `v<version>` tag, publish with `npm publish --access public`, and create the GitHub release.
 4. Wait until `npm view @webship.co/workspace-<name>@<version> version` answers before the next package that depends on it.
 
-The lesson behind step 2 is written into the Workspace's own release document: "The 1.0.0 round pushed every version commit before any package was published and left the regenerated lock files uncommitted, so the CI of every plugin was red from that commit until 1.0.2." CI runs `npm ci`, which refuses a lock file that disagrees with `package.json`. The fix was not cleverness; it was order.
+The lesson behind step 2 is written into the Workspace's own release document: "The 1.0.0 round pushed every version commit before any package was published and left the regenerated lock files uncommitted, so the CI of every plugin was red from that commit until 1.0.2." CI runs `npm ci`, which refuses a lock file that disagrees with `package.json`. The fix was order, not cleverness.
 
 ```bash
 for pkg in workspace-plugin-api workspace-hosting workspace-forge workspace; do
@@ -274,11 +274,11 @@ for pkg in workspace-plugin-api workspace-hosting workspace-forge workspace; do
 done
 ```
 
-The loop is a sketch of the order; in practice I run it one package at a time and read each result before the next.
+The loop sketches the order. In practice I run one package at a time and read each result before the next.
 
 ### A new package name waits for review
 
-The first publish of a new package name is not like the others. In late 2026 npm held the first version of several new Webship step packs for review. `npm publish` printed the usual line, `+ @webship-js/<platform>-steps@2.0.0`, but the registry showed only a placeholder, `0.0.0-stage`, described as a "Temporary package placeholder for staged publishing". `dist-tags.latest` pointed at the placeholder, and `npm view @webship-js/<platform>-steps@2.0.0` answered 404 until the review passed. Then 2.0.0 appeared, with nothing more to do.
+The first publish of a new package name is different. In late 2026 npm held the first version of several new Webship step packs for review. `npm publish` printed the usual line, `+ @webship-js/<platform>-steps@2.0.0`, but the registry showed only a placeholder, `0.0.0-stage`, described as a "Temporary package placeholder for staged publishing". `dist-tags.latest` pointed at the placeholder, and `npm view @webship-js/<platform>-steps@2.0.0` answered 404 until the review passed. Then 2.0.0 appeared, with nothing more to do.
 
 Three rules came out of it:
 
@@ -292,7 +292,7 @@ curl -s https://registry.npmjs.org/@webship-js%2F<platform>-steps \
 
 3. **Hold what depends on it.** A Workspace plugin whose CI installs the new pack from npm stays red until the pack is visible. Its release waits; its notes already say which pack version it needs.
 
-Other registries have their own first-time gates: a new crate name is claimed on its first `cargo publish`, a new PyPI project can be set up with a pending trusted publisher before it exists, and Maven Central asks the publisher to prove the namespace first. Treat the first release of a new name as its own small project, and give it time.
+Other registries have their own first-time gates: a new crate name is claimed on its first `cargo publish`, a new PyPI project can be set up with a pending trusted publisher before it exists, and Maven Central asks the publisher to prove the namespace first. Treat the first release of a new name as a small project of its own, and give it time.
 
 ## Publishing in other ecosystems
 
@@ -361,19 +361,19 @@ From v2 on, the module path itself carries the major (`example.com/shopdemo/v2`)
 
 ## How the world proves a release
 
-My release proves itself through order and read-backs. The projects below go further: they make the release verifiable by someone who was not there.
+My release proves itself through order and read-backs. The projects below go further: someone who was not there can verify the release.
 
 ### Rust: the release day as a runbook
 
 The Rust Forge writes release week down by the day. The Friday before, a pull request bumps `src/version`. On Monday the release team promotes the branches, prioritising "landing the stable promotion first (to maximize the pre-release testing period)". On Tuesday a Crater run tests the new beta against the ecosystem. Thursday is release day, which must "start and finish within the release day (in UTC)", and "As of September 2024 a release takes between 75 and 90 minutes to complete." Then the blog post is merged and the release announced. "Publishing releases require authentication, and only authorized members of the release team can invoke it."
 
-The lesson is not the length of the day but the fact that it is written. A runbook lets anyone on the team release, and lets everyone check that the release was done the same way as the last one.
+The lesson is not the length of the day but that it is written. A runbook lets anyone on the team release, and lets everyone check that the release was done like the last one.
 
 ### curl: the signed tag and the reproducible tarball
 
 curl releases every eight weeks on Wednesdays. Its `RELEASE-PROCEDURE.md` is short and public: edit `RELEASE-NOTES`, update `docs/THANKS`, write a GPG-signed annotated tag (`curl-8_24_0`), build the tarballs reproducibly (`dmaketgz`) and GPG-sign them, then mail curl-users, curl-announce and curl-library, with each security advisory also sent to oss-security. The last step reads "suitable beverage intake is encouraged for the festivities".
 
-Reproducible builds make the signature mean something. The definition is exact: "A build is reproducible if given the same source code, build environment and build instructions, any party can recreate bit-by-bit identical copies of all specified artifacts." A signature proves who released the archive; reproducibility proves the archive matches the source.
+Reproducible builds give the signature its meaning. The definition is exact: "A build is reproducible if given the same source code, build environment and build instructions, any party can recreate bit-by-bit identical copies of all specified artifacts." A signature proves who released the archive; reproducibility proves the archive matches the source.
 
 ### The Apache Software Foundation: signed source and KEYS
 
@@ -445,7 +445,7 @@ OpenSSF Scorecard turns all of this into a score. Its Signed-Releases check look
 | CPython | per release | Sigstore (3.14+) | PEP 101 runbook |
 | Webship | annotated | not yet | per-job green, read-back |
 
-The table is honest about where I stand. My tags are annotated and checked on every remote, my packages are verified at the registry, and every release page is read back. The tags shown in this chapter are not signed, and the npm packages are not yet published with provenance. Those are the next two steps, and the commands above are the ones I would add.
+The table shows where I stand. My tags are annotated and checked on every remote, my packages are verified at the registry, and every release page is read back. The tags in this chapter are not signed, and the npm packages are not yet published with provenance. Those are my next two steps, with the commands above.
 
 ## A release-day checklist you can copy
 

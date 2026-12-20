@@ -2,9 +2,9 @@
 
 ---
 
-Large companies release thousands of changes a day, foundations release on behalf of communities that span competitors, and governments release software paid for by the public. Each has had to write down how it releases, because none of them can rely on one person remembering.
+Large companies release thousands of changes a day. Foundations release for communities that include competitors. Governments release software the public paid for. Each has had to write down how it releases, because none can rely on one person remembering.
 
-This chapter reads those written rules: patch days and dated API versions from companies, voting and graduation rules from foundations, and service standards from the public sector. The facts were read from each organisation's own pages on 2026-12-09, and those that changed in 2026 are marked. The chapter ends with the question the owner of this book asked at the start: is there a United Nations standard for issue titles, commit messages and release notes? The answer is no, and the chapter says what exists instead. Chapter 17, The Standards Question, turns that finding into a recommendation.
+This chapter reads those written rules: patch days and dated API versions from companies, voting and graduation rules from foundations, and service standards from the public sector. The facts were read from each organisation's own pages on 2026-12-09, and those that changed in 2026 are marked. The chapter ends with the question I asked at the start of this part: is there a United Nations standard for issue titles, commit messages and release notes? The answer is no, and the chapter says what exists instead. Chapter 17, The Standards Question, turns that finding into a recommendation.
 
 ---
 
@@ -14,7 +14,7 @@ This chapter reads those written rules: patch days and dated API versions from c
 
 Microsoft's security updates for Windows, Office, .NET and other products ship on the second Tuesday of every month, Patch Tuesday. In December 2026 that was 8 December. The Security Update Guide is the system of record. Each CVE row carries a severity (Critical, Important, Moderate or Low), an impact, an "Exploitation More Likely" or "Less Likely" index, FAQs and Acknowledgements that name the external finders. The data is machine-readable through the CVRF and CSAF API. Out-of-band releases are possible for bugs that are being exploited.
 
-Windows adds a public release health dashboard: known issues, the safeguard holds that block an update on affected devices, and servicing milestones. It sets a standard for public status after a release.
+Windows adds a public release health dashboard: known issues, the safeguard holds that block an update on affected devices, and servicing milestones. It sets the bar for public status after a release.
 
 .NET ships a major version every November. Even versions are long-term support and odd versions are standard-term support. Per its own table, .NET 11 shipped on 2026-11-10, and .NET 8 and 9 reached end of support the same day. Patches come monthly on Patch Tuesday. The release notes are published in Markdown and in JSON (`releases.json`, with a schema), so tools can read them without scraping a web page.
 
@@ -36,7 +36,7 @@ For its own open source, Google requires an internal approval before every new r
 
 Apple announces its annual platforms at WWDC in June, runs developer and public betas, and releases in September. Version numbers became year-based in 2025 (iOS 26, then iOS 27). Point releases go through beta and release candidate; on 2026-12-07 Apple posted Xcode 27.3 RC and iOS 27.3 RC. Apple publishes no internal release process.
 
-What Apple does publish is a consistent document set. Developer release notes use fixed headings (New Features, Resolved Issues, Known Issues, Deprecations), each item with a Feedback ID. Security content pages list, per component, Available for, Impact and Description, the CVE, the finder, and an "Additional recognition" section. Chapter 21 shows both in detail. Swift, Apple's open-source language, keeps Swift Evolution proposals and a `CHANGELOG.md` per release.
+What Apple publishes is a consistent set of documents. Developer release notes use fixed headings (New Features, Resolved Issues, Known Issues, Deprecations), each item with a Feedback ID. Security content pages list, per component, Available for, Impact and Description, the CVE, the finder, and an "Additional recognition" section. Chapter 21 shows both in detail. Swift, Apple's open-source language, keeps Swift Evolution proposals and a `CHANGELOG.md` per release.
 
 ### Meta
 
@@ -214,13 +214,13 @@ And the sentence that explains why:
 
 > "Release expectations are a social contract between the project and its end users"
 
-The template also asks for a "History of regular, quality releases" and the OpenSSF Best Practices passing badge, with silver or gold suggested. A project cannot graduate on code alone; it must show it releases predictably and says how.
+The template also asks for a "History of regular, quality releases" and the OpenSSF Best Practices passing badge, with silver or gold suggested. A project cannot graduate on code alone. It must show that it releases predictably and say how.
 
 ### Kubernetes
 
 Kubernetes ships three minor releases a year. "The Kubernetes project maintains release branches for the most recent three minor releases", each with about a year of patch support. As of December 2026 those are 1.37, 1.36 and 1.35, and the latest patch was 1.37.3 (2026-11-25). A volunteer Release Team per cycle, under SIG Release, has a lead and roles for enhancements, CI signal, bug triage, docs, release notes and communications, each with shadows learning the role. Features go through KEPs (enhancement proposals) and an enhancements freeze, then code freeze, then docs freeze.
 
-The release-note rule is the one to copy: "release notes are required for any pull request with user-visible changes". The pull-request template has a `release-note` block. A bot adds the label `do-not-merge/release-note-label-needed` until the author fills it in or writes `NONE`. A note says whether the change was Added, Changed, Fixed, Removed or Deprecated, whether there is "action required", and which API, field or flag it touches. "Write your release notes in the past tense." The text an author puts in the block reads like this:
+Copy the release-note rule: "release notes are required for any pull request with user-visible changes". The pull-request template has a `release-note` block. A bot adds the label `do-not-merge/release-note-label-needed` until the author fills it in or writes `NONE`. A note says whether the change was Added, Changed, Fixed, Removed or Deprecated, whether there is "action required", and which API, field or flag it touches. "Write your release notes in the past tense." The text an author puts in the block reads like this:
 
 ```text
 Added a `--dry-run` flag to the export command. ShopDemo
@@ -254,7 +254,7 @@ Envoy releases quarterly, with a named Release Manager and a named Fix Lead for 
 
 ### OpenJS, PSF, PHP Foundation and Rust Foundation
 
-The language foundations mostly fund and host; the release work is done by each project's team, covered in Chapter 18, Languages and Runtimes. Their roles in brief:
+The language foundations mostly fund and host. Each project's team does the release work, covered in Chapter 18, Languages and Runtimes. Their roles in brief:
 
 - **OpenJS Foundation:** hosts Node.js, whose Release working group runs the LTS schedule, plus jQuery, Electron, webpack and others. Its Cross Project Council sets common policy, and it is a CVE Numbering Authority for its projects.
 - **Python Software Foundation:** PEP 101 is the release manager's runbook, and PEP 602 sets annual releases in October. GPG signing was dropped for Python 3.14 and later in favour of Sigstore (PEP 761). The PSF is a CNA and funds a Security Developer-in-Residence.
@@ -279,7 +279,7 @@ The Open Source Security Foundation publishes the nearest thing to a cross-indus
 
 The GOV.UK Service Standard has 14 points. Three touch releasing: point 12, "Make new source code open"; point 13, "Use and contribute to open standards, common components and patterns"; and point 14, "Operate a reliable service". The Service Manual page "Deploying software regularly" argues for small, frequent, automated releases. The Technology Code of Practice adds "Be open and use open source" and "Make things secure".
 
-The GDS Way is unusual among public bodies: it writes down a commit-message standard. Verbatim:
+The GDS Way is rare among public bodies: it writes down a commit-message standard. Verbatim:
 
 > A good commit message briefly summarises the "what" for scanning purposes, but also includes the "why".
 >
@@ -303,11 +303,22 @@ The GOV.UK Frontend `CHANGELOG.md` is written for the people who use the compone
 > #### Add a footer row to Table components
 > You can now add a footer row to Table components to provide a summary of the table's columns, such as the total or average of numerical data.
 
-The reader is the subject of the sentence. The change is described by what the reader can now do, not by what the code does.
+The reader is the subject of the sentence. The change is described by what the reader can now do, not by what the code does. A generic before and after for a sample component. Before:
+
+```markdown
+- Refactored the table macro to support tfoot (#123)
+```
+
+After:
+
+```markdown
+- You can now add a footer row to the orders table, for example to
+  show a total. We made this change in pull request #123.
+```
 
 ### The Standard for Public Code and publiccode.yml
 
-The Standard for Public Code, published by the Foundation for Public Code, is the most precise public-sector text on commits and versions found for this book. Its criterion "Maintain version control" says: "All decisions MUST be documented in commit messages." "Every commit message MUST link to discussions and issues wherever possible." "Maintainers SHOULD mark released versions of the codebase, for example using revision tags." Its criterion "Document codebase maturity" says: "The codebase MUST be versioned." "The codebase SHOULD contain a log of changes from version to version, for example in the CHANGELOG." "The method for assigning version identifiers SHOULD be documented." "It is OPTIONAL to use semantic versioning."
+The Standard for Public Code, published by the Foundation for Public Code, is the most precise public-sector text on commits and versions I found for this book. Its criterion "Maintain version control" says: "All decisions MUST be documented in commit messages." "Every commit message MUST link to discussions and issues wherever possible." "Maintainers SHOULD mark released versions of the codebase, for example using revision tags." Its criterion "Document codebase maturity" says: "The codebase MUST be versioned." "The codebase SHOULD contain a log of changes from version to version, for example in the CHANGELOG." "The method for assigning version identifiers SHOULD be documented." "It is OPTIONAL to use semantic versioning."
 
 publiccode.yml is a metadata file for public software, started by Italy and now maintained by the Foundation for Public Code. Among its fields are `softwareVersion`, `releaseDate` and `developmentStatus`. A fragment with those three:
 
@@ -323,7 +334,7 @@ The U.S. Web Design System publishes its releases on GitHub. CISA's Known Exploi
 
 ### The European Union
 
-The Cyber Resilience Act brings legal duties for products with digital elements: vulnerability handling, security updates for the support period, and reporting exploited vulnerabilities to ENISA, with the reporting duties applying from 2026. For a vendor in its scope, security releases and support periods stop being only good practice. The EU also hosts code.europa.eu; Germany has opencode.de and France has code.gouv.fr.
+The Cyber Resilience Act brings legal duties for products with digital elements: vulnerability handling, security updates for the support period, and reporting exploited vulnerabilities to ENISA, with the reporting duties applying from 2026. For a vendor in its scope, security releases and support periods are now law, not only good practice. The EU also hosts code.europa.eu; Germany has opencode.de and France has code.gouv.fr.
 
 ### The UN and its agencies
 
@@ -350,7 +361,7 @@ No UN body publishes a standard for issue titles, commit messages or release not
 - The Common Policy Framework names CI, security scans, CLAs, merge-request approvals and issue tools, but no message format.
 - The DPG Standard requires documentation and best practices without a changelog or release-note format.
 
-The closest normative texts in the public sector are national or non-UN: the Standard for Public Code ("All decisions MUST be documented in commit messages"; a CHANGELOG) and the GDS Way (a 50-character imperative summary plus the "why"). ISO/IEC/IEEE 15289 lists a change request, a problem report and a release plan among its information items, and has no release-note item. The formats people actually use come from communities: Conventional Commits, Keep a Changelog, SemVer and CalVer. Chapter 17, The Standards Question, takes this gap and recommends one practical rule set: the same summary as issue title, commit subject and release-note line, in the `type: #issue Summary` form that Drupal core adopted in November 2025.
+The closest normative texts in the public sector are national or non-UN: the Standard for Public Code ("All decisions MUST be documented in commit messages"; a CHANGELOG) and the GDS Way (a 50-character imperative summary plus the "why"). ISO/IEC/IEEE 15289 lists a change request, a problem report and a release plan among its information items, and has no release-note item. The formats people use come from communities: Conventional Commits, Keep a Changelog, SemVer and CalVer. Chapter 17, The Standards Question, takes this gap and recommends one practical rule set: the same summary as issue title, commit subject and release-note line, in the `type: #issue Summary` form that Drupal core adopted in November 2025.
 
 ## Where Webship sits among them
 
@@ -397,15 +408,15 @@ Notes and machine-readable data:
 | The distribution | five sections, install first | CHANGELOG.md |
 | Webship cores | What changed; Upgrading from | CHANGELOG.md, `releases.md` |
 
-Four honest observations come from the tables.
+Four observations come from the tables.
 
-First, the Plan issue does the job of Kubernetes' release-note block and Fedora's release-notes ticket. In a Plan issue such as `Plan: Release <Distribution> 11.0.5`, the body is the release-notes snippet itself, so the note is written and reviewed before the tag exists. The difference is scale: Kubernetes asks every pull request for its own note, and a bot enforces it. I write the note once per release, from the issue titles, which works because the issue title, the commit subject and the release-note line are the same sentence.
+First, the Plan issue does the job of Kubernetes' release-note block and Fedora's release-notes ticket. In a Plan issue such as `Plan: Release <Distribution> 11.0.5`, the body is the release-notes snippet itself, so the note is written and reviewed before the tag exists. The difference is scale. Kubernetes asks every pull request for its own note, and a bot enforces it. I write the note once per release, from the issue titles. That works because the issue title, the commit subject and the release-note line are the same sentence.
 
-Second, our gate is closer to the ASF's than to a badge. The ASF asks each voter to build and test the source on their own hardware. Our rule is that the pipeline is green on the exact commit to be tagged, read job by job, never from the overall badge: "an overall-green pipeline is not a green build". And no release goes out without the owner's explicit go. What we do not have is the ASF's signed source packages and `KEYS` file; our tags are annotated, not signed. That is a gap worth closing; OpenSSF's Scorecard has a Signed-Releases check for exactly this.
+Second, our gate is closer to the ASF's than to a badge. The ASF asks each voter to build and test the source on their own hardware. Our rule is that the pipeline is green on the exact commit to be tagged, read job by job, never from the overall badge: "an overall-green pipeline is not a green build". And no release goes out without the owner's explicit go. We do not have the ASF's signed source packages and `KEYS` file. Our tags are annotated, not signed. That is a gap to close, and OpenSSF's Scorecard has a Signed-Releases check for it.
 
 Third, the release procedure is written down and versioned, like Debian's checklist, PEP 101 and systemd's 27 steps. In our case the procedure lives in the release agents and in `AGENTS.md`, and each rule carries the incident that produced it.
 
-Fourth, the CNCF's sentence applies to us as much as to a graduated project: "Release expectations are a social contract between the project and its end users." The weekly release of webship-js and the Workspace core, announced on 2026-12-07, is such a contract. Keeping it is the test.
+Fourth, the CNCF's sentence applies to us as much as to a graduated project: "Release expectations are a social contract between the project and its end users." The weekly release of webship-js and the Workspace core, announced on 2026-12-07, is such a contract. The test is keeping it.
 
 ## Patterns worth copying
 

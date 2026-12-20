@@ -4,7 +4,7 @@
 
 Every issue and every merge request I open ends with the same list. It starts with "File an issue about this project" and ends with "Release". In between are the steps a change has to pass through before a user can rely on it: the change itself, testing, documentation, design, accessibility, review, credit, the product owner, the release note.
 
-The list is called the Checkpoints. On drupal.org it sits under Remaining tasks. It is not a form to fill in once. It is the life of the issue on one page, edited as the work moves, so that anyone who opens the issue can see in ten seconds what is done, what is waiting and what does not apply. This chapter gives the fifteen lines, the marks, the evidence that earns each tick, the two lines no machine may tick, and the Release line that closes the loop. Then it sets the list beside the release checklists of Fedora, Debian, systemd, Google, Kubernetes and the OpenSSF.
+The list is called the Checkpoints. On drupal.org it sits under Remaining tasks. It is not a form to fill in once. It is the life of the issue on one page, edited as the work moves, so anyone who opens the issue sees in ten seconds what is done, what is waiting and what does not apply. This chapter gives the fifteen lines, the marks, the evidence that earns each tick, the two lines no machine may tick, and the Release line that closes the loop. Then it sets the list beside the release checklists of Fedora, Debian, systemd, Google, Kubernetes and the OpenSSF.
 
 ---
 
@@ -28,7 +28,7 @@ The book's standard wording, used on drupal.org issues and in the GitHub templat
 14. Update Release Notes
 15. Release
 
-The order is the order of the work. An issue is filed, a change is made, it is tested, it is documented, it is designed and made accessible, people review it, it is tested in full and approved, the people who helped are credited, the product owner agrees, the release note is written, and the release ships. Nothing is dropped and nothing is reordered, even when a line does not apply. A line that does not apply is marked as such, which is itself information.
+The order is the order of the work. An issue is filed, a change is made, tested, documented, designed and made accessible. People review it. It is tested in full and approved. The people who helped are credited, the product owner agrees, the release note is written, and the release ships. Nothing is dropped or reordered, even when a line does not apply. A line that does not apply is marked so, and that is information too.
 
 ## The three marks
 
@@ -40,7 +40,7 @@ Each line carries one of three marks:
 | ❌ | Not done yet | The default for every line except the first |
 | ➖ | Not applicable | Once, when the line genuinely does not apply |
 
-On drupal.org the marks are characters at the start of each list item, because a drupal.org issue body is HTML and has no checkboxes. On GitLab and GitHub the list is a Markdown task list, `- [x]` for done and `- [ ]` for not done, and the forge renders real boxes. GitHub has no ➖. A line that does not apply is struck through instead, and stays in the list:
+On drupal.org the marks are characters at the start of each list item, because the issue body is HTML and has no checkboxes. On GitLab and GitHub the list is a Markdown task list, `- [x]` for done and `- [ ]` for not done, and the forge renders real boxes. GitHub has no ➖. A line that does not apply is struck through instead, and stays in the list:
 
 ```markdown
 - [x] File an issue about this project
@@ -62,7 +62,7 @@ The fifteen lines fall into four groups: the change, the quality of the change, 
 | 1. File an issue about this project | The issue exists, with a title that states the fact and a body that follows the template |
 | 2. Addition/Change/Update/Fix to this project | The change is written and pushed to a merge request |
 
-Line 1 enforces the rule "issue before work". Line 2 names the four kinds of change on purpose: an addition, a change to existing behaviour, an update of a dependency, a fix. The kind chosen here becomes the type of the commit (Chapter 16).
+Line 1 enforces "issue before work". Line 2 names the four kinds of change on purpose: an addition, a change to existing behaviour, an update of a dependency, a fix. The kind chosen here becomes the type of the commit (Chapter 16).
 
 ### The quality of the change: lines 3 to 8
 
@@ -75,7 +75,7 @@ Line 1 enforces the rule "issue before work". Line 2 names the four kinds of cha
 | 7. UX/UI designer responsibilities | The design is right, as judged by a designer |
 | 8. Accessibility and Readability | It works for everyone, and the code reads well |
 
-Line 3 and line 4 are different questions. Line 3 asks whether anything broke. Line 4 asks whether the new behaviour will stay right after the next change. A pull request can pass line 3 with an existing green suite and still fail line 4 because nothing tests the new code.
+Lines 3 and 4 ask different questions. Line 3 asks whether anything broke. Line 4 asks whether the new behaviour will stay right after the next change. A pull request can pass line 3 with an existing green suite and still fail line 4, because nothing tests the new code.
 
 Line 8 joins two words that belong together. Accessibility is for the person using the product. Readability is for the person maintaining it: linters, coding standards, spelling, comments that say why.
 
@@ -89,7 +89,7 @@ Line 8 joins two words that belong together. Accessibility is for the person usi
 | 12. Credit contributors | Everyone who helped is credited where the project credits people |
 | 13. Review with the product owner | The person who owns the product agrees it should ship |
 
-These lines are about judgement and responsibility, and they belong to people. Lines 9 and 10 in particular are never ticked by AI, as explained below.
+These lines are about judgement and responsibility, and they belong to people. Lines 9 and 10 are never ticked by AI, as explained below.
 
 Line 12 sends the maintainer to the place where credit is recorded. On drupal.org that is the issue's contribution record, and the commit `By:` lines do not decide it. Chapter 23 covers credit across ecosystems.
 
@@ -100,11 +100,11 @@ Line 12 sends the maintainer to the place where credit is recorded. On drupal.or
 | 14. Update Release Notes | The change has its line in the release notes, the changelog or the Plan issue |
 | 15. Release | The change has shipped in a tagged, published release |
 
-Line 15 is the last tick of an issue's life, and it carries a link. That is covered in its own section below.
+Line 15 is the last tick of an issue's life, and it carries a link. It has its own section below.
 
 ## The evidence that earns a tick
 
-A tick is a claim that someone else relies on. A release manager reads the list and decides whether to tag. So a tick must be earned, one line at a time, with evidence another person can check. The rules the Webship agents follow are short:
+A tick is a claim someone else relies on. A release manager reads the list and decides whether to tag. So a tick is earned, one line at a time, with evidence another person can check. My rules for agents are short:
 
 - **"Comment, then tick."** Post the evidence as its own comment: workflow names and results, test and assertion counts, measured numbers, file paths. Then tick that one line.
 - **"Never tick from intent."** If the evidence contradicts the line, leave it unticked and say why. An honest unticked box with a reason beats a tick that has to be walked back.
@@ -124,11 +124,17 @@ What counts as evidence, line by line:
 | User Guide Documentation | The user-facing text, in the order the interface asks for it |
 | Update Release Notes | The drafted snippet itself, in the issue |
 
-Two traps are written into the rules because they happened. First, a green suite is not coverage: a suite can stay green through a real defect, and then the coverage line stays unticked. Second, an accessibility tool that only reads the light DOM will pass a control that has no accessible name inside a shadow root.
+Two traps are in the rules because they happened. First, a green suite is not coverage: a suite can stay green through a real defect, and then the coverage line stays unticked. Second, an accessibility tool that reads only the light DOM will pass a control with no accessible name inside a shadow root.
 
 ### What an evidence comment looks like
 
-An evidence comment is short and specific. This one is for a sample shop, before ticking lines 3 and 4:
+An evidence comment is short and specific. Not this:
+
+```markdown
+Tests pass. Ticking lines 3 and 4.
+```
+
+This, for a sample shop, before ticking lines 3 and 4:
 
 ```markdown
 Testing to ensure no regression: workflow "ci" green on 4c1e9a2,
@@ -140,7 +146,7 @@ Automated unit/functional testing coverage:
   New scenario: features/cart/logout.feature.
 ```
 
-The same discipline applies in any language. A Python project names its `pytest` counts, a Go project its `go test ./...` packages, a Rust project its `cargo test` totals, a Java project its JUnit report. The tool changes; the rule does not.
+The same discipline applies in any language. A Python project names its `pytest` counts, a Go project its `go test ./...` packages, a Rust project its `cargo test` totals, a Java project its JUnit report. The tool changes. The rule does not.
 
 ### Evidence from a real pull request
 
@@ -153,7 +159,7 @@ cmd-smoke-test.sh 308/308. No container was run: the tests use stand-in
 docker, podman and ddev.
 ```
 
-The last sentence matters as much as the counts. It says what the tests did not do, so a reviewer knows what still needs a real run. "Accessibility and Readability" and "User Guide Documentation" stayed unticked on that pull request. The change touched developer documentation only, and no evidence was posted for the other two lines, so they were not ticked.
+The last sentence matters as much as the counts. It says what the tests did not do, so a reviewer knows what still needs a real run. "Accessibility and Readability" and "User Guide Documentation" stayed unticked on that pull request. The change touched developer documentation only, and no evidence was posted for those two lines.
 
 ## The never-tick rule
 
@@ -162,9 +168,9 @@ Two lines are never ticked by AI:
 - **9. Reviewed by a human**
 - **10. Code review by maintainers**
 
-The reason is simple. These lines claim that a person has read the change. An AI agent that ticks them is making a claim about a person, and the claim is false at the moment it is made. The Webship rules go one step further: never add a sentence saying a human reviewed the change. In the words of the house rules, "a review claim sitting above an unticked review checkbox is false on its face."
+The reason is simple. These lines claim that a person has read the change. An AI agent that ticks them makes a claim about a person, and the claim is false when it is made. My rules go one step further: never add a sentence saying a human reviewed the change. A review claim above an unticked review box is false on its face.
 
-On GitHub the agents leave a wider set of lines to people, because those lines are judgements too:
+On GitHub the agents leave more lines to people, because those lines are judgements too:
 
 | Line | Ticked by |
 |---|---|
@@ -176,11 +182,11 @@ On GitHub the agents leave a wider set of lines to people, because those lines a
 | Review with the product owner | The product owner |
 | Release | The person who released it |
 
-When the agent-owned lines are done, the agent posts one comment that lists the human-owned lines still open, says what is ready for each, and asks the maintainer to follow up. It does not chase. Silence is not approval.
+When its lines are done, the agent posts one comment that lists the human lines still open, says what is ready for each, and asks the maintainer to follow up. It does not chase. Silence is not approval.
 
-At release close, the human lines stay ❌ unless the maintainer says otherwise. A list that shows ❌ beside Reviewed by a human on a released issue is not a failure of process. It is an honest record that the review happened somewhere the list cannot see, or did not happen, and the maintainer can say which.
+At release close, the human lines stay ❌ unless the maintainer says otherwise. ❌ beside Reviewed by a human on a released issue is not a failure of process. It is an honest record that the review happened where the list cannot see, or did not happen, and the maintainer can say which.
 
-This matters more each year. As of December 2026, AI agents draft many of the changes in the Webship repositories, and the people who rely on a release need to know which judgements a person made. The disclosure line `AI-Generated: Yes` in the commit and the merge request says that AI took part (Chapter 16). The unticked review lines say that no machine vouched for a human review.
+This matters more each year. As of December 2026, AI agents draft many of the changes in the Webship repositories, and people who rely on a release need to know which judgements a person made. The disclosure line `AI-Generated: Yes` in the commit and the merge request says that AI took part (Chapter 16). The unticked review lines say that no machine vouched for a human review.
 
 ## The Release line
 
@@ -204,7 +210,7 @@ with the version linked to the release node, and the comment reads:
 
 On a GitLab work item the same release adds the labels `webconfig-11.0.2` and `state::fixed`, posts the same comment and closes the item. On a drupal.org node issue the status moves to Fixed through the walk described in Chapter 9.
 
-The link is the point. Anyone who finds the issue later, perhaps through a search for the error it describes, can see which release fixed it and open that release in one click. And anyone who reads the release note can follow the issue number back to the problem, the steps and the evidence. The release note and the issue queue become one record.
+The link is the point. Anyone who finds the issue later, perhaps by searching for its error, sees which release fixed it and opens that release in one click. Anyone who reads the release note can follow the issue number back to the problem, the steps and the evidence. The release note and the issue queue become one record.
 
 ## Where the list came from
 
@@ -223,31 +229,31 @@ Checkpoints guide: ✅ Done · ➖ Do when needed for the issue · ❌ Not done 
 By the end of an issue, to make sure that all ❌ are ✅
 ```
 
-Three things in that list have not moved since. The first line is "File an issue" and the last is "Release", so the list is the life of the issue from filing to release. "Credit contributors" and "Update Release Notes" are lines of their own, not afterthoughts for the night of the release. And ➖ is a third state, so a line that does not apply is still answered. For some projects the post gives a finer list, with Performance, Security and a "Release notes snippet" line of their own; that finer list is the ancestor of the longer `.gitlab` lists in the table below. Line 9 of the book's list, "Reviewed by a human", came later, with the AI agents.
+Three things in that list have not moved since. The first line is "File an issue" and the last is "Release", so the list is the life of the issue. "Credit contributors" and "Update Release Notes" are lines of their own, not afterthoughts for release night. And ➖ is a third state, so a line that does not apply is still answered. For some projects the post gives a finer list, with Performance, Security and a "Release notes snippet" line of their own. That finer list is the ancestor of the longer `.gitlab` lists in the table below. Line 9 of the book's list, "Reviewed by a human", came later, with the AI agents.
 
 ## One list, three wordings
 
-The fifteen lines are the standard in this book. In practice, I have to say honestly, the wording still differs by place:
+The fifteen lines are this book's standard. In practice, to be honest, the wording still differs by place:
 
 | Where | Lines | How it differs |
 |---|---|---|
-| drupal.org issues, the Webship skill, the GitHub repository templates | 15 | The standard wording above |
+| drupal.org issues, the GitHub repository templates | 15 | The standard wording above |
 | Webship `.gitlab` issue templates | 18 | Unit and functional split; Readability, Accessibility, Performance and Security separate; one Documentation line; "Reviewed by human" |
-| The GitHub pull request list in the PR agent | 19 | As the `.gitlab` list, with Developer and User Guide Documentation split and "Release notes snippet" |
+| The GitHub pull request list my agents use | 19 | As the `.gitlab` list, with Developer and User Guide Documentation split and "Release notes snippet" |
 
-And one pull request in practice, #1100, used fourteen lines: the UX/UI line was lost when the list was pasted. Lists drift when they are copied by hand, and by agents that were each written at a different time.
+And one pull request, #1100, used fourteen lines: the UX/UI line was lost in pasting. Lists drift when people copy them by hand, and when agents written at different times copy them.
 
-The longer lists are not wrong. Splitting Performance and Security into their own lines asks two questions the fifteen-line list folds into "Testing" and "Full testing and approval". But one list is better than three, for the same reason that one commit format is better than three: people learn it once, tools can check it, and a reader can compare two issues at a glance. So the book standardises on the fifteen lines, for three reasons:
+The longer lists are not wrong. Performance and Security on their own lines ask two questions the fifteen-line list folds into "Testing" and "Full testing and approval". But one list beats three, as one commit format beats three: people learn it once, tools can check it, and a reader compares two issues at a glance. The book standardises on the fifteen lines, for three reasons:
 
 - It is the list that ships in the drupal.org template and in the Webship GitHub repository templates, so it is the one most people see.
 - Each line is a step of the work, not a sub-skill, so it fits every kind of project.
 - The extra questions of the longer lists fit inside the evidence: a performance figure and a security note belong in the evidence comment for lines 3 and 11.
 
-I intend to bring the `.gitlab` templates and the pull request agent to the same fifteen lines. Until that is done, this table is the honest map.
+I intend to bring the `.gitlab` templates and the pull request list to the same fifteen lines. Until then, this table is the honest map.
 
 ## A Checkpoints life
 
-Here is the life of one issue in a sample shop, in four snapshots. On the day of filing:
+The life of one issue in a sample shop, in four snapshots. On the day of filing:
 
 ```markdown
 - [x] File an issue about this project
@@ -267,7 +273,7 @@ Here is the life of one issue in a sample shop, in four snapshots. On the day of
 - [ ] Release
 ```
 
-When the pull request is opened, with evidence comments posted for each line, the agent-owned lines are ticked:
+When the pull request is opened, with an evidence comment for each line, the agent's lines are ticked:
 
 ```markdown
 - [x] Addition/Change/Update/Fix to this project
@@ -277,7 +283,7 @@ When the pull request is opened, with evidence comments posted for each line, th
 - [x] Accessibility and Readability
 ```
 
-When people have done their part, John Doe reviews, Jane Doe as maintainer reviews the code and records credit, and the product owner agrees:
+Then people do their part. John Doe reviews, Jane Doe as maintainer reviews the code and records credit, and the product owner agrees:
 
 ```markdown
 - [x] Reviewed by a human
@@ -298,7 +304,7 @@ Fifteen lines, four moments, one page. Anyone can read where the change stands w
 
 ## Beside: how others check before they ship
 
-The Checkpoints are a per-change list. Most large projects keep their checklist at the level of the whole release instead. Both kinds answer the same question: what must be true before users get this? Chapter 7 covers the release-level gates I use; here the comparison is about the lists themselves.
+The Checkpoints are a per-change list. Most large projects keep their checklist at the level of the whole release. Both kinds answer the same question: what must be true before users get this. Chapter 7 covers the release-level gates I use. Here the comparison is about the lists themselves.
 
 ### Fedora: written release criteria and Go/No-Go
 
@@ -316,7 +322,7 @@ systemd keeps its release checklist on systemd.io/RELEASE. It has 27 steps, amon
 
 ### Google: the launch checklist
 
-Google's Site Reliability Engineering book describes Launch Coordination Engineering, which uses a launch checklist so that an engineer can "assess the launch and provide the launching team with action items". Its example questions are concrete: "Do you need a new domain name?", "Are you storing persistent data?". The checklist turns experience into questions that a new team cannot forget to ask.
+Google's Site Reliability Engineering book describes Launch Coordination Engineering, which uses a launch checklist so that an engineer can "assess the launch and provide the launching team with action items". Its example questions are concrete: "Do you need a new domain name?", "Are you storing persistent data?". The checklist turns experience into questions a new team cannot forget to ask.
 
 ### Kubernetes: a role whose job is the signal
 
@@ -338,7 +344,7 @@ The OpenSSF Best Practices badge (bestpractices.dev) has Passing, Silver and Gol
 | Kubernetes Release Signal | One release cycle | A named role | CI status |
 | OpenSSF Best Practices | The project | The maintainers, self-assessed | Criteria with links |
 
-The Webship list is the only one in the table that lives on every issue. That is its strength and its cost. Its strength: the state of every change is visible where the change is discussed, and the release checklist (Chapter 7) can be checked by reading the Checkpoints of the issues in the Plan. Its cost: fifteen lines on every issue, kept honest by hand or by an agent that follows the rules above.
+The Webship list is the only one in the table that lives on every issue. That is its strength and its cost. The strength: the state of every change is visible where the change is discussed, and the release checklist (Chapter 7) can be checked by reading the Checkpoints of the issues in the Plan. The cost: fifteen lines on every issue, kept honest by hand or by an agent that follows the rules above.
 
 ## Templates you can copy
 
@@ -365,7 +371,7 @@ For a drupal.org issue (HTML), as it is filed:
 </ul>
 ```
 
-The ➖ lines above are the defaults of the Webship skill for a new issue. Change each one to ❌ as soon as the work turns out to need it.
+The ➖ lines above are my defaults for a new issue. Change each to ❌ as soon as the work turns out to need it.
 
 For GitHub and GitLab (Markdown), the list from Chapter 14, ending every issue and every merge request:
 
@@ -395,7 +401,7 @@ For GitHub and GitLab (Markdown), the list from Chapter 14, ending every issue a
 - A tick needs evidence: a named green run, test and assertion counts, scenario and step counts, lint results, an axe run, the drafted snippet. "Comment, then tick." "Never tick from intent."
 - "Reviewed by a human" and "Code review by maintainers" are never ticked by AI, and no text may claim a review that the boxes do not show.
 - The Release line is ticked at close and linked to the release node, with a one-line "✅ Released" comment. The issue and the release note become one record.
-- The wording still differs by place (15 lines on drupal.org and in the GitHub templates, 18 in the Webship `.gitlab` templates, 19 in the GitHub pull request agent). The book standardises on 15.
+- The wording still differs by place (15 lines on drupal.org and in the GitHub templates, 18 in the Webship `.gitlab` templates, 19 in the list my agents use for GitHub pull requests). The book standardises on 15.
 - Fedora, Debian, systemd, Google, Kubernetes and the OpenSSF keep their checklists at the release, launch or project level. The Webship list lives on every change, and feeds the release-level gates of Chapter 7.
 
 ## Further reading

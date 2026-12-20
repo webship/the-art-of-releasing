@@ -2,17 +2,17 @@
 
 ---
 
-I open a Plan issue before I tag. Its title is `Plan: Release <Project> <version>`, and its body is the release note itself, written as a release-notes snippet. When the tag is created, the note has already been read, corrected and agreed. The release node is a paste.
+I open a Plan issue before I tag. Its title is `Plan: Release <Project> <version>`, and its body is the release note itself, written as a release-notes snippet. By the time I tag, the note has been read, corrected and agreed. The release node is a paste.
 
-This chapter describes the Plan issue: the simple form for a single project, the rollup form for a distribution, the completeness check that decides what belongs in a rollup, and the labels that tie each shipped issue to its release. Then it places the Plan issue beside the ways other projects draft their notes before release day: Drupal's release-notes snippet, OpenJDK's release-note sub-tasks, Rust's tracking issues, TypeScript's Iteration Plan issues, Kubernetes' pull-request blocks, and the news fragments of Python, Plone, CMake and Meson. It ends with Plan issue templates for GitHub and GitLab.
+This chapter covers the simple Plan issue for a single project, the rollup form for a distribution, the completeness check that decides what belongs in a rollup, and the labels that tie each shipped issue to its release. Then it sets the Plan issue beside the ways other projects draft their notes before release day: Drupal's release-notes snippet, OpenJDK's release-note sub-tasks, Rust's tracking issues, TypeScript's Iteration Plan issues, Kubernetes' pull-request blocks, and the news fragments of Python, Plone, CMake and Meson. It ends with Plan issue templates for GitHub and GitLab.
 
 ---
 
 ## Why a plan issue
 
-A release note written on release day is written by one person, in a hurry, from memory or from `git log`. It misses things, and nobody reviews it, because the release is already out.
+A note written on release day is written by one person, in a hurry, from memory or from `git log`. It misses things. Nobody reviews it, because the release is already out.
 
-A Plan issue moves the note to before the tag. It gives the release a place where:
+A Plan issue moves the note before the tag. It gives the release a place where:
 
 - the note is drafted while the changes are fresh;
 - the owner can read it and say "yes" or "not yet" before anything is published;
@@ -43,17 +43,22 @@ The body is only a release-notes snippet: one heading and the bullets, each in t
   profile recipes key as a flat list
 ```
 
-That is the whole body of "Plan: Release \<Distribution> 11.0.5", a patch release of November 2026. The issue sits in the queue, the owner reads one line, and the line becomes the release node.
+That is the whole body of "Plan: Release \<Distribution> 11.0.5", a patch release of November 2026. The owner reads one line, and the line becomes the release node.
 
 Three rules keep the simple form useful:
 
 1. **One bullet per shipped issue, in the issue's own words.** The title of each issue, its commit subject and its bullet are one sentence (see Chapter 13, Notifications and the Issue Title).
 2. **No bookkeeping.** Since 2026-07-09 the Plan issue and Back to DEV are not bullets in the note. A reader does not need to know that a release was released.
-3. **Facts, not requests.** "Titles and bodies state the fact, not the request." The snippet says what the release does, not what someone hoped it would do.
+3. **Facts, not requests.** "Titles and bodies state the fact, not the request." The snippet says what the release does, not what someone hoped it would do. A generic before and after:
+
+```text
+Before:  - Please fix the cart, it loses items sometimes
+After:   - fix: #124 Keep the cart when a session token is renewed
+```
 
 ## The rollup form
 
-A distribution ships many packages at once. Its release note rolls up the changes of every component since the previous distribution release. For that, the Plan issue carries more.
+A distribution ships many packages at once. Its note rolls up the changes of every component since the previous distribution release, so its Plan issue carries more.
 
 The rollup for the Webship profile, "Plan: Release Webship 11.0.0-rc1" (work item #3582191, July 2026), rolled up 69 issues from the profile and its fourteen components. Its body had four parts:
 
@@ -75,7 +80,7 @@ The notes follow the five-section skeleton of Chapter 4, adapted to work items. 
   Converted **Web Admin** to ship a `webadmin/default` recipe
 ```
 
-The sorting rules are written down, so the same change lands in the same section every time:
+The sorting rules are written down, so the same kind of change lands in the same section every time:
 
 | Section | What goes there |
 |---|---|
@@ -96,17 +101,17 @@ the whole <strong>Webship</strong> distribution</li>
 </ul>
 ```
 
-Keeping both forms in the issue costs a few minutes. It removes the last-minute conversion, which is where formatting errors enter a note.
+Keeping both forms in the issue costs a few minutes. It removes the last-minute conversion, where formatting errors enter a note.
 
 ### A plan for a project with no queue
 
-Some projects have their issue queue turned off. The Webship project template is one: its `composer.json` sends issues to the profile's queue. Its Plan issue, "Plan: Release Webship Project 11.0.0-rc1" (#3582193), therefore lives in the profile's queue, and the release merge request refers to it there. The same Plan issue later carried the template's Back to DEV merge request. One plan, one release, one record, wherever the queue happens to be.
+Some projects have their issue queue turned off. The Webship project template is one: its `composer.json` sends issues to the profile's queue. Its Plan issue, "Plan: Release Webship Project 11.0.0-rc1" (#3582193), therefore lives in the profile's queue, and the release merge request refers to it there. The same Plan issue later carried the template's Back to DEV merge request. One plan, one release, one record, wherever the queue is.
 
 ## The completeness check
 
-A rollup is only as good as its list. The question is simple: which closed issues have not yet shipped in a released rollup? The answer is not simple, because the obvious source, the labels, is incomplete.
+A rollup is only as good as its list. The question is simple: which closed issues have not yet shipped in a released rollup? The answer is harder, because the obvious source, the labels, is incomplete.
 
-The rule I follow: judge what was released from the actual release nodes and the CHANGELOG, not from labels. The rule carries its origin. For the 11.0.0-rc1 rollup, the candidates were checked against three released lists: the CHANGELOG of alpha1, the issue list on the beta1 release node, and the rc1 plan itself. Two issues, a Web Dev change (#3530755) and a Web Admin change (#3531992), had shipped in beta1 with only their module labels and a beta label. Had the labels been trusted, both would have appeared again in rc1 as if they were new. They were removed.
+My rule: judge what was released from the actual release nodes and the CHANGELOG, not from labels. It came from this case. For the 11.0.0-rc1 rollup, the candidates were checked against three released lists: the CHANGELOG of alpha1, the issue list on the beta1 release node, and the rc1 plan itself. Two issues, a Web Dev change (#3530755) and a Web Admin change (#3531992), had shipped in beta1 with only their module labels and a beta label. Had the labels been trusted, both would have appeared again in rc1 as if they were new. They were removed.
 
 The check, step by step:
 
@@ -134,21 +139,21 @@ For projects whose history uses typed commit subjects, the first step can start 
 git log --pretty=format:%s 11.0.0-beta1..11.x | sort
 ```
 
-The output is a draft. It is not the note: a commit list holds work that readers do not need, and misses the sentence that explains why a change matters.
+The output is a draft, not the note. A commit list holds work readers do not need, and misses the sentence that explains why a change matters.
 
 ## Tags that tie issues to releases
 
-Labels do one job in this method: they let a reader go from an issue to its release, and from a release to its issues. Each shipped issue carries:
+Labels do one job here: they let a reader go from an issue to its release, and from a release to its issues. Each shipped issue carries:
 
 - `<project>-<version>`, for the component release that shipped it, e.g. `webconfig-11.0.2`;
 - `<distribution>-<version>`, for the rollup that included it, e.g. `webship-11.0.0-rc1`;
 - `state::fixed`, on GitLab work items.
 
-Then the close comment links the release node: `✅ Released [webship-11.0.0-rc1](<release node URL>)`. The same comment goes on every rolled-up component issue, so a person who follows any one issue learns that it shipped and where. Chapter 9, Post-Release and Back to DEV, covers the close cycle in full.
+Then the close comment links the release node: `✅ Released [webship-11.0.0-rc1](<release node URL>)`. The same comment goes on every rolled-up component issue, so anyone following one issue learns that it shipped and where. Chapter 9, Post-Release and Back to DEV, covers the close cycle in full.
 
 ## Beside the world: notes drafted before release day
 
-The Plan issue is one answer to a problem every large project has. The table places it beside the others.
+The Plan issue is one answer to a problem every large project has. The table sets it beside the others.
 
 | Project | Where the note is drafted | Who drafts it | When |
 |---|---|---|---|
@@ -180,7 +185,7 @@ That sweep is Rust's completeness check. It exists for the same reason the Websh
 
 ### TypeScript: the Iteration Plan
 
-TypeScript opens an Iteration Plan issue for each release, for example "TypeScript 7.1 Iteration Plan" (#63703), with a dated table: 7.1 Beta on 2026-10-06, RC on 2026-12-01, Stable still to be dated, as of December 2026. The Iteration Plan is a schedule and a scope list, not the note. The note is the "Announcing TypeScript" blog post. It shows the other half of what a Plan issue does: it makes the release visible as a planned event before it happens.
+TypeScript opens an Iteration Plan issue for each release, for example "TypeScript 7.1 Iteration Plan" (#63703), with a dated table: 7.1 Beta on 2026-10-06, RC on 2026-12-01, Stable still to be dated, as of December 2026. The Iteration Plan is a schedule and a scope list, not the note. The note is the "Announcing TypeScript" blog post. It shows the other half of a Plan issue's job: it makes the release visible as a planned event before it happens.
 
 ### Kubernetes: a block in every pull request
 
@@ -194,7 +199,7 @@ Fragments and the Plan issue solve different halves. A fragment captures the sen
 
 ### What they share
 
-Every project in the table moves the note away from release day. None trusts a tool's output alone: Rust says the issue is the source of truth, Drupal and Webship check the released lists, Kubernetes blocks the merge. And each keeps the sentence close to the person who made the change.
+Every project in the table moves the note away from release day. None trusts a tool's output alone: Rust says the issue is the source of truth, Drupal and Webship check the released lists, Kubernetes blocks the merge. Each keeps the sentence close to the person who made the change.
 
 ## Templates you can copy
 
