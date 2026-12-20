@@ -53,7 +53,7 @@ gh run view "$RUN_ID" --repo acme/shopdemo --json jobs \
 Three more rules came from real incidents:
 
 - **A re-run job proves nothing.** "Re-running one failed job proves nothing (stale dependency lock); trigger a genuinely new pipeline." A retried job reuses the earlier job's inputs. A new pipeline resolves the dependencies again, which is what a user will do.
-- **Identify a merge-request pipeline by its id, never by its SHA.** Several pipelines can share a commit; only the id names the one I watched.
+- **Identify a merge-request pipeline by its id, never by its SHA.** A merge-request pipeline runs on a synthetic merge commit, so its SHA never equals the branch head; only the id names the one I watched.
 - **Gate on the commit, not the branch.** If anything merged after the pipeline I read, I read again.
 
 A new pipeline is one command:
@@ -89,7 +89,7 @@ A real one, from the Webship profile's 11.0.0-rc1. The release-prep commit set t
 
 ```text
 tag 11.0.0-rc1
-Tagger: Rajab Natshah <rajabn@gmail.com>
+Tagger: Rajab Natshah <email>
 
 webship 11.0.0-rc1
 
@@ -115,7 +115,7 @@ gh api repos/acme/shopdemo/git/refs --method POST \
 
 ### Tag names follow the registry
 
-The tag name is not a matter of taste. Each registry reads it in its own way. Drupal projects and Composer packages at Webship use bare tags (`11.0.2`). webship/patches uses `11.0.N`, where only the last segment moves. webship/drupal-patches keeps one branch per Drupal core MAJOR.MINOR, with SemVer inside the minor (`11.4.0`, `11.4.1`). The npm packages (the Workspace, its plugins, the step packs) use a `v` prefix (`v1.0.68`). Go modules require the `v` prefix. LLVM writes `llvmorg-23.1.7`; curl writes `curl-8_24_0`. Whatever the scheme, write it down once and keep it.
+The tag name is not a matter of taste. Each registry reads it in its own way. Drupal projects and Composer packages at Webship use bare tags (`11.0.2`). webship/patches uses `11.0.N` and `12.0.N`, where only the last segment moves. webship/drupal-patches keeps one branch per Drupal core MAJOR.MINOR, with SemVer inside the minor (`11.4.0`, `11.4.1`). The npm packages (the Workspace, its plugins, the step packs) use a `v` prefix (`v1.0.68`). Go modules require the `v` prefix. LLVM writes `llvmorg-23.1.7`; curl writes `curl-8_24_0`. Whatever the scheme, write it down once and keep it.
 
 ### Tags never move
 
@@ -186,7 +186,7 @@ For a Drupal project, the release of record is the release node on drupal.org, n
 1. Open `/node/add/project-release/<project nid>`, choose the tag, press Next.
 2. For a stable release without security advisory coverage, tick the box that confirms it.
 3. Set the body (a Full HTML textarea) to the notes written in the Plan issue. Leave the short description empty.
-4. Release type: "Bug fixes" for a pre-release, "New features" only when the release adds one, and never "Security update". A dependency's advisory rides inside a routine release, with the SA link in the body (see Chapter 24, Security Releases).
+4. Release type: left unchecked for a maintenance or compatibility update, "New features" only when the release adds one, and never "Security update". A dependency's advisory rides inside a routine release, with the SA link in the body (see Chapter 24, Security Releases).
 5. Save. If drupal.org warns that the node was "changed by another user", it is the packaging daemon writing the archive hashes at the same moment; re-apply the body and save again.
 6. **Read the node back.** "A redirect is not a saved node." I open `/project/<p>/releases/<VER>` and check the body, the links and the tag.
 
@@ -207,7 +207,7 @@ Only the number is a link, to the work item. The type and the title are the comm
 
 Where the repository is GitHub-first (webship/patches, webship/drupal-patches, the Workspace, webship-js, the step packs), the GitHub release is the release page. Three rules:
 
-- **The title is the tag and nothing else.** `1.0.68`, not "Version 1.0.68: Umami".
+- **The title is the version and nothing else.** `1.0.68` for the tag `v1.0.68`, not "Version 1.0.68: Umami".
 - **Create it with `--latest=false`, then set Latest explicitly.** GitHub picks "Latest" by its own sorting, and in webship/drupal-patches the `12.0.x` tags sort above `11.4.x` even when 11.4.x is the line most sites use. Setting it on purpose records the intent.
 - **Pre-releases are marked as pre-releases.** The Webship project template mirror gets a GitHub pre-release for every alpha, beta and rc.
 
@@ -320,7 +320,7 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist/
@@ -421,8 +421,8 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'

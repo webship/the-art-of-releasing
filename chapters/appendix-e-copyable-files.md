@@ -2,9 +2,9 @@
 
 ---
 
-This appendix holds the files Chapters 28 to 30 refer to, ready to copy into a repository, a project's settings or a tracker. Each section is headed by the file's path. The sample names are generic (ShopDemo, acme/shopdemo, Jane Doe); replace them with your own. Every file ends with, or follows, the fifteen Checkpoints of Chapter 15, so an issue from a form, a merge request opened by hand and one opened by an AI agent read the same.
+This appendix holds the files Chapters 28 to 30 refer to, ready to copy into a repository, a project's settings or a tracker. Each section is headed by the file's path. The sample names are generic (ShopDemo, acme/shopdemo, Jane Doe); replace them with your own. Every file ends with, or follows, the Checkpoints of Chapter 15, so an issue from a form, a merge request opened by hand and one opened by an AI agent read the same.
 
-The public originals are in the `webship-issue-templates` skill of github.com/webship/ai-agents. Copy the files instead of retyping them: a list typed by hand loses lines, as Chapter 15 shows.
+The public originals are in the `webship-issue-templates` skill of github.com/webship/ai-agents, and the five GitLab issue templates in its `drupalcode-workitem-manager` agent. The files below match them line for line; the comments, the issue forms for other orders and the release files are my own additions. Copy the files instead of retyping them: a list typed by hand loses lines, as Chapter 15 shows.
 
 ---
 
@@ -12,15 +12,15 @@ The public originals are in the `webship-issue-templates` skill of github.com/we
 
 | File | Forge | What it does |
 |---|---|---|
-| `docs/checkpoints.md` | Any | The fifteen lines in three forms |
+| `docs/checkpoints.md` | Any | The Checkpoints in their forms |
 | `.github/ISSUE_TEMPLATE/fix.md` | GitHub | A bug report with steps |
 | `.github/ISSUE_TEMPLATE/addition.md` | GitHub | Add, Change, Update and Remove orders |
 | `.github/ISSUE_TEMPLATE/config.yml` | GitHub | Turns off blank issues, sends security reports to vulnerability reporting |
 | `.github/pull_request_template.md` | GitHub | The pull request body |
-| `.gitlab/issue_templates/Fix.md` | GitLab | A bug report with Gherkin steps |
-| `.gitlab/issue_templates/Addition.md` | GitLab | The other orders |
-| `.gitlab/merge_request_templates/Default.md` | GitLab | The merge request body |
-| `issue-summary-template.html` | drupal.org | The project's Custom issue summary template |
+| `.gitlab/issue_templates/fix.md` | GitLab | A bug report with Gherkin steps |
+| `.gitlab/issue_templates/addition.md` | GitLab | The other orders, and `documentation.md` |
+| `.gitlab/merge_request_templates/default.md` | GitLab | The merge request body |
+| `drupal-org-custom-issue-summary-template.html` | drupal.org | The project's Custom issue summary template |
 | `submission-guidelines.html` | drupal.org | The project's Submission guidelines |
 | `.gitmessage` | Any | The commit message template |
 | `tracker/work-item.md` | A tracker | A ticket body |
@@ -35,38 +35,42 @@ The public originals are in the `webship-issue-templates` skill of github.com/we
 
 ## `docs/checkpoints.md`
 
-The fifteen lines, in the three forms they take. Lines 9 and 10 are never ticked by an AI agent.
+The Checkpoints, in the forms they take. The list for merge requests, pull requests and GitHub issues has nineteen lines; lines 13 and 14 are never ticked by an AI agent. The GitLab issue templates further down carry their own lists, with one line per order in second place. The drupal.org issue summary has fifteen lines; lines 9 and 10 are never ticked by an AI agent.
 
-As a Markdown task list, for GitHub and GitLab, on a new issue:
+As a Markdown task list, for a GitHub or GitLab issue (only the first line ticked) and for a merge or pull request (the first two ticked):
 
 ```markdown
-### Checkpoints
-- [x] File an issue about this project
-- [ ] Addition/Change/Update/Fix to this project
+### Checkpoints:
+- [x] File an issue
+- [ ] Addition/Change/Update/Fix
 - [ ] Testing to ensure no regression
-- [ ] Automated unit/functional testing coverage
-- [ ] Developer Documentation support on feature change/addition
-- [ ] User Guide Documentation support on feature change/addition
+- [ ] Automated unit testing coverage
+- [ ] Automated functional testing coverage
 - [ ] UX/UI designer responsibilities
-- [ ] Accessibility and Readability
-- [ ] Reviewed by a human
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Developer Documentation
+- [ ] User Guide Documentation
+- [ ] Reviewed by human
 - [ ] Code review by maintainers
 - [ ] Full testing and approval
 - [ ] Credit contributors
 - [ ] Review with the product owner
-- [ ] Update Release Notes
+- [ ] Release notes snippet
 - [ ] Release
 ```
 
 As marks, for a drupal.org issue summary (✅ done, ❌ not done, ➖ not applicable):
 
 ```text
-✅ File an issue about this project
-❌ Addition/Change/Update/Fix to this project
+✅ File an issue
+❌ Addition/Change/Update/Fix
 ❌ Testing to ensure no regression
 ➖ Automated unit/functional testing coverage
-➖ Developer Documentation support on feature change/addition
-➖ User Guide Documentation support on feature change/addition
+➖ Developer Documentation support
+➖ User Guide Documentation support
 ➖ UX/UI designer responsibilities
 ➖ Accessibility and Readability
 ❌ Reviewed by a human
@@ -78,10 +82,10 @@ As marks, for a drupal.org issue summary (✅ done, ❌ not done, ➖ not applic
 ❌ Release
 ```
 
-A line that does not apply, on a forge whose checkboxes have no third state:
+A line that does not apply, on a forge whose checkboxes have no third state, is struck through:
 
 ```markdown
-- [ ] ~~User Guide Documentation support on feature change/addition~~
+- [ ] ~User Guide Documentation~
 ```
 
 ## `.github/ISSUE_TEMPLATE/fix.md`
@@ -114,21 +118,25 @@ assignees: ''
 
 <!-- One or two sentences naming the file, setting or behaviour that changes. -->
 
-### Checkpoints
-- [x] File an issue about this project
-- [ ] Addition/Change/Update/Fix to this project
+### Checkpoints:
+- [x] File an issue
+- [ ] Addition/Change/Update/Fix
 - [ ] Testing to ensure no regression
-- [ ] Automated unit/functional testing coverage
-- [ ] Developer Documentation support on feature change/addition
-- [ ] User Guide Documentation support on feature change/addition
+- [ ] Automated unit testing coverage
+- [ ] Automated functional testing coverage
 - [ ] UX/UI designer responsibilities
-- [ ] Accessibility and Readability
-- [ ] Reviewed by a human
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Developer Documentation
+- [ ] User Guide Documentation
+- [ ] Reviewed by human
 - [ ] Code review by maintainers
 - [ ] Full testing and approval
 - [ ] Credit contributors
 - [ ] Review with the product owner
-- [ ] Update Release Notes
+- [ ] Release notes snippet
 - [ ] Release
 ```
 
@@ -160,21 +168,25 @@ assignees: ''
 
 <!-- The intended outcome in one or two sentences. -->
 
-### Checkpoints
-- [x] File an issue about this project
-- [ ] Addition/Change/Update/Fix to this project
+### Checkpoints:
+- [x] File an issue
+- [ ] Addition/Change/Update/Fix
 - [ ] Testing to ensure no regression
-- [ ] Automated unit/functional testing coverage
-- [ ] Developer Documentation support on feature change/addition
-- [ ] User Guide Documentation support on feature change/addition
+- [ ] Automated unit testing coverage
+- [ ] Automated functional testing coverage
 - [ ] UX/UI designer responsibilities
-- [ ] Accessibility and Readability
-- [ ] Reviewed by a human
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Developer Documentation
+- [ ] User Guide Documentation
+- [ ] Reviewed by human
 - [ ] Code review by maintainers
 - [ ] Full testing and approval
 - [ ] Credit contributors
 - [ ] Review with the product owner
-- [ ] Update Release Notes
+- [ ] Release notes snippet
 - [ ] Release
 ```
 
@@ -192,7 +204,7 @@ contact_links:
 
 ## `.github/pull_request_template.md`
 
-The description shape of Chapter 29: summary, issue link, notes, tests, AI line, Checkpoints last. The first two Checkpoints are ticked: a pull request exists only after its issue and its change.
+The description shape of Chapter 29: summary, issue link, notes, tests, AI line, Checkpoints last. The first two Checkpoints are ticked: a pull request exists only after its issue and its change. The public file holds the Checkpoints alone; the lines above them are my additions.
 
 ```markdown
 <!-- One paragraph: what changes and why. -->
@@ -207,79 +219,85 @@ Closes #
 <!-- Keep this line when AI wrote part of the change; delete it otherwise. -->
 AI-Generated: Yes
 
-### Checkpoints
-- [x] File an issue about this project
-- [x] Addition/Change/Update/Fix to this project
+### Checkpoints:
+- [x] File an issue
+- [x] Addition/Change/Update/Fix
 - [ ] Testing to ensure no regression
-- [ ] Automated unit/functional testing coverage
-- [ ] Developer Documentation support on feature change/addition
-- [ ] User Guide Documentation support on feature change/addition
+- [ ] Automated unit testing coverage
+- [ ] Automated functional testing coverage
 - [ ] UX/UI designer responsibilities
-- [ ] Accessibility and Readability
-- [ ] Reviewed by a human
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Developer Documentation
+- [ ] User Guide Documentation
+- [ ] Reviewed by human
 - [ ] Code review by maintainers
 - [ ] Full testing and approval
 - [ ] Credit contributors
 - [ ] Review with the product owner
-- [ ] Update Release Notes
+- [ ] Release notes snippet
 - [ ] Release
 ```
 
-## `.gitlab/issue_templates/Fix.md`
+## `.gitlab/issue_templates/fix.md`
 
-GitLab shows the task items as real checkboxes. The steps to reproduce are a Gherkin skeleton, so they can become the fix's automated test.
+GitLab shows the task items as real checkboxes. The steps to reproduce are a Gherkin skeleton, so they can become the fix's automated test. `fix` is the only template with a Steps to reproduce block.
 
 ~~~markdown
 ### Problem/Motivation
 
 #### Steps to reproduce
-
-```gherkin
-Given I am logged in as a user with the "editor" role
- When I
- Then I should see
+```
+  Given 
+   When 
+   Then 
 ```
 
 ### Proposed resolution
 
 
 ### Checkpoints
-- [x] File an issue about this project
-- [ ] Addition/Change/Update/Fix to this project
+- [x] File an issue
+- [ ] Fix bugs in code
 - [ ] Testing to ensure no regression
-- [ ] Automated unit/functional testing coverage
-- [ ] Developer Documentation support on feature change/addition
-- [ ] User Guide Documentation support on feature change/addition
+- [ ] Automated unit testing coverage
+- [ ] Automated functional testing coverage
 - [ ] UX/UI designer responsibilities
-- [ ] Accessibility and Readability
-- [ ] Reviewed by a human
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Documentation
+- [ ] Reviewed by human
 - [ ] Code review by maintainers
 - [ ] Full testing and approval
 - [ ] Credit contributors
 - [ ] Review with the product owner
-- [ ] Update Release Notes
+- [ ] Release Notes
 - [ ] Release
 
+
 ### API changes
-* N/A
+
 
 ### Data model changes
-* N/A
+
 
 ### Release notes snippet
-* N/A
 ~~~
 
-## `.gitlab/issue_templates/Addition.md`
+## `.gitlab/issue_templates/addition.md`
 
-The same body without the steps. Copy it as `Change.md`, `Update.md` and `Documentation.md`; the title form for each is in the table.
+The same body without the steps. Copy it as `change.md` and `update.md`, changing only the second Checkpoint. The title form for each is in the table.
 
-| File | Title on the work item | Commit type |
-|---|---|---|
-| `Addition.md` | `feat: Add ...` | `feat` |
-| `Change.md` | `refactor: Change ...` or `task: Change ...` | `refactor` or `task` |
-| `Update.md` | `task: Update ...` | `task` |
-| `Documentation.md` | `docs: Document ...` | `docs` |
+| File | Second Checkpoint | Title on the work item | Commit type |
+|---|---|---|---|
+| `addition.md` | Addition for a new supported feature | `feat: Add ...` | `feat` |
+| `change.md` | Change to current code or configurations | `refactor: Change ...` or `task: Change ...` | `refactor` or `task` |
+| `update.md` | Update for used third party components | `task: Update ...` | `task` |
+| `documentation.md` | Add/Change/Fix Documentation | `docs: Document ...` | `docs` |
 
 ```markdown
 ### Problem/Motivation
@@ -288,35 +306,66 @@ The same body without the steps. Copy it as `Change.md`, `Update.md` and `Docume
 
 
 ### Checkpoints
-- [x] File an issue about this project
-- [ ] Addition/Change/Update/Fix to this project
+- [x] File an issue
+- [ ] Addition for a new supported feature
 - [ ] Testing to ensure no regression
-- [ ] Automated unit/functional testing coverage
-- [ ] Developer Documentation support on feature change/addition
-- [ ] User Guide Documentation support on feature change/addition
+- [ ] Automated unit testing coverage
+- [ ] Automated functional testing coverage
 - [ ] UX/UI designer responsibilities
-- [ ] Accessibility and Readability
-- [ ] Reviewed by a human
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Documentation
+- [ ] Reviewed by human
 - [ ] Code review by maintainers
 - [ ] Full testing and approval
 - [ ] Credit contributors
 - [ ] Review with the product owner
-- [ ] Update Release Notes
+- [ ] Release Notes
 - [ ] Release
 
 ### API changes
-* N/A
+
 
 ### Data model changes
-* N/A
+
 
 ### Release notes snippet
-* N/A
 ```
 
-## `.gitlab/merge_request_templates/Default.md`
+`documentation.md` has a shorter list, with no testing, performance or security lines:
 
-Name the file `Default.md` and GitLab pre-fills it into every new merge request.
+```markdown
+### Problem/Motivation
+
+### Proposed resolution
+
+
+### Checkpoints
+- [x] File an issue
+- [ ] Add/Change/Fix Documentation
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Reviewed by human
+- [ ] Copywriting Review by maintainers
+- [ ] Credit contributors
+- [ ] Review with the product owner
+- [ ] Release Notes
+- [ ] Release
+
+### API changes
+
+
+### Data model changes
+
+
+### Release notes snippet
+```
+
+## `.gitlab/merge_request_templates/default.md`
+
+Name the file `default.md` and GitLab pre-fills it into every new merge request. As with the pull request template, the public file holds the Checkpoints alone.
 
 ```markdown
 <!-- One paragraph: what changes and why. -->
@@ -330,25 +379,29 @@ Closes #
 <!-- Keep this line when AI wrote part of the change; delete it otherwise. -->
 AI-Generated: Yes
 
-### Checkpoints
-- [x] File an issue about this project
-- [x] Addition/Change/Update/Fix to this project
+### Checkpoints:
+- [x] File an issue
+- [x] Addition/Change/Update/Fix
 - [ ] Testing to ensure no regression
-- [ ] Automated unit/functional testing coverage
-- [ ] Developer Documentation support on feature change/addition
-- [ ] User Guide Documentation support on feature change/addition
+- [ ] Automated unit testing coverage
+- [ ] Automated functional testing coverage
 - [ ] UX/UI designer responsibilities
-- [ ] Accessibility and Readability
-- [ ] Reviewed by a human
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Developer Documentation
+- [ ] User Guide Documentation
+- [ ] Reviewed by human
 - [ ] Code review by maintainers
 - [ ] Full testing and approval
 - [ ] Credit contributors
 - [ ] Review with the product owner
-- [ ] Update Release Notes
+- [ ] Release notes snippet
 - [ ] Release
 ```
 
-## `issue-summary-template.html`
+## `drupal-org-custom-issue-summary-template.html`
 
 For a project on the drupal.org node queue: paste it into the project's edit form, Issue settings, **Custom issue summary template**. It is HTML because a drupal.org issue node is HTML. Only the first mark starts done.
 
@@ -361,41 +414,41 @@ For a project on the drupal.org node queue: paste it into the project's edit for
 
 <h3 id="summary-remaining-tasks">Remaining tasks</h3>
 <ul>
-  <li>✅ File an issue about this project</li>
-  <li>❌ Addition/Change/Update/Fix to this project</li>
-  <li>❌ Testing to ensure no regression</li>
-  <li>➖ Automated unit/functional testing coverage</li>
-  <li>➖ Developer Documentation support on feature change/addition</li>
-  <li>➖ User Guide Documentation support on feature change/addition</li>
-  <li>➖ UX/UI designer responsibilities</li>
-  <li>➖ Accessibility and Readability</li>
-  <li>❌ Reviewed by a human</li>
-  <li>❌ Code review by maintainers</li>
-  <li>❌ Full testing and approval</li>
-  <li>❌ Credit contributors</li>
-  <li>❌ Review with the product owner</li>
-  <li>❌ Update Release Notes</li>
-  <li>❌ Release</li>
+    <li>✅ File an issue</li>
+    <li>❌ Addition/Change/Update/Fix</li>
+    <li>❌ Testing to ensure no regression</li>
+    <li>➖ Automated unit/functional testing coverage</li>
+    <li>➖ Developer Documentation support</li>
+    <li>➖ User Guide Documentation support</li>
+    <li>➖ UX/UI designer responsibilities</li>
+    <li>➖ Accessibility and Readability</li>
+    <li>❌ Reviewed by a human</li>
+    <li>❌ Code review by maintainers</li>
+    <li>❌ Full testing and approval</li>
+    <li>❌ Credit contributors</li>
+    <li>❌ Review with the product owner</li>
+    <li>❌ Update Release Notes</li>
+    <li>❌ Release</li>
 </ul>
 
 <h3 id="summary-ui-changes">User interface changes</h3>
 <ul>
-  <li>N/A</li>
+    <li>N/A</li>
 </ul>
 
 <h3 id="summary-api-changes">API changes</h3>
 <ul>
-  <li>N/A</li>
+    <li>N/A</li>
 </ul>
 
 <h3 id="summary-data-model-changes">Data model changes</h3>
 <ul>
-  <li>N/A</li>
+    <li>N/A</li>
 </ul>
 
 <h3 id="summary-release-notes">Release notes snippet</h3>
 <ul>
-  <li>N/A</li>
+    <li>N/A</li>
 </ul>
 ```
 
@@ -464,21 +517,25 @@ A ticket body for a tracker such as Jira. The body is the request; findings, ver
 <!-- The intended outcome in one or two sentences, and what is still to be
      decided, by whom. -->
 
-### Checkpoints
-- [x] File an issue about this project
-- [ ] Addition/Change/Update/Fix to this project
+### Checkpoints:
+- [x] File an issue
+- [ ] Addition/Change/Update/Fix
 - [ ] Testing to ensure no regression
-- [ ] Automated unit/functional testing coverage
-- [ ] Developer Documentation support on feature change/addition
-- [ ] User Guide Documentation support on feature change/addition
+- [ ] Automated unit testing coverage
+- [ ] Automated functional testing coverage
 - [ ] UX/UI designer responsibilities
-- [ ] Accessibility and Readability
-- [ ] Reviewed by a human
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Developer Documentation
+- [ ] User Guide Documentation
+- [ ] Reviewed by human
 - [ ] Code review by maintainers
 - [ ] Full testing and approval
 - [ ] Credit contributors
 - [ ] Review with the product owner
-- [ ] Update Release Notes
+- [ ] Release notes snippet
 - [ ] Release
 
 ### API changes
@@ -615,7 +672,7 @@ The Plan issue of Chapter 5. Title: `Plan: Release ShopDemo 2.4.0`.
 
 ### Checkpoints
 
-(the fifteen lines, from docs/checkpoints.md)
+(the task-list Checkpoints, from docs/checkpoints.md)
 ```
 
 ## `release/notes-module.md`
@@ -641,27 +698,29 @@ Sub-themes: rebuild the CSS after updating; the colour tokens moved to
 
 ## `release/notes-template.md`
 
-A recipe, a site template or a library: Added, Changed, Fixed, in the past tense.
+A recipe, a site template or a library: one plain intro sentence, then Added, Changed and Fixed, only the sections that have entries. Each bullet is `type: #id Summary`, in the imperative.
 
 ```markdown
+ShopDemo Starter 2.4.0 adds a Wishlist page and keeps the recipe in step with ShopDemo 2.4.0.
+
 ### Added
 
-- A Wishlist page for signed-in customers (#501).
+- feat: #501 Add a Wishlist page for signed-in customers
 
 ### Changed
 
-- The product list sorts newest first by default (#505).
+- refactor: #505 Sort the product list newest first by default
 
 ### Fixed
 
-- The coupon total is correct again when a coupon is removed (#482).
+- fix: #482 Fix the coupon total when a coupon is removed from the cart
 ```
 
 ## `release/notes-distribution.md`
 
 A distribution roll-up: the five sections of Chapter 6, an install block and the tests footer.
 
-```markdown
+````markdown
 ### Highlighted important changes since 2.3.0:
 
 - The checkout supports saved cards (#520).
@@ -684,7 +743,9 @@ A distribution roll-up: the five sections of Chapter 6, an install block and the
 
 ### Install
 
+```bash
 composer create-project example/shopdemo-project:~2.4.0 my-shop
+```
 
 ### Updating ShopDemo 2.3.0 to 2.4.0
 
@@ -693,15 +754,16 @@ composer create-project example/shopdemo-project:~2.4.0 my-shop
 ### Automated Functional Testing
 
 [tests/README.md](https://example.com/shopdemo/blob/2.4.0/tests/README.md)
-```
+````
 
 ## `release/notes-patches.md`
 
-A patches package: a bare list of what the release adds, changes or removes, with the upstream issue titles copied as they are.
+A patches package: a bare list of what the release adds, changes or removes. Each bullet names the patch, links the upstream issue with its title copied as it is, and ends with the pull request. No headings and no summary paragraph.
 
 ```markdown
-- Add a patch for the Redirect module for Drupal 11.4 compatibility (#3607821)
-- Remove a patch for the Dashboards module after Dashboards 2.1.9 was released
+- Add the Cart patch for [#123](https://www.example.com/i/123): Keep the cart when a customer signs in (#41)
+- Remove the Tax patch for [#124](https://www.example.com/i/124): Tax 1.5.1 carries the fix (#43)
+- docs: Update CHANGELOG.md with the 2.4.0 release (#44)
 ```
 
 ## `release/notes-project-template.md`
@@ -724,7 +786,7 @@ The fields of a release page, whatever the forge calls it.
 ```text
 Tag:            2.4.0 (annotated, on the commit with the green pipeline)
 Title:          2.4.0
-Type:           New features | Bug fixes (pre-releases: Bug fixes)
+Type:           none for a maintenance update; New features when one ships
 Pre-release:    yes for alpha, beta and rc
 Latest:         only the newest release of the supported line
 Notes:          from release/notes-<kind>.md
@@ -747,14 +809,15 @@ The Back to DEV merge request, only for packages whose version lives in a file. 
 Return the branch to development after the 2.4.0 release.
 
 - `version` in composer.json and shopdemo.info.yml: `2.4.0` to `2.4.x-dev`
-- Exact pins of sibling packages: `2.4.0` back to `~2.4` / `2.4.x-dev`
+- Sibling pins: `~2.4.0` back to `2.4.x-dev`
+- For a project template: remove composer.lock and patches.lock.json; the 2.4.0 tag keeps them
 - CHANGELOG.md: a fresh `[Unreleased]` section on top
 
 No behaviour changes. The pipeline must be green before merge.
 
 ### Checkpoints
 
-(the fifteen lines, from docs/checkpoints.md)
+(the task-list Checkpoints, from docs/checkpoints.md)
 ```
 
 ## Further reading

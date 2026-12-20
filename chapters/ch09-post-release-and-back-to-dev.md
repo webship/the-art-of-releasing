@@ -69,7 +69,9 @@ API="https://git.drupalcode.org/api/v4/projects/project%2Fwebconfig"
 IID=3591752
 
 curl -s --request PUT --header "Authorization: Bearer $TOKEN" \
-  "$API/issues/$IID?add_labels=webconfig-11.0.2,state::fixed&state_event=close"
+  --data-urlencode "add_labels=webconfig-11.0.2,state::fixed" \
+  --data-urlencode "state_event=close" \
+  "$API/issues/$IID"
 
 NODE="https://www.drupal.org/project/webconfig/releases/11.0.2"
 curl -s --request POST --header "Authorization: Bearer $TOKEN" \
@@ -116,7 +118,7 @@ The answer is three commits and a tag:
 3. The **tag** is written on the release commit. It keeps the pinned state forever.
 4. The **Back to DEV** commit, minutes later, changes them back to `X.Y.x-dev`.
 
-"The tag keeps the pinned state and the locks, the branch returns to dev."
+The tag keeps the pinned state, and the locks where a template ships them. The branch returns to dev.
 
 The distribution's 10.1.5 release, on 2026-11-27, shows the rhythm. The release commit `task: #3642043 Release <Distribution> 10.1.5` landed at 07:21. The commit `chore: #3642043 Back to DEV.` landed at 07:27. Each changed 22 lines in `composer.json`. The same Plan issue number carries both, so the history reads as one act.
 
@@ -132,7 +134,7 @@ The first Back to DEV commit in the distribution's history is `Issue #2902802: B
 | 2020 | 16 | 2025 | 22 |
 | 2021 | 13 | 2026 | 19 |
 
-In 2018 three lines were maintained at once, and each release needed its own return. The subject changed with the commit format (Chapter 16, Commit Messages), from `Issue #N: Back to DEV` to `chore: #N Back to DEV.`. In the book's standard the type is `task` (Drupal core's replacement for `chore`, which remains the common Conventional Commits alias): `task: #N Back to DEV`.
+In 2018 three lines were maintained at once, and each release needed its own return. The subject changed with the commit format (Chapter 16, Commit Messages), from `Issue #N: Back to DEV` to `chore: #N Back to DEV.`. In the book's standard the type is `task`, which Drupal core uses in place of the Conventional Commits `chore`: `task: #N Back to DEV`.
 
 ### A real diff: the Webship profile, 11.0.0-rc1
 

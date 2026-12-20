@@ -36,7 +36,7 @@ The reason is traceability. A release note is a list of issues. A change with no
 
 Every change arrives as a merge request or pull request from a fork: an issue fork on git.drupalcode.org, a GitHub fork or a feature branch. Nobody pushes to a release branch. On git.drupalcode.org, where regular forks are blocked, the issue fork is the only route, and for a project whose queue is turned off a same-project branch is the exception, with the issue filed on the parent project's queue.
 
-The merge request description has a fixed order: the issue link, what changes, the tests with numbers, and the Checkpoints as the last section. Workspace pull request #1100 (December 2026) is a typical one. It opens with `Closes #1095`, describes the change file by file, lists what stays unchanged, and gives its tests as counts:
+The merge request description has a fixed order: a summary of what changes and why, the issue link, the notes with the tests and their numbers, the AI line, and the Checkpoints as the last section. Workspace pull request #1100 (December 2026) is a typical one. It puts `Closes #1095` first, then the summary, describes the change file by file, lists what stays unchanged, and gives its tests as counts:
 
 ```text
 Locally: runtime-services.test.js 14/14 (2 fail without the change);
@@ -48,7 +48,7 @@ cmd-smoke-test.sh 308/308.
 
 ## Gate 3: honest Checkpoints
 
-The fifteen Checkpoints run from "File an issue about this project" to "Release" (see Chapter 15, Checkpoints). A line is ticked only when the thing is done, and only with named proof:
+The Checkpoints run from "File an issue" to "Release": fifteen lines in a drupal.org issue summary, nineteen in a merge request, a pull request or a GitHub issue (see Chapter 15, Checkpoints). A line is ticked only when the thing is done, and only with named proof. The table uses the drupal.org names:
 
 | Line | Proof before ticking |
 |---|---|
@@ -57,7 +57,7 @@ The fifteen Checkpoints run from "File an issue about this project" to "Release"
 | Accessibility and Readability | An axe run; phpcs, phpstan, eslint, stylelint, cspell results |
 | Update Release Notes | The drafted snippet in the issue |
 
-"Comment, then tick." "Never tick from intent." Two lines are never ticked by an AI agent: "Reviewed by a human" and "Code review by maintainers". On pull request #1100 the first five lines are ticked and the rest are not, including both review lines. A review claim above an unticked review box would be false, so the description makes none.
+"Comment, then tick." "Never tick from intent." Two lines are never ticked by an AI agent: "Reviewed by a human" ("Reviewed by human" in the task-list form) and "Code review by maintainers". Pull request #1100 carries an older fourteen-line form of the list; its first five lines are ticked and the rest are not, including both review lines. A review claim above an unticked review box would be false, so the description makes none.
 
 ## Gate 4: green locally before pushing
 
@@ -99,7 +99,7 @@ Before the tag, the release has a Plan issue, `Plan: Release <Project> <version>
 
 ## Gate 7: the completeness check
 
-For a rollup, every closed issue since the last released rollup is either in the note or deliberately left out, judged from the released notes and the CHANGELOG, not from labels, because "labels are incomplete". Chapter 5 shows the check, and the two issues it removed from the Webship 11.0.0-rc1 rollup.
+For a rollup, every closed issue since the last released rollup is either in the note or deliberately left out, judged from the released notes and the CHANGELOG, not from labels, which are incomplete. Chapter 5 shows the check, and the two issues it removed from the Webship 11.0.0-rc1 rollup.
 
 ## Gate 8: the release-prep merge request
 
@@ -110,7 +110,7 @@ Packages that carry their own version, such as the distribution profile and the 
 3. **`CHANGELOG.md`:** the `[Unreleased]` section becomes the new version.
 4. **`AGENTS.md`:** the instructions for AI agents working in the repository: read the CHANGELOG first, add an Unreleased entry per change, keep the commit format, never bump or tag without approval.
 
-The pin change is a minimal diff. "NEVER reindent, reorder, or `composer normalize`." The reviewer must be able to see that only the versions moved:
+The pin change is a minimal diff: never reindent, reorder or normalize the file. The reviewer must be able to see that only the versions moved:
 
 ```diff
    "require": {
@@ -284,8 +284,8 @@ jobs:
       matrix:
         node: [24, 26]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
       - run: npm ci
@@ -298,8 +298,8 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: npm ci

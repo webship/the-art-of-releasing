@@ -98,7 +98,7 @@ AI-Generated: Yes
 
 The merge request title is the same string as the subject. Since the switch, the typed subjects in that history break down as 59 `chore`, 40 `feat`, 37 `task`, 21 `fix`, 2 `docs` and 1 `ci`.
 
-I have to be honest about the first number. Drupal's list of types has no `chore`: `task` takes its place. My written rules say `task`, and my practice used `chore` 59 times, mostly for updates and "Back to DEV". In this book `task` is the standard, and `chore` is the common Conventional Commits alias you will meet elsewhere. If your project already uses `chore`, keep it consistent. If you are starting, use `task`.
+I have to be honest about the first number. Drupal's list of types has no `chore`: `task` takes its place. My written rules say `task`, and my practice used `chore` 59 times, mostly for updates and "Back to DEV". In this book `task` is the standard; `chore` is the Conventional Commits type you will meet elsewhere. If your project already uses `chore`, keep it consistent. If you are starting, use `task`.
 
 ### On GitHub: the same summary, with trailers
 

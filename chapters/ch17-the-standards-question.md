@@ -181,7 +181,7 @@ Instead of a UN standard, the book recommends one rule set, built from the commu
 
 **1. One summary in three places.** The same summary serves as the issue title, the commit subject and the release-note line. In the tracker the title is `type: Summary`, and the tracker adds the number. In the merge request title and the commit subject it is `type: #issue Summary`. In the release note it is the same line, with the issue linked.
 
-**2. Drupal's nine types.** `fix`, `feat`, `ci`, `docs`, `perf`, `refactor`, `test`, `task`, `revert`. `task` replaces `chore`, which is the common Conventional Commits alias. A breaking change adds `!` after the type, or a `BREAKING CHANGE:` footer, and goes at the top of the release note.
+**2. Drupal's nine types.** `fix`, `feat`, `ci`, `docs`, `perf`, `refactor`, `test`, `task`, `revert`. `task` replaces the Conventional Commits `chore`. A breaking change adds `!` after the type, or a `BREAKING CHANGE:` footer, and goes at the top of the release note.
 
 **3. A body that answers three questions.** What problem the change solves, why this way, and what else was considered, as Git's SubmittingPatches asks. Not a ticket link instead of text.
 
@@ -204,13 +204,13 @@ fixed checkout bug
 It names no type, no issue and no behaviour. Nobody can build a release note from it. The issue title, in the tracker:
 
 ```text
-fix: Checkout button stays disabled after a coupon is removed
+fix: Re-enable the checkout button after a coupon is removed
 ```
 
 The commit, after the issue became #482:
 
 ```text
-fix: #482 Checkout button stays disabled after a coupon is removed
+fix: #482 Re-enable the checkout button after a coupon is removed
 
 Removing a coupon recalculated the total but never re-ran the form
 validation, so the button kept the state from the coupon check. Re-run the
@@ -229,7 +229,7 @@ The changelog entry:
 
 ### Fixed
 
-- Checkout button stays disabled after a coupon is removed
+- The checkout button is enabled again after a coupon is removed
   ([#482](https://example.com/shopdemo/issues/482)). Thanks editor1 for
   the report.
 ```

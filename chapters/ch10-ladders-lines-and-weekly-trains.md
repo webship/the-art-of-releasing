@@ -109,7 +109,7 @@ Drupal ~11.4. It is not for starting new projects: start a new project on the
 latest ~11.0.0.
 ```
 
-Webship's patch packages make the line structure part of the repository. webship/patches uses one supported branch and tags `11.0.N`, where only the last segment increments. webship/drupal-patches keeps one branch per Drupal core MAJOR.MINOR (11.4.x and 12.0.x), with SemVer inside the minor (`11.4.0`, `11.4.1`), and sets the "Latest" GitHub release explicitly on the newest 11.4.x tag, because the 12.0.x tags would otherwise sort above it (Chapter 8, The Release).
+Webship's patch packages make the line structure part of the repository. webship/patches keeps one branch per line (11.0.x and 12.0.x) and tags `11.0.N` and `12.0.N`, where only the last segment increments. webship/drupal-patches keeps one branch per Drupal core MAJOR.MINOR (11.4.x, 11.5.x and 12.0.x), with SemVer inside the minor (`11.4.0`, `11.4.1`), and sets the "Latest" GitHub release explicitly, because GitHub's own sorting would otherwise choose it (Chapter 8, The Release).
 
 The world does the same. Laravel shipped 12.x and 13.x on the same day, 2026-12-08 (v12.76.0 and v13.46.0). Umbraco released 17 LTS (17.8.3) and 18 (18.3.3) on Tuesday 2026-12-08. Python keeps five branches in bugfix or security status, each with a named release manager. Kubernetes "maintains release branches for the most recent three minor releases", 1.37, 1.36 and 1.35 as of December 2026. GCC ships point releases on several active branches (GCC 16.2 on 2026-08-07, GCC 13.5 on 2026-09-11).
 

@@ -30,7 +30,7 @@ webship-js is the Webship test tool that runs Gherkin features in a real browser
 
 From the first finding to the package on npm took about three hours and forty minutes; from the first issue of the release, about five hours. From the release issue to npm took under thirty minutes. By then nothing was left to decide.
 
-One honest note. Under the title rule this book recommends (see Chapter 16, Commit Messages), the release issue would read `task: #392 Release webship-js 2.0.11`. The rule settled later; the record keeps the old title.
+One honest note. Under the title rules this book recommends (see Chapter 5, The Plan Issue, and Chapter 16, Commit Messages), the release issue would read `Plan: Release webship-js 2.0.11`, and the release commit `task: #392 Release webship-js 2.0.11`. The rules settled later; the record keeps the old title.
 
 ## A release is a promise
 
@@ -240,7 +240,7 @@ Drupal's security policy draws the same line from the other side: alpha, beta an
 
 ### Sort pre-releases by number, not by text
 
-One small trap needs a rule. My release checklist for recipes carries it: "Each component's first not-yet-released pre-release ... do NOT string-sort, `beta10` < `beta2` lexically." A list sorted as text puts `beta10` before `beta2`. SemVer avoids this with dot-separated numeric identifiers (`1.0.0-beta.10`), and tools that compare versions properly do the rest. A script that picks "the latest tag" with a plain `sort` will one day pick the wrong one:
+One small trap needs a rule: never sort pre-release tags as text. A list sorted as text puts `beta10` before `beta2`. SemVer avoids this with dot-separated numeric identifiers (`1.0.0-beta.10`), and tools that compare versions properly do the rest. A script that picks "the latest tag" with a plain `sort` will one day pick the wrong one:
 
 ```bash
 # Wrong: text order puts 11.0.0-beta10 before 11.0.0-beta2

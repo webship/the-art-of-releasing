@@ -181,7 +181,7 @@ Title: Plan: Release ShopDemo 2.0.7
 
 ### Checkpoints
 
-(the GitHub task-list Checkpoints from this chapter)
+(the task-list Checkpoints from this chapter)
 ```
 
 ### On GitLab
@@ -227,8 +227,8 @@ git push origin 2.0.7
 # 3. Wait for the tag pipeline, then create the release with the notes.
 gh release create 2.0.7 --title 2.0.7 --notes-file notes-2.0.7.md --verify-tag
 
-# 4. Verify packaging at the registry, not at the web page.
-composer show acme/shopdemo 2.0.7 --all | head -5
+# 4. Verify packaging at the registry metadata, not at the web page.
+curl -s https://repo.packagist.org/p2/acme/shopdemo.json | grep -c '"version":"2.0.7"'
 ```
 
 For npm packages, publish one package at a time, and only after the one before it answers:
@@ -264,7 +264,7 @@ The comment on each issue, one line with the link:
 Use this after each release of a branch that pins exact versions on its tag, to return the branch to development constraints.
 
 ```text
-task: #1234600 Back to DEV.
+task: #1234600 Back to DEV
 
 - Return the acme/* requirements from 2.0.7 to ~2.0.0.
 - Remove composer.lock and patches.lock.json from the branch; the 2.0.7 tag keeps
@@ -273,23 +273,23 @@ task: #1234600 Back to DEV.
 By: editor1
 ```
 
-Many repositories, mine among them, carry this as `chore: #1234600 Back to DEV.`; `chore` is the common Conventional Commits alias for `task`.
+Many repositories, mine among them, still carry this as `chore: #1234600 Back to DEV`. `chore` is the Conventional Commits word; on drupal.org, `task` replaces it.
 
-## The 15 Checkpoints
+## The Checkpoints
 
-Use these at the end of every issue and every MR or PR; Chapter 15, Checkpoints, explains each line. Lines 9 and 10 are never ticked by an AI agent.
+Use these at the end of every issue and every MR or PR; Chapter 15, Checkpoints, explains each line. They come in two forms. The drupal.org issue summary has fifteen lines, and lines 9 and 10 are never ticked by an AI agent. The task-list form for merge requests, pull requests and GitHub issues has nineteen lines, and lines 13 and 14 are never ticked by an AI agent.
 
 ### drupal.org form
 
 Use this inside the "Remaining tasks" of a drupal.org issue summary, marking each line ✅ done, ❌ not yet, or ➖ not applicable.
 
 ```text
-✅ File an issue about this project
-✅ Addition/Change/Update/Fix to this project
+✅ File an issue
+✅ Addition/Change/Update/Fix
 ✅ Testing to ensure no regression
 ✅ Automated unit/functional testing coverage
-✅ Developer Documentation support on feature change/addition
-➖ User Guide Documentation support on feature change/addition
+✅ Developer Documentation support
+➖ User Guide Documentation support
 ➖ UX/UI designer responsibilities
 ➖ Accessibility and Readability
 ❌ Reviewed by a human
@@ -301,27 +301,30 @@ Use this inside the "Remaining tasks" of a drupal.org issue summary, marking eac
 ❌ Release
 ```
 
-### GitHub task-list form
+### Task-list form
 
-Use this as the last section of a GitHub issue or PR body.
+Use this as the last section of a merge request, a pull request or a GitHub issue body. A line that does not apply is struck through, because a task list has no ➖.
 
 ```markdown
-### Checkpoints
-
-- [x] File an issue about this project
-- [x] Addition/Change/Update/Fix to this project
+### Checkpoints:
+- [x] File an issue
+- [x] Addition/Change/Update/Fix
 - [x] Testing to ensure no regression
-- [x] Automated unit/functional testing coverage
-- [x] Developer Documentation support on feature change/addition
-- [ ] User Guide Documentation support on feature change/addition
+- [x] Automated unit testing coverage
+- [ ] ~Automated functional testing coverage~
 - [ ] UX/UI designer responsibilities
-- [ ] Accessibility and Readability
-- [ ] Reviewed by a human
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [x] Developer Documentation
+- [ ] User Guide Documentation
+- [ ] Reviewed by human
 - [ ] Code review by maintainers
 - [ ] Full testing and approval
 - [ ] Credit contributors
 - [ ] Review with the product owner
-- [ ] Update Release Notes
+- [ ] Release notes snippet
 - [ ] Release
 ```
 
@@ -331,7 +334,7 @@ Use these so every issue arrives in the same shape, as Chapter 14, The Issue Bod
 
 ### GitHub issue form
 
-Save it as `.github/ISSUE_TEMPLATE/fix.yml`; copy it for `feat`, `task` and `docs` with a different title prefix and label.
+Save it as `.github/ISSUE_TEMPLATE/fix.yml`; copy it for `feat`, `task` and `docs` with a different title prefix and label. The Webship repositories ship a simpler Markdown file instead, `.github/ISSUE_TEMPLATE/default.md`: the same three sections, then the task-list Checkpoints.
 
 ```yaml
 name: Fix
@@ -371,31 +374,54 @@ body:
 
 ### GitLab issue template
 
-Save it as `.gitlab/issue_templates/fix.md`; GitLab offers it in the description template list.
+Save it as `.gitlab/issue_templates/fix.md`; GitLab offers it in the description template list. The `fix` template is the only one with a Steps to reproduce block. The `update`, `addition` and `change` templates differ only in the second Checkpoint: "Update for used third party components", "Addition for a new supported feature" and "Change to current code or configurations".
 
-```markdown
-## Problem/Motivation
+````markdown
+### Problem/Motivation
 
-## Steps to reproduce
-
-1.
-2.
-3.
-
-## Proposed resolution
-
-## Version
-
-### Checkpoints
-
-- [ ] File an issue about this project
-- [ ] Addition/Change/Update/Fix to this project
-- [ ] Testing to ensure no regression
-
-/label ~"type::fix"
+#### Steps to reproduce
+```
+  Given 
+   When 
+   Then 
 ```
 
-Keep the full 15 Checkpoints in the real file; the three lines above only show where they go.
+### Proposed resolution
+
+
+### Checkpoints
+- [x] File an issue
+- [ ] Fix bugs in code
+- [ ] Testing to ensure no regression
+- [ ] Automated unit testing coverage
+- [ ] Automated functional testing coverage
+- [ ] UX/UI designer responsibilities
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Documentation
+- [ ] Reviewed by human
+- [ ] Code review by maintainers
+- [ ] Full testing and approval
+- [ ] Credit contributors
+- [ ] Review with the product owner
+- [ ] Release Notes
+- [ ] Release
+
+
+### API changes
+
+
+### Data model changes
+
+
+### Release notes snippet
+
+/label ~"type::fix"
+````
+
+The last line is a GitLab quick action, my own addition: it labels the issue on creation.
 
 Appendix D holds these, and the rest of the templates, as repository files.
 
@@ -583,8 +609,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -595,7 +621,7 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Check the tag is in CHANGELOG.md
         run: grep -q "^## \[${GITHUB_REF_NAME}\]" CHANGELOG.md
       - name: Create the release from the notes file
@@ -692,7 +718,7 @@ Chapters 28 to 31 set out the methods behind these templates. Appendix D holds t
 - A release, even of a book, is the same walk: commits with a clear subject, gates in order (text against code, page layout, validator), an annotated tag, and assets with a note that states evidence instead of adjectives.
 - Release notes come in five shapes: one bullet, Added/Changed/Fixed, a bare patch list, a product narrative with "Upgrading from", and the five-section distribution note with its install block and tests footer.
 - The Plan issue, the pre-release checklist, the release-day runbook and the post-release checklist turn a release into a repeatable procedure; the Back to DEV commit closes the loop.
-- The 15 Checkpoints have two forms, drupal.org ✅/❌/➖ and GitHub task lists; lines 9 and 10 are for humans only.
+- The Checkpoints have two forms: fifteen drupal.org lines marked ✅/❌/➖, with lines 9 and 10 for humans only, and nineteen task-list lines for merge requests, pull requests and GitHub issues, with lines 13 and 14 for humans only.
 - Issue forms, commit examples in seven ecosystems, CHANGELOG.md, SECURITY.md and RELEASES.md make the standard visible in the repository itself.
 - A release workflow that gates the tag on green tests, a `.github/release.yml` and a commitlint config let the tools enforce what the checklists ask.
 

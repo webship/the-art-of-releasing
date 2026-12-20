@@ -259,14 +259,15 @@ The comments in the template are instructions to the reporter. They do not rende
 
 ### The pull request body
 
-A Webship pull request body has four parts, always in this order:
+A Webship pull request body has five parts, always in this order:
 
 1. `Closes #<id>`, so the merge closes the issue and notifies its followers.
 2. What changes, in two or three plain sentences, then the detail by file when it helps.
 3. The proof: what was run and what it gave, with numbers.
-4. The Checkpoints, as the last section.
+4. `AI-Generated: Yes`, when AI wrote part of the change.
+5. The Checkpoints, as the last section.
 
-The repository template says it in one comment:
+The agents that open pull requests write the same parts with the summary first: summary, `Closes #<id>`, test notes, then the Checkpoints. Either way, the Checkpoints come last. The Workspace repository template says it in one comment:
 
 ```markdown
 Closes #
