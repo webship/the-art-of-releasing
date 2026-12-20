@@ -1,10 +1,10 @@
-# Chapter 12: The Platforms We Test
+# Chapter 12: Releasing for Many Platforms
 
 ---
 
-I learned the method of this part on one distribution. It has to work on more than one. Since November 2026 Webship has released a steps pack, a Workspace plugin or both for more than a hundred platforms: content management systems, shops, trackers, help desks, frameworks, UI libraries, self-hosted applications and hosted services. Each platform has its own way of releasing, and each Webship package that tests it has to be released too.
+The method of this part was learned on one distribution. It has to work on more than one. Webship releases a steps pack, a Workspace plugin or both for many platforms: content management systems, shops, trackers, help desks, frameworks, UI libraries, self-hosted applications and hosted services. Each platform has its own way of releasing, and each Webship package that tests it has to be released too.
 
-This chapter closes Part II with that work. It shows how a small team releases more than 300 packages and keeps the rules of the earlier chapters, and what more than a hundred upstream projects taught me by the way they release. Every number here was read on 2026-12-09 with `gh`, `npm view` and the platforms' own pages, the inventory again on 2026-12-20, and all of them will move.
+This chapter closes Part II with that work. It shows how a small team releases many packages and keeps the rules of the earlier chapters, and what the upstream projects teach by the way they release.
 
 ---
 
@@ -15,29 +15,21 @@ Two kinds of package carry the platforms:
 - A **steps pack** is an npm package of webship-js step definitions for one platform: `@webship-js/<platform>-steps`, in the repository `github.com/webship/<platform>-steps`. It lets a test say "the shop" or "the tracker" in plain Gherkin and drive the real screens.
 - A **Workspace plugin** is an npm package that adds the platform to Webship Workspace: `@webship.co/workspace-<platform>`, in `github.com/webship/workspace-<platform>`. It builds a local site of the platform, gives it a menu in the dashboard and runs the pack's features against it.
 
-On 2026-12-09, when this chapter was first written, the webship organisation on GitHub held 103 pack repositories and 163 plugin repositories, for 103 platforms. By 2026-12-20 the numbers had grown:
+Most platforms have both a pack and a plugin. The first pack release was `diffy-steps` 2.0.0 on 2026-08-01. A hosted service has a pack only, because there is nothing to install locally: Diffy, Shopify, Squarespace, Webflow and HubSpot CMS. Drupal core has both, but its plugin is called `workspace-drupal`.
 
-| Kind | Repositories | Released | Not released |
-|---|---|---|---|
-| Steps packs | 134 | 133 | 1 |
-| Workspace plugins | 193 | 184 | 9 |
-| Total | 327 | 317 | 10 |
+Other plugins add no platform. They add a container runtime (Docker, Lando, Docksal, Podman, Kubernetes), a database engine (MariaDB, MySQL, PostgreSQL, SQLite), a hosting provider, a Git forge, a tracker, a workspace folder or a feature such as screens or the IDE. They release the same way as the platform plugins, so this chapter treats them together.
 
-Together they carry 1,674 GitHub releases, up from 887 eleven days earlier. Many first releases came on 2026-12-19 and 2026-12-20: on those two days 21 packs released `2.0.0` and 25 plugins released `1.0.0`. The first was `diffy-steps` 2.0.0 on 2026-08-01; most came after 2026-11-09. On 2026-12-09, of the 103 platforms, 97 had both a pack and a plugin. Five hosted services have a pack only, because there is nothing to install locally: Diffy, Shopify, Squarespace, Webflow and HubSpot CMS. Drupal core has both, but its plugin is called `workspace-drupal`.
-
-The other 60 or so plugins add no platform. They add a container runtime (Docker, Lando, Docksal, Podman, Kubernetes), a database engine (MariaDB, MySQL, PostgreSQL, SQLite), a hosting provider, a Git forge, a tracker, a workspace folder or a feature such as screens or the IDE. They release the same way as the platform plugins, so this chapter treats them together.
-
-The unreleased repositories need a sentence. On 2026-12-09, five platforms had empty repositories created ahead of the work: CakePHP, Contao, Open Journal Systems, Shopware and Umbraco. Five more were merged on 2026-12-08 and held: DokuWiki, Hugo, Matomo, Statamic and the Rust edition of Laravel. Their queue rows said it in my words:
+A repository can exist before its first release. On 2026-12-09, five platforms had empty repositories created ahead of the work: CakePHP, Contao, Open Journal Systems, Shopware and Umbraco. Five more were merged on 2026-12-08 and held: DokuWiki, Hugo, Matomo, Statamic and the Rust edition of Laravel. Their queue rows said so:
 
 ```text
 merged 2026-12-08, not released (owner: no release for now)
 ```
 
-Merged is not released. A merge says the code is ready. A release says someone decided users should have it now. All ten were released between 2026-12-17 and 2026-12-19, each when I said so; the ten repositories without a release on 2026-12-20 are other ones. Chapter 7 made that a gate for one project. With more than 300 packages it is the only thing that keeps a release from being an accident.
+Merged is not released. A merge says the code is ready. A release says someone decided users should have it now. All ten were released between 2026-12-17 and 2026-12-19, each on the maintainer's word. Chapter 7 made that a gate for one project. Across many packages it is the only thing that keeps a release from being an accident.
 
 ## Where every platform sits
 
-The platforms fall into ten families. The list names each one, so the reader can find the repository from the name:
+The platforms fall into ten families. The list names the platforms in each, so the reader can find the repository from the name:
 
 - **Content management:** Drupal core, Drupal CMS, WordPress, Joomla, Backdrop CMS, TYPO3, Craft CMS, Ghost, django CMS, Wagtail, Strapi, Payload, Statamic, Contao, Umbraco.
 - **Static sites and site frameworks:** Astro, Gatsby, Hugo, Jekyll, Docusaurus.
@@ -74,11 +66,11 @@ against
 
 A pack peers against webship-js 2.0. A plugin peers against the Workspace core 1.0. The major number tells the reader which product the package belongs with, before anything else. When webship-js moves to 3.0, every pack moves with it, and the version says so.
 
-The first packs climbed a ladder. `drupal-core-steps` went from `v2.0.0-beta1` at 01:51 UTC on 2026-11-09 to `v2.0.0-rc1` at 05:03 and `v2.0.0` at 06:16, all in one night, and then to 2.2.7 by 2026-11-24: 17 releases in 15 days. From the framework round on 2026-11-19, a new pack went straight to 2.0.0 and a new plugin to 1.0.0, released the same day as their proof. The ladder of Chapter 10 is for users a change might hurt. A first release that nobody depends on has no one to warn.
+The first packs climbed a ladder. `drupal-core-steps` went from `v2.0.0-beta1` at 01:51 UTC on 2026-11-09 to `v2.0.0-rc1` at 05:03 and `v2.0.0` at 06:16, all in one night, and then on through patch and minor releases. From the framework round on 2026-11-19, a new pack went straight to 2.0.0 and a new plugin to 1.0.0, released the same day as their proof. The ladder of Chapter 10 is for users a change might hurt. A first release that nobody depends on has no one to warn.
 
 ### The fleet patch
 
-Between 2026-11-24 and 2026-11-28 almost every pack and plugin got one patch release for the same change: Node.js 24 or later, and CI on Node.js 24 and 26 for the plugins. That is why so many packages show a release on those two days. Each of those notes was one bold line, for example the Astro pack 2.1.4:
+Between 2026-11-24 and 2026-11-28 almost every pack and plugin got one patch release for the same change: Node.js 24 or later, and CI on Node.js 24 and 26 for the plugins. That is why so many packages show a release in those days. Each of those notes was one bold line, for example the Astro pack 2.1.4:
 
 ```markdown
 - **Node.js 24 or later:** CI runs on Node.js 24, and `engines.node` asks for
@@ -89,7 +81,7 @@ A fleet release is where a short note is right. The reader needs one fact, the n
 
 ### npm and GitHub, minutes apart
 
-The npm tarball is the artefact. No pack or plugin release attaches a file on GitHub, and every package is published by hand after the merge, not by a CI job. On 2026-12-09, in all 246 repositories that carried a `package.json`, the version in the repository, the latest GitHub release and the version on npm were the same. The ten packages missing from npm are exactly the ten held ones.
+The npm tarball is the artefact. No pack or plugin release attaches a file on GitHub, and every package is published by hand after the merge, not by a CI job. The version in the repository, the latest GitHub release and the version on npm must be the same. A check on 2026-12-09, across every repository that carried a `package.json`, found the three equal; the only packages missing from npm were the held ones.
 
 The order of the two changed, and the change is a lesson. In November the GitHub release came first. `drupal-core-steps` 2.0.0 was released on GitHub at 06:16:34 UTC on 2026-11-09 and reached npm at 06:17:29. In December npm came first. `metabase-steps` 2.0.0 reached npm at 20:56:35 UTC on 2026-12-07 and GitHub at 21:00:22, and the plugin followed it to npm at 21:02:05. When npm goes first, the GitHub release never announces a version that cannot be installed yet. For four minutes in November it could.
 
@@ -101,7 +93,7 @@ Next after merge: publish @webship-js/statamic-steps 2.0.0, then
 is on npm)
 ```
 
-One more npm habit came from a surprise. The first publish of a new package name waits for review on npm. It shows as `0.0.0-stage`, and `npm view` answers 404 until npm releases it. My rule: never publish again while it waits.
+One more npm habit came from a surprise. The first publish of a new package name waits for review on npm. It shows as `0.0.0-stage`, and `npm view` answers 404 until npm releases it. The rule: never publish again while it waits.
 
 Two things are missing, and the book should say so. Tags are annotated but not signed, and no package carries npm provenance attestations. Chapter 8 shows what signing and provenance give a reader. For Webship they are open work.
 
@@ -115,7 +107,7 @@ A pack is not released because its code looks right. It is released because a re
 4. Run the suite.
 5. On any failure, go back to the browser.
 
-One rule carries the rest: no step is written for a screen I have not first opened in a real browser.
+One rule carries the rest: no step is written for a screen that has not first been opened in a real browser.
 
 The release gate is written just as plainly: the full suite green against the real install, twice in a row; a dry run with no undefined and no ambiguous steps; every documented example matching a step; CI green on the default branch; and a set of assertions that must fail, confirmed to fail with a helpful message. The suite must also leave the site as it found it:
 
@@ -163,7 +155,7 @@ The notes of the packs and plugins went through four styles in five weeks. Side 
 
 **GitHub's generated notes** came first, from 2026-11-09 to 2026-11-12: "What's Changed", one line per pull request, "New Contributors" and "Full Changelog". They are fast and complete, but written for the person who merged the pull requests. On a new repository they also list the maintainer as a "New Contributor", which tells the reader nothing.
 
-**Written notes** followed from 2026-11-18. The Drupal core pack 2.2.5 is the model I would keep:
+**Written notes** followed from 2026-11-18. The Drupal core pack 2.2.5 is the model to keep:
 
 ```markdown
 ## What changed since 2.2.4
@@ -215,7 +207,7 @@ Across all four styles the notes keep three facts: the platform versions proved 
 
 ### The drift: a pull request is not a release note
 
-A few of the newest releases went wrong in a way that is easy to repeat. Their notes were copied from the pull request body. Lines that belong to a review stayed in: `Closes #3`, a proof section with tables of local runs, sentences addressed to the reviewer, and the line `AI-Generated: Yes`. One of them ran to about sixty lines. The SuiteCRM pack 2.0.1, the Paperless-ngx pack 2.0.0 and the Meilisearch plugin 1.0.1 are the three I found.
+A few of the newest releases went wrong in a way that is easy to repeat. Their notes were copied from the pull request body. Lines that belong to a review stayed in: `Closes #3`, a proof section with tables of local runs, sentences addressed to the reviewer, and the line `AI-Generated: Yes`. One of them ran to about sixty lines. The SuiteCRM pack 2.0.1, the Paperless-ngx pack 2.0.0 and the Meilisearch plugin 1.0.1 are three examples.
 
 Nothing in those notes is false. The proof is good. But each line has the wrong reader. `Closes #3` is an instruction to GitHub. A sentence to the reviewer is a message to one person. `AI-Generated: Yes` is a disclosure that belongs in the commit and the pull request, where the review happens, not in the note a user reads before upgrading. The pull request is written for the people who decide whether to merge. The release note is written for the people who decide whether to upgrade. Chapter 6 says it at length; here is the short form for a pack:
 
@@ -226,11 +218,11 @@ Nothing in those notes is false. The proof is good. But each line has the wrong 
 
 ## How the platforms release themselves
 
-Testing more than a hundred platforms means reading as many ways of releasing. Part IV covers the CMS, framework and UI library families. This section is about the long tail: trackers, help desks, self-hosted applications, shops and hosted services, which rarely appear in a book about releases. There I found most of the habits I would copy.
+Testing many platforms means reading as many ways of releasing. Part IV covers the CMS, framework and UI library families. This section is about the long tail: trackers, help desks, self-hosted applications, shops and hosted services, which rarely appear in a book about releases. Most of the habits worth copying are there.
 
 ### Several lines on one day
 
-Moodle released four branches together on 2026-12-07: 5.3.2, 5.2.6, 5.1.10 and 4.5.17. Grafana released six lines on 2026-12-08, from 13.4.0 down to 12.4.17. Redmine released three series on 2026-12-02, Open Journal Systems three on 2026-12-04, Metabase three on 2026-12-08. Roundcube, Mautic, Filament, Shopware and BuddyPress do the same. One fix, every supported line, one day. The distribution I released for thirteen years did this for up to three lines at a time. It is the only honest way to keep a support promise.
+Moodle released four branches together on 2026-12-07: 5.3.2, 5.2.6, 5.1.10 and 4.5.17. Grafana released six lines on 2026-12-08, from 13.4.0 down to 12.4.17. Redmine released three series on 2026-12-02, Open Journal Systems three on 2026-12-04, Metabase three on 2026-12-08. Roundcube, Mautic, Filament, Shopware and BuddyPress do the same. One fix, every supported line, one day. The distribution of Chapter 10 did this for up to three lines at a time. It is the only honest way to keep a support promise.
 
 ### A calendar the user can read
 
@@ -255,7 +247,7 @@ Home Assistant 2026.12 is here!
 
 and its blog post tells the story in a fixed shape: features, integrations, other changes, patch releases, "Backward-incompatible changes" and the full list. Grafana pairs a changelog with a "What's new" page for each minor. Flutter publishes an announcement, release notes and a page of breaking changes and migrations. Vikunja and Matomo keep the GitHub release short and point to the post.
 
-Webship's packs and plugins have the record (the GitHub release) and the reference page on webship.co, but no story per release yet. For now that is a choice: no blog post per pack or plugin.
+Webship's packs and plugins have the record (the GitHub release) and the reference page on webship.co, but no story per release. That is a choice: no blog post per pack or plugin.
 
 ### Breaking changes and upgrade paths first
 
@@ -302,7 +294,7 @@ Home Assistant counts "5,111 pull requests by 626 people" on the first line. Mat
 
 ### Cadence is a choice
 
-FreeScout releases every Saturday. Meilisearch released a minor every Monday through the end of 2026. Home Assistant, Discourse and Uptime Kuma are monthly; Keycloak's minors and Flutter's stables are quarterly; Odoo has one major a year. WeKan often releases several times a day. Jekyll released nothing in the last year.
+FreeScout releases every Saturday. Meilisearch released a minor every Monday through the end of 2026. Home Assistant, Discourse and Uptime Kuma are monthly; Keycloak's minors and Flutter's stables are quarterly; Odoo has one major a year. WeKan often releases several times a day. Jekyll released nothing in the year to December 2026.
 
 The version schemes follow the cadence. Home Assistant (`2026.12.0`), Huginn (`v2026.11.30`), Discourse (`v2026.12.0`) and Phorge (`2026.27`, year and week) use calendar versions. Shopware (`6.6.10.33`) and Open Journal Systems (`3.5.0-7`) use four parts. Gitea dropped its leading `1.` and went from v1.27.3 to v28.0.0; Jellyfin went from 10.11 to 12.0. None of these is wrong. What matters is that the scheme is written down, and the reader can tell from a version what kind of release it is.
 
@@ -323,7 +315,7 @@ Shopify, Webflow, HubSpot, Squarespace and Diffy deploy continuously and have no
 
 ## What Webship does that the long tail does not
 
-One habit of the Webship notes is rare among these projects. The pack notes state the platform versions proved, the scenario and step counts, "green twice in a row", the assertions that must fail and the memory caps. No upstream project I sampled publishes its own end-to-end proof in the release note. It is the practice I would keep, and the one most at risk from the drift above. Proof in a release note is one line and a link, not the pull request pasted whole.
+One habit of the Webship notes is rare among these projects. The pack notes state the platform versions proved, the scenario and step counts, "green twice in a row", the assertions that must fail and the memory caps. None of the upstream projects sampled here publishes its own end-to-end proof in the release note. It is the practice to keep, and the one most at risk from the drift above. Proof in a release note is one line and a link, not the pull request pasted whole.
 
 The long tail does several things Webship does not yet do. It signs its sources (Apache), publishes a calendar (Moodle, Nextcloud, WooCommerce), tells the story in a second layer (Home Assistant, Grafana), and counts its contributors on the first line (Home Assistant, Material UI). Each of those is on the list for the next releases of the packs and plugins.
 
@@ -344,9 +336,9 @@ Chapter 30 gives the release methods behind these packages, and Chapter 31 the c
 
 ## Chapter Summary
 
-- On 2026-12-20 Webship had 134 pack repositories and 193 plugin repositories: 317 released, 1,674 GitHub releases (887 on 2026-12-09).
+- Webship releases a steps pack and a Workspace plugin for many platforms, in ten families; other plugins add runtimes, databases, hosts, forges and features, and release the same way.
 - Packs are on 2.0.x because they peer against webship-js 2.0; plugins are on 1.0.x because they peer against the Workspace core 1.0. The version says which product a package belongs with.
-- Merged is not released: ten packages were merged and held until I said so.
+- Merged is not released: a held package waits for the maintainer's word.
 - A pack is released only after the platform was installed, walked by hand in a browser, and run by the suite twice in a row against the real install, with assertions that must fail confirmed to fail.
 - A plugin's CI tests the tarball the way npm would publish it, inside a real Workspace, with the plugin's own webship-js features.
 - npm before GitHub: a release note should never announce a version that cannot be installed yet.

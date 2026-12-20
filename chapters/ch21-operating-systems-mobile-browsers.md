@@ -4,7 +4,7 @@
 
 Operating systems, phones and browsers run on more machines than any other software. Their release teams cannot ask every user to read a changelog, cannot test every device, and cannot take back an installed update. So they have the most explicit release rules in the industry: merge windows, staged freezes, fixed patch days, risk paragraphs, known-issue blocks, staged rollouts and permanent credit pages.
 
-This chapter reads those rules from the projects' own pages, as they stood on 2026-12-09. Several changed during 2026, and the text marks those facts. At the end, a comparison table places the way I and the Webship team release among them. A distribution or a test framework is not an operating system. The same questions still come up at every scale: when does the train leave, what may still board, who says go, what do we tell the reader, and who gets the credit.
+This chapter reads those rules from the projects' own pages, as they stood on 2026-12-09. Several changed during 2026, and the text marks those facts. At the end, a comparison table places the way the Webship team releases among them. A distribution or a test framework is not an operating system. The same questions still come up at every scale: when the train leaves, what may still board, who says go, what the reader is told, and who gets the credit.
 
 ---
 
@@ -66,7 +66,7 @@ The regression rule sits beside them. The regression guide opens with "We don't 
 
 ### Longterm kernels
 
-Long-term support is not promised in advance. A kernel becomes "long term" when a maintainer has both the need and the time. As of December 2026 the longterm kernels are 6.18 (released 2025-11-30, projected end of life December 2028), 6.12 (December 2028), 6.6 (December 2027) and 6.1 (December 2027).
+Long-term support is not promised in advance. A kernel becomes "long term" when a maintainer has both the need and the time. kernel.org lists each longterm kernel with its projected end of life. 6.18, released on 2025-11-30, was chosen as one, with a projected end of life in December 2028.
 
 ## Debian
 
@@ -236,7 +236,7 @@ Apple writes two documents for two readers. The update notes for users are short
 
 Android builds are tied to quarterly platform releases (QPR). The build-numbers table maps each version to an API level and a quarter, for example "Android17 | 17 | API level 37 | 17 | 26Q2".
 
-In 2026 the source cadence slowed. From 2026, the Android Open Source Project publishes source only in Q2 and Q4, in line with its trunk-stable development model. Security patches continue on a security-only branch. Development is continuous. The public source drop is now twice a year.
+In 2026 the source cadence slowed. From 2026, the Android Open Source Project publishes source only in Q2 and Q4, in line with its trunk-stable development model. Security patches continue on a security-only branch. Development is continuous. From 2026 the public source drop is twice a year.
 
 ### Platform release notes
 
@@ -287,7 +287,7 @@ Each release has its own security content page, listed on an index that begins: 
 - Description: "This issue was addressed through improved state management."
 - Credit: the CVE and the researcher's name.
 
-Impact says what an attacker could do, in the user's terms. Description says how it was fixed, in one sentence, with no exploit detail. It is the advisory pattern I reuse most from this chapter. A sample in that shape:
+Impact says what an attacker could do, in the user's terms. Description says how it was fixed, in one sentence, with no exploit detail. It is the advisory pattern most worth reusing from this chapter. A sample in that shape:
 
 ```markdown
 **ShopDemo checkout**
@@ -377,11 +377,11 @@ The post adds a standing sentence: "Note: Access to bug details and links may be
 
 ### The calendar
 
-Firefox runs Nightly, Beta, Release and ESR. On 9 December 2026 they stood at Release 162, Beta 163, Nightly 164 and ESR 153 and 115, with the next merge day on 7 January. The published calendar shows release days 14 days apart: 163 on 12 January 2027, 164 on 26 January, 165 on 9 February, 166 on 23 February. The page does not state the cadence in words. The spacing is read from the dates. A public page, whattrainisitnow.com, answers the question every user asks.
+Firefox runs Nightly, Beta, Release and ESR, with merge days that move each version one channel along. The published calendar shows release days 14 days apart, for example 163 on 12 January 2027, 164 on 26 January, 165 on 9 February, 166 on 23 February. The page does not state the cadence in words. The spacing is read from the dates. A public page, whattrainisitnow.com, answers the question every user asks.
 
 ### Community Contributions
 
-The release notes have fixed sections: New, Fixed, Changed, Enterprise, Developer, Web Platform, and Community Contributions. The last one names every person whose first code change shipped in that release, "brand new volunteers!", each with a Bugzilla link. Firefox 162 named 21 of them. Thanking first-time contributors in the release note costs one section. It tells every newcomer that their work was seen.
+The release notes have fixed sections: New, Fixed, Changed, Enterprise, Developer, Web Platform, and Community Contributions. The last one names every person whose first code change shipped in that release, "brand new volunteers!", each with a Bugzilla link. Thanking first-time contributors in the release note costs one section. It tells every newcomer that their work was seen.
 
 ### MFSA
 
@@ -399,11 +399,11 @@ The announcement puts the upgrade command on the first screen. The 1.100.1 point
 rustup update stable
 ```
 
-and closes with credit: "Many people came together to create Rust 1.100.1. We couldn't have done it without all of you." The link goes to a permanent thanks page for that version. For 1.100.0, that page lists 447 people (see Chapter 23).
+and closes with credit: "Many people came together to create Rust 1.100.1. We couldn't have done it without all of you." The link goes to a permanent thanks page for that version (see Chapter 23).
 
 ## Where Webship sits among them
 
-The projects above ship to billions of devices. A distribution and a test framework ship to far fewer people. The parts are the same. The tables below set my practice, and the Webship team's, beside them. The Webship rows come from our own records (Chapter 4, Thirteen Years of Release Notes, and Chapter 10, Ladders, Lines and Weekly Trains).
+The projects above ship to billions of devices. A distribution and a test framework ship to far fewer people. The parts are the same. The tables below set the Webship practice beside them. The Webship rows come from the Webship release records (Chapter 4, and Chapter 10, Ladders, Lines and Weekly Trains).
 
 Cadence and gate:
 
@@ -419,7 +419,7 @@ Cadence and gate:
 | Firefox | 14 days per calendar | Nightly, Beta | (not covered) |
 | Rust | 6 weeks | Nightly, Beta | Crater |
 | The distribution | up to 3 lines on one day | alpha, beta, rc | green pipeline on the tag |
-| Webship cores | weekly (since 2026-12-07) | alpha, beta, rc | unit, lint, browser suite |
+| Webship cores | weekly | alpha, beta, rc | unit, lint, browser suite |
 
 Notes and credit:
 
@@ -437,11 +437,11 @@ Notes and credit:
 
 Three observations come from the tables.
 
-First, my release notes already carry several of these patterns. The distribution's notes have opened with install instructions since 2018, like Rust's upgrade command. The 11.0.0 note had a section on its own stability that named four upstream packages without a stable release: a Known issues block under another name. The Workspace and webship-js notes have an "Upgrading from" section that often says "Nothing to do", the short form of the kernel's "who must upgrade" line.
+First, the Webship release notes already carry several of these patterns. The distribution's notes open with install instructions, like Rust's upgrade command. The 11.0.0 note had a section on its own stability that named four upstream packages without a stable release: a Known issues block under another name. The Workspace and webship-js notes have an "Upgrading from" section that often says "Nothing to do", the short form of the kernel's "who must upgrade" line.
 
 Second, the release identity is a version, not a date. Android's patch level and Debian's point release show that a date can be easier for a reader to check. For weekly trains, the date is part of the plan: webship-js and the Workspace core release once a week, and packs and plugins when they are ready.
 
-Third, I do not stage rollouts by percentage. A Composer or npm release is available to everyone the moment it is published, and a tag is never moved ("Re-release = a NEW tag, never `git tag -f`"). What stands in for staging is the ladder of alpha, beta and release candidate, and the rule that the pipeline is green on the exact commit before it is tagged. Like the stores' halt button, a bad release is fixed forward with a new tag.
+Third, the Webship releases do not stage rollouts by percentage. A Composer or npm release is available to everyone the moment it is published, and a tag is never moved ("Re-release = a NEW tag, never `git tag -f`"). What stands in for staging is the ladder of alpha, beta and release candidate, and the rule that the pipeline is green on the exact commit before it is tagged. Like the stores' halt button, a bad release is fixed forward with a new tag.
 
 ## Patterns worth copying
 
@@ -467,7 +467,7 @@ Third, I do not stage rollouts by percentage. A Composer or npm release is avail
 - Android publishes AOSP source twice a year from 2026, and identifies security state by a patch-level date.
 - Staged and phased rollouts pause a release; they do not undo it. Plan the fix-forward release.
 - Credit is built into the process: kernel trailers and shortlogs, Android's acknowledgements, Apple's "Additional recognition", Chrome's bounty lines, Firefox's first-time contributors, Rust's thanks page.
-- Placed beside them, my practice shares the install-first note, the honest stability section, same-day releases on several lines, a green pipeline on the tagged commit and, since 2026-12-07, a weekly train for the Webship cores. It does not use percentage rollouts; it fixes forward with a new tag.
+- Placed beside them, the Webship practice shares the install-first note, the honest stability section, same-day releases on several lines, a green pipeline on the tagged commit and, since 2026-12-07, a weekly train for the Webship cores. It does not use percentage rollouts; it fixes forward with a new tag.
 
 ## Further reading
 

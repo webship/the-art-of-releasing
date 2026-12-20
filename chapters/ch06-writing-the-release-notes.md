@@ -4,7 +4,7 @@
 
 A release note has one job: to let a reader decide what to do about this version, and then do it. Install it, update to it, wait for the next one, or read further. Every line in the note serves that decision, or it goes.
 
-This chapter is about the note itself. It starts with the five sections I have used since 2017, and why "Updates" has a section of its own. Then it gives the form for each other kind of package, and the parts around the list: the install block, "Who is this release for?", "At a glance", the test footer and the credits. Beside each part is what other projects do. The chapter ends with worked notes in PHP, Python, Rust, npm, Go and Java.
+This chapter is about the note itself. It starts with the five-section note, and why "Updates" has a section of its own. Then it gives the form for each other kind of package, and the parts around the list: the install block, "Who is this release for?", "At a glance", the test footer and the credits. Beside each part is what other projects do. The chapter ends with worked notes in PHP, Python, Rust, npm, Go and Java.
 
 ---
 
@@ -20,11 +20,11 @@ Three readers come to a note, and each reads a different part:
 | The person doing the update | "Upgrading from", the install block | Steps, or "Nothing to do." |
 | The person tracing a change | The bullets | Issue number, type, who |
 
-So I write the note top down: the decision first, the steps next, the record last. Chapter 2, The Reader of a Release Note, describes these readers in full.
+So write the note top down: the decision first, the steps next, the record last. Chapter 2, The Reader of a Release Note, describes these readers in full.
 
 ## The five sections
 
-Since 8.x-4.05 (2017-07-09), every major note of the distribution I release has the same five headings, each ending "since \<previous>":
+From 8.x-4.05 (2017-07-09), every major note of a large Drupal distribution has the same five headings, each ending "since \<previous>":
 
 ```markdown
 ### Highlighted important changes since <previous>:
@@ -66,7 +66,7 @@ Updated [Custom Permissions] module from 8.1.0 to 8.1.1, as [Custom Permissions
 module had a - Moderately critical - Access bypass - SA-CONTRIB-2017-083]
 ```
 
-And when the update matters to everyone, the line moves up into "Highlighted". 21 notes of the distribution carry advisory lines this way.
+And when the update matters to everyone, the line moves up into "Highlighted".
 
 Other projects make the same split in their own words. Docker Desktop's release notes have a section called "Updates" beside "Bug fixes and enhancements". Cypress has "Dependency Updates". npm's generated notes have "Dependencies". Keep a Changelog has no such section, and projects that follow it put bumps under "Changed" or leave them out. Where dependencies are most of the work, a section of their own keeps the rest readable.
 
@@ -175,7 +175,7 @@ When a release does change behaviour, the note gives it a heading of its own. we
 
 ### The install block
 
-From 2018 the distribution's notes open with the command that installs exactly this version. Today it is the DDEV sequence:
+From 2018 the distribution's notes open with the command that installs exactly this version. In the 11.0 line it is the DDEV sequence:
 
 ```bash
 ddev config --project-type=drupal11 --docroot=web --php-version=8.4
@@ -208,7 +208,7 @@ When a stable release still depends on unstable upstream packages, the note says
 
 ### The footer that links the tests
 
-From 2017 to 2026 the distribution's notes ended with four headings: how to update from the previous version, the updated CHANGELOG, the automated functional testing suite, and its Gherkin features. 127 notes link the tests. A reader who wants to know what was checked can open the features and read them in plain language:
+From 2017 to 2026 the distribution's notes ended with four headings: how to update from the previous version, the updated CHANGELOG, the automated functional testing suite, and its Gherkin features. A reader who wants to know what was checked can open the features and read them in plain language:
 
 ```markdown
 ### Updating <Distribution> 10.1.4 to 10.1.5
@@ -240,11 +240,11 @@ The credit of record stays where the platform keeps it, the drupal.org contribut
 
 ### Never "AI-Generated" in a note
 
-I disclose AI help in the commit and the merge request, with one line: `AI-Generated: Yes`. I never put that line in a release note. The note describes the release for its reader. The commit and the merge request record how the change was made, for the reviewer and for history. A process line in the note is a sentence no reader acts on. My release checklist states the rule the same way: never an "AI-Generated" line in a release note.
+Disclose AI help in the commit and the merge request, with one line: `AI-Generated: Yes`. Never put that line in a release note. The note describes the release for its reader. The commit and the merge request record how the change was made, for the reviewer and for history. A process line in the note is a sentence no reader acts on. The release checklist states the rule the same way: never an "AI-Generated" line in a release note.
 
 ### Written for the reader, not copied from the pull request
 
-The pull request and the release note are written for two different people. The pull request is for the reviewer who decides whether to merge: it carries the proof, the tables of local runs, the questions, `Closes #N`, the AI disclosure and the Checkpoints. The release note is for the user who decides whether to upgrade. On a busy night it is tempting to paste the first into the second. A few of the newest Webship pack releases did that, and Chapter 12 shows the result: a note of sixty lines, with sentences addressed to a reviewer and process lines no user can act on.
+The pull request and the release note are written for two different people. The pull request is for the reviewer who decides whether to merge: it carries the proof, the tables of local runs, the questions, `Closes #N`, the AI disclosure and the Checkpoints. The release note is for the user who decides whether to upgrade. On a busy night it is tempting to paste the first into the second. Some Webship pack releases did that, and Chapter 12 shows the result: a note of sixty lines, with sentences addressed to a reviewer and process lines no user can act on.
 
 The cure is a short edit, not a new text:
 
@@ -345,7 +345,7 @@ Terraform 1.17.3 had nothing a user would notice. Its note still says exactly wh
 
 ## From commit type to section
 
-When the commit subjects are typed, the sorting is mostly mechanical. This is the mapping I use, with the Keep a Changelog section beside it:
+When the commit subjects are typed, the sorting is mostly mechanical. This is the mapping Webship uses, with the Keep a Changelog section beside it:
 
 | Commit type | Webship section | Keep a Changelog |
 |---|---|---|
@@ -495,7 +495,7 @@ ShopDemo 3.2.0 is for every 3.x user. It needs Java 21 or later.
 
 ## A checklist for the note
 
-Before I publish a note, I read it against these questions:
+Before publishing a note, read it against these questions:
 
 1. Can a reader decide from the first three lines whether to update?
 2. If the release is not for everyone, does the note say who it is for?
@@ -513,7 +513,7 @@ Chapter 31 covers the changelog that stands beside the note: who reads which, on
 ## Chapter Summary
 
 - A release note lets a reader decide and act: the decision first, the steps next, the record last.
-- The five sections, Highlighted, Added, Changed, Updates and Fixes, have held since 2017. "Updates" is its own section because in a distribution dependency movement is most of the work, and each bump is a named "from A to B" line with its patch bookkeeping and advisory.
+- The five sections, Highlighted, Added, Changed, Updates and Fixes, keep the same names and order from note to note. "Updates" is its own section because in a distribution dependency movement is most of the work, and each bump is a named "from A to B" line with its patch bookkeeping and advisory.
 - Each package type has its own form: one bullet for components, Added/Changed/Fixed for templates, a bare verb-first list for patches, a narrative with "Upgrading from" for the Workspace and webship-js.
 - The install block, "Who is this release for?", "At a glance", honest stability statements, the footer that links the tests, and inline credits are parts a reader uses.
 - "AI-Generated: Yes" goes in commits and merge requests, never in a release note.

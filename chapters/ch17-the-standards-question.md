@@ -2,9 +2,9 @@
 
 ---
 
-When I planned this part of the book, I wanted to point readers to "the UN standard" for issue titles and git commits. If one international standard said how an issue title and a commit message should look, every team could follow it, and every release note could be built from it.
+A common wish is to point readers to "the UN standard" for issue titles and git commits. If one international standard said how an issue title and a commit message should look, every team could follow it, and every release note could be built from it.
 
-So we looked for it in the United Nations' own publications, in ISO, IEC and IEEE standards, in management frameworks and in public-sector rules. The short answer is that no such standard exists. The longer answer is more useful. The formal standards ask for records. The public sector asks for clear commit messages and changelogs. The community has written the formats that fill the gap. The chapter ends with the one rule set this book recommends, a table that maps commit types to changelog sections, and a way to meet the ISO information items with a changelog and a release issue.
+This chapter looks for it in the United Nations' own publications, in ISO, IEC and IEEE standards, in management frameworks and in public-sector rules. The short answer is that no such standard exists. The longer answer is more useful. The formal standards ask for records. The public sector asks for clear commit messages and changelogs. The community has written the formats that fill the gap. The chapter ends with the one rule set this book recommends, a table that maps commit types to changelog sections, and a way to meet the ISO information items with a changelog and a release issue.
 
 ---
 
@@ -51,11 +51,11 @@ ISO/IEC/IEEE 15289:2019 "specifies the purpose and content of all identified sys
 
 There is no "release note" item and no "version description" item. Nothing in the standard addresses commit messages or the wording of titles. Presentation format, delivery media and tooling are out of its scope, and for the format of user documentation it points to ISO/IEC/IEEE 26514.
 
-This is the closest any formal standard comes to our subject. 15289 tells you which records should exist and what they should contain, and leaves the form to you. We read its scope and table of contents from the publisher's free preview. The full text is sold, and I have not quoted its content clauses.
+This is the closest any formal standard comes to the subject of this book. 15289 tells you which records should exist and what they should contain, and leaves the form to you. This chapter reads its scope and table of contents from the publisher's free preview. The full text is sold, and its content clauses are not quoted here.
 
 ### IEEE 828: configuration management
 
-IEEE 828-2012 "establishes the minimum requirements for processes for Configuration Management (CM)": identification, change control, status accounting, audits, and "software builds and release engineering". It sets no message format. As of December 2026 its status is "Inactive-Reserved", since 2023-03-30, with a revision (P828) in progress.
+IEEE 828-2012 "establishes the minimum requirements for processes for Configuration Management (CM)": identification, change control, status accounting, audits, and "software builds and release engineering". It sets no message format. On 2023-03-30 its status became "Inactive-Reserved", with a revision project, P828, to follow it.
 
 ### ISO/IEC 20000-1 and ITIL 4: service management
 
@@ -79,11 +79,11 @@ It is a real release standard, with real identifiers and real audits. It applies
 
 ## What the UN does publish about software
 
-In recent years the United Nations has published principles and frameworks for open-source software. I quote them exactly, because they show what the UN asks of software projects.
+The United Nations has published principles and frameworks for open-source software. They are quoted exactly here, because they show what the UN asks of software projects.
 
 ### The UN Open Source Principles
 
-The UN Open Source Principles were approved by the Digital and Technology Network of the UN System Chief Executives Board, and drafted by Open Source United, the UN community of practice. They have been publicly endorsed by the Open Source Initiative (the first to do so), by France (the first government) and by dozens of organisations. The eight principles, verbatim:
+The UN Open Source Principles were approved by the Digital and Technology Network of the UN System Chief Executives Board, and drafted by Open Source United, the UN community of practice. They have been publicly endorsed by the Open Source Initiative (the first to do so), by France (the first government) and by many organisations. The eight principles, verbatim:
 
 1. Open by Default
 2. Contribute back
@@ -98,7 +98,7 @@ Several of them match the practice in this book. "Provide documentation" is what
 
 ### The Open Source United Common Policy Framework
 
-The annexes of the Common Policy Framework (a July 2025 PDF) give UN entities staged guidelines, from S1 to S4, covering governance, licensing, a software catalogue, code hosting and capacity building. The code-hosting items come closest to our subject:
+The annexes of the Common Policy Framework (a July 2025 PDF) give UN entities staged guidelines, from S1 to S4, covering governance, licensing, a software catalogue, code hosting and capacity building. The code-hosting items come closest to the subject of this chapter:
 
 - "Implement automated CI pipelines" (CH3)
 - "Conduct security scans for hosted code" (CH4)
@@ -118,7 +118,7 @@ The research searched the UN open-source site, the Common Policy Framework annex
 
 ## The public-sector texts that come closest
 
-Outside the UN, two public-sector texts speak to commits and changelogs directly. They are national or independent, not international. They are the closest normative texts we found.
+Outside the UN, two public-sector texts speak to commits and changelogs directly. They are national or independent, not international. They are the closest normative texts the research found.
 
 ### The Standard for Public Code
 
@@ -173,7 +173,7 @@ Where the formal standards stop, the community standards begin. None has a stand
 | Git trailers | Credit and references in commits | Linux kernel, Git, Drupal |
 | GNU Coding Standards, Change Logs | The GNU change log form | GNU projects |
 
-Conventional Commits calls itself "a lightweight convention on top of commit messages", and that is its strength. A team can adopt it in an afternoon, check it with a hook (Chapter 16), and draft its release notes from it. Drupal core adopted it in November 2025. A large community with fifteen years of its own format moved to it, and its page explains every choice it made.
+Conventional Commits calls itself "a lightweight convention on top of commit messages", and that is its strength. A team can adopt it in an afternoon, check it with a hook (Chapter 16), and draft its release notes from it. Drupal core adopted it in November 2025. A large community with a long-standing format of its own moved to it, and its page explains every choice it made.
 
 ## The recommendation: one rule set
 
@@ -191,7 +191,7 @@ Instead of a UN standard, the book recommends one rule set, built from the commu
 
 **6. SemVer, or CalVer where time matters more.** Semantic Versioning for libraries, tools and anything with an API. Calendar Versioning only where the date matters more than compatibility: applications, yearly releases, distributions on a fixed train. Pair CalVer with a changelog and a deprecation policy, because a date says nothing about breaking changes.
 
-**7. Two layers.** The changelog for the record, and a short post for people, as jQuery, Bootstrap and VS Code do. My own release node on drupal.org and the GitHub release beside it fit that pattern (Chapter 6).
+**7. Two layers.** The changelog for the record, and a short post for people, as jQuery, Bootstrap and VS Code do. A Webship release node on drupal.org and the GitHub release beside it fit that pattern (Chapter 6).
 
 ### One change, all the way through
 
@@ -245,7 +245,7 @@ Four places, one summary. A reader of the post can follow the changelog to the i
 
 ### Mapping types to changelog sections
 
-The type of a commit decides where its line goes. The table below maps each type to a Keep a Changelog section, to the five sections my own release notes have used since 2017 (Highlighted, Added, Changed, Updates, Fixes), and to the Semantic Versioning part it bumps.
+The type of a commit decides where its line goes. The table below maps each type to a Keep a Changelog section, to the five-section notes of Chapter 6 (Highlighted, Added, Changed, Updates, Fixes), and to the Semantic Versioning part it bumps.
 
 | Type | Keep a Changelog | Five-section notes | SemVer |
 |---|---|---|---|
@@ -262,7 +262,7 @@ The type of a commit decides where its line goes. The table below maps each type
 
 Three cases need more:
 
-- **Security fixes** are `fix` commits whose line goes in the Security section, with the advisory ID, and at the top of the note. My own notes name the advisory inside Highlighted, with its link (Chapter 24).
+- **Security fixes** are `fix` commits whose line goes in the Security section, with the advisory ID, and at the top of the note. The five-section notes name the advisory inside Highlighted, with its link (Chapter 24).
 - **Deprecations** have no type of their own. Write them as `feat` or `refactor` with a "Deprecate" summary, and list them under Deprecated. Keep a Changelog: "If you do nothing else, list deprecations, removals, and any breaking changes in your changelog."
 - **Hidden** means hidden from the release note for users, not from the record. The commit stays in history, and a full changelog may list it under a separate heading for developers.
 
@@ -281,7 +281,7 @@ Two more items are met by the release itself. 10.68 User notification is the rel
 
 The Release line of the Checkpoints ties the four items together. When it is ticked and linked to the release node, the change request (the issue), the problem report (its steps), the release plan (the Plan issue that lists it) and the configuration status (the changelog entry and the tag) point at one another. An auditor can start anywhere and reach everything else in a click.
 
-One caution. We read the scope and the table of contents of 15289, not its full content clauses, which are sold separately. An organisation that must certify conformance should check each item's required content against the full text. The mapping shows where the records live. It does not replace that check.
+One caution. This chapter reads the scope and the table of contents of 15289, not its full content clauses, which are sold separately. An organisation that must certify conformance should check each item's required content against the full text. The mapping shows where the records live. It does not replace that check.
 
 ## Why not wait for a standard
 

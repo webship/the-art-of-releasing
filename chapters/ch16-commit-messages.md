@@ -4,28 +4,17 @@
 
 A commit message is the only release document that travels with the code. Release notes live on a web page, issues in a tracker, and both can move, be migrated or disappear. The commit stays in every clone and on every mirror for as long as the history exists. When someone runs `git blame` on a line five years from now, the commit message is what they read.
 
-This chapter starts with my own commit history: nine years of drupal.org's `Issue #N by A, B: Summary`, the bookkeeping commits I make on every release, and the switch to typed subjects in November 2025. Then come Conventional Commits, Drupal's adoption of it, git trailers, AI disclosure, thirteen other projects' rules, and tooling you can copy.
+This chapter starts with the commit history of a large Drupal distribution: drupal.org's `Issue #N by A, B: Summary`, the bookkeeping commits of every release, and the switch to typed subjects in November 2025. Then come Conventional Commits, Drupal's adoption of it, git trailers, AI disclosure, the rules of other projects, and tooling you can copy.
 
 ---
 
-## My own history
+## One distribution's history
 
-The history of the large Drupal distribution I have released since 2016 has 3,725 commits and 304 tags. My own commits in it, by year:
-
-| Year | Commits | Year | Commits |
-|---|---|---|---|
-| 2016 | 383 | 2022 | 99 |
-| 2017 | 691 | 2023 | 193 |
-| 2018 | 605 | 2024 | 156 |
-| 2019 | 199 | 2025 | 228 |
-| 2020 | 216 | 2026 | 126 |
-| 2021 | 405 | | |
-
-Two forms of subject line cover almost all of them.
+The history of a large Drupal distribution shows how commit subjects change over the life of a project. Two forms of subject line cover almost all of it.
 
 ### 2016 to 2025: `Issue #N by A, B: Summary`
 
-For about fifteen years, Drupal core commits read like this (real commits from the 10.1.x branch of the GitHub mirror):
+Until November 2025, Drupal core commits read like this (real commits from the 10.1.x branch of the GitHub mirror):
 
 ```text
 Issue #3412422 by dww, catch, longwave, jwilson3, smustgrave: Use 'present' for
@@ -33,7 +22,7 @@ end year in COPYRIGHT.txt
 Issue #3421371 by Spokje: Security update composer/composer (CVE-2023-43655)
 ```
 
-The pattern is `Issue #[number] by [usernames]: [summary]`. It put the credit in the first line, so `git log --oneline` read like a roll of honour. I used the same form from my first commits on the distribution, and 3,253 of its subjects follow it. Two of mine:
+The pattern is `Issue #[number] by [usernames]: [summary]`. It put the credit in the first line, so `git log --oneline` read like a roll of honour. The distribution used the same form from its first commits, and most of its older subjects follow it. Two of them:
 
 ```text
 Issue #2932881: Added the [ Feature: Pre-check important administrator and
@@ -50,7 +39,7 @@ The form had two weaknesses. It said who and what, but not what kind of change: 
 
 ### The release bookkeeping commits
 
-Every release I make adds two commits that no feature work produces. The release commit pins the sibling packages in `composer.json` from the development constraint (`X.Y.x-dev`) to the released one (`~X.Y.0`). The tag is made on that commit. Minutes later a "Back to DEV" commit returns the branch to the development constraints. Chapters 8 and 9 describe the mechanics. Here is the history.
+Every release of the distribution adds two commits that no feature work produces. The release commit pins the sibling packages in `composer.json` from the development constraint (`X.Y.x-dev`) to the released one (`~X.Y.0`). The tag is made on that commit. Minutes later a "Back to DEV" commit returns the branch to the development constraints. Chapters 8 and 9 describe the mechanics. Here is the history.
 
 The first "Back to DEV" commit is from 2017-08-20:
 
@@ -58,24 +47,14 @@ The first "Back to DEV" commit is from 2017-08-20:
 Issue #2902802: Back to DEV
 ```
 
-There have been 171 in all. By year:
-
-| Year | Back to DEV | Year | Back to DEV |
-|---|---|---|---|
-| 2017 | 8 | 2022 | 15 |
-| 2018 | 35 | 2023 | 14 |
-| 2019 | 16 | 2024 | 13 |
-| 2020 | 16 | 2025 | 22 |
-| 2021 | 13 | 2026 | 19 |
-
-The most recent pair, from 2026-11-27, with the product name replaced:
+The pair has followed the releases ever since. One pair, from 2026-11-27, with the product name replaced:
 
 ```text
 b1cfbf6  07:21  task: #3642043 Release <Distribution> 10.1.5
 751aa08  07:27  chore: #3642043 Back to DEV.
 ```
 
-The release commit carries one trailer, `By: rajab natshah`. Each commit changes 22 lines in `composer.json`. The tag keeps the pinned state, and the branch returns to development six minutes later. Both commits name the Plan issue (#3642043), so one search finds the release and its undo.
+The release commit carries one `By:` trailer. Each commit changes 22 lines in `composer.json`. The tag keeps the pinned state, and the branch returns to development six minutes later. Both commits name the Plan issue (#3642043), so one search finds the release and its undo.
 
 Older pairs show the form settling: `Issue #3401791: Release <Distribution> 10.0.0-rc1`, then `feat: #3562611 Release <Distribution> 10.1.0` and `#3562611 Back to DEV`, still without a type.
 
@@ -87,7 +66,7 @@ On 2025-11-19 the distribution's history switched to typed subjects, the form Dr
 chore: #3558191 Release <Distribution> 10.0.8
 ```
 
-The template I follow since:
+The template since then:
 
 ```text
 {type}: #{issue-id} Short summary
@@ -96,9 +75,9 @@ By: <drupal.org username>
 AI-Generated: Yes
 ```
 
-The merge request title is the same string as the subject. Since the switch, the typed subjects in that history break down as 59 `chore`, 40 `feat`, 37 `task`, 21 `fix`, 2 `docs` and 1 `ci`.
+The merge request title is the same string as the subject.
 
-I have to be honest about the first number. Drupal's list of types has no `chore`: `task` takes its place. My written rules say `task`, and my practice used `chore` 59 times, mostly for updates and "Back to DEV". In this book `task` is the standard; `chore` is the Conventional Commits type you will meet elsewhere. If your project already uses `chore`, keep it consistent. If you are starting, use `task`.
+One honest detail: `chore` appears often in that history, mostly for updates and "Back to DEV". Drupal's list of types has no `chore`: `task` takes its place. The written rules say `task`; the practice drifted. In this book `task` is the standard; `chore` is the Conventional Commits type you will meet elsewhere. If your project already uses `chore`, keep it consistent. If you are starting, use `task`.
 
 ### On GitHub: the same summary, with trailers
 
@@ -202,7 +181,7 @@ Co-authored-by: dww
 Reported-by: dsnopek
 ```
 
-The subject now says what kind of change, the trailers say who, and the credit of record stays on drupal.org. That separation is why I adopted the form the same month.
+The subject now says what kind of change, the trailers say who, and the credit of record stays on drupal.org. That separation is why the distribution adopted the form the same month.
 
 Chapter 29 shows the merge request method step by step, including where the commit subject and the trailers are checked.
 
@@ -238,7 +217,7 @@ Trailers are the cheapest credit there is: one line, in every clone. Tools turn 
 
 ## Disclosing AI
 
-AI now writes part of many changes. The question is where and how to say so. My rule has three parts:
+AI now writes part of many changes. The question is where and how to say so. The rule has three parts:
 
 - **In the commit:** one line, `AI-Generated: Yes`, optionally with what the AI did. Where a tool adds a `Co-Authored-By:` trailer for the model, keep it.
 - **In the merge request or pull request description:** the same line.
@@ -270,7 +249,7 @@ The kernel asks for the imperative mood ("Describe your changes in imperative mo
 
 ### Git
 
-Git's SubmittingPatches: "The first line of the commit message should be a short description (50 characters is the soft limit ...), and should skip the full stop. It is also conventional in most cases to prefix the first line with "area: "." The body "explains the problem the change tries to solve", "justifies the way the change solves the problem", and lists "alternate solutions considered but discarded". Those three questions are the best short guide to a commit body I know. `Signed-off-by:` is mandatory: "Without sign-off, we cannot accept your patches."
+Git's SubmittingPatches: "The first line of the commit message should be a short description (50 characters is the soft limit ...), and should skip the full stop. It is also conventional in most cases to prefix the first line with "area: "." The body "explains the problem the change tries to solve", "justifies the way the change solves the problem", and lists "alternate solutions considered but discarded". Those three questions make a good short guide to a commit body. `Signed-off-by:` is mandatory: "Without sign-off, we cannot accept your patches."
 
 The same commit for a sample shop, before and after those three questions:
 
@@ -512,7 +491,7 @@ task: #490 Update the payment library from 3.1.0 to 3.2.1
 test: #497 Cover the coupon removal with a browser scenario
 ```
 
-This is a draft, not a release note: Keep a Changelog warns that "Using commit log diffs as changelogs is a bad idea: they're full of noise". I still write each line for the reader (Chapter 6). A short script sorts the draft into sections:
+This is a draft, not a release note: Keep a Changelog warns that "Using commit log diffs as changelogs is a bad idea: they're full of noise". Still, write each line for the reader (Chapter 6). A short script sorts the draft into sections:
 
 ```bash
 #!/usr/bin/env bash
@@ -537,7 +516,7 @@ section "Fixed"   '^fix(\(.*\))?!?: '
 section "Removed" '^revert(\(.*\))?!?: '
 ```
 
-My notes have kept an "Updates" section since 2017 for version bumps of core and dependencies. In a distribution, dependency movement is most of the work, so it earns its own heading. Chapter 17 maps every type to a section.
+The distribution's notes keep an "Updates" section for version bumps of core and dependencies. In a distribution, dependency movement is most of the work, so it earns its own heading. Chapter 17 maps every type to a section.
 
 ### Generators, in brief
 
@@ -549,7 +528,7 @@ When a project wants the whole step automated, several tools read typed commits 
 - **git-cliff** is another changelog generator in the same family, driven by a template and the commit types.
 - **GitLab changelog trailers** (`Changelog: fixed`, `added`, `security` and others) let GitLab generate the changelog.
 
-I use none of these to publish. I draft with the one-liner and write the notes myself, because the reader of a release note did not see the commits. Generators suit libraries with many small releases. A written note suits a reader who must decide whether to upgrade a production site.
+The method in this book uses none of these to publish: draft with the one-liner, then write the notes by hand, because the reader of a release note did not see the commits. Generators suit libraries with many small releases. A written note suits a reader who must decide whether to upgrade a production site.
 
 ## Examples in several languages
 
@@ -636,7 +615,7 @@ In a project with its own rules, follow its rules: a patch to the Linux kernel u
 ## Chapter Summary
 
 - The commit message is the release document that travels with the code. It outlives trackers and web pages.
-- My own history: 3,253 subjects in drupal.org's legacy `Issue #N by A, B: Summary` form from 2016 to 2025; 171 "Back to DEV" commits since 2017-08-20, each paired with a release commit, such as `task: #3642043 Release <Distribution> 10.1.5` and "Back to DEV" six minutes later; typed subjects since 2025-11-19.
+- A large Drupal distribution's history: drupal.org's legacy `Issue #N by A, B: Summary` form from 2016 to 2025; a "Back to DEV" commit after each release commit since 2017-08-20, such as `task: #3642043 Release <Distribution> 10.1.5` and "Back to DEV" six minutes later; typed subjects since 2025-11-19.
 - Conventional Commits 1.0.0 gives the shape `type(scope): description`, maps `fix` and `feat` to SemVer, and marks breaking changes with `!` or `BREAKING CHANGE:`.
 - Drupal's node/3586390 gives the book its form, `type: #id Summary`, its nine types (`task` in place of `chore`) and its `By:` trailers.
 - Trailers carry credit and history: `Signed-off-by`, `Co-authored-by`, `Reported-by`, `Reviewed-by`, `Tested-by`, `Assisted-by`. Never write `@name` in a trailer.

@@ -2,21 +2,21 @@
 
 ---
 
-A release is the moment a piece of work stops being mine and becomes somebody else's. Before the tag, I can still reword, revert or hold back a change. After the tag, people install it, build on it and decide whether to trust the next one. The rest of this book follows from that moment.
+A release is the moment a piece of work stops belonging to its maintainer and becomes somebody else's. Before the tag, the maintainer can still reword, revert or hold back a change. After the tag, people install it, build on it and decide whether to trust the next one. The rest of this book follows from that moment.
 
-This chapter defines the word. It follows one real release from the first issue to the published package. It separates a release from a deployment and from a change, names the parts of a release, and compares version schemes. It ends with two rules I keep on every line I maintain: the release ladder and the immutable tag.
+This chapter defines the word. It follows one real release from the first issue to the published package. It separates a release from a deployment and from a change, names the parts of a release, and compares version schemes. It ends with two rules for every release line: the release ladder and the immutable tag.
 
 ---
 
 ## Case study: webship-js 2.0.11, one afternoon from round to release
 
-webship-js is the Webship test tool that runs Gherkin features in a real browser with Playwright and Cucumber-js. Version 2.0.10 was published on 2026-11-13. On 2026-11-16 we ran a testing round with one goal: take every built-in step through a feature, in Chromium, Firefox and WebKit, on Node 20, 22 and 24. The round became a release the same afternoon. All times are UTC, from the public repository.
+webship-js is the Webship test tool that runs Gherkin features in a real browser with Playwright and Cucumber-js. Version 2.0.10 was published on 2026-11-13. On 2026-11-16 the team ran a testing round with one goal: take every built-in step through a feature, in Chromium, Firefox and WebKit, on Node 20, 22 and 24. The round became a release the same afternoon. All times are UTC, from the public repository.
 
 **1. Each finding became an issue.** Two issues prepared the ground: the issue and pull request templates (#336, opened at 12:01) and the CI workflow (#338, 13:16). The first finding of the round followed at 13:29 (#340, "Step examples name steps that do not exist, and nothing checks the examples"). The titles state the fact, not a request. #363 reads: "The text, element and wait assertions fail with a raw Playwright timeout: no word on what was looked for, no hint".
 
 **2. Each issue got its own pull request.** #387 fixed #363. Its description gives the proof in numbers: 27 scenarios that must fail, each checked for the message it must fail with, and the whole suite passing locally in Chromium, "487 scenarios, 2444 steps, 9 min 13 s". The commit carries `AI-Generated: Yes` and a `Co-Authored-By` trailer. The Checkpoints list ends the description. The two review lines stay unticked: no human had reviewed it yet. The pull request was merged at 15:36.
 
-**3. The release issue carried the notes.** At 16:38 I opened #392, "Release Webship-js 2.0.11". Its body was the release note itself: "28 pull requests merged since 2.0.10", one line per change, each with the pull request and the issue it closed. The notes could be read and corrected before any tag existed.
+**3. The release issue carried the notes.** At 16:38 the maintainer opened #392, "Release Webship-js 2.0.11". Its body was the release note itself: "28 pull requests merged since 2.0.10", one line per change, each with the pull request and the issue it closed. The notes could be read and corrected before any tag existed.
 
 **4. The release pull request changed one line.** #393 says: "Version 2.0.11 in `package.json`. Nothing else changes. After the merge and a green run on `2.0.x`: the tag `2.0.11`, `npm publish` and the GitHub release." It was merged at 16:52.
 
@@ -67,11 +67,11 @@ The split also explains a common failure. Spotify told a user on its community f
 
 Mobile stores show the opposite limit. Apple's phased release goes from 1% to 100% over seven days and can be paused. Google Play's staged rollout can be halted, but "no additional users will receive the app version", and nobody is rolled back. A store release cannot be taken back from people who already have it. The release, not the deployment, is the point of no return.
 
-For the projects I maintain, the three are close together. A Composer package, an npm package or a Drupal project has no servers of mine to deploy to. The release is the tag, the package and the note, and the deployment happens on each user's site, at a time they choose. So the note and the support statement carry the weight: they are the only part of the release through which I still speak to the user.
+For a package, the three are close together. A Composer package, an npm package or a Drupal project has no servers of the maintainer's to deploy to. The release is the tag, the package and the note, and the deployment happens on each user's site, at a time they choose. So the note and the support statement carry the weight: they are the only part of the release through which the maintainer still speaks to the user.
 
 ## The parts of a release
 
-Every release I studied for this book, from a Linux kernel to an app-store update, has the same six parts. Some projects make a part thin. None leaves one out without the reader noticing.
+Every release studied for this book, from a Linux kernel to an app-store update, has the same six parts. Some projects make a part thin. None leaves one out without the reader noticing.
 
 | Part | What it answers | Examples |
 |---|---|---|
@@ -149,13 +149,13 @@ Real projects add their own nuance. React promises that "if your app has no warn
 
 ### Calendar Versioning
 
-Calendar Versioning (CalVer) puts the date in the number. calver.org lists Ubuntu (`YY.0M.MICRO`), pip (`YY.MINOR.MICRO`), JetBrains (`YYYY.MINOR.MICRO`), Home Assistant (`YYYY.M.MICRO`) and yt-dlp (`YYYY.0M.0D`). It fits large, fast-moving projects and support schedules, and it "doesn't communicate breaking changes, so it should be paired with a changelog and a deprecation policy." MySQL moved to calendar versions in 2026, according to its own release model page (as of December 2026). Apple's platform versions became year-based in 2025, from iOS 26 to iOS 27.
+Calendar Versioning (CalVer) puts the date in the number. calver.org lists Ubuntu (`YY.0M.MICRO`), pip (`YY.MINOR.MICRO`), JetBrains (`YYYY.MINOR.MICRO`), Home Assistant (`YYYY.M.MICRO`) and yt-dlp (`YYYY.0M.0D`). It fits large, fast-moving projects and support schedules, and it "doesn't communicate breaking changes, so it should be paired with a changelog and a deprecation policy." MySQL moved to calendar versions in 2026, according to its own release model page. Apple's platform versions became year-based in 2025, from iOS 26 to iOS 27.
 
 ### Drupal's switch to semantic versions
 
 Drupal contrib projects show what changing scheme costs. Legacy releases were numbered `8.x-1.x`, the core major first. drupal.org's release naming conventions treat `8.x-1.0` as effectively `1.0.0`, so the two schemes share one version space, and a project switching to semantic versions must bump its major: after `8.x-3.5`, the next stable is `4.0.0`. drupal.org's Composer endpoint rewrites the legacy numbers to semantic ones for Composer.
 
-The distribution I have released since 2016 lived through this. Its versions follow the Drupal majors: `7.x-1` to `7.x-3`, then `8.x-4` to `8.x-8`, then semantic `9.0`, `9.1`, `9.2`, `10.0`, `10.1` and `11.0`. Before the switch, the `8.x-4` line used two-digit patch numbers, from `8.4.01` to `8.4.28`. A two-digit patch number sorts correctly in a table and reads oddly everywhere else; the switch ended that.
+A large Drupal distribution lived through this. Its versions follow the Drupal majors: `7.x-1` to `7.x-3`, then `8.x-4` to `8.x-8`, then semantic `9.0`, `9.1`, `9.2`, `10.0`, `10.1` and `11.0`. Before the switch, the `8.x-4` line used two-digit patch numbers, from `8.4.01` to `8.4.28`. A two-digit patch number sorts correctly in a table and reads oddly everywhere else; the switch ended that.
 
 ### Declared exceptions
 
@@ -167,7 +167,7 @@ TypeScript, in issue #14116: "TypeScript never claimed to follow semantic versio
 
 ### Dated API versions
 
-Some products version an interface rather than a package. Stripe pins each account to an API version, which a request can override with the `Stripe-Version` header. "Starting with the 2024-09-30.acacia release, Stripe follows a new API release process where we release new API versions monthly with no breaking changes. Twice a year, we issue a new major release (for example, Basil) that starts with an API version containing breaking changes." On 2026-12-09 the current version was `2026-11-18.endive`: a date plus an alphabetical botanical name. GitHub's REST API uses date-named versions in the `X-GitHub-Api-Version` header, and "API versions are supported for 24 months after a newer API version is released." Shopify releases "a new API version every three months", named by date (for example `2026-04`), each supported for at least 12 months.
+Some products version an interface rather than a package. Stripe pins each account to an API version, which a request can override with the `Stripe-Version` header. "Starting with the 2024-09-30.acacia release, Stripe follows a new API release process where we release new API versions monthly with no breaking changes. Twice a year, we issue a new major release (for example, Basil) that starts with an API version containing breaking changes." A version name such as `2026-11-18.endive` is a date plus an alphabetical botanical name. GitHub's REST API uses date-named versions in the `X-GitHub-Api-Version` header, and "API versions are supported for 24 months after a newer API version is released." Shopify releases "a new API version every three months", named by date (for example `2026-04`), each supported for at least 12 months.
 
 ### Choosing
 
@@ -205,7 +205,7 @@ Projects write their rungs down.
 - **Apple.** Developer and public betas, then a release candidate. "Apple beta software, also referred to as a preview, seed, or release candidate, is for developers".
 - **TypeScript.** Beta (`x.y.0`), RC (`x.y.1`), stable (`x.y.2`). "We strive not to make breaking changes after the Beta release."
 
-### The ladder in my own practice
+### The ladder in a distribution
 
 Every new major of the distribution opens with a `-dev` release node on the day its branch starts: `9.0.x-dev` on 2020-06-04, `10.0.x-dev` on 2022-05-05, `11.0.x-dev` on 2026-01-11. The ladder above it was as long as the work needed:
 
@@ -219,7 +219,7 @@ The ladder can also be short when the work is already proven. Webship Workspace 
 
 ### Each rung carries its own warning
 
-A pre-release must say what it is not. The first alpha of the distribution's 10.0 line opened with two warnings. I would keep the message today and tighten the words. Before:
+A pre-release must say what it is not. The first alpha of the distribution's 10.0 line opened with two warnings. The message was right; the words can be tighter. Before:
 
 ```markdown
 ### Only for testing!. Do not use in production or live sites yet!.
@@ -252,7 +252,7 @@ git tag --list '11.0.0-beta*' --sort=version:refname | tail -n 1
 
 ## Tags are immutable
 
-The last rule is short. **A released tag never moves.** In the words of my release checklist: "Re-release = a NEW tag, never `git tag -f`", because "Packagist rejects moved tags".
+The last rule is short. **A released tag never moves.** In the words of a release checklist: "Re-release = a NEW tag, never `git tag -f`", because "Packagist rejects moved tags".
 
 The rule is older than any registry. SemVer says that when a breaking change ships by mistake in a minor release, the fix is a new release that restores compatibility, and the released version is never modified. Keep a Changelog keeps a bad version in the record and marks it: `## [0.0.5] - 2014-12-13 [YANKED]`. A moved tag breaks both promises. Two people who installed "2.0.11" now hold different code, and the note describes only one of them.
 
@@ -279,7 +279,7 @@ git ls-remote origin "refs/tags/$VER^{}"
 git ls-remote github "refs/tags/$VER^{}"
 ```
 
-For the distribution, the verification goes on after the tag. packages.drupal.org can be up to an hour behind it. For Packagist, I read the p2 metadata (`repo.packagist.org/p2/<pkg>.json`) rather than the CDN. For npm, I wait until `npm view <pkg>@<ver> version` answers before releasing anything that depends on it. A release is published when the registry serves it, not when I pushed it.
+For the distribution, the verification goes on after the tag. packages.drupal.org can be up to an hour behind it. For Packagist, read the p2 metadata (`repo.packagist.org/p2/<pkg>.json`) rather than the CDN. For npm, wait until `npm view <pkg>@<ver> version` answers before releasing anything that depends on it. A release is published when the registry serves it, not when the tag was pushed.
 
 ## Webship among the big projects
 

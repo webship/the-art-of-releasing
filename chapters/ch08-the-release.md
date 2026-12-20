@@ -2,15 +2,15 @@
 
 ---
 
-The release itself is the shortest part of the work. The Plan issue is open, the notes are written and reviewed, the gates of Chapter 7 are green. What is left is an hour of small, ordered acts: confirm the exact commit, write the tag, push it to every remote, wait for the package to exist, write the release page, and publish to the registry. Each act is easy. Each one, done out of order or assumed instead of checked, has cost me a release at least once.
+The release itself is the shortest part of the work. The Plan issue is open, the notes are written and reviewed, the gates of Chapter 7 are green. What is left is an hour of small, ordered acts: confirm the exact commit, write the tag, push it to every remote, wait for the package to exist, write the release page, and publish to the registry. Each act is easy. Each one, done out of order or assumed instead of checked, can cost a release.
 
-This chapter goes through that hour step by step, with the commands I run and the check after each. Beside my practice are the projects that made release day a written runbook: Rust's Thursday, curl's signed tag and reproducible tarballs, the Apache Software Foundation's signed source and `KEYS` file, LLVM's signed tags on Tuesdays, and the supply-chain tools (Sigstore, npm provenance, SLSA, OpenSSF Scorecard) that turn "I released it" into something a stranger can verify.
+This chapter goes through that hour step by step, with the commands to run and the check after each. Beside them are the projects that made release day a written runbook: Rust's Thursday, curl's signed tag and reproducible tarballs, the Apache Software Foundation's signed source and `KEYS` file, LLVM's signed tags on Tuesdays, and the supply-chain tools (Sigstore, npm provenance, SLSA, OpenSSF Scorecard) that turn "it was released" into something a stranger can verify.
 
 ---
 
 ## The hour in seven steps
 
-I follow the same seven steps for every package, whatever the forge or the registry, and so do the agents that help me:
+Every package goes through the same seven steps, whatever the forge or the registry, whether a person or an agent does the work:
 
 1. **Green CI on the exact commit to be tagged.** Per-job status, not the badge.
 2. **An annotated tag** on that commit, pushed to the canonical remote and to the mirror, and read back from both with `git ls-remote`.
@@ -20,13 +20,13 @@ I follow the same seven steps for every package, whatever the forge or the regis
 6. **The GitHub release** where the repository is GitHub-first: title equal to the tag, "Latest" set on purpose.
 7. **The registry publish**, one package at a time, after the lock file is committed.
 
-Two rules sit above all seven. The owner says go before every release, one release at a time. And a pushed tag never moves: a re-release is a new tag.
+Two rules sit above all seven. The maintainer says go before every release, one release at a time. And a pushed tag never moves: a re-release is a new tag.
 
 ## Green CI on the exact commit
 
-"The pipeline is green" is the sentence that has misled me most. A pipeline badge is green when every job that is not allowed to fail has passed. In a Drupal project built on the shared GitLab CI templates, phpcs, phpstan and stylelint can be marked `allow_failure`, so the badge can be green while the code fails its own standards. My release checklist says it plainly: "an overall-green pipeline is not a green build".
+"The pipeline is green" is the sentence that misleads most often. A pipeline badge is green when every job that is not allowed to fail has passed. In a Drupal project built on the shared GitLab CI templates, phpcs, phpstan and stylelint can be marked `allow_failure`, so the badge can be green while the code fails its own standards. The release checklist says it plainly: "an overall-green pipeline is not a green build".
 
-So I read the jobs, not the badge. On GitLab:
+So read the jobs, not the badge. On GitLab:
 
 ```bash
 SHA=$(git rev-parse origin/1.4.x)
@@ -53,8 +53,8 @@ gh run view "$RUN_ID" --repo acme/shopdemo --json jobs \
 Three more rules came from real incidents:
 
 - **A re-run job proves nothing.** "Re-running one failed job proves nothing (stale dependency lock); trigger a genuinely new pipeline." A retried job reuses the earlier job's inputs. A new pipeline resolves the dependencies again, which is what a user will do.
-- **Identify a merge-request pipeline by its id, never by its SHA.** A merge-request pipeline runs on a synthetic merge commit, so its SHA never equals the branch head; only the id names the one I watched.
-- **Gate on the commit, not the branch.** If anything merged after the pipeline I read, I read again.
+- **Identify a merge-request pipeline by its id, never by its SHA.** A merge-request pipeline runs on a synthetic merge commit, so its SHA never equals the branch head; only the id names the one that was watched.
+- **Gate on the commit, not the branch.** If anything merged after the pipeline that was read, read again.
 
 A new pipeline is one command:
 
@@ -71,7 +71,7 @@ Other projects share the instinct and give it a name. Kubernetes has a "Release 
 
 ## The annotated tag
 
-A tag is the release's identity. Every later artefact points back to it: the package archive, the release page, the registry entry, the changelog link. I always write an **annotated** tag, never a lightweight one. An annotated tag is a git object with its own author, date and message, so it records who released and when, separately from who wrote the commit.
+A tag is the release's identity. Every later artefact points back to it: the package archive, the release page, the registry entry, the changelog link. Write an **annotated** tag, never a lightweight one. An annotated tag is a git object with its own author, date and message, so it records who released and when, separately from who wrote the commit.
 
 ```bash
 git tag -a 1.4.0 "$SHA" -m "shopdemo 1.4.0"
@@ -83,13 +83,13 @@ git ls-remote origin refs/tags/1.4.0
 git ls-remote github refs/tags/1.4.0
 ```
 
-`git ls-remote` asks the server, not my local copy. A push with no error can still have gone to the wrong remote, and a tag only on the mirror will not be packaged by the canonical host. The check costs two seconds.
+`git ls-remote` asks the server, not the local copy. A push with no error can still have gone to the wrong remote, and a tag only on the mirror will not be packaged by the canonical host. The check costs two seconds.
 
 A real one, from the Webship profile's 11.0.0-rc1. The release-prep commit set the released module versions at 17:47 UTC on 2026-07-25, and the tag was written on that commit six minutes later:
 
 ```text
 tag 11.0.0-rc1
-Tagger: Rajab Natshah <email>
+Tagger: <maintainer> <email>
 
 webship 11.0.0-rc1
 
@@ -103,7 +103,7 @@ curl -s --request POST --header "Authorization: Bearer $GITLAB_TOKEN" \
   "$API/repository/tags?tag_name=1.4.0&ref=$SHA&message=shopdemo%201.4.0"
 ```
 
-On GitHub, the annotated tag is a tag object first, then a ref that points to it. This is how I write the webship/patches tags:
+On GitHub, the annotated tag is a tag object first, then a ref that points to it. This is how the webship/patches tags are written:
 
 ```bash
 tagobj=$(gh api repos/acme/shopdemo/git/tags --method POST \
@@ -144,11 +144,11 @@ on:
     branches: ['1.4.x']
 ```
 
-I poll the pipeline for the tag (`pipelines?ref=1.4.0`) until it reports `success`, and only then go on.
+Poll the pipeline for the tag (`pipelines?ref=1.4.0`) until it reports `success`, and only then go on.
 
 ## Packaging: verified, not assumed
 
-Between the tag and the user is a packager I do not control. The rule: ask the packager, do not trust the clock.
+Between the tag and the user is a packager the maintainer does not control. The rule: ask the packager, do not trust the clock.
 
 - **packages.drupal.org** can be up to an hour behind the tag. A recipe that requires a sibling released ten minutes ago may not resolve yet.
 - **Packagist**: read the p2 metadata (`repo.packagist.org/p2/<vendor>/<package>.json`), not a CDN-cached page.
@@ -188,9 +188,9 @@ For a Drupal project, the release of record is the release node on drupal.org, n
 3. Set the body (a Full HTML textarea) to the notes written in the Plan issue. Leave the short description empty.
 4. Release type: left unchecked for a maintenance or compatibility update, "New features" only when the release adds one, and never "Security update". A dependency's advisory rides inside a routine release, with the SA link in the body (see Chapter 24, Security Releases).
 5. Save. If drupal.org warns that the node was "changed by another user", it is the packaging daemon writing the archive hashes at the same moment; re-apply the body and save again.
-6. **Read the node back.** "A redirect is not a saved node." I open `/project/<p>/releases/<VER>` and check the body, the links and the tag.
+6. **Read the node back.** "A redirect is not a saved node." Open `/project/<p>/releases/<VER>` and check the body, the links and the tag.
 
-I watch this step in a real browser. A release node is public the moment it is saved, and people link to it for years.
+Watch this step in a real browser. A release node is public the moment it is saved, and people link to it for years.
 
 A component release node at Webship is a single bullet per shipped work item. The webconfig 11.0.2 node, in full:
 
@@ -274,13 +274,13 @@ for pkg in workspace-plugin-api workspace-hosting workspace-forge workspace; do
 done
 ```
 
-The loop sketches the order. In practice I run one package at a time and read each result before the next.
+The loop sketches the order. In practice, run one package at a time and read each result before the next.
 
 ### A new package name waits for review
 
 The first publish of a new package name is different. In late 2026 npm held the first version of several new Webship step packs for review. `npm publish` printed the usual line, `+ @webship-js/<platform>-steps@2.0.0`, but the registry showed only a placeholder, `0.0.0-stage`, described as a "Temporary package placeholder for staged publishing". `dist-tags.latest` pointed at the placeholder, and `npm view @webship-js/<platform>-steps@2.0.0` answered 404 until the review passed. Then 2.0.0 appeared.
 
-npm documents this as staged publishing: "npm publishes a placeholder version of the package with the version `0.0.0-stage`", and "the staged version and its contents are not publicly available until a maintainer approves". The approval needs two-factor authentication, and it is possible only after the malware scan is complete. Since 2026 a maintainer can also stage on purpose, with `npm stage publish` from CI and `npm stage approve` by hand.
+npm documents this as staged publishing: "npm publishes a placeholder version of the package with the version `0.0.0-stage`", and "the staged version and its contents are not publicly available until a maintainer approves". The approval needs two-factor authentication, and it is possible only after the malware scan is complete. A maintainer can also stage on purpose, with `npm stage publish` from CI and `npm stage approve` by hand.
 
 Three rules came out of it:
 
@@ -363,7 +363,7 @@ From v2 on, the module path itself carries the major (`example.com/shopdemo/v2`)
 
 ## How the world proves a release
 
-My release proves itself through order and read-backs. The projects below go further: someone who was not there can verify the release.
+A Webship release proves itself through order and read-backs. The projects below go further: someone who was not there can verify the release.
 
 ### Rust: the release day as a runbook
 
@@ -411,7 +411,7 @@ git config user.signingkey ~/.ssh/id_ed25519.pub
 
 ### Sigstore, npm provenance, SLSA and Scorecard
 
-Keys are hard to keep. Sigstore removes the long-lived key: Cosign signs, Fulcio issues a short-lived certificate bound to an OIDC identity (the CI job's, for example), and Rekor records the signature in "an immutable, append-only ledger". Python now signs its releases this way.
+Keys are hard to keep. Sigstore removes the long-lived key: Cosign signs, Fulcio issues a short-lived certificate bound to an OIDC identity (the CI job's, for example), and Rekor records the signature in "an immutable, append-only ledger". CPython signs its releases this way (PEP 761).
 
 npm builds on the same pieces. `npm publish --provenance` (npm 9.5.0 or later), run from GitHub Actions or GitLab CI, publishes a signed statement of which repository, commit and workflow built the package, logged publicly; under trusted publishing it is automatic.
 
@@ -438,9 +438,9 @@ OpenSSF Scorecard turns all of this into a score. Its Signed-Releases check look
 
 ### What changed in 2025 and 2026
 
-The pieces above moved fast in the last two years. Most of the change points one way: no long-lived publish tokens, and a forge that refuses to move what was released.
+The pieces above moved fast in 2025 and 2026. Most of the change points one way: no long-lived publish tokens, and a forge that refuses to move what was released.
 
-**Trusted publishing became the normal path.** The CI job proves who it is with a short-lived OIDC token, and the registry gives it a publish token that lasts minutes, not months. Every big registry has it now, or plans it:
+**Trusted publishing became the normal path.** The CI job proves who it is with a short-lived OIDC token, and the registry gives it a publish token that lasts minutes, not months. The big registries have it, or plan it:
 
 | Registry | Trusted publishing | Attestation or signing | SBOM |
 |---|---|---|---|
@@ -455,7 +455,7 @@ The pieces above moved fast in the last two years. Most of the change points one
 
 With npm trusted publishing the job needs no `NPM_TOKEN` at all, and the `--provenance` flag in the workflow above becomes redundant: "When using trusted publishing, npm CLI publishes provenance attestations by default." It needs npm 11.5.1 or later.
 
-**The token era ended on npm.** On 2025-12-09 npm "permanently revoked all existing npm classic tokens". `npm login` now gives a two-hour session. Granular tokens that bypass 2FA lost the right to manage the account in 2026, and are due to lose direct publish in early 2027; after that they can only stage a publish, which a maintainer approves with 2FA (see "A new package name waits for review" above).
+**The token era ended on npm.** On 2025-12-09 npm "permanently revoked all existing npm classic tokens". After that date `npm login` gives a two-hour session. Granular tokens that bypass 2FA lost the right to manage the account in 2026, and are due to lose direct publish in early 2027; after that they can only stage a publish, which a maintainer approves with 2FA (see "A new package name waits for review" above).
 
 **The forge enforces "tags never move".** GitHub's immutable releases became generally available on 2025-10-28: "Tags for new immutable releases are protected and can't be deleted or moved", the assets are locked, and each release gets a signed attestation. This is the rule of this chapter, written into the platform. Packagist's transparency log does the same job from the other side: a moved tag is now visible in a public record.
 
@@ -465,9 +465,9 @@ With npm trusted publishing the job needs no `NPM_TOKEN` at all, and the `--prov
 
 **OSPS Baseline maps the habits of this book.** Its release controls read like a release checklist: "a unique version identifier" (Level 2), "a descriptive log of functional and security modifications" (the release notes, Level 2), assets "signed or accounted for in a signed manifest" (Level 2), instructions to verify a release and a stated end of security updates (Level 3). A project that follows Part II meets most of Level 2.
 
-**Release tools now speak trusted publishing.** semantic-release's npm plugin recommends it and notes that "provenance attestations are automatically generated"; Changesets advises separate steps "to tighten publish permissions"; GoReleaser writes an SBOM per archive with Syft. The tools still differ where this book cares most. release-please, semantic-release and release-plz write the notes from commit subjects. Changesets keeps a sentence a person wrote for each change. Whatever the tool, keep one line at the top of each release that a person wrote for the reader (Chapter 6).
+**Release tools speak trusted publishing.** semantic-release's npm plugin recommends it and notes that "provenance attestations are automatically generated"; Changesets advises separate steps "to tighten publish permissions"; GoReleaser writes an SBOM per archive with Syft. The tools still differ where this book cares most. release-please, semantic-release and release-plz write the notes from commit subjects. Changesets keeps a sentence a person wrote for each change. Whatever the tool, keep one line at the top of each release that a person wrote for the reader (Chapter 6).
 
-What I take from this for my own releases, in order:
+What to take from this for a release, in order:
 
 1. Move every CI publish to trusted publishing, then delete the publish token from the CI secrets.
 2. On npm, set each package to "Require two-factor authentication and disallow tokens".
@@ -486,14 +486,14 @@ What I take from this for my own releases, in order:
 | CPython | per release | Sigstore (3.14+) | PEP 101 runbook |
 | Webship | annotated | not yet | per-job green, read-back |
 
-The table shows where I stand. My tags are annotated and checked on every remote, my packages are verified at the registry, and every release page is read back. The tags in this chapter are not signed, and the npm packages are not yet published with provenance. Those are my next two steps, with the commands above.
+The table shows where the Webship releases stand. The tags are annotated and checked on every remote, the packages are verified at the registry, and every release page is read back. The tags in this chapter are not signed, and the npm packages are not yet published with provenance. Those are the next two steps, with the commands above.
 
 ## A release-day checklist you can copy
 
 ```markdown
 ## Release <package> <version>
 
-- [ ] The owner said go for this package and this version.
+- [ ] The maintainer said go for this package and this version.
 - [ ] HEAD of <branch> is the reviewed release commit: <sha>.
 - [ ] A new pipeline on <sha> is green, job by job (no allow_failure hiding a red job).
 - [ ] Annotated tag <version> on <sha>, pushed to canonical and mirror.
@@ -516,7 +516,7 @@ Chapter 30 turns this chapter into one method per kind of package: module, theme
 - The drupal.org release node is made in the browser and read back; "a redirect is not a saved node".
 - GitHub releases take the tag as title, are created with `--latest=false`, and get "Latest" set explicitly.
 - npm packages go one at a time, types to core, each after its lock file is committed: the 1.0.0 lesson.
-- Since 2025 the registries move to trusted publishing, npm revoked classic tokens, and GitHub's immutable releases enforce "tags never move". SBOMs belong where code from others is bundled.
+- From 2025 the registries moved to trusted publishing, npm revoked classic tokens, and GitHub's immutable releases enforce "tags never move". SBOMs belong where code from others is bundled.
 - The first publish of a new npm name can wait for review under `0.0.0-stage`. Publish once, check the registry later, and hold what depends on it.
 - Rust, curl, the ASF and LLVM show the next level: a written runbook, signed tags, signed and reproducible source, and public keys. Sigstore, npm provenance, SLSA and Scorecard make it verifiable by strangers.
 

@@ -2,7 +2,7 @@
 
 ---
 
-Every issue and every merge request I open ends with a list of checkpoints. It starts with filing the issue and ends with "Release". In between are the steps a change has to pass through before a user can rely on it: the change itself, testing, documentation, design, accessibility, review, credit, the product owner, the release note.
+Every Webship issue and every merge request ends with a list of checkpoints. It starts with filing the issue and ends with "Release". In between are the steps a change has to pass through before a user can rely on it: the change itself, testing, documentation, design, accessibility, review, credit, the product owner, the release note.
 
 The list is called the Checkpoints. On drupal.org it sits under Remaining tasks. It is not a form to fill in once. It is the life of the issue on one page, edited as the work moves, so anyone who opens the issue sees in ten seconds what is done, what is waiting and what does not apply. This chapter gives the fifteen lines, the marks, the evidence that earns each tick, the two lines no machine may tick, and the Release line that closes the loop. Then it sets the list beside the release checklists of Fedora, Debian, systemd, Google, Kubernetes and the OpenSSF.
 
@@ -104,7 +104,7 @@ Line 15 is the last tick of an issue's life, and it carries a link. It has its o
 
 ## The evidence that earns a tick
 
-A tick is a claim someone else relies on. A release manager reads the list and decides whether to tag. So a tick is earned, one line at a time, with evidence another person can check. My rules for agents are short:
+A tick is a claim someone else relies on. A release manager reads the list and decides whether to tag. So a tick is earned, one line at a time, with evidence another person can check. The rules for agents are short:
 
 - **"Comment, then tick."** Post the evidence as its own comment: workflow names and results, test and assertion counts, measured numbers, file paths. Then tick that one line.
 - **"Never tick from intent."** If the evidence contradicts the line, leave it unticked and say why. An honest unticked box with a reason beats a tick that has to be walked back.
@@ -170,7 +170,7 @@ Two lines are never ticked by AI:
 - **9. Reviewed by a human**
 - **10. Code review by maintainers**
 
-The reason is simple. These lines claim that a person has read the change. An AI agent that ticks them makes a claim about a person, and the claim is false when it is made. My rules go one step further: never add a sentence saying a human reviewed the change. A review claim above an unticked review box is false on its face.
+The reason is simple. These lines claim that a person has read the change. An AI agent that ticks them makes a claim about a person, and the claim is false when it is made. The rules go one step further: never add a sentence saying a human reviewed the change. A review claim above an unticked review box is false on its face.
 
 On GitHub the agents leave more lines to people, because those lines are judgements too:
 
@@ -188,7 +188,7 @@ When its lines are done, the agent posts one comment that lists the human lines 
 
 At release close, the human lines stay ❌ unless the maintainer says otherwise. ❌ beside Reviewed by a human on a released issue is not a failure of process. It is an honest record that the review happened where the list cannot see, or did not happen, and the maintainer can say which.
 
-This matters more each year. As of December 2026, AI agents draft many of the changes in the Webship repositories, and people who rely on a release need to know which judgements a person made. The disclosure line `AI-Generated: Yes` in the commit and the merge request says that AI took part (Chapter 16). The unticked review lines say that no machine vouched for a human review.
+This matters more as AI does more of the work. AI agents draft many of the changes in the Webship repositories, and people who rely on a release need to know which judgements a person made. The disclosure line `AI-Generated: Yes` in the commit and the merge request says that AI took part (Chapter 16). The unticked review lines say that no machine vouched for a human review.
 
 ## The Release line
 
@@ -222,7 +222,7 @@ The link is the point. Anyone who finds the issue later, perhaps by searching fo
 
 ## Where the list came from
 
-The list was not designed in one sitting. It grew, and I wrote down one of its steps in public. In October 2023 I added a line for design, in a post titled, as an issue would be, "Add UX/UI designer responsibilities to Checkpoints in Checklists". The rule in that post:
+The list was not designed in one sitting. It grew, and one of its steps was written down in public. In October 2023 a line for design was added, in a post titled, as an issue would be, "Add UX/UI designer responsibilities to Checkpoints in Checklists". The rule in that post:
 
 ```text
 When an issue or a task needs any kind of help with UI/UX to check with the
@@ -230,7 +230,7 @@ design system and designers first. Have that in the Checkpoints in Checklist
 next to Readability and Accessibility
 ```
 
-The post quotes my old list, thirteen lines marked only ✅ or ❌, and gives the new one with the design line added. It also gives the legend in the form I still use:
+The post quotes the older list, marked only ✅ or ❌, and gives the new one with the design line added. It also gives the legend in the form still in use:
 
 ```text
 Checkpoints guide: ✅ Done · ➖ Do when needed for the issue · ❌ Not done yet
@@ -313,7 +313,7 @@ Fifteen lines, four moments, one page. Anyone can read where the change stands w
 
 ## Beside: how others check before they ship
 
-The Checkpoints are a per-change list. Most large projects keep their checklist at the level of the whole release. Both kinds answer the same question: what must be true before users get this. Chapter 7 covers the release-level gates I use. Here the comparison is about the lists themselves.
+The Checkpoints are a per-change list. Most large projects keep their checklist at the level of the whole release. Both kinds answer the same question: what must be true before users get this. Chapter 7 covers the release-level gates. Here the comparison is about the lists themselves.
 
 ### Fedora: written release criteria and Go/No-Go
 
@@ -325,9 +325,9 @@ The lesson for Checkpoints: a line is ticked against a written criterion, not a 
 
 Debian's release team keeps a public wiki checklist for each release. It opens "The following things need to be done for a release:" and includes items such as "Ensure that updates to the release-notes appear on the website", "Ensure image builds work for all release architectures" and "Notify the Mirror team of an upcoming Release". Anyone can read it, and the next release team inherits it.
 
-### systemd: a 27-step checklist in the repository
+### systemd: a numbered checklist in the repository
 
-systemd keeps its release checklist on systemd.io/RELEASE. It has 27 steps, among them "Add all items to NEWS", "Update the contributors list in NEWS (ninja -C build git-contrib)", a signed tag and a GitHub draft release. The checklist is versioned with the code, so a change to the process is reviewed like a change to the code.
+systemd keeps its release checklist on systemd.io/RELEASE. Its numbered steps include "Add all items to NEWS", "Update the contributors list in NEWS (ninja -C build git-contrib)", a signed tag and a GitHub draft release. The checklist is versioned with the code, so a change to the process is reviewed like a change to the code.
 
 ### Google: the launch checklist
 
@@ -348,7 +348,7 @@ The OpenSSF Best Practices badge (bestpractices.dev) has Passing, Silver and Gol
 | Webship Checkpoints | One change | Agent for some lines, people for the rest | Comment with runs and counts, then tick |
 | Fedora release criteria | One release | QA and release engineering at Go/No-Go | Blocker bugs against written criteria |
 | Debian release checklist | One release | The release team | Public wiki items |
-| systemd RELEASE | One release | The release manager | 27 steps, versioned in the repository |
+| systemd RELEASE | One release | The release manager | Numbered steps, versioned in the repository |
 | Google launch checklist | One launch | Launch Coordination Engineering | Answers to fixed questions |
 | Kubernetes Release Signal | One release cycle | A named role | CI status |
 | OpenSSF Best Practices | The project | The maintainers, self-assessed | Criteria with links |

@@ -2,7 +2,7 @@
 
 ---
 
-An issue is an order. The merge request answers it: the change, the proof that it works, and the list of what is still open, offered to the people who decide whether it belongs in the product. GitHub calls it a pull request, GitLab a merge request, and drupal.org builds it from an issue fork. The method is the same on all three. This chapter gives it as twelve steps, then walks a real GitHub pull request, a GitLab merge request and a drupal.org issue-fork merge request through them, with the commands I use.
+An issue is an order. The merge request answers it: the change, the proof that it works, and the list of what is still open, offered to the people who decide whether it belongs in the product. GitHub calls it a pull request, GitLab a merge request, and drupal.org builds it from an issue fork. The method is the same on all three. This chapter gives it as twelve steps, then walks a real GitHub pull request, a GitLab merge request and a drupal.org issue-fork merge request through them, with their commands.
 
 Chapter 7 explained why the gates exist, Chapter 15 what the Checkpoints mean and Chapter 16 how a commit message is built. This chapter joins them in one procedure. Like the issue methods of Chapter 28, it is written twice: here for a person, and as AI agents in the public repository github.com/webship/ai-agents. A contributor and a robot open, describe, flip and hand over a merge request the same way.
 
@@ -52,7 +52,7 @@ Nobody pushes to a release branch. The change travels on a branch the reviewer c
 | GitLab | A fork, or a feature branch with protected targets | You |
 | drupal.org | The issue fork, `issue/<project>-<nid>` on git.drupalcode.org | Everyone granted push access |
 
-On the repositories I maintain on GitHub, I use a feature branch in the same repository; pull request #1094 below is one. On a repository I do not maintain, I fork. The agents always fork, because they work for whoever runs them and that person may not maintain the repository.
+On a GitHub repository the contributor maintains, a feature branch in the same repository is enough; pull request #1094 below is one. On a repository they do not maintain, they fork. The agents always fork, because they work for whoever runs them and that person may not maintain the repository.
 
 The drupal.org issue fork is created from a button on the issue page, **Create issue fork**. It is an AJAX submit, so an agent uses a real click, not a script. When someone else created the fork, your account is not yet a member, and every push answers 403. The fix is the **Get push access** button beside the fork; once the page shows "You have push access", the push works. A fork made out of band in the `issue` group is wrong even when it works: drupal.org does not know about it.
 
@@ -106,7 +106,7 @@ Keep the commit to the issue. A refactor that rides along doubles the review and
 
 ## Step 6: green before every push
 
-A red pipeline after a push costs a full CI run, a notification to everyone watching and a second push. Drupal's AI policy names "posting an MR whose automated checks fail and leaving others to fix it" as a contribution that does not meet its standard. So the pipeline runs on my machine first. I push only when every job passes:
+A red pipeline after a push costs a full CI run, a notification to everyone watching and a second push. Drupal's AI policy names "posting an MR whose automated checks fail and leaving others to fix it" as a contribution that does not meet its standard. So the pipeline runs locally first. Push only when every job passes:
 
 ```bash
 # GitLab CI, run locally (drupal.org projects and any GitLab project)
@@ -133,7 +133,7 @@ The merge request title is the commit subject. One string, used three times:
 | GitHub, recommended form | `task: #1093 Refresh the shipped list's step pack versions` |
 | GitHub, Webship history | `Issue #1093: Refresh the shipped list's step pack versions` |
 
-The last row is history: the Webship GitHub repositories still carry the `Issue #N:` prefix from the drupal.org commit form of 2016 to 2025 (Chapter 13). The recommended form is the third row. The GitHub agent today writes a third variant, the imperative title with a `(#<issue>)` suffix; Chapter 15 records the same kind of drift for the Checkpoints, and the fix is the same: one form.
+The last row is history: the Webship GitHub repositories still carry the `Issue #N:` prefix from the drupal.org commit form of 2016 to 2025 (Chapter 13). The recommended form is the third row. The GitHub agent writes a third variant, the imperative title with a `(#<issue>)` suffix; Chapter 15 records the same kind of drift for the Checkpoints, and the fix is the same: one form.
 
 Use human-readable names in the title, never machine names. A merge request that ports a change to several branches keeps one title and adds the branch as a suffix, the same on each.
 
@@ -205,13 +205,13 @@ A tick is a claim someone else will rely on. Earn it one line at a time, with na
 
 Two traps from real work. A green suite is not coverage: a suite can stay green through a real defect, and then the coverage line stays unticked, with a sentence saying why. And an accessibility tool that reads only the light DOM passes a control that has no accessible name inside a shadow root; read those by hand.
 
-The agents post the evidence as a comment of its own, then tick the line. In my own merge requests the evidence goes where the owner reads it, the Tests line of the description, and a separate comment only when the maintainer wants one, because a comment notifies every follower.
+The agents post the evidence as a comment of its own, then tick the line. In a maintainer's own merge requests the evidence goes in the Tests line of the description, and a separate comment only when the maintainer wants one, because a comment notifies every follower.
 
 Two lines are never ticked by an AI agent, on any forge, for any reason: `Reviewed by human` (`Reviewed by a human` on drupal.org) and `Code review by maintainers`. The agents leave every other sign-off to people too: the UX/UI line, `Full testing and approval`, `Credit contributors`, `Review with the product owner` and `Release`. When the agent-owned lines are done, it lists the human-owned ones still open, says what is ready for each, and stops. Silence is not approval, and it does not chase.
 
 ## Step 11: review in a browser
 
-A diff in a terminal is not the merge request the maintainer sees. Since 2026-11-22 I check each pull request in the browser myself before merging. In order:
+A diff in a terminal is not the merge request the maintainer sees. The rule: a person checks each pull request in the browser before merging. In order:
 
 1. Open the merge request page and read the title and the description as a stranger would.
 2. Read the diff in the forge's view, every file, including the ones that "only" change configuration.
@@ -219,7 +219,7 @@ A diff in a terminal is not the merge request the maintainer sees. Since 2026-11
 4. Open the running application where the change shows, and use it.
 5. Compare the head commit on the page with the commit that passed locally.
 
-An agent can open the page for me, but it cannot do this step for me. The step is the reason `Reviewed by human` exists.
+An agent can open the page, but it cannot do this step for the person. The step is the reason `Reviewed by human` exists.
 
 ## Step 12: merge
 
@@ -235,9 +235,9 @@ glab mr merge 17 --repo acme/shopdemo --sha 4f2c9e1 --remove-source-branch
 
 The merge style is the one that keeps the typed subject in history:
 
-| Style | Keeps the subject | When I use it |
+| Style | Keeps the subject | When to use it |
 |---|---|---|
-| Merge commit | Yes, the commit itself, plus a merge commit naming the request | My GitHub repositories |
+| Merge commit | Yes, the commit itself, plus a merge commit naming the request | The Webship GitHub repositories |
 | Squash | Only if the squash message is set to the subject and trailers | A branch with many small commits |
 | Rebase | Yes, every commit | Rarely; it rewrites the commit hashes |
 
@@ -260,7 +260,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 
 **20:28:00, the pull request.** The description opens with `Closes #1093`, gives one paragraph of what and why, two bullets of notes (the file, and where the change shows), one **Tests** line with the numbers, and the Checkpoints last. Three lines are ticked: the issue, the change and the regression testing. The review lines are not.
 
-**20:54:21, the merge.** I read it in the browser and merged it with a merge commit, whose message is `Merge pull request #1094 from webship/1093-refresh-step-pack-versions` followed by the pull request title. The branch was deleted on merge, a repository setting. Four seconds later GitHub closed #1093.
+**20:54:21, the merge.** The maintainer read it in the browser and merged it with a merge commit, whose message is `Merge pull request #1094 from webship/1093-refresh-step-pack-versions` followed by the pull request title. The branch was deleted on merge, a repository setting. Four seconds later GitHub closed #1093.
 
 The commands for this flow:
 

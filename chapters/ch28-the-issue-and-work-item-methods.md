@@ -2,7 +2,7 @@
 
 ---
 
-Part III explained what an issue is made of: the title (Chapter 13), the body and its templates (Chapter 14), and the Checkpoints (Chapter 15). This chapter turns those parts into methods: numbered steps you can follow on any forge, from the moment a problem is noticed to the moment the issue is closed. There are four. The issue method works on GitHub, GitLab and the drupal.org node queue. The work-item method is its GitLab form, driven through the API. In the security method, the first rule is to file nothing in public. The ticket method is how I work from a tracker with an AI agent.
+Part III explained what an issue is made of: the title (Chapter 13), the body and its templates (Chapter 14), and the Checkpoints (Chapter 15). This chapter turns those parts into methods: numbered steps you can follow on any forge, from the moment a problem is noticed to the moment the issue is closed. There are four. The issue method works on GitHub, GitLab and the drupal.org node queue. The work-item method is its GitLab form, driven through the API. In the security method, the first rule is to file nothing in public. The ticket method is how a team works from a tracker with an AI agent.
 
 Each method is also written a second time, as an AI agent, in the public repository github.com/webship/ai-agents. A person and a robot follow the same steps, read the same templates and stop at the same lines. The issue title is an order, "Add", "Change", "Update" or "Fix", because its first reader is often an agent that will act on it.
 
@@ -24,7 +24,7 @@ The templates live in one place: the `webship-issue-templates` skill in the same
 
 ## One method, two readers
 
-Writing a method down for an agent shows me where my own steps were vague. "Check for duplicates" becomes "search by symptom, by error text, by the class in the trace, closed issues included". The agent needs that precision. So does a new contributor.
+Writing a method down for an agent shows where the steps were vague. "Check for duplicates" becomes "search by symptom, by error text, by the class in the trace, closed issues included". The agent needs that precision. So does a new contributor.
 
 Three boundaries hold for the person and the agent alike:
 
@@ -142,7 +142,7 @@ Keep the template whole. Content from a chat or a mail goes into its sections; i
 
 ### Step 6: fill the body, short
 
-A reviewer should understand the problem in seconds. The house rules, which I follow by hand too:
+A reviewer should understand the problem in seconds. The house rules, the same by hand as by agent:
 
 - **Problem/Motivation:** two to four sentences, with the exact error text or the exact wrong value in a code block.
 - **Steps to reproduce:** two or three numbered steps, from a clean install, that someone else can follow.
@@ -178,7 +178,7 @@ An issue moves through states, and each forge names them differently:
 
 On drupal.org, "Reviewed & tested by the community" (RTBC) means the issue is "considered ready for commit by one or more community members", and a Fixed issue with no further comments becomes Closed (fixed) by itself after two weeks.
 
-My own walk on the drupal.org node queue, at release time, is three saves: Needs review and assigned to a first reviewer, reassigned to a second reviewer, then Fixed and unassigned with the Release line ticked and linked. Who reviews is the maintainer's choice for each project; an agent never names a reviewer from memory. Chapter 9 shows the closing comments on each forge.
+The walk on the drupal.org node queue, at release time, is three saves: Needs review and assigned to a first reviewer, reassigned to a second reviewer, then Fixed and unassigned with the Release line ticked and linked. Who reviews is the maintainer's choice for each project; an agent never names a reviewer from memory. Chapter 9 shows the closing comments on each forge.
 
 Two rules apply on every forge while the issue walks:
 
@@ -189,11 +189,11 @@ Two rules apply on every forge while the issue walks:
 
 This is a real Webship Workspace issue, filed on 2026-12-07. Every time is UTC, read from github.com/webship/workspace.
 
-**20:27:38, the issue.** The title is an order, an Update variant: "Refresh the shipped list's step pack versions". The body follows the repository template. Problem/Motivation gives the fact with numbers: "53 of the 91 packs have had a release since", with two examples (`@webship-js/drupal-core-steps` 2.2.6 against 2.2.7 on npm, `@webship-js/prestashop-steps` 2.0.3 against 2.0.5). It also says when nothing is wrong: with npm reachable, all 91 packs show the npm version. Steps to reproduce are two commands. Proposed resolution is two bullets, the second of which states what does not change. Only the first Checkpoint is ticked.
+**20:27:38, the issue.** The title is an order, an Update variant: "Refresh the shipped list's step pack versions". The body follows the repository template. Problem/Motivation gives the fact with numbers: "53 of the 91 packs have had a release since", with two examples (`@webship-js/drupal-core-steps` 2.2.6 against 2.2.7 on npm, `@webship-js/prestashop-steps` 2.0.3 against 2.0.5). It also says when nothing is wrong: with npm reachable, every pack shows the npm version. Steps to reproduce are two commands. Proposed resolution is two bullets, the second of which states what does not change. Only the first Checkpoint is ticked.
 
 **20:28:00, the pull request.** Twenty-two seconds later, pull request #1094 opened with `Closes #1093`. The issue and the pull request were prepared together and filed in order: issue first, then the change that refers to it (Chapter 29 follows that half).
 
-**20:54:21, the merge.** I merged the pull request. Four seconds later, at 20:54:25, GitHub closed #1093 by itself.
+**20:54:21, the merge.** The maintainer merged the pull request. Four seconds later, at 20:54:25, GitHub closed #1093 by itself.
 
 The commands that file such an issue from a terminal:
 
@@ -280,7 +280,7 @@ On git.drupalcode.org three things still need the browser. Know them before a ru
 
 ### The close cycle
 
-A work item closes with a label pair, one comment and the close, all over the API. Chapter 9 gives the commands. Then I open the closed item in the browser and look: the Closed state, the two labels and the `✅ Released` comment. An API answer says the call worked; the page shows what the reader will see.
+A work item closes with a label pair, one comment and the close, all over the API. Chapter 9 gives the commands. Then open the closed item in the browser and look: the Closed state, the two labels and the `✅ Released` comment. An API answer says the call worked; the page shows what the reader will see.
 
 ## The security issue method
 
@@ -292,7 +292,7 @@ Do not open a public issue. Find the project's confidential channel (its `SECURI
 
 ### When you maintain the project
 
-The maintainer's side, as I work it:
+The maintainer's side, step by step:
 
 1. **Read the whole confidential issue** first: the report, every note, the labels and the supported branches the security team lists.
 2. **Validate.** Reproduce on the latest release of each supported branch, on a clean site, and read the code path yourself. Look one step further than the report: the same flaw often has a second entry, another parameter or another route. Rate it honestly: no data exposure and no code execution limit the severity.
@@ -320,7 +320,7 @@ The commit messages say nothing either: `fix: #<id> Security improvements` in th
 
 ## Working from tickets with an AI agent
 
-Much of my work starts from a ticket in a tracker such as Jira, written by a product owner, a project manager or a client. The tracker is internal; the code often goes to a public forge. The method keeps the two apart and gives an AI agent four narrow jobs, each a separate prompt with its own stop condition:
+Much work starts from a ticket in a tracker such as Jira, written by a product owner, a project manager or a client. The tracker is internal; the code often goes to a public forge. The method keeps the two apart and gives an AI agent four narrow jobs, each a separate prompt with its own stop condition:
 
 | Prompt | What it does | It may write | It stops when |
 |---|---|---|---|
@@ -345,7 +345,7 @@ Stop when nothing in the ticket or its comments is unaccounted for.
 
 ### The rules of the four prompts
 
-**Tell me** is read-only, and I run it first, from the folder of the project the ticket is about: the folder is the context.
+**Tell me** is read-only, and it runs first, from the folder of the project the ticket is about: the folder is the context.
 
 **Work on it** reads the project's rules, the ticket and the code, and reproduces the problem before changing anything. It works in this project only, flags destructive steps (deletes, drops, force-pushes) instead of running them, and checks the result in a real browser.
 

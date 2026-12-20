@@ -2,7 +2,7 @@
 
 ---
 
-A security release is an ordinary release with a deadline. The tag, the notes, the gates and the close cycle are the same as on any other day. What changes is the order of the steps, who may know what and when, and how loudly the release asks to be installed. This chapter opens Part VI with a release that followed an upstream change within minutes. Then it sets out the rule I keep for dependency advisories, and places that rule beside the way operating systems, languages, browsers and foundations handle disclosure, advisories and fixed security days.
+A security release is an ordinary release with a deadline. The tag, the notes, the gates and the close cycle are the same as on any other day. What changes is the order of the steps, who may know what and when, and how loudly the release asks to be installed. This chapter opens Part VI with a release that followed an upstream change within minutes. Then it sets out the rule for dependency advisories, and places that rule beside the way operating systems, languages, browsers and foundations handle disclosure, advisories and fixed security days.
 
 ---
 
@@ -14,7 +14,7 @@ On 2026-11-22 the walk looked like this (all times UTC):
 
 1. **The upstream change.** AI Validations 1.4.1 shipped the `RequirementSeverity` change in its own install file. `composer create-project drupal/webship_project:12.0.x-dev` stopped with `No available patcher was able to apply patch ...`.
 2. **The issue, in the pull request.** Issues are disabled on webship/patches, so PR #84 (opened 10:20:27) carries the issue itself: Problem/Motivation with the exact error, Steps to reproduce (two lines), Proposed resolution. The title copies the upstream facts and the target line: "Remove the patch for the AI Validations module on Drupal 12 compatibility ... for Webship 12.0.x".
-3. **The gate finds the next failure.** The `Test patches` workflow has two jobs, "Patch files exist" and "Patches apply (composer-patches ~2.0)". On #84 the second job failed again, at the next stale file. Instead of fixing one failure per run, I installed the CI test project with Composer plugins off and applied each package's patches in order against what Composer resolved that day. Of 149 entries, 9 failed, on three packages: ai_content_suggestions 1.5.3 (3), display_builder_ai 1.0.0-alpha4 (1) and entity_embed 1.8.0 (5).
+3. **The gate finds the next failure.** The `Test patches` workflow has two jobs, "Patch files exist" and "Patches apply (composer-patches ~2.0)". On #84 the second job failed again, at the next stale file. Instead of fixing one failure per run, the maintainer installed the CI test project with Composer plugins off and applied each package's patches in order against what Composer resolved that day. Of 149 entries, 9 failed, on three packages: ai_content_suggestions 1.5.3 (3), display_builder_ai 1.0.0-alpha4 (1) and entity_embed 1.8.0 (5).
 4. **Stacked fixes, one green run.** #85 added the two Entity Embed feature patches re-rolled for Entity Embed 1.8.0 to the `patches` file branch. #86 and #87 removed the patches the new upstream releases already carry. #88, stacked on the others, changed the Entity Embed entries; its run tested all four changes together and both jobs passed. The four PRs merged between 10:28:26 and 10:28:28.
 5. **The changelog.** PR #90, `docs: Add the 12.0.17 changelog entry`, moved the lines from `[Unreleased]` into `[12.0.17] - 2026-11-22` and merged at 10:30:39.
 6. **Green on the exact commit, then the tag.** The push run on `12.0.x` for commit `f4f253d4` finished green at 10:31:15. The annotated tag `12.0.17` points at that commit. The GitHub release, titled with the tag only, was published at 10:31:46: thirty-one seconds after the gate, eleven minutes after the first PR opened.
@@ -37,18 +37,18 @@ Two of the note's four lines, with the links shortened to their numbers:
 
 ## The rule: an advisory rides a routine patch release
 
-I have released a large Drupal distribution since 2016. In all of its 231 release nodes, none is typed "Security update". When a dependency publishes an advisory, the fix reaches users through the next routine patch release of the distribution, and the advisory is linked in the body. My release agents carry the rule in plain words: "NEVER tick 'Security update' ... list the SA-* advisory links in the release-notes body". The release type is "Bug fixes" for a pre-release and "New features" only when the release adds one.
+A large Drupal distribution shows the rule. None of its release nodes is typed "Security update". When a dependency publishes an advisory, the fix reaches users through the next routine patch release of the distribution, and the advisory is linked in the body. Release agents carry the rule in plain words: "NEVER tick 'Security update' ... list the SA-* advisory links in the release-notes body". The release type is "Bug fixes" for a pre-release and "New features" only when the release adds one.
 
 The reason is simple. A "Security update" release type tells every site that the project's own code had a vulnerability, that a security team coordinated it, and that an advisory for this project exists. A dependency's advisory is none of those things. Calling it a security release would send readers looking for an advisory that does not exist, and it would teach them to ignore the label when one does. An agent never chooses that type. If the project's own code is ever affected, the security team's process decides, and a human publishes.
 
-What the note must do is make the advisory impossible to miss. Since 8.x-4.12 (2017-11-09), every such line sits inside "Highlighted important changes", with the advisory named and linked; 21 release notes of the distribution carry SA-CORE, SA-CONTRIB or PSA lines. The line from 8.x-4.12, verbatim:
+What the note must do is make the advisory impossible to miss. From 8.x-4.12 (2017-11-09) on, every such line sits inside "Highlighted important changes", with the advisory named and linked, whether it is an SA-CORE, SA-CONTRIB or PSA line. The line from 8.x-4.12, verbatim:
 
 ```text
 Updated [Custom Permissions] module from 8.1.0 to 8.1.1, as [Custom Permissions
 module had a - Moderately critical - Access bypass - SA-CONTRIB-2017-083]
 ```
 
-Today I write the same line in the commit-type form of Chapter 16, Commit Messages, still at the top of the note:
+In the commit-type form of Chapter 16, Commit Messages, the same line reads like this, still at the top of the note:
 
 ```markdown
 ### Highlighted important changes since 11.0.4
@@ -78,7 +78,7 @@ Coordinated disclosure means the person who found the problem tells the maintain
 | Craft CMS | 30 days after the fix | then the GHSA and CVE go public |
 | Rails | no advance notice | "We regret that we cannot make exceptions." |
 
-The Project Zero dates are 2026 facts about the future: as of December 2026 the deadline is 90 days, and it falls to 60 in February 2027. The kernel team adds a rule to copy: "The security team does not assign CVEs". Requests go to the kernel CVE team, so the people fixing the bug are not the people classifying it.
+The Project Zero policy publishes its own dated steps: 90 days, then 60 from 2 February 2027, then 30 from 3 January 2028. The kernel team adds a rule to copy: "The security team does not assign CVEs". Requests go to the kernel CVE team, so the people fixing the bug are not the people classifying it.
 
 Two lessons. A ceiling published in advance removes the argument. The notice to downstream users (Go's pre-announcement, OpenSSL's openssl-announce mail, Drupal's PSA on a Monday before a highly critical Wednesday release) is a separate step from disclosure. It tells operators to be ready without telling attackers what to look for.
 
@@ -128,7 +128,7 @@ OpenSSL ties each severity to a disclosure path. Critical and High stay confiden
 
 Redis opens every release note with one line an operator can triage on: "Update urgency: `SECURITY`: There are security fixes in the release." Go refuses severity labels and CVSS scores altogether ("we fundamentally disagree with the applicability of the scoring system to Go") and sorts each issue onto a public, an embargoed or an urgent track. Django's patch notes open with a count by label: "Django 6.1.4 fixes two security issues with severity "high", one security issue with severity "moderate", four security issues with severity "low", and several bugs in 6.1.3."
 
-The pattern behind all of them, in the order I copy it: impact, then description, then fix, then credit, with a severity, an identifier and a fixed version, published on a known day.
+The pattern behind all of them, in the order to copy: impact, then description, then fix, then credit, with a severity, an identifier and a fixed version, published on a known day.
 
 ## Fixed security days
 
@@ -140,13 +140,13 @@ A fixed day helps the people who apply updates. They can staff for it, plan main
 | Microsoft | second Tuesday, 10:00 PT | "Patch Tuesday"; out-of-band as needed |
 | SAP | second Tuesday | "synchronized with ... other major software vendors" |
 | Android | first Monday of the month | unless that Monday is a holiday |
-| Oracle | third Tuesday of Jan, Apr, Jul, Oct | next: 19 Jan 2027 |
+| Oracle | third Tuesday of Jan, Apr, Jul, Oct | quarterly Critical Patch Update |
 | PostgreSQL | second Thursday of Feb, May, Aug, Nov | out-of-cycle for critical fixes |
 | .NET | Patch Tuesday | "no guarantee" of a release each month |
 
 Drupal's page adds a sentence every project with a fixed day should borrow: "Not all core security windows will include a core security release," so sites should be ready whenever one is announced. Drupal also gives early warning: a PSA "on a Monday before a Wednesday security release" for highly critical issues.
 
-My own rhythm since 2026-12-07 is a weekly release of webship-js and the Workspace core. A dependency advisory does not wait for that train. It gets its own patch release the day it lands, as in the 12.0.17 case, and the next weekly release includes it.
+Webship releases webship-js and the Workspace core once a week. A dependency advisory does not wait for that train. It gets its own patch release the day it lands, as in the 12.0.17 case, and the next weekly release includes it.
 
 ## SECURITY.md, GHSA, CVE, CNA, OSV, CSAF and VEX
 
@@ -161,7 +161,7 @@ The vocabulary is short:
 
 For a small project the practical minimum is SECURITY.md plus confidential reporting and GHSA. Machine-readable feeds come next, when downstream tools start asking for them.
 
-A note on my own repositories: as of 2026-12-09 none of the four Webship repositories I checked (workspace, webship-js, patches, drupal-patches) carries a SECURITY.md of its own. The template below is written to close that gap.
+A repository without a SECURITY.md of its own leaves reporters to guess. The template below closes that gap.
 
 ## The standards and the law
 
@@ -173,9 +173,9 @@ In the United States, CISA's Known Exploited Vulnerabilities catalog drives fede
 
 ## Credit in security work
 
-Security credit has its own manners. Drupal names reporter, fixer and coordinator. WordPress names each reporter in the release post ("reported by Trail of Bits in collaboration with OpenAI", "reported by Anthropic"). Wagtail credits reporters and fixers on the bullet: "Security fix: Stored XSS attack via TableBlock (Miguel Segovia Gil, Matt Westcott)". Apache httpd adds a "Credits:" line per CVE. curl's 2026 lists credit AI-assisted reporters too. Go asks reporters to "include your preferred attribution as part of the report".
+Security credit has its own manners. Drupal names reporter, fixer and coordinator. WordPress names each reporter in the release post ("reported by Trail of Bits in collaboration with OpenAI", "reported by Anthropic"). Wagtail credits reporters and fixers on the bullet: "Security fix: Stored XSS attack via TableBlock (Miguel Segovia Gil, Matt Westcott)". Apache httpd adds a "Credits:" line per CVE. curl's lists credit AI-assisted reporters too. Go asks reporters to "include your preferred attribution as part of the report".
 
-The newer question is AI-generated reports. Go asks reporters not to send LLM-generated reports without proper curation; Statamic says "Do not submit reports generated by automated tools, AI/LLM assistants ... without independent verification"; Grav rejects "LLM-generated code readings". My own rule for AI disclosure applies here as everywhere: `AI-Generated: Yes` belongs in the commit and the pull request that fix the issue, never in the release note or the advisory text.
+The newer question is AI-generated reports. Go asks reporters not to send LLM-generated reports without proper curation; Statamic says "Do not submit reports generated by automated tools, AI/LLM assistants ... without independent verification"; Grav rejects "LLM-generated code readings". The book's rule for AI disclosure applies here as everywhere: `AI-Generated: Yes` belongs in the commit and the pull request that fix the issue, never in the release note or the advisory text.
 
 ## Template: SECURITY.md
 
@@ -275,7 +275,7 @@ server until you can.
 ## Chapter Summary
 
 - A patch package that follows upstream is the everyday form of a security release: webship/patches 12.0.17 went from first PR to green tag in eleven minutes, through the same issue, PR, `Test patches` gate, annotated tag and lock regeneration as any release.
-- A dependency's advisory rides a routine patch release, named and linked inside "Highlighted"; an agent never chooses a "Security update" release type. The distribution has carried 21 such SA lines since 2017 without a single security-typed release.
+- A dependency's advisory rides a routine patch release, named and linked inside "Highlighted"; an agent never chooses a "Security update" release type. The distribution's notes carry SA lines this way without a single security-typed release.
 - Publish an embargo ceiling (kernel 7 to 14 days, linux-distros 14, Project Zero 90 falling to 60 in February 2027) and give operators notice separately from disclosure.
 - Copy the best advisory ideas: Drupal's 25-point score and three-field credit, Apple's impact before mechanism, Redis's urgency line, OpenSSL's severity-to-disclosure rule, Ubuntu's reboot and ABI warnings.
 - A fixed security day (Drupal's third Wednesday, Microsoft's second Tuesday, Android's first Monday) is a service to the people who patch.

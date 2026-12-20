@@ -4,7 +4,7 @@
 
 A content management system (CMS) and a web framework release to two audiences at once. Site owners need to know whether to update today. Developers need to know what will break in their code. The projects in this chapter answer both, each in its own way: a release node with a Composer command, a dated field guide, a plain-text file in the repository, an emoji-headed GitHub release, a seasonal blog post.
 
-Drupal gets the most space, because it is where I learned to release. Its standards (the calendar windows, the release node, the issue summary snippet, the credit system, the commit format) are the closest relatives of the method in Part II. It is not the only good way. WordPress, TYPO3, MediaWiki, Wagtail, Django, Symfony, Rails and the others solve the same problems with different tools, and several solve some of them better. Each project gets the same five questions as in Chapter 18: method, notes, credit, commits and issues, security. Facts were read on 2026-12-09; 2026 dates are marked.
+Drupal gets the most space, because the method of this book grew there. Its standards (the calendar windows, the release node, the issue summary snippet, the credit system, the commit format) are the closest relatives of the method in Part II. It is not the only good way. WordPress, TYPO3, MediaWiki, Wagtail, Django, Symfony, Rails and the others solve the same problems with different tools, and several solve some of them better. Each project gets the same five questions as in Chapter 18: method, notes, credit, commits and issues, security. Facts were read on 2026-12-09; 2026 dates are marked.
 
 ---
 
@@ -12,7 +12,7 @@ Drupal gets the most space, because it is where I learned to release. Its standa
 
 **Method.** "Drupal uses semantic versioning with a predictable release schedule." A major every two years in even years, a minor about every six months in June and December, a patch release monthly. Each minor gets six months of bug and security fixes, then two more of security fixes only. When a new major ships, the previous major enters Long-Term Support.
 
-The calendar has two monthly windows. The **patch window** is the first Wednesday of the month, from 1200 UTC Tuesday to 1200 UTC Thursday, with a commit freeze from the Tuesday. The **security window** is the third Wednesday; the schedule warns that "Not all core security windows will include a core security release". As of December 2026, Drupal 12.0.0 and 11.5.0 were scheduled for the week of 7 December 2026; on the morning of 2026-12-09 the update feed listed 12.0.0-rc1 as the newest. Drupal 10 reaches end of life on 9 December 2026. The schedule is public more than a year ahead.
+The calendar has two monthly windows. The **patch window** is the first Wednesday of the month, from 1200 UTC Tuesday to 1200 UTC Thursday, with a commit freeze from the Tuesday. The **security window** is the third Wednesday; the schedule warns that "Not all core security windows will include a core security release". Drupal 12.0.0 and 11.5.0 were scheduled for the week of 7 December 2026, and Drupal 10 reached end of life on 9 December 2026. The schedule is public more than a year ahead.
 
 Pre-releases are timed too: for a minor, alpha, beta and RC each last about two weeks. Core release managers are responsible for releases; the Security Team works with them on security releases.
 
@@ -38,9 +38,9 @@ A security release is short and urgent ("Sites are urged to update immediately")
 <ul><li>#3445829 by Berdir, ankitv18, deepakkm: Drupal 11 compatibility</li></ul>
 ```
 
-The contributor list comes before any change. My own Webship module notes are shorter, one bullet per shipped work item: `chore: #3591752 Update Web Config to support Drupal ~11.4.0` (webconfig 11.0.2). Today I write `task` there. `chore` is the common Conventional Commits alias, and my older notes still show it.
+The contributor list comes before any change. Webship module notes are shorter, one bullet per shipped work item: `chore: #3591752 Update Web Config to support Drupal ~11.4.0` (webconfig 11.0.2). The rule now is `task` there. `chore` is the common Conventional Commits alias, and older notes still show it.
 
-**The commit format change.** For about fifteen years a core commit read `Issue #3412422 by dww, catch, longwave: Use 'present' for end year in COPYRIGHT.txt`. Credit sat in the subject, and the summary came last. "As of November 2025, the Drupal Core project adopted Git commit messages formatted to comply with the Conventional Commits specification":
+**The commit format change.** Until November 2025 a core commit read `Issue #3412422 by dww, catch, longwave: Use 'present' for end year in COPYRIGHT.txt`. Credit sat in the subject, and the summary came last. "As of November 2025, the Drupal Core project adopted Git commit messages formatted to comply with the Conventional Commits specification":
 
 ```text
 feat: #3582769 Add clickLink() to HttpKernelUiHelperTrait
@@ -57,7 +57,7 @@ The types are `fix feat ci docs perf refactor test task revert`, from convention
 
 **Security.** Advisories are `SA-CORE-YYYY-NNN`, `SA-CONTRIB-YYYY-NNN`, and `PSA-YYYY-MM-DD` for advance notice. Risk is scored on a 25-point scale from six factors (access complexity, authentication, confidentiality, integrity, exploit, target distribution). Every advisory has Description, Solution, and three credit sections: **Reported By**, **Fixed By**, **Coordinated By**. Coverage applies to stable releases of projects that opted in; alpha, beta and RC releases are not covered.
 
-I owe these standards a lot. The five-section notes I have written since 2017 grew from them. Chapter 23, Credit Where It Is Due, says so in full.
+The five-section notes of Chapter 6 grew from these standards. Chapter 23, Credit Where It Is Due, says so in full.
 
 ## WordPress
 
@@ -67,7 +67,7 @@ I owe these standards a lot. The five-section notes I have written since 2017 gr
 
 **Notes.** Three layers. **Dev notes** are posts written during beta, one per important change, with "a description of the change, the decision that led to this change, and a description of how developers are supposed to work with that change." The **Field Guide** gathers them and is published on the RC1 date. The **release post** on wordpress.org/news names the squad and every contributor. Security releases use a fixed form: "This security and maintenance release features 7 security fixes and 4 bug fixes ... Because this is a security release, it is recommended that you update your sites immediately."
 
-**Credit: props.** "'Props' is short for 'proper respect'." A script parses the commit logs; the results go into the About page, the release post and the Credits API, which feeds the Credits screen in every WordPress admin. "Err on the side of giving props liberally ... props should also be given to the reporter of the bug." The 7.2 post: "This release was made possible by more than 800 contributors from 71 countries, including 204 people contributing to WordPress Core for the first time."
+**Credit: props.** "'Props' is short for 'proper respect'." A script parses the commit logs; the results go into the About page, the release post and the Credits API, which feeds the Credits screen in every WordPress admin. "Err on the side of giving props liberally ... props should also be given to the reporter of the bug." The 7.2 post counts the contributors, the countries they come from, and the people contributing to WordPress Core for the first time.
 
 **Commits.** `Component: Brief summary.`, then links, then the props line and the ticket:
 
@@ -102,7 +102,7 @@ A short news article announces each release, and the core changelog has one page
 
 ## MediaWiki
 
-**Method.** "A major release will be made every six months. A minor release ... every quarter. A long-term support release (LTS) will be made every two years." As of December 2026, 1.47 LTS was released on 2026-11-30 with end of life in 2029-11. The schedule counts back from release day: branch at T-6, `rc.0` at T-5, "No extension changes" at T-3, "No backports are accepted" at T-1.
+**Method.** "A major release will be made every six months. A minor release ... every quarter. A long-term support release (LTS) will be made every two years." 1.47 LTS was released on 2026-11-30 with end of life in 2029-11. The schedule counts back from release day: branch at T-6, `rc.0` at T-5, "No extension changes" at T-3, "No backports are accepted" at T-1.
 
 **Notes.** A plain-text `RELEASE-NOTES-1.NN` per branch, older notes in `HISTORY`. Fixed headings include Upgrading notes, Configuration changes for system administrators, New user-facing features, Breaking changes and Deprecations. Each line carries the Phabricator task; security lines carry the CVE:
 
@@ -111,7 +111,7 @@ A short news article announces each release, and the core changelog has one page
   URLs.
 ```
 
-**Credit.** A `CREDITS` file of about 1,200 lines, shown under Special:Version/Credits.
+**Credit.** A `CREDITS` file, shown under Special:Version/Credits.
 
 **Commits.** `component: Short subject line`, imperative, no task IDs in the subject; footers `Bug: T00000` and `Change-Id`. Draft guidance discloses AI help in a footer; a real core commit ends `Assisted-by:` with the model's name.
 
@@ -166,7 +166,7 @@ A short news article announces each release, and the core changelog has one page
 
 ## Django
 
-**Method.** "Django uses a time-based release schedule": up to 6.2, a feature release about every eight months, X.2 being LTS. Feature freeze comes with the alpha, a "Non-release blocking bug fix freeze" with the beta, a translation string freeze with the RC, and "Ideally, the final release will ship two weeks after the last release candidate." Tags are signed with the release key. As of December 2026, Django is changing: "From January 2028, Django will make one feature release a year, giving every feature release the LTS-level three years of support, and version numbers will carry the feature release year: Django 2028, then Django 2029." A releaser checklist and a release script are public.
+**Method.** "Django uses a time-based release schedule": up to 6.2, a feature release about every eight months, X.2 being LTS. Feature freeze comes with the alpha, a "Non-release blocking bug fix freeze" with the beta, a translation string freeze with the RC, and "Ideally, the final release will ship two weeks after the last release candidate." Tags are signed with the release key. In August 2026 Django announced a change: "From January 2028, Django will make one feature release a year, giving every feature release the LTS-level three years of support, and version numbers will carry the feature release year: Django 2028, then Django 2029." A releaser checklist and a release script are public.
 
 **Notes.** One page per release in the docs. A feature release opens "Welcome to Django 6.1!" with the support dates, then What's new, then "Backwards incompatible changes in 6.1". A security release opens with a severity summary: "Django 6.1.4 fixes two security issues with severity "high", one security issue with severity "moderate", four security issues with severity "low"". Django does not use GitHub releases.
 
@@ -178,7 +178,7 @@ A short news article announces each release, and the core changelog has one page
 
 ## Symfony
 
-**Method.** Patch releases "roughly every month", a minor "every six months: one in May and one in November", a major "every two years in November of odd years". Each cycle is four months of development and two of stabilisation. X.4 is the LTS: three years of bug fixes and four of security fixes. "There is no roadmap written or defined in advance." As of December 2026, 8.2.0 is current and 7.4 is the LTS.
+**Method.** Patch releases "roughly every month", a minor "every six months: one in May and one in November", a major "every two years in November of odd years". Each cycle is four months of development and two of stabilisation. X.4 is the LTS: three years of bug fixes and four of security fixes. "There is no roadmap written or defined in advance."
 
 **Notes.** Four channels: a blog post per release, GitHub releases with the raw changelog, `CHANGELOG-X.Y.md` and `UPGRADE-X.Y.md` in the repository, and "New in Symfony X.Y" feature posts. Entries are typed and end with the author:
 
@@ -187,7 +187,7 @@ A short news article announces each release, and the core changelog has one page
   by `??` inside an operation (@nicolas-grekas)
 ```
 
-**Credit.** A contributors page ("Symfony code has 4,494 contributors"), "Contributed by" on each feature post, and a footer on every symfony.com page that thanks one contributor at random.
+**Credit.** A contributors page that counts and names everyone who contributed code, "Contributed by" on each feature post, and a footer on every symfony.com page that thanks one contributor at random.
 
 **Commits.** `[Component] Capitalised imperative sentence`; changes in behaviour update `CHANGELOG.md` with `[BC BREAK]` or `[DEPRECATION]` and the `UPGRADE` file. The pull request template is a question table (Branch? Bug fix? New feature? Deprecations? Issues).
 
@@ -217,7 +217,7 @@ A short news article announces each release, and the core changelog has one page
 *Jean Boussier*
 ```
 
-**Credit.** "All contributions get credit in Rails Contributors": a site listing 7,365 people. The feature post for 8.1 counted "over 500 contributors across 2500 commits".
+**Credit.** "All contributions get credit in Rails Contributors": a site listing every contributor by name. The feature post for 8.1 counted its contributors and commits.
 
 **Commits.** "Short summary (ideally 50 characters or less)", body at 72. `[ci skip]` for documentation changes.
 
@@ -249,7 +249,7 @@ A short news article announces each release, and the core changelog has one page
 
 **Express.** GitHub releases with Highlights, "by @user in #PR" and New Contributors. "Only the latest version of any given major release line is supported."
 
-**NestJS.** Angular-style `type(scope): subject`, because "we use the git commit messages to generate the Nest change log"; releases end with "Committers: 20" and the names.
+**NestJS.** Angular-style `type(scope): subject`, because "we use the git commit messages to generate the Nest change log"; releases end with a "Committers" count and the names.
 
 **Next.js.** Daily canaries; stable releases with "Credits: Huge thanks to @... for helping!"; publishing through a workflow with a four-eyes approval gate. The previous major is in Maintenance LTS for two years.
 
@@ -261,7 +261,7 @@ A short news article announces each release, and the core changelog has one page
 
 ## Comparison: process
 
-The Webship row is my practice (see Part II).
+The Webship row is the practice of Part II.
 
 | Project | Cadence | Support | Freeze | Sign-off |
 |---|---|---|---|---|
@@ -275,7 +275,7 @@ The Webship row is my practice (see Part II).
 | Laravel | Major yearly, weekly minors | 18 months + 2 years | None stated | Core team |
 | Rails | ~6 months | 1 year + 2 security | Beta, RC | Core team |
 | Spring Boot | May/Nov | 12+ months OSS | M1, M2, RC | Release workflows |
-| Webship | Weekly cores; packs when ready | Up to 3 lines | Green pipeline | Owner approves each |
+| Webship | Weekly cores; packs when ready | Up to 3 lines | Green pipeline | Maintainer approves each |
 
 ## Comparison: notes and credit
 
@@ -312,10 +312,10 @@ The Webship row is my practice (see Part II).
 These are real, recent and small. Anyone can make them.
 
 - **A release that only points elsewhere.** DokuWiki's GitHub release says only "Please see https://www.dokuwiki.org/changes for what's new." Readers on GitHub learn nothing, and the link refused automated readers on the research date.
-- **Template carry-over.** The CakePHP 5.4.5 release text says "changes in 5.4.4" and "Contributors to 5.4.4". The Drupal 11.3.0 and 11.4.0 nodes both read "a a feature minor release". Copying the last release's note is the right start. Reading it before saving catches this. I read every release node back after saving it for the same reason.
+- **Template carry-over.** The CakePHP 5.4.5 release text says "changes in 5.4.4" and "Contributors to 5.4.4". The Drupal 11.3.0 and 11.4.0 nodes both read "a a feature minor release". Copying the last release's note is the right start. Reading it before saving catches this. Read every release node back after saving it, for the same reason.
 - **Removing first-time-contributor credit from generated notes.** Laravel's release workflow deletes GitHub's "New Contributors" block. The rest of each line still credits by handle, but the welcome for first-timers is gone.
-- **Long notes with no people in them.** Magento's 2.4.9 notes fix 580 issues and link hundreds of contributions, yet carry no named contributor table; Craft cites numbers only. The work is visible, the workers are not.
-- **No pre-release channel for a weekly train.** Laravel ships minors weekly with no public beta or RC. That works for small, safe changes. It leaves no place to try a risky one first. My own weekly train keeps the alpha, beta and rc ladder for anything larger than a patch (see Chapter 10, Ladders, Lines and Weekly Trains).
+- **Long notes with no people in them.** Magento's 2.4.9 notes fix 580 issues and link many contributions, yet carry no named contributor table; Craft cites numbers only. The work is visible, the workers are not.
+- **No pre-release channel for a weekly train.** Laravel ships minors weekly with no public beta or RC. That works for small, safe changes. It leaves no place to try a risky one first. The Webship weekly train keeps the alpha, beta and rc ladder for anything larger than a patch (see Chapter 10, Ladders, Lines and Weekly Trains).
 
 ## Patterns worth copying
 

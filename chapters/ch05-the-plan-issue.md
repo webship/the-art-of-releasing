@@ -2,7 +2,7 @@
 
 ---
 
-I open a Plan issue before I tag. Its title is `Plan: Release <Project> <version>`, and its body is the release note itself, written as a release-notes snippet. By the time I tag, the note has been read, corrected and agreed. The release node is a paste.
+Open a Plan issue before the tag. Its title is `Plan: Release <Project> <version>`, and its body is the release note itself, written as a release-notes snippet. By the time of the tag, the note has been read, corrected and agreed. The release node is a paste.
 
 This chapter covers the simple Plan issue for a single project, the rollup form for a distribution, the completeness check that decides what belongs in a rollup, and the labels that tie each shipped issue to its release. Then it sets the Plan issue beside the ways other projects draft their notes before release day: Drupal's release-notes snippet, OpenJDK's release-note sub-tasks, Rust's tracking issues, TypeScript's Iteration Plan issues, Kubernetes' pull-request blocks, and the news fragments of Python, Plone, CMake and Meson. It ends with Plan issue templates for GitHub and GitLab.
 
@@ -15,7 +15,7 @@ A note written on release day is written by one person, in a hurry, from memory 
 A Plan issue moves the note before the tag. It gives the release a place where:
 
 - the note is drafted while the changes are fresh;
-- the owner can read it and say "yes" or "not yet" before anything is published;
+- the maintainer can read it and say "yes" or "not yet" before anything is published;
 - the release-prep merge request and the Back to DEV merge request have an issue to reference, because every merge request has one (see Chapter 7, Pre-Release: The Gates Before the Tag);
 - the shipped issues can be counted and labelled;
 - the "✅ Released" comment has a home when the release is out.
@@ -43,12 +43,12 @@ The body is only a release-notes snippet: one heading and the bullets, each in t
   profile recipes key as a flat list
 ```
 
-That is the whole body of "Plan: Release \<Distribution> 11.0.5", a patch release of November 2026. The owner reads one line, and the line becomes the release node.
+That is the whole body of "Plan: Release \<Distribution> 11.0.5", a patch release of November 2026. The maintainer reads one line, and the line becomes the release node.
 
 Three rules keep the simple form useful:
 
 1. **One bullet per shipped issue, in the issue's own words.** The title of each issue, its commit subject and its bullet are one sentence (see Chapter 13, Notifications and the Issue Title).
-2. **No bookkeeping.** Since 2026-07-09 the Plan issue and Back to DEV are not bullets in the note. A reader does not need to know that a release was released.
+2. **No bookkeeping.** From 2026-07-09 the Plan issue and Back to DEV are not bullets in the note. A reader does not need to know that a release was released.
 3. **Facts, not requests.** "Titles and bodies state the fact, not the request." The snippet says what the release does, not what someone hoped it would do. A generic before and after:
 
 ```text
@@ -111,7 +111,7 @@ Some projects have their issue queue turned off. The Webship project template is
 
 A rollup is only as good as its list. The question is simple: which closed issues have not yet shipped in a released rollup? The answer is harder, because the obvious source, the labels, is incomplete.
 
-My rule: judge what was released from the actual release nodes and the CHANGELOG, not from labels. It came from this case. For the 11.0.0-rc1 rollup, the candidates were checked against three released lists: the CHANGELOG of alpha1, the issue list on the beta1 release node, and the rc1 plan itself. Two issues, a Web Dev change (#3530755) and a Web Admin change (#3531992), had shipped in beta1 with only their module labels and a beta label. Had the labels been trusted, both would have appeared again in rc1 as if they were new. They were removed.
+The rule: judge what was released from the actual release nodes and the CHANGELOG, not from labels. It came from this case. For the 11.0.0-rc1 rollup, the candidates were checked against three released lists: the CHANGELOG of alpha1, the issue list on the beta1 release node, and the rc1 plan itself. Two issues, a Web Dev change (#3530755) and a Web Admin change (#3531992), had shipped in beta1 with only their module labels and a beta label. Had the labels been trusted, both would have appeared again in rc1 as if they were new. They were removed.
 
 The check, step by step:
 
@@ -157,7 +157,7 @@ The Plan issue is one answer to a problem every large project has. The table set
 
 | Project | Where the note is drafted | Who drafts it | When |
 |---|---|---|---|
-| Webship | Plan issue body | The release owner | Before the tag |
+| Webship | Plan issue body | The maintainer | Before the tag |
 | Drupal core | "Release notes snippet" in each issue | People working on the issue | Before commit |
 | OpenJDK | A "Release Note:" sub-task in JBS | The engineer who owns the issue | Before review |
 | Rust | An auto-filed relnotes tracking issue | Contributors and release team | During beta |
@@ -185,7 +185,7 @@ That sweep is Rust's completeness check. It exists for the same reason the Websh
 
 ### TypeScript: the Iteration Plan
 
-TypeScript opens an Iteration Plan issue for each release, for example "TypeScript 7.1 Iteration Plan" (#63703), with a dated table: 7.1 Beta on 2026-10-06, RC on 2026-12-01, Stable still to be dated, as of December 2026. The Iteration Plan is a schedule and a scope list, not the note. The note is the "Announcing TypeScript" blog post. It shows the other half of a Plan issue's job: it makes the release visible as a planned event before it happens.
+TypeScript opens an Iteration Plan issue for each release, for example "TypeScript 7.1 Iteration Plan" (#63703), with a dated table, for example 7.1 Beta on 2026-10-06 and RC on 2026-12-01. The Iteration Plan is a schedule and a scope list, not the note. The note is the "Announcing TypeScript" blog post. It shows the other half of a Plan issue's job: it makes the release visible as a planned event before it happens.
 
 ### Kubernetes: a block in every pull request
 
@@ -195,7 +195,7 @@ Every Kubernetes pull request must answer "Does this PR introduce a user-facing 
 
 Python keeps one small file per change in `Misc/NEWS.d/next/<section>/`, named `<datetime>.gh-issue-<issue-number>.<nonce>.rst`. "A good `NEWS` entry is one or two sentences long." Plone uses towncrier: "All non trivial changes must be accompanied by an entry in the `news` directory", named after the issue, such as `42.bugfix` or `42.feature`. CMake asks every merge request that adds a feature or changes behaviour to add `Help/release/dev/<topic>.rst`, and the maintainer consolidates the fragments at release time. Meson does the same with `docs/markdown/snippets/`.
 
-Fragments and the Plan issue solve different halves. A fragment captures the sentence at the moment of the change, by its author. A Plan issue gathers the sentences, checks them against what was really released, and gives the owner one place to approve the whole. A project can use both: fragments in the merge requests, and a Plan issue that collects them.
+Fragments and the Plan issue solve different halves. A fragment captures the sentence at the moment of the change, by its author. A Plan issue gathers the sentences, checks them against what was really released, and gives the maintainer one place to approve the whole. A project can use both: fragments in the merge requests, and a Plan issue that collects them.
 
 ### What they share
 
@@ -327,7 +327,7 @@ Chapter 30 shows which kinds of package need a Plan issue and which go straight 
 
 ## Chapter Summary
 
-- I open `Plan: Release <Project> <version>` before the tag; its body is the release-notes snippet, so the note is written and agreed before the release exists.
+- Open `Plan: Release <Project> <version>` before the tag; its body is the release-notes snippet, so the note is written and agreed before the release exists.
 - The simple form is a snippet of `type: #id Title` bullets. The rollup form adds the install snippet, a docs link, the notes in Markdown and copy-ready HTML, and the Checkpoints.
 - Completeness is judged from the released notes and the CHANGELOG, not from labels; the 11.0.0-rc1 rollup removed two issues that labels would have repeated.
 - Labels `<project>-<version>` and `<distribution>-<version>` and the "✅ Released" comment tie each issue to its release, in both directions.

@@ -10,8 +10,8 @@ Each category opens with a short table of release methods, then one block per pr
 
 | Project | Release method in one line |
 |---|---|
-| webship-js | Weekly releases since 2026-12-07; outcome summary, upgrade note, Added/Changed/Fixed |
-| Webship Workspace | Weekly core releases since 2026-12-07; same note shape plus a webship.co page |
+| webship-js | Weekly releases; outcome summary, upgrade note, Added/Changed/Fixed |
+| Webship Workspace | Weekly core releases; same note shape plus a webship.co page |
 | webship/patches | Tags `11.0.N` and `12.0.N`, last segment only; body is one bullet per merged PR |
 | webship/drupal-patches | One branch per core minor, SemVer within it; one bullet per PR |
 | The first book | GitHub release with summary, bullets, page count and epubcheck result |
@@ -206,7 +206,7 @@ Each category opens with a short table of release methods, then one block per pr
 | Valkey | Independent releases of the Linux Foundation fork |
 | Git | Feature release every 8 to 12 weeks through rc0 to rc2; past-tense notes |
 | FFmpeg | Major releases named after scientists, point releases from release branches |
-| systemd | About two a year; a 27-step checklist; removals announced a release ahead |
+| systemd | About two a year; a numbered checklist; removals announced a release ahead |
 | Mesa | Feature release every 3 months, stable every 2 weeks; rotating managers |
 
 ### Boost

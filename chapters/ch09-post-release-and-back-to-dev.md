@@ -4,13 +4,13 @@
 
 The release page is up and the registry answers. The work is not done. Every shipped issue still says "open" or "needs review". The branch still requires the versions the release pinned, so the next merge would build against yesterday's packages. The mirror is a commit behind. The changelog still calls the shipped work "Unreleased". Nobody outside the team knows the release exists.
 
-Post-release is the half of the release that the reader sees later: the issue that says "✅ Released" with a link, the changelog that moved forward, the announcement, the branch ready for the next change. This chapter covers it in the order I do it. At its centre is a step I have repeated 171 times since 2017: Back to DEV.
+Post-release is the half of the release that the reader sees later: the issue that says "✅ Released" with a link, the changelog that moved forward, the announcement, the branch ready for the next change. This chapter covers it in order. At its centre is the step every versioned release repeats: Back to DEV.
 
 ---
 
 ## The order after the tag
 
-My post-release list has nine steps:
+The post-release list has nine steps:
 
 1. **Close every shipped issue**, with a "✅ Released" comment that links the release.
 2. **Comment on every rolled-up issue** when the release is a distribution rollup.
@@ -54,7 +54,7 @@ The comment is one line:
 ✅ Released <a href="https://www.drupal.org/project/<p>/releases/<VER>"><p>-<VER></a>
 ```
 
-The form is older than the agents that post it now. In August 2022 a post of mine about a testing command ended with the same line, "✅ Released behat_ui-4.0.2", linked to the release node. Of all the forms in this book, it is the one that has not changed.
+The form is older than the agents that post it. A blog post about a testing command, from August 2022, ended with the same line, "✅ Released behat_ui-4.0.2", linked to the release node. Of all the forms in this book, it is the one that has not changed.
 
 The human lines stay as they are. "Reviewed by a human", "Code review by maintainers", "Full testing and approval", "Credit contributors" and "Review with the product owner" stay ❌ unless the maintainer says otherwise at release close. An agent that closes issues does not tick them. A review claim above an unticked review box is false on its face.
 
@@ -85,7 +85,7 @@ The comment, as it reads on the work item:
 ✅ Released [webconfig-11.0.2](https://www.drupal.org/project/webconfig/releases/11.0.2)
 ```
 
-Then I open the closed item in the browser and take a screenshot: the Closed state, the two labels, the comment. Every commented issue is checked by eye.
+Then open the closed item in the browser and take a screenshot: the Closed state, the two labels, the comment. Every commented issue is checked by eye.
 
 ### On GitHub
 
@@ -122,19 +122,9 @@ The tag keeps the pinned state, and the locks where a template ships them. The b
 
 The distribution's 10.1.5 release, on 2026-11-27, shows the rhythm. The release commit `task: #3642043 Release <Distribution> 10.1.5` landed at 07:21. The commit `chore: #3642043 Back to DEV.` landed at 07:27. Each changed 22 lines in `composer.json`. The same Plan issue number carries both, so the history reads as one act.
 
-### 171 times since 2017
+### One return per release line
 
-The first Back to DEV commit in the distribution's history is `Issue #2902802: Back to DEV`, on 2017-08-20. By 2026 there are 171:
-
-| Year | Back to DEV | Year | Back to DEV |
-|---|---|---|---|
-| 2017 | 8 | 2022 | 15 |
-| 2018 | 35 | 2023 | 14 |
-| 2019 | 16 | 2024 | 13 |
-| 2020 | 16 | 2025 | 22 |
-| 2021 | 13 | 2026 | 19 |
-
-In 2018 three lines were maintained at once, and each release needed its own return. The subject changed with the commit format (Chapter 16, Commit Messages), from `Issue #N: Back to DEV` to `chore: #N Back to DEV.`. In the book's standard the type is `task`, which Drupal core uses in place of the Conventional Commits `chore`: `task: #N Back to DEV`.
+The first Back to DEV commit in the distribution's history is `Issue #2902802: Back to DEV`, on 2017-08-20. Every release since has its pair of commits. When several lines are maintained at once, each release on each line needs its own return. The subject changed with the commit format (Chapter 16, Commit Messages), from `Issue #N: Back to DEV` to `chore: #N Back to DEV.`. In the book's standard the type is `task`, which Drupal core uses in place of the Conventional Commits `chore`: `task: #N Back to DEV`.
 
 ### A real diff: the Webship profile, 11.0.0-rc1
 
@@ -175,7 +165,7 @@ And the profile's own version:
  package: Webship
 ```
 
-The diff is minimal on purpose. My rule: never reindent, reorder or `composer normalize`. A reformatted file turns a 14-line change into a whole-file diff that nobody can review.
+The diff is minimal on purpose. The rule: never reindent, reorder or `composer normalize`. A reformatted file turns a 14-line change into a whole-file diff that nobody can review.
 
 ### Project templates: the locks stay on the tag
 
@@ -216,7 +206,7 @@ A site template on its first alpha used stability flags instead of a dev branch 
 
 ### Who merges it
 
-Back to DEV goes through a merge request on the same Plan issue, or on a new `task: Back to DEV` issue, like any other change. The owner merges it. An agent opens it and stops.
+Back to DEV goes through a merge request on the same Plan issue, or on a new `task: Back to DEV` issue, like any other change. The maintainer merges it. An agent opens it and stops.
 
 ### The same idea in other ecosystems
 
@@ -295,7 +285,7 @@ git fetch drupal --tags
 git push github --tags
 ```
 
-`--ff-only` refuses to merge. If the mirror has a commit the canonical branch lacks, something went to the wrong place, and I want to know before I push.
+`--ff-only` refuses to merge. If the mirror has a commit the canonical branch lacks, something went to the wrong place, and that must be known before the push.
 
 ## The CHANGELOG roll-forward
 
@@ -376,7 +366,7 @@ Chapter 31 covers the changelog roll-forward in full, and Appendix D holds the B
 - Post-release is what the reader sees later: closed issues with links, a changelog that moved, a branch ready for the next change, and an announcement.
 - Every shipped issue gets a one-line "✅ Released" comment linking the release, and its Release line flips to ✅. The human review lines are never ticked by an agent.
 - Rollup completeness comes from release pages and the CHANGELOG, not from labels.
-- Back to DEV is the core mechanic: the release commit pins, the tag freezes the pinned state and the locks, and the branch returns to dev minutes later. 171 times since 2017-08-20.
+- Back to DEV is the core mechanic: the release commit pins, the tag freezes the pinned state and the locks, and the branch returns to dev minutes later.
 - Keep the diff minimal: no reindent, no reorder, no normalise.
 - Maven's `-SNAPSHOT`, npm and Cargo pre-releases and Python's `.dev0` are the same idea in other ecosystems; Drupal core's tags said "Back to dev." for years.
 - Sync the mirror with `--ff-only`, roll the CHANGELOG forward, check the project page against the old one, announce inside the site's rules, write down what was held, and clean up.

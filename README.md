@@ -4,7 +4,7 @@
 
 How to plan, test, ship and credit a software release.
 
-This book describes how one maintainer has released software for thirteen years: more than five thousand release nodes since 2013, a large Drupal distribution since 2016, and 1,091 GitHub releases across the Webship projects. It covers release notes, the Plan issue, pre-release gates, the green-pipeline tag gate, post-release and Back to DEV, weekly release trains, issue titles written as orders, issue bodies, Checkpoints, commit messages, changelogs, the platforms Webship tests, and how every part is tested, from unit tests to automated functional acceptance testing.
+This book sets out a release method you can follow. It covers release notes, the Plan issue, pre-release gates, the green-pipeline tag gate, post-release and Back to DEV, weekly release trains, issue titles written as orders, issue bodies, Checkpoints, commit messages, changelogs, the platforms Webship tests, and how every part is tested, from unit tests to automated functional acceptance testing.
 
 Beside that method stands the rest of the software world: how languages (PHP, Python, Java, Rust, Go, C and C++, JavaScript and more), CMSs, web frameworks, developer tools, applications, operating systems, mobile platforms, big companies, foundations and the public sector release software. It is not a book about one ecosystem. Step-by-step methods and templates you can copy close the book, and an appendix lists the release-notes, process, security and changelog links of every project it cites.
 

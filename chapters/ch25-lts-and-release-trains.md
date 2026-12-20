@@ -2,7 +2,7 @@
 
 ---
 
-Every release calendar makes two promises. The first is about time: a train leaves on a fixed date, whatever is on board. The second is about care: a released line gets fixes until a published date. Users plan around both. This chapter compares how long projects look after a line and how their trains run. It shows how I keep several lines of one product alive and release them on the same day, how an end of life is announced, and which fixes travel back to an older line. It ends with a support table you can copy.
+Every release calendar makes two promises. The first is about time: a train leaves on a fixed date, whatever is on board. The second is about care: a released line gets fixes until a published date. Users plan around both. This chapter compares how long projects look after a line and how their trains run. It shows how a maintainer keeps several lines of one product alive and releases them on the same day, how an end of life is announced, and which fixes travel back to an older line. It ends with a support table you can copy.
 
 ---
 
@@ -19,7 +19,7 @@ The names differ. The shape is almost always the same: full care, then security 
 
 ## LTS models compared
 
-Every project below publishes its windows. The numbers come from each project's own page on 2026-12-09. Several will move, so read every date here as "as of December 2026".
+Every project below publishes its windows. The tables state each project's policy; policies change, so check the project's own page before planning on one.
 
 ### Languages and runtimes
 
@@ -62,7 +62,7 @@ The three tables show four models.
 
 ### Every line is a long-term line
 
-PHP, Python, PostgreSQL and Angular give every line the same window. Two 2026 announcements move further this way. Node.js, from Node 27, cuts one line a year: Alpha from October, the first semver-major release in April, then LTS in October with 30 months of Active LTS and no Maintenance phase, 36 months in all. Django, from January 2028, makes one feature release a year, numbered by the year (Django 2028, Django 2029), and every one gets "the LTS-level three years of support". Node.js gave its reason in one line: "Odd-numbered releases see minimal adoption." Its second reason is about people: "Managing security releases across four or five active release lines has become difficult to sustain."
+PHP, Python, PostgreSQL and Angular give every line the same window. Two announcements move further this way. Node.js, from Node 27, cuts one line a year: Alpha from October, the first semver-major release in April, then LTS in October with 30 months of Active LTS and no Maintenance phase, 36 months in all. Django, from January 2028, makes one feature release a year, numbered by the year (Django 2028, Django 2029), and every one gets "the LTS-level three years of support". Node.js gave its reason in one line: "Odd-numbered releases see minimal adoption." Its second reason is about people: "Managing security releases across four or five active release lines has become difficult to sustain."
 
 ### LTS by schedule
 
@@ -70,7 +70,7 @@ Symfony makes the fifth minor of each major (X.4) its LTS, with 3 years of bug f
 
 ### LTS by choice
 
-The Linux kernel does not promise LTS in advance. A kernel is designated "long term" when a maintainer has both the need and the time. As of December 2026 the longterm kernels are 6.18 and 6.12 (projected EOL December 2028) and 6.6 and 6.1 (December 2027), all maintained by Greg Kroah-Hartman and Sasha Levin. For a small team this is the most honest model: name an LTS when you know you can carry it, not before.
+The Linux kernel does not promise LTS in advance. A kernel is designated "long term" when a maintainer has both the need and the time, and kernel.org lists each longterm kernel with its maintainers and projected end of life. For a small team this is the most honest model: name an LTS when you know you can carry it, not before.
 
 ### LTS sold separately
 
@@ -97,7 +97,7 @@ The rule that makes it work came in the same post: "Any particular feature, larg
 
 | Train | Interval | Slow lane |
 |---|---|---|
-| Chrome | 2 weeks (since September 2026) | Extended Stable, every fourth milestone, 8 weeks |
+| Chrome | 2 weeks (from Chrome 153) | Extended Stable, every fourth milestone, 8 weeks |
 | Firefox | 14 days between releases on the calendar | ESR |
 | Rust | 6 weeks | none; stability without stagnation |
 | curl | 8 weeks, on Wednesdays | none |
@@ -116,15 +116,15 @@ Chrome moved from a four-week to a two-week stable cycle with Chrome 153 on 8 Se
 
 ### Firefox ESR
 
-Firefox runs four channels: Nightly, Beta, Release and ESR. On 9 December 2026 they stood at Release 162, Beta 163, Nightly 164 and ESR 153/115. Its published calendar shows releases fourteen days apart in early 2027 (163 on 12 January, 164 on 26 January). The page states no cadence in words; the spacing comes from the dates. Mozilla also keeps a public page for the question every user asks: "what train is it now".
+Firefox runs four channels: Nightly, Beta, Release and ESR. Its published calendar shows releases fourteen days apart (163 on 12 January 2027, 164 on 26 January 2027). The page states no cadence in words; the spacing comes from the dates. Mozilla also keeps a public page for the question every user asks: "what train is it now".
 
 ### Why trains build trust
 
-A train turns a release from news into an expected event. When readers know that something ships every six weeks or every Thursday, they stop asking "when" and ask "what". Chapter 3, Trust: Calendars, Support Windows and Honest Stability, makes the general case. Chapter 10, Ladders, Lines and Weekly Trains, describes my weekly train for webship-js and the Workspace core, started on 2026-12-07: the cores release once a week, packs and plugins when ready.
+A train turns a release from news into an expected event. When readers know that something ships every six weeks or every Thursday, they stop asking "when" and ask "what". Chapter 3, Trust: Calendars, Support Windows and Honest Stability, makes the general case. Chapter 10, Ladders, Lines and Weekly Trains, describes the weekly train for webship-js and the Workspace core: the cores release once a week, packs and plugins when ready.
 
-## Maintained lines in my practice
+## Maintained lines in practice
 
-The distribution I have released since 2016 follows the Drupal majors. For most of its life more than one line was alive at once. Its release count shows it: 32 releases in 2018, when three lines (8.x-4, 8.x-5 and 8.x-6) were maintained together, and 26 in 2026, the 11.0 ladder plus three maintained lines (9.2, 10.1 and 11.0).
+A large Drupal distribution follows the Drupal majors. For most of its life more than one line was alive at once: in 2018 three lines (8.x-4, 8.x-5 and 8.x-6) were maintained together, and in 2026 the 11.0 ladder ran beside three maintained lines (9.2, 10.1 and 11.0).
 
 ### Three lines on one day
 
@@ -144,11 +144,11 @@ chore: #NNNNNNN Back to DEV.
 
 In the standard this book recommends (Chapter 16, Commit Messages), the second line is `task:` as well; `chore` is the common Conventional Commits alias for the same thing.
 
-Other projects do the same. From 2026: TYPO3 14.3.13 LTS and 13.4.41 LTS on 8 December; Umbraco 17.8.3 LTS and 18.3.3 on 8 December; Laravel v12.76.0 and v13.46.0 on 8 December; Ruby 4.0.10 and 3.4.13 on 18 November; PrestaShop 9.2.1 and 8.2.9 on 9 November; Spring Boot 4.2.0 with 4.1.3 and 4.0.10 on 19 November.
+Other projects do the same. Examples from late 2026: TYPO3 14.3.13 LTS and 13.4.41 LTS on 8 December; Umbraco 17.8.3 LTS and 18.3.3 on 8 December; Laravel v12.76.0 and v13.46.0 on 8 December; Ruby 4.0.10 and 3.4.13 on 18 November; PrestaShop 9.2.1 and 8.2.9 on 9 November; Spring Boot 4.2.0 with 4.1.3 and 4.0.10 on 19 November.
 
 ### A line with one job
 
-In 2026 I opened a line whose only job is an upgrade path. Its notes begin with a section I now use whenever the audience is narrow: "Who is this release for?". The 9.2.0 text, with the product name replaced:
+The distribution's 9.2.x line has one job: an upgrade path. Its notes begin with a section worth using whenever the audience is narrow: "Who is this release for?". The 9.2.0 text, with the product name replaced:
 
 ```text
 The distribution 9.2.0 is for upgrading existing 9.1.x (Drupal ~10.6) sites to
@@ -184,8 +184,8 @@ Webship's package repositories make the line explicit in the branch and the tag:
 |---|---|---|---|
 | Drupal core | current and previous minor, previous major | by schedule | no |
 | Kubernetes | latest three minors | by schedule | no |
-| Linux kernel | stable plus four longterm | by maintainer choice | no |
-| TYPO3 | two LTS lines (14, 13), then ELTS | by schedule | no |
+| Linux kernel | stable plus several longterm | by maintainer choice | no |
+| TYPO3 | two LTS lines, then ELTS | by schedule | no |
 | The distribution | up to three lines | by Drupal major | yes, 9.2.x |
 | webship/patches | 11.0.x and 12.0.x | by Webship line | no |
 
@@ -207,7 +207,7 @@ Drush 11 is end of life
 What to do about Drupal 9's and Drush 11's end of life?
 ```
 
-The endings of 2026 show the range of forms. Drupal 10, released 15 December 2022, reaches end of life on 9 December 2026, with 10.6.x as its final minor. PostgreSQL 14 reached end of life on 2026-11-12. Nuxt 3 "reached end of life on 31 July 2026." Strapi's SECURITY.md settles pre-releases in one sentence: "Non-stable releases (RC, Beta, Alpha) are considered End Of Life once the corresponding GA/Stable version is released." Python defines each status on its versions page, ending with "Five years after a release, support ends."
+Recent endings show the range of forms. Drupal 10, released 15 December 2022, reached end of life on 9 December 2026, with 10.6.x as its final minor. PostgreSQL 14 reached end of life on 2026-11-12. Nuxt 3 "reached end of life on 31 July 2026." Strapi's SECURITY.md settles pre-releases in one sentence: "Non-stable releases (RC, Beta, Alpha) are considered End Of Life once the corresponding GA/Stable version is released." Python defines each status on its versions page, ending with "Five years after a release, support ends."
 
 ### Notice before you change the schedule
 
@@ -247,7 +247,7 @@ A script, `scripts/backport.sh`, automates it.
 
 ### Ubuntu's Stable Release Updates
 
-Every SRU bug fills a template before a fix reaches a stable release. **[ Impact ]** explains the effect on users and justifies the backport. **[ Test Plan ]** gives "detailed instructions how to reproduce the bug", with automated tests preferred. **[ Where problems could occur ]** asks the author to "Think about what the upload changes in the software", and the risk must never be written as "None" or "Low". **[ Other Info ]** closes it. I know no better risk paragraph.
+Every SRU bug fills a template before a fix reaches a stable release. **[ Impact ]** explains the effect on users and justifies the backport. **[ Test Plan ]** gives "detailed instructions how to reproduce the bug", with automated tests preferred. **[ Where problems could occur ]** asks the author to "Think about what the upload changes in the software", and the risk must never be written as "None" or "Low". **[ Other Info ]** closes it. It is the best risk paragraph in the research for this book.
 
 ### Mesa and TYPO3: the request travels in the commit
 
@@ -257,7 +257,7 @@ Mesa nominates backports with a commit tag, `Cc: mesa-stable`, and collects them
 
 Node.js keeps a `vN.x-staging` branch per LTS line that only backporters may land on, and a change normally spends at least two weeks in an Alpha or Current release before it is backported. Symfony sends bug fixes to "the oldest maintained branch", and they are "merged up into the newer branches automatically"; Spring Boot forward-merges the same way. Laravel sends all bug fixes to the latest version that supports bug fixes.
 
-### My rule
+### A backport rule
 
 On the distribution: fix on the newest line first, through its own issue and merge request; carry the fix back only when it is a bug fix, a security fix or a core update the older line needs; never carry a feature back; and say in the older line's note where new features go. On Webship packages: the same change gets its own pull request per branch (the 12.0.17 Entity Embed change and its 11.0.x twin are two PRs), so each branch's `Test patches` run proves it separately.
 
@@ -314,10 +314,10 @@ Chapter 30 shows a train across PHP and Drupal versions in practice, with its or
 
 ## Chapter Summary
 
-- Every support promise has the same shape: full care, security care, a printed end. The windows differ (PHP 2 + 2 years, Python 2 + 3, PostgreSQL 5, OpenSSL LTS at least 5, SQLite to 2050), and the trend in 2026 is toward every line being long-term (Node.js from 27, Django from 2028).
+- Every support promise has the same shape: full care, security care, a printed end. The windows differ (PHP 2 + 2 years, Python 2 + 3, PostgreSQL 5, OpenSSL LTS at least 5, SQLite to 2050), and the trend is toward every line being long-term (Node.js from 27, Django from 2028).
 - LTS can be by schedule (Symfony X.4, Wagtail every fourth release, Ubuntu even Aprils), by maintainer choice (the Linux kernel), or sold separately (Java vendors, TYPO3 ELTS, Spring commercial support). Publish both columns.
-- A train fixes the date and lets the scope move. Reinhold's six-month proposal, Rust's six weeks and Chrome's two weeks (since September 2026) all keep a slow lane: vendor LTS, Extended Stable, ESR.
-- I release up to three maintained lines on the same day, each with its own tag, note and Back to DEV, and I give an upgrade-only line its own "Who is this release for?" section.
+- A train fixes the date and lets the scope move. Reinhold's six-month proposal, Rust's six weeks and Chrome's two weeks all keep a slow lane: vendor LTS, Extended Stable, ESR.
+- Release up to three maintained lines on the same day, each with its own tag, note and Back to DEV, and give an upgrade-only line its own "Who is this release for?" section.
 - Announce end of life on every release of the line, again near the end, and say what to do; change a schedule only with notice.
 - Write backport rules short enough to remember: the kernel's four stable rules, Django's merger-only backports, Ubuntu's SRU template, Mesa's and TYPO3's commit trailers.
 

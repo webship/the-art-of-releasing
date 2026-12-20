@@ -4,7 +4,7 @@
 
 A tag is cheap to create and impossible to take back. Packagist rejects a moved tag, and a site that installed the release keeps it. A second try is a new tag, never `git tag -f`. So most of the work of a release happens before the tag, at a series of gates. Each gate is a yes or no question. The tag waits until every answer is yes.
 
-This chapter goes through the eleven gates I keep, in the order a change meets them, from an issue first to the owner's go. Beside them are the gates of Fedora, Debian, FreeBSD, GCC, SQLite, the Apache Software Foundation, OpenSSL and Ubuntu. The chapter ends with a pre-release checklist and CI configuration for GitHub Actions and GitLab CI.
+This chapter goes through the eleven gates of the release plan, in the order a change meets them, from an issue first to the maintainer's go. Beside them are the gates of Fedora, Debian, FreeBSD, GCC, SQLite, the Apache Software Foundation, OpenSSL and Ubuntu. The chapter ends with a pre-release checklist and CI configuration for GitHub Actions and GitLab CI.
 
 ---
 
@@ -18,13 +18,13 @@ Each gate below gives its rule, its reason, and how it is checked.
 | 2 | Every change arrives as a merge request from a fork | Branch protection |
 | 3 | The Checkpoints are honest | Named proof per ticked line |
 | 4 | Green locally before pushing | `gitlab-ci-local`, local suites |
-| 5 | Only the human owner merges | Agents never merge |
+| 5 | Only a human maintainer merges | Agents never merge |
 | 6 | A Plan issue holds the notes | Chapter 5 |
 | 7 | The rollup list is complete | Released notes, not labels |
 | 8 | A release-prep merge request pins the versions | Minimal diff, reviewed |
 | 9 | Install and update work on a real site | Fresh installs, update rounds |
 | 10 | A train goes in topological order | Roots first, project template last |
-| 11 | The owner says go | One release at a time |
+| 11 | The maintainer says go | One release at a time |
 
 ## Gate 1: an issue first
 
@@ -61,9 +61,9 @@ The Checkpoints run from "File an issue" to "Release": fifteen lines in a drupal
 
 ## Gate 4: green locally before pushing
 
-A red pipeline after a push costs a CI run, a notification to everyone watching, and a second push. So I run the gate locally first.
+A red pipeline after a push costs a CI run, a notification to everyone watching, and a second push. So run the gate locally first.
 
-For projects on git.drupalcode.org, I run the GitLab pipeline on my own machine with `gitlab-ci-local`, pinned to a version, with the variables that point the Drupal CI templates at their repository:
+For projects on git.drupalcode.org, run the GitLab pipeline on a local machine with `gitlab-ci-local`, pinned to a version, with the variables that point the Drupal CI templates at their repository:
 
 ```yaml
 # .gitlab-ci-local-variables.yml
@@ -87,9 +87,9 @@ ddev test-dashboard browser
 
 The rule has two halves: "Never ask for a merge on a red pipeline." And: "Never mask a failure. No `|| true` … no `allow_failure: true` to make a red job 'pass'." A gate that the person it gates can switch off is not a gate.
 
-## Gate 5: the human owner merges
+## Gate 5: a human maintainer merges
 
-Agents never merge. They open the merge request ready for review, give its address, open it in the browser, and stop. The owner reads it, checks it in the browser, and merges. My own rule since 2026-11-22: I check each pull request in the browser myself before merging.
+Agents never merge. They open the merge request ready for review, give its address, open it in the browser, and stop. The maintainer reads it, checks it in the browser, and merges. The rule is that the person who merges checks each pull request in the browser first.
 
 This is the one gate that insists on a person. Everything before it can be automated, and much of it is. The merge decides that this change belongs in the product, and that decision has an owner.
 
@@ -122,7 +122,7 @@ The pin change is a minimal diff: never reindent, reorder or normalize the file.
    }
 ```
 
-For the distribution's 10.1.5 (2026-11-27), the release commit `task: #3642043 Release <Distribution> 10.1.5` came at 07:21 and changed 22 lines of `composer.json`. The Back to DEV commit came at 07:27 and changed the same 22 lines back. The tag keeps the pinned state. The branch returns to development. I have made that pair of commits 171 times since 2017. Chapter 9, Post-Release and Back to DEV, covers the second half.
+For the distribution's 10.1.5 (2026-11-27), the release commit `task: #3642043 Release <Distribution> 10.1.5` came at 07:21 and changed 22 lines of `composer.json`. The Back to DEV commit came at 07:27 and changed the same 22 lines back. The tag keeps the pinned state. The branch returns to development. Every release of a versioned package makes that pair of commits. Chapter 9, Post-Release and Back to DEV, covers the second half.
 
 One detail shows how small gates catch real failures. A committed `version:` key in a Drupal `.info.yml` file makes the coding-standards job fail (`Drupal.InfoFiles.AutoAddedKeys`), because drupal.org packaging normally adds that key. Where the release needs the key committed, the same merge request adds a `phpcs.xml.dist` that lowers that one rule's severity, with a comment saying why. The lint gate stays on.
 
@@ -130,7 +130,7 @@ One detail shows how small gates catch real failures. A committed `version:` key
 
 A green unit suite does not prove a site can be installed. The last technical gate is a real install, in a real browser, from the packages as they will ship.
 
-For the Webship distribution I build a fresh project with the workspace builder (a `cmd-*.sh` script over DDEV), run the Drupal installer in the browser, and check the result. Repeat rounds drop the database (`ddev drush sql-drop -y`) and run `/core/install.php` again. Site templates prove every change twice, on a plain Drupal base and on a Drupal CMS base.
+For the Webship distribution, build a fresh project with the workspace builder (a `cmd-*.sh` script over DDEV), run the Drupal installer in the browser, and check the result. Repeat rounds drop the database (`ddev drush sql-drop -y`) and run `/core/install.php` again. Site templates prove every change twice, on a plain Drupal base and on a Drupal CMS base.
 
 This gate has caught what CI missed. The Webship project template once shipped `allow-plugins.symfony/runtime: false` in `composer.json`. CI was green. But no `autoload_runtime.php` was generated, so every request failed and the installer could not load. The fix was one boolean, and the release record says how it was proved: "Validated by 5/5 browser installs."
 
@@ -149,7 +149,7 @@ Chapter 11, Testing Every Part, describes these suites in full.
 
 When a release covers packages that depend on each other, order matters. "Releasing out of order publishes packages that cannot be installed." A profile that requires `~1.2.0` of a recipe cannot be installed until that recipe's 1.2.0 exists on the package server.
 
-The orders I follow are written down:
+The orders are written down:
 
 - **Recipes and a distribution:** tag-only roots, then leaf recipes, then mid-tier recipes, then the starter, then the profile, then the project template.
 - **The API line:** the module, then the site templates, then the installer profile, then the project template.
@@ -157,9 +157,9 @@ The orders I follow are written down:
 
 Between steps, the next package waits until the previous one is really available: the Packagist metadata answers with the new version, or `npm view <pkg>@<ver> version` answers. Chapter 8, The Release: Tag, Package, Publish, covers that check.
 
-## Gate 11: the owner says go
+## Gate 11: the maintainer says go
 
-My rule for the agents that help me: confirm with me before each release, one release at a time, and never release without explicit approval. Every release, including a one-line component release, waits for the owner's go. A train of fifteen components is fifteen confirmations.
+The rule for agents that help with a release: confirm with the maintainer before each release, one release at a time, and never release without explicit approval. Every release, including a one-line component release, waits for the maintainer's go. A train of fifteen components is fifteen confirmations.
 
 This gate looks slow, on purpose. It is the last moment to say "not today", and it costs a few seconds per release. No release ever surprises the person who answers for it.
 
@@ -226,11 +226,11 @@ Three ideas stand out. Each fits a small project as well as a large one:
 
 1. **Write the criteria down before the release.** Fedora, GCC and OpenSSL judge against a list, so the decision does not depend on who is in the room.
 2. **Give exceptions a path that leaves a record.** Debian's unblock bugs and FreeBSD's `Approved by: re` make the exception visible later.
-3. **Make the person who approves do the work of checking.** The ASF voter builds and tests before voting; the Ubuntu author names the risk; the Webship owner checks each pull request in the browser before merging.
+3. **Make the person who approves do the work of checking.** The ASF voter builds and tests before voting; the Ubuntu author names the risk; the Webship maintainer checks each pull request in the browser before merging.
 
 ## A pre-release checklist
 
-This is the checklist I work through, written generically. Chapter 27, Templates You Can Copy, has it with the other templates.
+This is the checklist, written generically. Chapter 27, Templates You Can Copy, has it with the other templates.
 
 ```markdown
 ## Pre-release checklist: ShopDemo X.Y.Z
@@ -249,7 +249,7 @@ This is the checklist I work through, written generically. Chapter 27, Templates
 ### Release prep
 - [ ] Version and sibling pins moved x-dev -> ~X.Y.0 in a minimal diff
 - [ ] README badges and CHANGELOG updated; lock files committed if shipped
-- [ ] Release-prep MR merged by the owner
+- [ ] Release-prep MR merged by the maintainer
 
 ### Proof
 - [ ] Pipeline green on the exact commit, read job by job
@@ -259,7 +259,7 @@ This is the checklist I work through, written generically. Chapter 27, Templates
 
 ### Order and approval
 - [ ] Dependencies of this package are already released and resolvable
-- [ ] The owner said go for this release
+- [ ] The maintainer said go for this release
 ```
 
 ## CI that gates the tag
@@ -380,9 +380,9 @@ The script prints each job and fails if any job, allowed to fail or not, is anyt
 
 ## Chapter Summary
 
-- The tag waits for eleven gates: an issue first, a merge request from a fork, honest Checkpoints, green locally, a human merge, the Plan issue, the completeness check, the release-prep merge request, install and update on a real site, topological order, and the owner's go.
+- The tag waits for eleven gates: an issue first, a merge request from a fork, honest Checkpoints, green locally, a human merge, the Plan issue, the completeness check, the release-prep merge request, install and update on a real site, topological order, and the maintainer's go.
 - Checkpoints are ticked only with named proof; "Reviewed by a human" and "Code review by maintainers" are never ticked by AI.
-- The release-prep merge request pins versions in a minimal diff; the tag keeps the pinned state and the branch returns to development, 171 times since 2017.
+- The release-prep merge request pins versions in a minimal diff; the tag keeps the pinned state and the branch returns to development.
 - A real install in a real browser catches what CI does not; "Validated by 5/5 browser installs" is the record of one such catch.
 - Fedora, Debian, FreeBSD, GCC, SQLite, the ASF, OpenSSL and Ubuntu show written criteria, recorded exceptions and approvers who check for themselves.
 - The checklist and the GitHub Actions and GitLab CI configuration above turn the gates into checks.

@@ -8,7 +8,7 @@ This chapter opens Part VII. It is for use, not for reading through. It walks on
 
 ## Case study: Automated Functional Testing Recipes 1.1.2
 
-*Automated Functional Testing Recipes* is my book on webship-js, written in Markdown and published as PDF and EPUB from github.com/webship/automated-functional-testing-recipes. Four releases came out on 2026-12-08: 1.0.86 at 19:32 UTC, 1.1.0 at 19:55, 1.1.1 at 20:12 and 1.1.2 at 20:19. A book release makes a good case because every gate is visible: the text, the build, the page layout, the EPUB validator, and the release with its two assets.
+*Automated Functional Testing Recipes* is the Webship book on webship-js, written in Markdown and published as PDF and EPUB from github.com/webship/automated-functional-testing-recipes. Four releases came out on 2026-12-08: 1.0.86 at 19:32 UTC, 1.1.0 at 19:55, 1.1.1 at 20:12 and 1.1.2 at 20:19. A book release makes a good case because every gate is visible: the text, the build, the page layout, the EPUB validator, and the release with its two assets.
 
 ### From commits to the release
 
@@ -19,7 +19,7 @@ The compare view from 1.1.1 to 1.1.2 shows four commits:
 3. **A follow-up fix.** "Fix two stale API facts after the proofread", two files. The proofread found the last two errors, and they were fixed before the tag.
 4. **The release commit.** "Release 1.1.2: proofread and step checks", with the body "Release 1.1.2 of the book: Markdown, PDF and EPUB." The complete Markdown file is committed with it, so the tag holds the text the assets were built from.
 
-These subjects carry no type prefix. In the standard of Chapter 16, Commit Messages, they would read `docs: Proofread the chapters ...`, `fix: Correct two stale API facts ...` and `task: Release 1.1.2 ...`. The book repository has no issue queue, so there is no `#issue` either. I record the gap here; the next book round uses the prefixes.
+These subjects carry no type prefix. In the standard of Chapter 16, Commit Messages, they would read `docs: Proofread the chapters ...`, `fix: Correct two stale API facts ...` and `task: Release 1.1.2 ...`. The book repository has no issue queue, so there is no `#issue` either. Later book releases should carry the prefixes.
 
 ### The build checks
 
@@ -273,7 +273,7 @@ task: #1234600 Back to DEV
 By: editor1
 ```
 
-Many repositories, mine among them, still carry this as `chore: #1234600 Back to DEV`. `chore` is the Conventional Commits word; on drupal.org, `task` replaces it.
+Many repositories still carry this as `chore: #1234600 Back to DEV`. `chore` is the Conventional Commits word; on drupal.org, `task` replaces it.
 
 ## The Checkpoints
 
@@ -421,7 +421,7 @@ Save it as `.gitlab/issue_templates/fix.md`; GitLab offers it in the description
 /label ~"type::fix"
 ````
 
-The last line is a GitLab quick action, my own addition: it labels the issue on creation.
+The last line is a GitLab quick action, added to the template: it labels the issue on creation.
 
 Appendix D holds these, and the rest of the templates, as repository files.
 

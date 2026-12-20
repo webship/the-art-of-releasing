@@ -22,7 +22,7 @@ The changelog and the release note look alike but serve different people. Keep a
 
 Big projects keep both. Kubernetes compiles `CHANGELOG/CHANGELOG-1.37.md`, and its GitHub release only links to it: "See the CHANGELOG for more details." PHP publishes an announcement page per minor version, with before-and-after code, and a separate ChangeLog generated from the `NEWS` file, one line per change, each ending with its author. Ruby on Rails keeps a CHANGELOG per gem and builds each GitHub release by concatenating them. Laravel mirrors its weekly GitHub releases in a `CHANGELOG.md` that carries an "[Unreleased]" compare link at the top.
 
-My own practice has the same two layers. The release node or GitHub release is the note. CHANGELOG.md in the repository is the record, and every note of the distribution I have released since 2016 links to it under "Updated Change log file" (128 notes carry that line, Chapter 4, Thirteen Years of Release Notes). The patches packages make the split strict: the GitHub release is a bare list, and "that narrative belongs in the CHANGELOG and in the issue itself".
+The Webship releases and the large Drupal distribution of this book have the same two layers. The release node or GitHub release is the note. CHANGELOG.md in the repository is the record, and the distribution's notes link to it under "Updated Change log file" (Chapter 4). The patches packages make the split strict: the GitHub release is a bare list, and "that narrative belongs in the CHANGELOG and in the issue itself".
 
 ## One file per branch
 
@@ -52,25 +52,25 @@ uses Semantic Versioning.
 [11.4.1]: https://example.com/acme/shopdemo-patches/compare/11.4.0...11.4.1
 ```
 
-The header is also where a branch file first goes wrong. A new branch cut from an old one brings the old branch's CHANGELOG.md, name and all. As of December 2026, the `12.0.x` branch of webship/patches lists its 12.0 work under a header that still reads "Changelog: webship/patches (`11.0.x`)". The entries are right; the title is a copy. When I cut a branch, the header changes in the same commit.
+The header is also where a branch file first goes wrong. A new branch cut from an old one brings the old branch's CHANGELOG.md, name and all. The `12.0.x` branch of webship/patches once listed its 12.0 work under a header that still read "Changelog: webship/patches (`11.0.x`)". The entries were right; the title was a copy. When a branch is cut, the header changes in the same commit.
 
 ## `[Unreleased]` on top, and the roll-forward
 
 Keep a Changelog asks you to "Keep an `Unreleased` section at the top". It is the one section that changes every week. Its life has three steps.
 
-**Every change adds its line.** The merge request that makes a change adds its entry under `[Unreleased]`, in the same commit. The `AGENTS.md` file I ship in version-style packages tells every AI agent in the repository the same thing: read CHANGELOG.md first, "add an `## [Unreleased]` entry on every change", keep the commit format, never bump or tag without approval. A person reads the same file. The entry is written while the author still remembers why.
+**Every change adds its line.** The merge request that makes a change adds its entry under `[Unreleased]`, in the same commit. The `AGENTS.md` file shipped in version-style packages tells every AI agent in the repository the same thing: read CHANGELOG.md first, "add an `## [Unreleased]` entry on every change", keep the commit format, never bump or tag without approval. A person reads the same file. The entry is written while the author still remembers why.
 
 **The release moves it.** In the release-prep merge request (Chapter 7, Pre-Release: The Gates Before the Tag), the `[Unreleased]` items move under `## [X.Y.Z] - YYYY-MM-DD`, an empty `[Unreleased]` stays on top, and the compare links at the bottom move with them. For a package whose release has no prep commit (a tag-only patches package on GitHub), the move is a small pull request after the tag, for example `docs: Add the 11.0.4 changelog entry` (webship/patches #91, merged 2026-11-22).
 
 **What shipped is never changed.** A released section records what a version contained. Its wording may become clearer, but no change moves into or out of a version after the tag. Semantic Versioning says the same of a broken release: never modify the released version.
 
-The step that gets skipped is the second, and only for packages that move it after the tag. As of December 2026 the `11.4.x` branch of webship/drupal-patches still holds, under `[Unreleased]`, the one change that shipped as 11.4.1 on 2026-10-01, and it has no `[11.4.1]` or `[11.4.0]` heading at all. The GitHub release exists; the record does not say so. A roll-forward that is "optional, via PR", as the release agents put it, is the first step forgotten. My rule since: the roll-forward pull request opens within the hour of the release, and the release is not done until it exists.
+The step that gets skipped is the second, and only for packages that move it after the tag. After 11.4.1 shipped on 2026-10-01, the `11.4.x` branch of webship/drupal-patches kept that one change under `[Unreleased]`, with no `[11.4.1]` or `[11.4.0]` heading at all. The GitHub release existed; the record did not say so. A roll-forward that is "optional, via PR", as the release agents put it, is the first step forgotten. The rule: the roll-forward pull request opens within the hour of the release, and the release is not done until it exists.
 
 ## Generating a draft from git history
 
 Keep a Changelog is plain about the shortcut: "Using commit log diffs as changelogs is a bad idea: they're full of noise." That is true of a log full of `wip` and `fix typo`. It is less true of a log where every subject is an issue title in the form `type: #issue Summary` (Chapter 16, Commit Messages), squashed one per merge request. Such a log is already a list of changes. It needs grouping, filtering and an editor, not a rewrite.
 
-So I generate a **draft** and edit it. I also keep the method as an AI agent, so a person and a robot run the same steps:
+So generate a **draft** and edit it. The method is also kept as an AI agent, so a person and a robot run the same steps:
 
 1. **Work in a fresh clone** with every tag fetched, never in someone's working copy.
 2. **Find the release branches**, named `MAJOR.MINOR.x`.
@@ -80,7 +80,7 @@ So I generate a **draft** and edit it. I also keep the method as an AI agent, so
 6. **One pull request per branch**, titled like `docs: #<issue> Add CHANGELOG.md for the <branch> branch`, with the Checkpoints at the end.
 7. **On a release, regenerate on the release branch** as part of the release change, so the new tag lands under its own heading.
 
-I add two steps, because a draft is not a changelog. **Drop the release plumbing**: "Back to DEV", the release commit itself and changelog housekeeping are not changes (Chapter 6). And **group by kind**, so the draft arrives in Keep a Changelog sections instead of date order.
+Two more steps follow, because a draft is not a changelog. **Drop the release plumbing**: "Back to DEV", the release commit itself and changelog housekeeping are not changes (Chapter 6). And **group by kind**, so the draft arrives in Keep a Changelog sections instead of date order.
 
 The script below does all of that with bash and git. Run it in a clone with every tag fetched:
 
@@ -167,7 +167,7 @@ if [ -n "$url" ] && [ "$n" -gt 0 ]; then
 fi
 ```
 
-Run on a fresh clone of webship/drupal-patches on 2026-12-09, it prints the record the real file is missing:
+Run on a fresh clone of webship/drupal-patches on 2026-12-09, it printed the record the real file was missing:
 
 ```bash
 git clone --filter=blob:none https://github.com/webship/drupal-patches.git
@@ -212,24 +212,24 @@ Other ecosystems solved the same problem with tools. Each makes a different choi
 | GitLab changelog trailers | a `Changelog:` trailer in the commit | at release, via API | GitLab projects |
 | GitHub generated notes | the PR title | at release | Bootstrap, Jest |
 | drupal-mrn | the commit subject and its credits | at release | Drupal contrib |
-| `[Unreleased]` in the same MR | the MR author, in CHANGELOG.md | at merge | Laravel, Tailwind CSS, my packages |
+| `[Unreleased]` in the same MR | the MR author, in CHANGELOG.md | at merge | Laravel, Tailwind CSS, the distribution's recipes |
 
-The survey of tools and libraries behind Chapter 20 reached a conclusion that matches mine: "Let contributors write their own release note at PR time." CPython's devguide gives the rule for that line: "Start with a verb in the imperative mood that says what kind of change it is", and "A good `NEWS` entry is one or two sentences long." A generator is the safety net that finds the change nobody wrote down.
+The survey of tools and libraries behind Chapter 20 reached the same conclusion as this chapter: "Let contributors write their own release note at PR time." CPython's devguide gives the rule for that line: "Start with a verb in the imperative mood that says what kind of change it is", and "A good `NEWS` entry is one or two sentences long." A generator is the safety net that finds the change nobody wrote down.
 
 ## What a large distribution's changelogs show
 
-Advice about changelogs is cheap, so I measured. On 2026-12-09 I read every CHANGELOG file of the large Drupal distribution I have released since 2016: its profile, its project template, its modules, recipes, site templates and themes, and its two patches packages. That is 136 repositories and 683 branches, of which 388 are release branches. Every file was read on every release branch, measured by script, and checked against its git history. A spot check of ten files on the canonical GitLab matched the GitHub mirrors.
+Advice about changelogs is cheap, so the files were measured. On 2026-12-09 every CHANGELOG file of the large Drupal distribution was read: its profile, its project template, its modules, recipes, site templates and themes, and its two patches packages. Every file was read on every release branch, measured by script, and checked against its git history. A spot check on the canonical GitLab matched the GitHub mirrors.
 
 ### Who keeps one
 
-**94 of the 388 release branches carry a changelog; 294 do not.** By repository, 64 of 135 have one on at least one branch. The split follows the generations of the project, not the size of the package:
+**Most release branches carry no changelog.** The split follows the generations of the project, not the size of the package:
 
 | Family | Changelog | Since |
 |---|---|---|
-| The distribution profile | on 11 of its 15 branches, house format | 2017-04-10 |
-| Recipes and site templates (53 repositories) | on every release branch, Keep a Changelog | 2026-07-09 |
+| The distribution profile | on most branches, house format | 2017-04-10 |
+| Recipes and site templates | on every release branch, Keep a Changelog | 2026-07-09 |
 | The two patches packages | on every branch, one file per branch | 2026-07-02 |
-| The project template | on 3 of 11 branches, two formats | 2026-07-12 |
+| The project template | on a few branches, two formats | 2026-07-12 |
 | The classic modules and every theme | never, on any branch | none |
 
 For the classic modules and the themes, the drupal.org release node is the only record. A one-bullet note ("task: #3641969 Use caret constraints with ^11.4 || ^12.0 to allow Drupal 11.5 and Drupal 12") is all the history a reader gets. For a one-line change that is enough. For a reader who needs the reason, it is not.
@@ -246,7 +246,7 @@ The same product family writes four kinds of heading:
 ## [9.2.5] - 2026-11-23                   the same template, on another branch
 ```
 
-The profile's own format is older than Keep a Changelog 1.0 (2017-06). It uses the five sections of my release notes ("Highlighted important changes since", "Added since", "Changed since", "Updates since", "Fixes since"), and in nine years it has never carried a date in a heading or an `[Unreleased]` section: the file was written in the release-prep commit, not as work landed. The recipes use Keep a Changelog 1.1.0 with ISO dates, `[Unreleased]` on top and complete compare links at the bottom. No single format is wrong. With four, a reader learns the file again for each package.
+The profile's own format is older than Keep a Changelog 1.0 (2017-06). It uses the five sections of the distribution's release notes ("Highlighted important changes since", "Added since", "Changed since", "Updates since", "Fixes since"), and it has never carried a date in a heading or an `[Unreleased]` section: the file was written in the release-prep commit, not as work landed. The recipes use Keep a Changelog 1.1.0 with ISO dates, `[Unreleased]` on top and complete compare links at the bottom. No single format is wrong. With four, a reader learns the file again for each package.
 
 ### What the files are good at
 
@@ -254,32 +254,32 @@ The profile's own format is older than Keep a Changelog 1.0 (2017-06). It uses t
 
 **The project template's changelog is a bill of materials.** Each version opens with one sentence of what the tag locks: "Ships [the distribution] 11.0.4 on Drupal core 11.4.13, with the starter site template at 1.0.13." The component note is the atom, the distribution note rolls the atoms up, and the template's changelog says which atoms a tag ships.
 
-**The record is long because the work is long.** The profile's 10.1.x file is 724 KB and 11,695 lines. It holds 2,979 short issue links and 575 contributor credits. 248 commits have touched it across all branches, all of them mine.
+**The record is long because the work is long.** The profile's 10.1.x file runs to thousands of lines, with a short issue link on most of them and the contributor credits beside them.
 
 ### Where they drift
 
 The same reading found the gaps. Each one is now a rule in this chapter.
 
-- **The busy day skips the file.** On 2026-11-27 the distribution released 11.0.5, 10.1.5 and 9.2.4 on the same day, and its project template released three versions with them. None of the six has a changelog section. The 11.0.5 tag's own CHANGELOG.md ends at 11.0.4. The release notes are complete; the record stops a version short on every line.
-- **A stale `[Unreleased]`.** An AI module's file stops at 2.0.15 while 2.0.16 and 2.0.17 are tagged, under an empty `[Unreleased]`. Another module's `[Unreleased]` still lists work that shipped in two later releases. The core patches package's files were generated once, on 2026-07-06, and never rolled forward: on all nine branches the newest tag has no section, and its commits sit under `[Unreleased]`.
-- **Inherited history hides the line.** Each new branch of the profile was cut from the previous one, so the 10.1.x file runs back to 2016, and `# 10.1.0-alpha1` sits directly above `# 10.0.5`. A reader cannot tell where one line ends. The 11.0.x branch fixed it by starting a fresh file at 11.0.0-alpha1 (2026-04-29): 686 lines instead of 11,695.
+- **The busy day skips the file.** On 2026-11-27 the distribution released 11.0.5, 10.1.5 and 9.2.4 on the same day, and its project template released three versions with them. When the files were read, none of the six had a changelog section. The 11.0.5 tag's own CHANGELOG.md ends at 11.0.4. The release notes were complete; the record stopped a version short on every line.
+- **A stale `[Unreleased]`.** An AI module's file stopped two releases short, under an empty `[Unreleased]`. Another module's `[Unreleased]` still listed work that shipped in two later releases. The core patches package's files were generated once, on 2026-07-06, and never rolled forward: on every branch the newest tag had no section, and its commits sat under `[Unreleased]`.
+- **Inherited history hides the line.** Each new branch of the profile was cut from the previous one, so the 10.1.x file runs back to 2016, and `# 10.1.0-alpha1` sits directly above `# 10.0.5`. A reader cannot tell where one line ends. The 11.0.x branch fixed it by starting a fresh file at 11.0.0-alpha1 (2026-04-29): a short file for one line, instead of the whole history.
 - **Merge debris.** The 10.0.x file holds a whole block, from 9.0.3 down to 8.7.0, twice.
 - **Small inconsistencies add up.** "Fixes since" in one version and "Fixed since" in the next; the issue number before the type on one branch and after it on another in the same week; `8.8.12` in the file for the release drupal.org calls `8.x-8.12`.
-- **Bookkeeping crept in.** The recipe files list "Set the recipe version to `1.0.12`" and the README badge update. My release notes exclude that plumbing; the changelogs never adopted the rule.
+- **Bookkeeping crept in.** The recipe files list "Set the recipe version to `1.0.12`" and the README badge update. The release notes exclude that plumbing; the changelogs never adopted the rule.
 
 ### Generated, then written
 
-The two patches packages teach the most. Both files were generated from git history on 2026-07-02, one per branch, under a rule never to hand-edit a released section but to regenerate it. The modules patches package then broke the rule. Its maintainers rewrote each generated line into a paragraph: what broke, which patch, what a site on an older version should do. The file became much more useful, and a roll-forward commit after every release keeps it current (`docs: Roll CHANGELOG.md into the 11.0.65 and 11.0.66 releases`). Its header still says "Generated from git history", which is no longer true. The core patches package kept the rule and went stale.
+The two patches packages teach the most. Both files were generated from git history on 2026-07-02, one per branch, under a rule never to hand-edit a released section but to regenerate it. The modules patches package then broke the rule. Its maintainers rewrote each generated line into a paragraph: what broke, which patch, what a site on an older version should do. The file became much more useful, and a roll-forward commit after every release keeps it current (`docs: Roll CHANGELOG.md into the 11.0.65 and 11.0.66 releases`). Its header kept saying "Generated from git history", which was no longer true. The core patches package kept the rule and went stale.
 
-My lesson is the method of the previous section: generate the draft so nothing is missed, and let a person write the consequence before the release. After the release the shipped facts stay, the wording may improve, and the header says how the file is made.
+The lesson is the method of the previous section: generate the draft so nothing is missed, and let a person write the consequence before the release. After the release the shipped facts stay, the wording may improve, and the header says how the file is made.
 
 ### The components' release notes
 
-The changelogs are half of the record. The other half is the components' own release notes, and there are many more of them. Between 2016 and 2026 I wrote 3,792 release nodes for 87 components of the distribution, about eighteen for every release of the distribution itself, and 1,075 of them in 2026 alone. Most are one bullet: between 63 and 80 per cent in every year.
+The changelogs are half of the record. The other half is the components' own release notes, and they far outnumber the distribution's own. Most are one bullet.
 
 Their history follows the distribution's notes with a lag of a few months. They began as commit lines with "from A to B" (2016), grew launch pages with screenshots for new components (2018), settled into a one-line update ledger with short issue links (2020 to 2024), gained a frame of badges, a documentation box and a local setup block (2025), and in 2026 became the house bullet, `type: #issue Summary` in the imperative, with the pipeline and the test report of the tagged commit. The change text stayed short; the frame around it grew.
 
-Two findings matter for any project. Credits were in roughly one component note in three from 2017 to 2025, and in 5 of 1,075 in 2026, because the new bullet form had no place for a name; the distribution's own notes kept a `By:` line and the components did not. And in ten years only seven component notes named a security advisory, in four different spellings.
+Two findings matter for any project. Credits were in roughly one component note in three until the new bullet form arrived, and then almost vanished, because the form had no place for a name; the distribution's own notes kept a `By:` line and the components did not. And only a handful of component notes ever named a security advisory, in four different spellings.
 
 ### Then and now
 
@@ -291,13 +291,13 @@ Two findings matter for any project. Credits were in roughly one component note 
 | 2025 | `By:` credits and commit types | Badges, a local setup block; the type arrives, past tense gives way to the imperative |
 | 2026 | A fresh file per major; Keep a Changelog for recipes; generated per-branch files for the patches packages, then rewritten as prose | Test evidence of the tagged run; "No functional changes" said plainly; work-item links |
 
-Across nine years the movement is the same in both columns: from a log of what was done to a record of what it means for the reader, from unlinked to linked, from no type to a commit type, and from the flagship alone to every package.
+Over the years the movement is the same in both columns: from a log of what was done to a record of what it means for the reader, from unlinked to linked, from no type to a commit type, and from the flagship alone to every package.
 
 ### How the two work together
 
-The release note is the announcement and the proof of one release: the install command, the pipeline and the test report of that run, one line per issue with its link. The changelog is the history: every release in one file, the consequence of each change, the step an existing site must take. Since 2026 both start from the Release notes snippet of the Plan issue (Chapter 5). Where a release has one change, the two are the same sentence. Where it has more, the changelog is the fuller one. The distribution's roll-up copies the component release notes, word for word, so one issue reads the same in the component, the distribution and the template. The patches packages invert the weight on purpose: the GitHub release is a bare list, and the narrative lives in the changelog and the issue.
+The release note is the announcement and the proof of one release: the install command, the pipeline and the test report of that run, one line per issue with its link. The changelog is the history: every release in one file, the consequence of each change, the step an existing site must take. Both start from the Release notes snippet of the Plan issue (Chapter 5). Where a release has one change, the two are the same sentence. Where it has more, the changelog is the fuller one. The distribution's roll-up copies the component release notes, word for word, so one issue reads the same in the component, the distribution and the template. The patches packages invert the weight on purpose: the GitHub release is a bare list, and the narrative lives in the changelog and the issue.
 
-### What I would tell any project
+### Advice for any project
 
 1. Decide which file is the record and say so in both. The release note links its changelog section; the changelog links the release.
 2. Write the entry in the change that makes it, under `[Unreleased]`, and roll it forward in the release commit.
@@ -314,10 +314,10 @@ The release note is the announcement and the proof of one release: the install c
 
 ## The entry itself
 
-One line per change, in the words of the issue title and the commit subject. The rule of this book (Chapter 16) is that one summary serves as the issue title, the commit subject and the release-note line; the changelog entry is its fourth use. In my files:
+One line per change, in the words of the issue title and the commit subject. The rule of this book (Chapter 16) is that one summary serves as the issue title, the commit subject and the release-note line; the changelog entry is its fourth use. The rules for the entry:
 
 - **The form is `type: #issue Summary`**, imperative, no trailing period in the subject part. Kubernetes asks for the past tense; Webship writes the imperative because the entry is the commit subject. Choose one per project.
-- **The section comes from the kind of change**: `feat` to Added, `fix` to Fixed, a removal to Removed, a version bump or a behaviour change to Changed. A distribution that moves many dependencies may keep a separate Updates section, as my release notes have since 2017 (Chapter 6).
+- **The section comes from the kind of change**: `feat` to Added, `fix` to Fixed, a removal to Removed, a version bump or a behaviour change to Changed. A distribution that moves many dependencies may keep a separate Updates section, as the distribution's release notes do (Chapter 6).
 - **Security changes go under Security** and name the advisory (`SA-CORE-...`, `CVE-...`, `GHSA-...`). Keep a Changelog: "If you do nothing else, list deprecations, removals, and any breaking changes in your changelog."
 - **The consequence follows the subject** when a reader must act: "so sites on 11.4.8 and older keep 11.4.0 with the patch."
 - **Plumbing stays out**: no Plan issue, no version bump, no Back to DEV, no changelog housekeeping.
@@ -350,9 +350,9 @@ Copy it into the release-prep merge request or the Plan issue:
 
 ## Chapter Summary
 
-- The release note is for the person deciding to update; the changelog is the record for the person tracing a change years later. Keep both, as Kubernetes, PHP, Rails, Laravel and my own packages do.
+- The release note is for the person deciding to update; the changelog is the record for the person tracing a change years later. Keep both, as Kubernetes, PHP, Rails, Laravel and the Webship packages do.
 - Each release branch keeps its own CHANGELOG.md, whose header names the branch. A header copied from an older branch is the first sign of drift.
-- In a large distribution, 94 of 388 release branches carry a changelog. The files are the fuller record where they exist, and they drift exactly where a release day is busy: six same-day releases of 2026-11-27 have no section.
+- In a large distribution, most release branches carry no changelog. The files are the fuller record where they exist, and they drift exactly where a release day is busy: six same-day releases of 2026-11-27 had no section.
 - `[Unreleased]` sits on top. Every merge request adds its line, the release moves the section under a dated version, and released sections are never rewritten. The roll-forward after a tag-only release is the step most often forgotten.
 - A generated draft, grouped and stripped of release plumbing, finds every change and its version; a person adds the consequence. The script in this chapter does it with bash and git.
 - One summary serves as the issue title, the commit subject, the release-note line and the changelog entry.

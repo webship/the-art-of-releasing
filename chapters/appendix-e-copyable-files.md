@@ -4,7 +4,7 @@
 
 This appendix holds the files Chapters 28 to 30 refer to, ready to copy into a repository, a project's settings or a tracker. Each section is headed by the file's path. The sample names are generic (ShopDemo, acme/shopdemo, Jane Doe); replace them with your own. Every file ends with, or follows, the Checkpoints of Chapter 15, so an issue from a form, a merge request opened by hand and one opened by an AI agent read the same.
 
-The public originals are in the `webship-issue-templates` skill of github.com/webship/ai-agents, and the five GitLab issue templates in its `drupalcode-workitem-manager` agent. The files below match them line for line; the comments, the issue forms for other orders and the release files are my own additions. Copy the files instead of retyping them: a list typed by hand loses lines, as Chapter 15 shows.
+The public originals are in the `webship-issue-templates` skill of github.com/webship/ai-agents, and the five GitLab issue templates in its `drupalcode-workitem-manager` agent. The files below match them line for line; the comments, the issue forms for other orders and the release files are added for this book. Copy the files instead of retyping them: a list typed by hand loses lines, as Chapter 15 shows.
 
 ---
 
@@ -204,7 +204,7 @@ contact_links:
 
 ## `.github/pull_request_template.md`
 
-The description shape of Chapter 29: summary, issue link, notes, tests, AI line, Checkpoints last. The first two Checkpoints are ticked: a pull request exists only after its issue and its change. The public file holds the Checkpoints alone; the lines above them are my additions.
+The description shape of Chapter 29: summary, issue link, notes, tests, AI line, Checkpoints last. The first two Checkpoints are ticked: a pull request exists only after its issue and its change. The public file holds the Checkpoints alone; the lines above them are added for this book.
 
 ```markdown
 <!-- One paragraph: what changes and why. -->

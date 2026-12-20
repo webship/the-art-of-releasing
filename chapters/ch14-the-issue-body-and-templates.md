@@ -4,7 +4,7 @@
 
 The title decides whether an issue is opened. The body decides what happens next. A good body lets a maintainer reproduce the problem, judge the proposed fix, see what work remains and, at the end, lift a line straight into the release note. A poor body starts a round of questions that could have been answered on the first day.
 
-Templates exist so nobody has to remember all of that. This chapter walks through the templates I use on three forges: the drupal.org issue summary, the five Webship `.gitlab` work-item templates, and the GitHub issue and pull request bodies of the Webship repositories. Then it sets them beside the templates of other projects (Ubuntu, Fedora, Joomla, Symfony, PrestaShop, Magento and Kubernetes) and ends with templates you can copy, as GitHub issue forms and as GitLab Markdown.
+Templates exist so nobody has to remember all of that. This chapter walks through the Webship templates on three forges: the drupal.org issue summary, the five Webship `.gitlab` work-item templates, and the GitHub issue and pull request bodies of the Webship repositories. Then it sets them beside the templates of other projects (Ubuntu, Fedora, Joomla, Symfony, PrestaShop, Magento and Kubernetes) and ends with templates you can copy, as GitHub issue forms and as GitLab Markdown.
 
 ---
 
@@ -23,13 +23,13 @@ Drupal has used a fixed issue summary template for many years. Its sections, in 
 9. **Release notes snippet:** "Major and critical issues should have a snippet that can be pulled into the release notes."
 10. **Original report by [username]:** "Use rarely."
 
-The template serves two readers. The first is today's reviewer, who needs the problem, the steps and the proposal. The second is the reader of the release note months later, who needs the user interface, API and data model changes and the snippet. The snippet is the part I admire most. The release note is drafted while the change is fresh, by the people who made it, not rebuilt at release time by someone tired.
+The template serves two readers. The first is today's reviewer, who needs the problem, the steps and the proposal. The second is the reader of the release note months later, who needs the user interface, API and data model changes and the snippet. The snippet is the strongest part. The release note is drafted while the change is fresh, by the people who made it, not rebuilt at release time by someone tired.
 
 Drupal backs the template with issue tags that act as work orders. *Needs release note* means a contributor writes the snippet in the summary and removes the tag. *Needs change record* means a contributor drafts the change record. *Needs tests* points to the "write tests" task. A tag names the missing release artefact, and the artefact is made in the issue before the commit.
 
 ### The house version
 
-On drupal.org I file every issue with the same eight sections, in this order:
+On drupal.org every Webship issue has the same eight sections, in this order:
 
 ```text
 Problem/Motivation
@@ -57,7 +57,7 @@ Each section is short:
 
 ### A real example: the install bug
 
-This is a real issue from the large Drupal distribution I have released since 2016, filed on 2026-11-25 when Drupal 11.5 changed how it reads an install profile. The product name is replaced by `<distribution>`. The title:
+This is a real issue from a large Drupal distribution, filed on 2026-11-25 when Drupal 11.5 changed how it reads an install profile. The product name is replaced by `<distribution>`. The title:
 
 ```text
 <Distribution> cannot install on Drupal 11.5: core reads the profile recipes key
@@ -199,7 +199,7 @@ Only `fix.md` carries a Steps to reproduce block, under Problem/Motivation. It i
    Then
 ```
 
-This is not decoration. I have written behaviour-driven tests since 2016, and update instructions in Gherkin since 2017. A bug report in Given/When/Then is already half of the automated test that will prove the fix. The skeleton filled in for a sample shop:
+This is not decoration. Webship writes behaviour-driven tests and update instructions in Gherkin, so a bug report in Given/When/Then is already half of the automated test that will prove the fix. The skeleton filled in for a sample shop:
 
 ```gherkin
 Given I am logged in as "editor1"
@@ -214,7 +214,7 @@ The reporter writes what they did and what they expected. The developer copies t
 
 ## GitHub issue and pull request bodies
 
-On GitHub the Webship repositories use a shorter body. The drupal.org sections for user interface, API, data model and release notes snippet are left out, and the ✅ / ❌ / ➖ marks become task-list boxes. This is the issue template in github.com/webship/workspace today:
+On GitHub the Webship repositories use a shorter body. The drupal.org sections for user interface, API, data model and release notes snippet are left out, and the ✅ / ❌ / ➖ marks become task-list boxes. This is the issue template in github.com/webship/workspace:
 
 ```markdown
 ---
@@ -286,7 +286,7 @@ The proof is where most pull requests are weakest. "Tests pass" is a claim. "`ru
 
 ### Rules that apply on every forge
 
-My submission guidelines are the same on drupal.org, GitLab and GitHub:
+The submission guidelines are the same on drupal.org, GitLab and GitHub:
 
 - **Search first,** open and closed issues included. Comment on an existing issue instead of opening a duplicate.
 - **One issue per problem,** each with its own merge request.
@@ -309,7 +309,7 @@ Every Ubuntu Stable Release Update (a fix to an already released version) carrie
 - **[ Where problems could occur ]:** "Think about what the upload changes in the software." The risk must never be written as "None" or "Low".
 - **[ Other Info ].**
 
-The third section is the best risk paragraph I know. It makes the author imagine how the fix could break something, and it forbids the easy answer. A Webship issue has no such section. When a change touches a stable line that many sites run, I now write the same thought into the Proposed resolution: what else this could affect, and how we would see it.
+The third section is a strong risk paragraph. It makes the author imagine how the fix could break something, and it forbids the easy answer. A Webship issue has no such section. When a change touches a stable line that many sites run, write the same thought into the Proposed resolution: what else this could affect, and how the team would see it.
 
 ### Fedora: the contingency plan
 
@@ -358,7 +358,7 @@ The release team then compiles these blocks into the changelog of each version a
 
 ### Issue forms
 
-GitHub can also show a template as a form, written in YAML, with fields that can be marked required. Joomla, for example, ships `bug.yml` and `a11y_issue.yml` beside a Markdown feature request. A form stops a reporter from deleting a section, and can pre-fill text such as a Gherkin skeleton. The cost is flexibility: a form is harder to edit later, and its Checkpoints are ticked once, at filing. I give a form below for the fix template, where the steps matter most, and keep Markdown for the others.
+GitHub can also show a template as a form, written in YAML, with fields that can be marked required. Joomla, for example, ships `bug.yml` and `a11y_issue.yml` beside a Markdown feature request. A form stops a reporter from deleting a section, and can pre-fill text such as a Gherkin skeleton. The cost is flexibility: a form is harder to edit later, and its Checkpoints are ticked once, at filing. The templates below give a form for fixes, where the steps matter most, and keep Markdown for the others.
 
 ### A comparison
 
@@ -590,7 +590,7 @@ Chapter 28 turns these templates into a step-by-step method, and Appendix D hold
 ## Chapter Summary
 
 - The body of an issue serves two readers: the reviewer of today and the reader of the release note later. Drupal's issue summary template serves both, and its Release notes snippet section drafts the note while the change is fresh.
-- On drupal.org I use eight sections, the fifteen Remaining tasks marked ✅ / ❌ / ➖, `N/A` for sections with nothing to say, and `AI-Generated: Yes` where AI took part.
+- On drupal.org a Webship issue has eight sections, the fifteen Remaining tasks marked ✅ / ❌ / ➖, `N/A` for sections with nothing to say, and `AI-Generated: Yes` where AI took part.
 - The real install-bug issue shows the house style: two sentences with the exact error, one step, two bullets, a one-line snippet that became the release-note line.
 - Webship work items on GitLab use five templates (update, addition, change, fix, documentation). The template picks the commit type, and only the fix template asks for steps, as Gherkin.
 - GitHub issues use Problem/Motivation, Steps, Proposed resolution and Checkpoints. Pull requests use `Closes #`, what changes, tests with counts, and Checkpoints last.

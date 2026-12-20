@@ -12,7 +12,7 @@ The argument is short. A maintainer meets an issue in a notification: a mail sub
 
 This is one small change to the Webship Workspace core, from the first notification to the release that will carry it. Every time is UTC, read from github.com/webship/workspace.
 
-**2026-12-07, 20:50: the issue.** I filed issue #1095 with the title:
+**2026-12-07, 20:50: the issue.** Issue #1095 was filed with the title:
 
 ```text
 The generic web service has no restart policy on Docker Compose and Podman
@@ -20,7 +20,7 @@ The generic web service has no restart policy on Docker Compose and Podman
 
 The title names the thing, the defect and where it happens. It asks for nothing. The body followed the repository template: Problem/Motivation, three numbered steps, three bullets of Proposed resolution, and the Checkpoints with only `File an issue about this project` ticked.
 
-**22:50: the pull request.** Two hours later I opened pull request #1100:
+**22:50: the pull request.** Two hours later pull request #1100 was opened:
 
 ```text
 Issue #1095: Start the generic web container again when its application
@@ -31,7 +31,7 @@ The body opens with `Closes #1095`, says what changes by file and why an earlier
 
 The Checkpoints at the end of the pull request had five lines ticked: the issue, the change, the regression testing, the automated tests, and the developer documentation. Everything else stayed unticked, including `Reviewed by a human` and `Code review by maintainers`. Those two lines belong to people, not to the agent that drafted the change (Chapter 15).
 
-**23:01: the merge.** I merged the pull request at 23:01:03. Four seconds later GitHub closed issue #1095 by itself, because the body said `Closes #1095`. Everyone following the issue got a notification that it was closed, with the same title they had seen two hours earlier.
+**23:01: the merge.** The pull request was merged at 23:01:03. Four seconds later GitHub closed issue #1095 by itself, because the body said `Closes #1095`. Everyone following the issue got a notification that it was closed, with the same title they had seen two hours earlier.
 
 **2026-12-08: the release note.** The weekly release draft for Workspace core 1.0.69 lists the change under Changed:
 
@@ -51,7 +51,7 @@ The Checkpoints at the end of the pull request had five lines ticked: the issue,
 | Pull request title | Issue #1095: Start the generic web container again when its application stops on its own | The reviewer |
 | Release note | The web container of a generic stack restarts on a failure | The user |
 
-Each wording does its job, but they are three texts. The rule of Chapter 17 makes them one: `fix: #1095 Start the generic web container again when its application stops on its own`, as the pull request title, the commit subject and the release-note line. Our GitHub repositories still use the older `Issue #N:` prefix in pull request titles, from the drupal.org commit form of 2016 to 2025. I show it as it is, not as it will be.
+Each wording does its job, but they are three texts. The rule of Chapter 17 makes them one: `fix: #1095 Start the generic web container again when its application stops on its own`, as the pull request title, the commit subject and the release-note line. The Webship GitHub repositories use the older `Issue #N:` prefix in pull request titles, from the drupal.org commit form of 2016 to 2025. The case shows it as it is, not as it will be.
 
 One more honest detail: the Checkpoints on pull request #1100 have fourteen lines, not the template's fifteen. `UX/UI designer responsibilities` was lost in pasting (Chapter 15).
 
@@ -73,7 +73,7 @@ In all of these places the body is absent. Labels, components and versions often
 
 ### Why the title must stand alone
 
-In my inbox, a GitHub notification mail carries the repository and the issue title in its subject, and the same subject is reused for every later comment. A drupal.org issue mail does the same for every follower. So the title I write on the first day is read every later day by everyone who follows the queue, often without the context I had. A title that depends on that context ("Fix the bug from yesterday", "Follow-up to the meeting") loses its meaning within a week.
+A GitHub notification mail carries the repository and the issue title in its subject, and the same subject is reused for every later comment. A drupal.org issue mail does the same for every follower. So the title written on the first day is read every later day by everyone who follows the queue, often without the context its author had. A title that depends on that context ("Fix the bug from yesterday", "Follow-up to the meeting") loses its meaning within a week.
 
 A title that stands alone has four properties:
 
@@ -86,7 +86,7 @@ Put the noun the reader recognises first. A phone may show only the first five o
 
 ### GitHub, GitLab and drupal.org
 
-The three forges I work on every day differ in detail, but each sends the title as the headline of every notification:
+The three forges in this book differ in detail, but each sends the title as the headline of every notification:
 
 - **GitHub.** People who watch a repository, take part in an issue or are mentioned in it receive notifications, by mail and in the web inbox. Closing keywords in a pull request body, such as `Closes #1095`, close the issue when the pull request is merged, and that closing is itself a notification. The case study above shows the four-second gap between the merge and the close.
 - **GitLab** (including git.drupalcode.org, where the Webship drupal.org projects keep their work items). The work item title heads each notification and each entry of the To-Do list. The template body is Markdown, and task items in it can be ticked on the page (Chapter 14).
@@ -100,7 +100,7 @@ A mention is a notification aimed at one person. On GitHub, any `@name` in an is
 
 Drupal's commit-message page warns about one trap. The `By:` trailers in Drupal commits must use drupal.org usernames, and never the `@username` form, because mirrors such as GitHub may misparse it. A drupal.org username written as `@name` in a commit mirrored to GitHub becomes a mention of whichever GitHub account has that name, which may be a stranger.
 
-Webship repositories are mirrored in both directions, so my rule is strict:
+Webship repositories are mirrored in both directions, so the rule is strict:
 
 - Write a bare `@name` only for a real account you mean to notify.
 - Put roles, placeholders and code in backticks: `` `@reviewer` ``, `` `@types/node` ``.
@@ -110,7 +110,7 @@ A title never contains a mention. It is copied into commit subjects, release not
 
 ## The title rules
 
-These rules come from my own practice, and the agents that file issues for Webship follow them. Each has a short example. Real titles from the large Drupal distribution I have released since 2016 appear with the product name replaced by `<Distribution>`.
+The people and the agents that file issues for Webship follow these rules. Each has a short example. Real titles from a large Drupal distribution appear with the product name replaced by `<Distribution>`.
 
 ### State the fact, not the request
 
@@ -136,13 +136,13 @@ Browser installer lands on // because the profile finish_url has a leading slash
 Use caret constraints with ^11.4 || ^12.0 to allow Drupal 11.5 and Drupal 12
 ```
 
-The first states the effect, then the cause. The second states the effect and the cause in one clause. The third states the action and the reason. Each is one sentence a maintainer can act on without opening the issue. My own drupal.org titles take the same shape: "templates are not repointed to the theme, so the editor returns HTTP 500".
+The first states the effect, then the cause. The second states the effect and the cause in one clause. The third states the action and the reason. Each is one sentence a maintainer can act on without opening the issue. Webship titles on drupal.org take the same shape: "templates are not repointed to the theme, so the editor returns HTTP 500".
 
 A good test: if the title, as it stands, could be the first line of the release note, the reader of the note will understand it too.
 
 ### Human-readable names, never machine names
 
-Machine names are for code, configuration and paths. Titles are for people. My rule: pull request and issue titles use human-readable names, never machine names. "Webship Landing Page (Paragraphs)", not `webship_landing`. The "Landing page" content type, not `landing_page`.
+Machine names are for code, configuration and paths. Titles are for people. The rule: pull request and issue titles use human-readable names, never machine names. "Webship Landing Page (Paragraphs)", not `webship_landing`. The "Landing page" content type, not `landing_page`.
 
 | Machine name (avoid) | Human-readable name (use) |
 |---|---|
@@ -209,11 +209,11 @@ The next section turns the verb itself into a rule.
 
 A report and a piece of work are two different titles. When someone finds a bug, the first title states the fact: "Login form rejects user@example.com addresses with a plus sign". When the work is agreed, the title becomes an order: "Fix the login form to accept email addresses with a plus sign". From then on the title is not a description of a problem. It is an instruction to whoever picks the issue up.
 
-I write that instruction as if I were ordering a robot. Today the robot is often real: an AI agent reads the issue, makes the change, writes the commit and opens the merge request. A person who picks up the same issue reads it the same way. If the title is an exact order, both do the same thing. If it is vague, both guess, and they guess differently.
+Write that instruction as if ordering a robot. The robot is often real: an AI agent reads the issue, makes the change, writes the commit and opens the merge request. A person who picks up the same issue reads it the same way. If the title is an exact order, both do the same thing. If it is vague, both guess, and they guess differently.
 
 The shape is always the same: the verb first, then the object, then the scope.
 
-It was not always so. Two of my own titles from 2024, quoted on my blog, read, with the numbers left out, "Issue #N: Added Schema.org Blueprints module to the distribution core" and "Issue #N: Initialized the AI module with default requirements, and recipes" (product name replaced). They were in the past tense, as records of what had been done. The order form came with the commit types and the agents. In a 2026 post about agents I put the difference in two sentences, comparing a long request with a short command: "The first is a request. The second invokes a skill that already knows" what to do. A title written as an order is the second kind.
+Older titles were often written in the past tense, as records of what had been done. Two from 2024, with the numbers left out, read "Issue #N: Added Schema.org Blueprints module to the distribution core" and "Issue #N: Initialized the AI module with default requirements, and recipes" (product name replaced). The order form came with the commit types and the agents. A 2026 post about agents puts the difference in two sentences, comparing a long request with a short command: "The first is a request. The second invokes a skill that already knows" what to do. A title written as an order is the second kind.
 
 ```text
 Fix        the checkout button     after a coupon is removed
@@ -235,7 +235,7 @@ Four verbs carry almost all the work. Each has one meaning, one commit type and 
 
 People miss the difference between Change and Update. Change is about the project's own behaviour: what a user or a developer will notice. Update is about something the project depends on: a library, a core version, a lock file. "Update the payment library from 3.1.0 to 3.2.1" is an update even if the library's own fixes change behaviour; the release note names them in the same line. "Change the payment step to ask for the billing address first" is a change.
 
-The patch packages I keep use the same grammar for their pull requests, with one more core verb for the end of a patch's life:
+The Webship patch packages use the same grammar for their pull requests, with one more core verb for the end of a patch's life:
 
 ```text
 Add a patch for the Drupal Canvas module on feat: #3585221 Fall back to
@@ -331,7 +331,7 @@ The issue title is the order, in the imperative. The commit subject repeats it w
 | Deprecate | Deprecated |
 | Document, Test | Documentation, Tests (or left out of a user's note) |
 
-Projects differ in how far the tense moves. On drupal.org, the distribution I release keeps the commit subject word for word under a past-tense heading, "Fixes since 11.0.4", so a reader can search the issue queue with the line. A Keep a Changelog file moves the line itself into the past, or into a plain description under "### Fixed". Either way the reader sees what was done, and the maintainer can trace every line back to the order that started it.
+Projects differ in how far the tense moves. On drupal.org, a large Drupal distribution keeps the commit subject word for word under a past-tense heading, "Fixes since 11.0.4", so a reader can search the issue queue with the line. A Keep a Changelog file moves the line itself into the past, or into a plain description under "### Fixed". Either way the reader sees what was done, and the maintainer can trace every line back to the order that started it.
 
 The same line, followed through three ecosystems.
 
@@ -386,7 +386,7 @@ Go applies the same discipline to security reports. Its security policy asks rep
 Vulnerability: {package name}: {one-line summary}
 ```
 
-That subject is a title written for a notification. The security team can sort reports by package before opening a mail. It is the clearest case I know of a subject line designed for the inbox.
+That subject is a title written for a notification. The security team can sort reports by package before opening a mail. It is a clear case of a subject line designed for the inbox.
 
 ### MediaWiki: a good subject and a bad one
 

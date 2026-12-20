@@ -2,15 +2,15 @@
 
 ---
 
-Part IV leaves my own practice and looks at how the rest of the world releases. It is a survey of patterns, not an encyclopedia. For each ecosystem I ask the same five questions: how it releases (cadence, version scheme, pre-releases, support, freezes, who signs off), where its release notes live and which headings they keep, how it credits people, how its commits and issues are written, and where its security fixes are announced.
+Part IV leaves the Webship practice and looks at how the rest of the world releases. It is a survey of patterns, not an encyclopedia. For each ecosystem it asks the same five questions: how it releases (cadence, version scheme, pre-releases, support, freezes, who signs off), where its release notes live and which headings they keep, how it credits people, how its commits and issues are written, and where its security fixes are announced.
 
-Languages and runtimes come first because they carry the heaviest promises. A language release reaches every program written in it. These projects have had decades to learn what that demands. Most of what I do on a smaller scale has an older, clearer form somewhere among them. All facts were read from the projects' own pages on 2026-12-09. Anything tied to a 2026 date is marked, because it may have changed by the time you read it.
+Languages and runtimes come first because they carry the heaviest promises. A language release reaches every program written in it. These projects have had decades to learn what that demands. Most of the practice in this book has an older, clearer form somewhere among them. All facts were read from the projects' own pages on 2026-12-09. Anything tied to a 2026 date is marked, because it may have changed by the time you read it.
 
 ---
 
 ## Case study: a weekly train beside a six-week train
 
-Every release has the same parts, whatever its size. Here is one webship-js release beside one Rust release, step by step. Since 2026-12-07 webship-js and the Workspace core release once a week. 2.0.20 came just before that rule, and the weekly train keeps its shape.
+Every release has the same parts, whatever its size. Here is one webship-js release beside one Rust release, step by step. From 2026-12-07 webship-js and the Workspace core release once a week. 2.0.20 came just before that rule, and the weekly train keeps its shape.
 
 | Step | webship-js 2.0.20 | Rust 1.100.0 |
 |---|---|---|
@@ -21,17 +21,17 @@ Every release has the same parts, whatever its size. Here is one webship-js rele
 | Soak | CI: unit suite and the pack check | Six weeks on the beta channel |
 | Notes source | Issue and PR numbers, written by hand | Tracking issues, `relnotes` tool |
 | Publish | GitHub release 00:57 UTC, then npm | Thursday, 75 to 90 minutes |
-| Credit | Issue and PR numbers in each line | Thanks page, 447 names |
+| Credit | Issue and PR numbers in each line | Thanks page naming every contributor |
 
-I opened issue #667 because a step failed on a real page: a form kept closed dialogs in its markup, each with a copy of the same field under the same label, and `I fill in "Friendly Name" with "Shop"` refused to act. The pull request, #668, was titled `Issue #667: Fill the one visible field when a label names several, as on a page with hidden dialogs`. Its body stated the rule in three cases (one visible, two or more visible, none visible) and listed every step it touched and every step it left alone.
+Issue #667 was opened because a step failed on a real page: a form kept closed dialogs in its markup, each with a copy of the same field under the same label, and `I fill in "Friendly Name" with "Shop"` refused to act. The pull request, #668, was titled `Issue #667: Fill the one visible field when a label names several, as on a page with hidden dialogs`. Its body stated the rule in three cases (one visible, two or more visible, none visible) and listed every step it touched and every step it left alone.
 
 Then came the plan issue, #669. Its Problem/Motivation said what had merged since 2.0.19 and not been released. Its "Steps to reproduce" was one line: `npm view webship-js version` answers 2.0.19. The release pull request, #670, changed `package.json` and nothing else. Its body ended with the fifteen Checkpoints; the two review lines stayed unticked, because they belong to a human (see Chapter 15, Checkpoints). The `AI-Generated: Yes` line sat in the pull request, not in the release note.
 
 The GitHub release went out 79 minutes after the first issue was opened. Its body has the four parts every Workspace and webship-js note keeps: "What changed since 2.0.19" in bold one-sentence outcomes, "Upgrading from 2.0.19" (here: "Nothing to do."), then "Changed" and "Added" with `(#667, #668)` pairs on each line.
 
-Rust 1.100.0 shipped on 2026-11-12. Its notes were drafted over weeks in auto-filed tracking issues, one per labelled pull request, then generated into `RELEASES.md` and reviewed. On release day the release takes the release team 75 to 90 minutes, and only authorised members can run it. The blog post closes with a link to a page that names all 447 contributors.
+Rust 1.100.0 shipped on 2026-11-12. Its notes were drafted over weeks in auto-filed tracking issues, one per labelled pull request, then generated into `RELEASES.md` and reviewed. On release day the release takes the release team 75 to 90 minutes, and only authorised members can run it. The blog post closes with a link to a page that names every contributor.
 
-The scale differs by orders of magnitude. The parts do not: a change tied to an issue, a plan, a version bump that does nothing else, a gate, notes with a fixed shape, a publish step, and credit. By 2026-12-08, 28 more pull requests had merged into `2.0.x` since 2.0.20, each loading one more step pack into the pack check. They wait for the first weekly train, as Rust's stabilisations wait for theirs.
+The scale differs by orders of magnitude. The parts do not: a change tied to an issue, a plan, a version bump that does nothing else, a gate, notes with a fixed shape, a publish step, and credit. After 2.0.20, more pull requests merged into `2.0.x`, each loading one more step pack into the pack check. They waited for the first weekly train, as Rust's stabilisations wait for theirs.
 
 ## What to look for in each ecosystem
 
@@ -47,7 +47,7 @@ A freeze is a date after which a class of change (features, strings, API) may no
 
 ## PHP
 
-**Method.** PHP releases a new minor every year, in late November. The process is a policy document, `release-process.rst`, in the php/policies repository. The cycle "starts the first Tuesday of July of each year, and nominally runs for 20 weeks": three alphas, three betas (beta 1 is feature freeze), at least four release candidates, then general availability (GA). "There MUST NOT be any API and ABI changes in subsequent RCs." Each branch is "fully supported for two years from its initial stable release", then gets two more years of security fixes. As of December 2026, PHP 8.6 was released on 19 November 2026 and is supported until 31 December 2030.
+**Method.** PHP releases a new minor every year, in late November. The process is a policy document, `release-process.rst`, in the php/policies repository. The cycle "starts the first Tuesday of July of each year, and nominally runs for 20 weeks": three alphas, three betas (beta 1 is feature freeze), at least four release candidates, then general availability (GA). "There MUST NOT be any API and ABI changes in subsequent RCs." Each branch is "fully supported for two years from its initial stable release", then gets two more years of security fixes. PHP 8.6 was released on 19 November 2026, with support until 31 December 2030.
 
 Each version has "two hands-on release managers and one hands-off release manager", and the hands-off one "MUST be a veteran release manager". Volunteers are elected by Single Transferable Vote. New features need an RFC with at least 14 days of discussion and a vote of at least 14 days that needs a two-thirds majority.
 
@@ -71,7 +71,7 @@ User-facing changes go in `UPGRADING`, API and ABI breaks in `UPGRADING.INTERNAL
 
 ## Python
 
-**Method.** PEP 602 sets the rhythm: "feature versions are released predictably every twelve months, in October every year." Each version spends about 17 months in development, ending with four betas (feature freeze at beta 1) and two months of release candidates. Support is five years: two of bugfix releases "approximately every other month", then three of source-only security fixes. Every release has its own schedule PEP and one named release manager. As of December 2026, 3.15 (PEP 790) was released on 9 October 2026, and 3.16 (PEP 826) is scheduled for 6 October 2027.
+**Method.** PEP 602 sets the rhythm: "feature versions are released predictably every twelve months, in October every year." Each version spends about 17 months in development, ending with four betas (feature freeze at beta 1) and two months of release candidates. Support is five years: two of bugfix releases "approximately every other month", then three of source-only security fixes. Every release has its own schedule PEP and one named release manager. Python 3.15 (PEP 790) was released on 9 October 2026, and PEP 826 schedules 3.16 for 6 October 2027.
 
 **Notes.** "What's New in Python 3.15" is an edited essay with a named editor. It opens with the release highlights and ends with "Porting to Python 3.15", the upgrade guide. Every entry credits and links:
 
@@ -113,7 +113,7 @@ Backouts reuse the form: `8280996: [BACKOUT] Make the JDK mine`. Roles are publi
 
 **Method.** "Rust development operates on a train schedule." Nightly builds come from the main branch; every six weeks the beta branch forks; "Six weeks after the first beta was created, it's time for a stable release!" Features ride only when stabilised. Release day is a Thursday. Breaking changes are opt-in through editions. Major features go through an RFC with a final comment period of "ten calendar days, so that it is open for at least 5 business days". There is no LTS.
 
-**Notes.** This is the clearest process I know for writing the note with the change. Triagebot labels pull requests `relnotes`; each gets a tracking issue, "Tracking issue for release notes of #xxxx", where the text is drafted; a tool generates `RELEASES.md`; and "The source of truth is the issue, not the local output of the tool." The headings are fixed: Compatibility Notes, Library, Stabilized APIs, Const Stabilized APIs, Rustdoc, Language, Compiler, Platform Support, Internal Changes, Other. **Compatibility Notes** is the breaking-change section, and it never changes its name.
+**Notes.** This is a clear process for writing the note with the change. Triagebot labels pull requests `relnotes`; each gets a tracking issue, "Tracking issue for release notes of #xxxx", where the text is drafted; a tool generates `RELEASES.md`; and "The source of truth is the issue, not the local output of the tool." The headings are fixed: Compatibility Notes, Library, Stabilized APIs, Const Stabilized APIs, Rustdoc, Language, Compiler, Platform Support, Internal Changes, Other. **Compatibility Notes** is the breaking-change section, and it never changes its name.
 
 ```markdown
 Version 1.100.0 (2026-11-12)
@@ -126,13 +126,13 @@ Language
 
 The blog post follows a template unchanged for years: what Rust is, how to update (`rustup update stable`), an invitation to test beta and nightly, the highlights with code, then "Contributors to 1.100.0".
 
-**Credit.** thanks.rust-lang.org lists every contributor of every release: 447 individuals for 1.100.0.
+**Credit.** thanks.rust-lang.org lists every contributor of every release.
 
 **Security.** Reports to security@rust-lang.org, acknowledged within 24 hours. Toolchain advisories on the Rust blog; crate advisories in the community RustSec database.
 
 ## Go
 
-**Method.** A release every six months, in February and August. Each cycle is about four months of development and a three-month freeze, in which only bug fixes, test-only changes and doc updates are accepted. A freeze exception is requested as an issue with "[freeze exception]" in the title and must be approved by the Go Release Team. "Each major Go release is supported until there are two newer major releases." As of December 2026, go1.27.0 was released on 2026-08-19.
+**Method.** A release every six months, in February and August. Each cycle is about four months of development and a three-month freeze, in which only bug fixes, test-only changes and doc updates are accepted. A freeze exception is requested as an issue with "[freeze exception]" in the title and must be approved by the Go Release Team. "Each major Go release is supported until there are two newer major releases."
 
 **Notes.** Three layers: prose notes at go.dev/doc/go1.NN that open by restating the compatibility promise, a highlights blog post, and the Release History page, where each minor release gets one sentence that separates security fixes from bug fixes:
 
@@ -171,7 +171,7 @@ Go publishes no GitHub releases.
 
 **Method.** The languages are ISO standards. WG21 (C++) and WG14 (C) are working groups of ISO/IEC JTC1/SC22. C++ ships on a three-year train: C++11, 14, 17, 20, 23, then 26. Every change is a numbered public paper (`PnnnnRn`, with `R` rising on each revision). Papers move through the study groups, then Evolution, then Wording, then a plenary vote into the Working Draft. At the end of a cycle the Committee Draft goes to the national bodies for comments, then to the DIS (Draft International Standard) ballot and ISO publication. Inside WG21, the experts vote; formally, the national bodies sign off.
 
-**C++26, as of December 2026.** Technical work finished at the March 2026 meeting; Herb Sutter titled his trip report "C++26 is done!". At the November 2026 meeting, the DIS ballot had not passed unanimously, which such ballots always had before. The committee answered the extra comments, and a second DIS ballot is expected. On 2026-12-09 ISO had not yet published C++26. On the C side, C23 was published as ISO/IEC 9899:2024, and WG14 is working on "C2y".
+**C++26 in 2026.** Technical work finished at the March 2026 meeting; Herb Sutter titled his trip report "C++26 is done!". At the November 2026 meeting, the DIS ballot had not passed unanimously, which such ballots always had before. The committee answered the extra comments, and a second DIS ballot is expected. On 2026-12-09 ISO had not yet published C++26. On the C side, C23 was published as ISO/IEC 9899:2024, and WG14's next revision is known as "C2y".
 
 **Notes.** The committee writes no release notes. Its record is the papers, the Editors' Report that lists every motion applied to the draft, the trip reports, and the git history of the public LaTeX source of the draft, which is the most detailed changelog of the standard.
 
@@ -194,7 +194,7 @@ Caveats
 
 Authors are named in the GNU ChangeLog entries, not on the changes page. `SECURITY.txt` defines what counts as a security bug in a compiler.
 
-**LLVM method.** "LLVM is released on a time-based schedule, with major releases roughly every 6 months." The branch is cut on the second Tuesday of January or July; rc1 three days later, final about six weeks later, then bug-fix releases "every two weeks until X.1.5 or X.1.6". "Releases should be tagged on Tuesdays", and tags are signed. `X.0.0` is never released. As of December 2026 the latest was `llvmorg-23.1.7` (2026-12-02).
+**LLVM method.** "LLVM is released on a time-based schedule, with major releases roughly every 6 months." The branch is cut on the second Tuesday of January or July; rc1 three days later, final about six weeks later, then bug-fix releases "every two weeks until X.1.5 or X.1.6". "Releases should be tagged on Tuesdays", and tags are signed. `X.0.0` is never released. One such bug-fix release, `llvmorg-23.1.7`, came out on 2026-12-02.
 
 **LLVM notes.** `ReleaseNotes.rst` lives in the tree, one per subproject, and contributors edit it in the same pull request as the change. The headings are fixed ("Changes to the LLVM IR", "Changes to the AArch64 Backend"). The notes name no people. Security reports go to the LLVM Security Response Group, which publishes Transparency Reports.
 
@@ -235,7 +235,7 @@ This release fixes seven vulnerabilities.
 
 ## .NET
 
-**Method.** A major every **November**. Even versions are LTS (three years), odd versions STS: "supported for one year after a subsequent release", so two years in practice. As of December 2026, .NET 11 (STS) shipped on 2026-11-10 and ends support on 2028-11-14, the same day as .NET 10 (LTS). Seven previews and up to three release candidates precede GA; the release candidates are "go-live". Patches ship on Patch Tuesday, the second Tuesday of the month, "however there is no guarantee that there will be a .NET release on any given Patch Tuesday".
+**Method.** A major every **November**. Even versions are LTS (three years), odd versions STS: "supported for one year after a subsequent release", so two years in practice. .NET 11 (STS) shipped on 2026-11-10 and ends support on 2028-11-14, the same day as .NET 10 (LTS). Seven previews and up to three release candidates precede GA; the release candidates are "go-live". Patches ship on Patch Tuesday, the second Tuesday of the month, "however there is no guarantee that there will be a .NET release on any given Patch Tuesday".
 
 **Notes.** In the dotnet/core repository, per component (libraries, runtime, SDK, C#, ASP.NET Core), with machine-readable `changes.json`, `features.json` and `release.json`. Component notes open with "Breaking changes and migration". Monthly patch notes follow a template:
 
@@ -244,7 +244,7 @@ This release fixes seven vulnerabilities.
 * CVE-2026-118741 | ASP.NET Core Elevation of Privilege Vulnerability
 ```
 
-**Credit.** Preview notes end with "Community contributors", "Thank you contributors!", with linked handles. The GA blog gives an aggregate: ".NET 11 is the work of over 7,000 contributors."
+**Credit.** Preview notes end with "Community contributors", "Thank you contributors!", with linked handles. The GA blog gives only an aggregate count of contributors.
 
 **Security.** Confidential reports to MSRC; advisories as issues in dotnet/announcements and a `cve.md` per GA.
 
@@ -306,7 +306,7 @@ Minor releases get a long blog post with an "Acknowledgments" section naming com
 
 ## Comparison: process
 
-Where Webship sits among the languages, by method. The Webship row is my own practice (see Chapter 10, Ladders, Lines and Weekly Trains).
+Where Webship sits among the languages, by method. The Webship row is the practice of this book (see Chapter 10, Ladders, Lines and Weekly Trains).
 
 | Project | Cadence | Pre-releases | Support | Freeze or sign-off |
 |---|---|---|---|---|
@@ -322,7 +322,7 @@ Where Webship sits among the languages, by method. The Webship row is my own pra
 | Ruby | Yearly, 25 Dec | Previews, RC | Normal, then legacy | Not documented |
 | .NET | Yearly, November | 7 previews, RCs | LTS 3, STS 2 years | Microsoft |
 | TypeScript | About 3 months | Beta, RC | None stated | No breaks after Beta |
-| Webship cores | Weekly since 2026-12-07 | alpha, beta, rc | Up to 3 lines same day | Green pipeline, owner's go |
+| Webship cores | Weekly | alpha, beta, rc | Up to 3 lines same day | Green pipeline, maintainer's go |
 
 ## Comparison: release notes and credit
 
@@ -340,7 +340,7 @@ Where Webship sits among the languages, by method. The Webship row is my own pra
 | Swift | Blog post | Not fixed | Git only, by policy |
 | Webship cores | GitHub release + webship.co page | "Upgrading from ..." | Issue and PR numbers |
 
-My GitHub notes credit by issue and pull request number, not by name. The drupal.org notes of the distribution I have released since 2016 carry 619 contributor-credit links. I have not yet carried that habit over to GitHub, and the table shows it. Chapter 23, Credit Where It Is Due, returns to this.
+The Webship GitHub notes credit by issue and pull request number, not by name. The drupal.org notes of a large Drupal distribution link every credited contributor. That habit has not yet reached the GitHub notes, and the table shows it. Chapter 23, Credit Where It Is Due, returns to this.
 
 ## Comparison: commits and security
 
@@ -353,7 +353,7 @@ My GitHub notes credit by issue and pull request number, not by name. The drupal
 | Node.js | `subsystem: message` + `Signed-off-by:` | "Security Releases" blog posts |
 | Swift | `[tag] Summary (#PR)` | GitHub Security Advisories |
 | Deno | `type(scope): message` | GitHub security advisories |
-| Webship (my practice) | `type: #issue Summary` | Advisory links in routine releases |
+| Webship | `type: #issue Summary` | Advisory links in routine releases |
 
 The Webship format is the one this book recommends: Conventional Commits 1.0.0 with the issue number, as Drupal core adopted it in November 2025, and the same summary as the issue title and the release-note line (see Chapter 16, Commit Messages).
 
@@ -368,13 +368,13 @@ The Webship format is the one this book recommends: Conventional Commits 1.0.0 w
 7. **Credit on the line, and in one place per release.** PHP and Node.js name the author on every line; Rust names everyone on one page; Python keeps `Misc/ACKS`.
 8. **Name the people who ship.** PHP elects its release managers; Python's schedule PEP names one; Node.js puts the releaser in the title; Swift names its release managers in the process post.
 9. **Be honest about the version scheme.** TypeScript says it is not SemVer and tells users what to pin. That beats a SemVer claim that is not kept.
-10. **State the AI policy where contributors see it.** Deno's template, the typescript-go guide, and the `Assisted-by:` trailer on Node.js commits. In my own practice the disclosure is `AI-Generated: Yes` in commits and pull requests, never in a release note.
+10. **State the AI policy where contributors see it.** Deno's template, the typescript-go guide, and the `Assisted-by:` trailer on Node.js commits. In the Webship practice the disclosure is `AI-Generated: Yes` in commits and pull requests, never in a release note.
 
 ## Chapter Summary
 
 - The same parts appear at every scale: an issue, a plan, a version bump that does nothing else, a gate, notes with a fixed shape, a publish step, and credit. webship-js 2.0.20 and Rust 1.100.0 show them side by side.
 - Mature languages publish their calendar ahead: PHP (November), Python (October), OpenJDK (March and September), Rust (six weeks), Go (February and August), Ruby (25 December), .NET (November).
-- Node.js moved to one major a year with every line LTS from Node 27 (2026); C++26 finished technical work in March 2026 and, as of December 2026, awaits a second DIS ballot.
+- Node.js moved to one major a year with every line LTS from Node 27 (2026); C++26 finished technical work in March 2026 and, at the November 2026 meeting, needed a second DIS ballot.
 - The strongest note systems write the note with the change: OpenJDK in JBS, Rust in tracking issues, Python in `blurb` files, LLVM in the tree, CMake and Meson in fragments.
 - Breaking changes get a fixed heading: Compatibility Notes, Caveats, Porting to.
 - Credit ranges from a name on every line (PHP, Node.js) to a thanks page (Rust) to git history only (LLVM, Swift, by policy).

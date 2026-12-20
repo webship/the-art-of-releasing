@@ -4,7 +4,7 @@
 
 Large companies release thousands of changes a day. Foundations release for communities that include competitors. Governments release software the public paid for. Each has had to write down how it releases, because none can rely on one person remembering.
 
-This chapter reads those written rules: patch days and dated API versions from companies, voting and graduation rules from foundations, and service standards from the public sector. The facts were read from each organisation's own pages on 2026-12-09, and those that changed in 2026 are marked. The chapter ends with the question I asked at the start of this part: is there a United Nations standard for issue titles, commit messages and release notes? The answer is no, and the chapter says what exists instead. Chapter 17, The Standards Question, turns that finding into a recommendation.
+This chapter reads those written rules: patch days and dated API versions from companies, voting and graduation rules from foundations, and service standards from the public sector. The facts were read from each organisation's own pages on 2026-12-09, and those that changed in 2026 are marked. The chapter ends with the question asked at the start of this part: is there a United Nations standard for issue titles, commit messages and release notes? The answer is no, and the chapter says what exists instead. Chapter 17, The Standards Question, turns that finding into a recommendation.
 
 ---
 
@@ -40,7 +40,7 @@ What Apple publishes is a consistent set of documents. Developer release notes u
 
 ### Meta
 
-React follows semantic versioning: "When releasing critical bug fixes, we make a patch release… new features… minor… breaking changes… major". It also has Canary and Experimental channels, and larger changes go through RFCs. In October 2025 Meta announced plans to move React and React Native to a new React Foundation under the Linux Foundation. As of December 2026 the repository redirects to github.com/react/react, whose latest release was v19.3.1 (2026-10-14). The `CHANGELOG.md` is grouped per package (`### React DOM`) with pull-request links and author handles; the blog explains major versions in prose.
+React follows semantic versioning: "When releasing critical bug fixes, we make a patch release… new features… minor… breaking changes… major". It also has Canary and Experimental channels, and larger changes go through RFCs. In October 2025 Meta announced plans to move React and React Native to a new React Foundation under the Linux Foundation. The repository moved to github.com/react/react. The `CHANGELOG.md` is grouped per package (`### React DOM`) with pull-request links and author handles; the blog explains major versions in prose.
 
 Llama shows what a release note becomes when the product is a model. Each model family ships with a Model Card, a License and an Acceptable Use Policy. The repository README tabulates launch date, model sizes, context length, tokenizer, use policy, licence and model card. The model card is the release note: intended use, training data, benchmarks, limitations and safety evaluation.
 
@@ -48,7 +48,7 @@ Facebook's 2017 engineering post "Rapid release at massive scale" describes the 
 
 ### Amazon and AWS
 
-Amazon deploys continuously through pipelines. The Amazon Builders' Library, now at builder.aws.com, describes the stages: alpha, beta, gamma, one-box, then waves by region. Gamma is "as production-like as possible, including the same deployment configuration, the same monitoring and alarms". One-box sends the change to a single host first. Each stage has bake time, a period of waiting and watching before the next, and rolls back automatically when an alarm fires. Change reviews use checklists with questions such as "Can this change be deployed to Prod without triggering any alarms?"
+Amazon deploys continuously through pipelines. The Amazon Builders' Library, published at builder.aws.com, describes the stages: alpha, beta, gamma, one-box, then waves by region. Gamma is "as production-like as possible, including the same deployment configuration, the same monitoring and alarms". One-box sends the change to a single host first. Each stage has bake time, a period of waiting and watching before the next, and rolls back automatically when an alarm fires. Change reviews use checklists with questions such as "Can this change be deployed to Prod without triggering any alarms?"
 
 The release note for people is "What's New with AWS": one short post per launch, with a headline in a fixed form ("Amazon X now supports Y", or "X is now available in Region Z"), a sentence on regions and links to the docs. Two headlines from 2026-12-08, verbatim:
 
@@ -64,7 +64,7 @@ AWS has no single official API changelog. The SDK changelogs (botocore, the Java
 
 ### Netflix
 
-Spinnaker, Netflix's continuous delivery platform, is now a Continuous Delivery Foundation project with versioned releases, a support policy and patch criteria for release branches. As of December 2026 the latest was `spinnaker-release-2026.2.7`, a calendar-style version. Kayenta does automated canary analysis: it compares canary and baseline clusters statistically before a change is promoted.
+Spinnaker, Netflix's continuous delivery platform, became a Continuous Delivery Foundation project, with versioned releases, a support policy and patch criteria for release branches. Its versions are calendar-style, such as `spinnaker-release-2026.2.7`. Kayenta does automated canary analysis: it compares canary and baseline clusters statistically before a change is promoted.
 
 ### GitHub
 
@@ -100,11 +100,11 @@ Atlassian Cloud is delivered continuously, with a public cloud roadmap and a dev
 
 ### Shopify
 
-"Shopify releases a new API version every three months at 5pm UTC on the first day of the quarter. Version names are date-based (for example, 2026-04). Each stable version is supported for a minimum of 12 months, with at least nine months of overlap." There are also `unstable` and release-candidate versions. The changelog is tagged by API and by "action required". Twice a year, the Winter and Summer Editions bundle hundreds of features into one launch.
+"Shopify releases a new API version every three months at 5pm UTC on the first day of the quarter. Version names are date-based (for example, 2026-04). Each stable version is supported for a minimum of 12 months, with at least nine months of overlap." There are also `unstable` and release-candidate versions. The changelog is tagged by API and by "action required". Twice a year, the Winter and Summer Editions bundle many features into one launch.
 
 ### Stripe
 
-Stripe pins each account to an API version, and a request can override it with the `Stripe-Version` header. "Starting with the 2024-09-30.acacia release, Stripe follows a new API release process where we release new API versions monthly with no breaking changes. Twice a year, we issue a new major release (for example, Basil) that starts with an API version containing breaking changes." The current version on 2026-12-09 was `2026-11-18.endive`: a date plus an alphabetical botanical name.
+Stripe pins each account to an API version, and a request can override it with the `Stripe-Version` header. "Starting with the 2024-09-30.acacia release, Stripe follows a new API release process where we release new API versions monthly with no breaking changes. Twice a year, we issue a new major release (for example, Basil) that starts with an API version containing breaking changes." One version is `2026-11-18.endive`: a date plus an alphabetical botanical name.
 
 ```text
 Stripe-Version: 2026-11-18.endive
@@ -141,7 +141,7 @@ An "Enabled for users / admins" matrix says which features turn on by themselves
 
 ### Oracle
 
-"Critical Patch Updates are released on the third Tuesday of January, April, July, and October." The next four dates are 19 January, 20 April, 20 July and 19 October 2027. Each advisory has a risk matrix per product (CVE, component, protocol, whether it is remotely exploitable without authentication, CVSS) and is revised after release, for example "Critical Patch Update - October 2026 Rev 4, 25 November 2026". Emergencies get Security Alerts out of cycle. A "Credit Statement" section names the finders. MySQL and Java patch releases follow the same dates, and in 2026 MySQL moved to calendar versions (26.7.0 in July 2026 was the first).
+"Critical Patch Updates are released on the third Tuesday of January, April, July, and October." The dates for 2027 are 19 January, 20 April, 20 July and 19 October. Each advisory has a risk matrix per product (CVE, component, protocol, whether it is remotely exploitable without authentication, CVSS) and is revised after release, for example "Critical Patch Update - October 2026 Rev 4, 25 November 2026". Emergencies get Security Alerts out of cycle. A "Credit Statement" section names the finders. MySQL and Java patch releases follow the same dates, and in 2026 MySQL moved to calendar versions (26.7.0 in July 2026 was the first).
 
 ### IBM and Red Hat
 
@@ -151,7 +151,7 @@ IBM publishes Security Bulletins and a PSIRT process. Several products, IBM MQ a
 
 ### Canonical
 
-Ubuntu releases every April and October (`YY.MM`). The April release in even years is LTS; as of December 2026 that is 26.04 LTS. The Stable Release Update process requires a bug report with Impact, Test Plan and "Where problems could occur" before a fix reaches a stable release (Chapter 21 shows the template). Security notices are numbered USN-NNNN-N, with a CVE tracker.
+Ubuntu releases every April and October (`YY.MM`). The April release in even years is LTS, such as 26.04 LTS. The Stable Release Update process requires a bug report with Impact, Test Plan and "Where problems could occur" before a fix reaches a stable release (Chapter 21 shows the template). Security notices are numbered USN-NNNN-N, with a CVE tracker.
 
 ### JetBrains
 
@@ -218,7 +218,7 @@ The template also asks for a "History of regular, quality releases" and the Open
 
 ### Kubernetes
 
-Kubernetes ships three minor releases a year. "The Kubernetes project maintains release branches for the most recent three minor releases", each with about a year of patch support. As of December 2026 those are 1.37, 1.36 and 1.35, and the latest patch was 1.37.3 (2026-11-25). A volunteer Release Team per cycle, under SIG Release, has a lead and roles for enhancements, CI signal, bug triage, docs, release notes and communications, each with shadows learning the role. Features go through KEPs (enhancement proposals) and an enhancements freeze, then code freeze, then docs freeze.
+Kubernetes ships three minor releases a year. "The Kubernetes project maintains release branches for the most recent three minor releases", each with about a year of patch support. A volunteer Release Team per cycle, under SIG Release, has a lead and roles for enhancements, CI signal, bug triage, docs, release notes and communications, each with shadows learning the role. Features go through KEPs (enhancement proposals) and an enhancements freeze, then code freeze, then docs freeze.
 
 Copy the release-note rule: "release notes are required for any pull request with user-visible changes". The pull-request template has a `release-note` block. A bot adds the label `do-not-merge/release-note-label-needed` until the author fills it in or writes `NONE`. A note says whether the change was Added, Changed, Fixed, Removed or Deprecated, whether there is "action required", and which API, field or flag it touches. "Write your release notes in the past tense." The text an author puts in the block reads like this:
 
@@ -318,7 +318,7 @@ After:
 
 ### The Standard for Public Code and publiccode.yml
 
-The Standard for Public Code, published by the Foundation for Public Code, is the most precise public-sector text on commits and versions I found for this book. Its criterion "Maintain version control" says: "All decisions MUST be documented in commit messages." "Every commit message MUST link to discussions and issues wherever possible." "Maintainers SHOULD mark released versions of the codebase, for example using revision tags." Its criterion "Document codebase maturity" says: "The codebase MUST be versioned." "The codebase SHOULD contain a log of changes from version to version, for example in the CHANGELOG." "The method for assigning version identifiers SHOULD be documented." "It is OPTIONAL to use semantic versioning."
+The Standard for Public Code, published by the Foundation for Public Code, is the most precise public-sector text on commits and versions that the research for this book found. Its criterion "Maintain version control" says: "All decisions MUST be documented in commit messages." "Every commit message MUST link to discussions and issues wherever possible." "Maintainers SHOULD mark released versions of the codebase, for example using revision tags." Its criterion "Document codebase maturity" says: "The codebase MUST be versioned." "The codebase SHOULD contain a log of changes from version to version, for example in the CHANGELOG." "The method for assigning version identifiers SHOULD be documented." "It is OPTIONAL to use semantic versioning."
 
 publiccode.yml is a metadata file for public software, started by Italy and now maintained by the Foundation for Public Code. Among its fields are `softwareVersion`, `releaseDate` and `developmentStatus`. A fragment with those three:
 
@@ -338,7 +338,7 @@ The Cyber Resilience Act brings legal duties for products with digital elements:
 
 ### The UN and its agencies
 
-The UN Open Source Principles were approved by the UN System Chief Executives Board's Digital and Technology Network and drafted by Open Source United, the UN community of practice. The OSI was the first to endorse them publicly, France was the first government, and dozens of organisations followed. The eight principles, verbatim:
+The UN Open Source Principles were approved by the UN System Chief Executives Board's Digital and Technology Network and drafted by Open Source United, the UN community of practice. The OSI was the first to endorse them publicly, France was the first government, and many organisations followed. The eight principles, verbatim:
 
 1. Open by Default
 2. Contribute back
@@ -365,7 +365,7 @@ The closest normative texts in the public sector are national or non-UN: the Sta
 
 ## Where Webship sits among them
 
-The tables below place my practice, and the Webship team's, beside the organisations in this chapter. The Webship facts come from our own records: Chapter 5, The Plan Issue; Chapter 7, Pre-Release: The Gates Before the Tag; and Chapter 9, Post-Release and Back to DEV.
+The tables below place the Webship practice beside the organisations in this chapter. The Webship facts come from the Webship records: Chapter 5, The Plan Issue; Chapter 7, Pre-Release: The Gates Before the Tag; and Chapter 9, Post-Release and Back to DEV.
 
 Cadence and versions:
 
@@ -380,7 +380,7 @@ Cadence and versions:
 | Prometheus | 6-week minors, LTS | `3.NN.P` |
 | Eclipse IDE | quarterly | `YYYY-MM` |
 | The distribution | patch releases per line | follows Drupal majors |
-| Webship cores | weekly (since 2026-12-07) | SemVer, `v` tags on npm |
+| Webship cores | weekly | SemVer, `v` tags on npm |
 
 Gates and sign-off:
 
@@ -392,7 +392,7 @@ Gates and sign-off:
 | Kubernetes | freezes, CI signal | the Release Team |
 | CNCF graduation | RELEASES.md, OpenSSF badge | graduation review |
 | Ubuntu SRU | Impact, Test Plan, risk | (not covered) |
-| Webship | green pipeline on the exact commit | the owner, every release |
+| Webship | green pipeline on the exact commit | the maintainer, every release |
 
 Notes and machine-readable data:
 
@@ -410,13 +410,13 @@ Notes and machine-readable data:
 
 Four observations come from the tables.
 
-First, the Plan issue does the job of Kubernetes' release-note block and Fedora's release-notes ticket. In a Plan issue such as `Plan: Release <Distribution> 11.0.5`, the body is the release-notes snippet itself, so the note is written and reviewed before the tag exists. The difference is scale. Kubernetes asks every pull request for its own note, and a bot enforces it. I write the note once per release, from the issue titles. That works because the issue title, the commit subject and the release-note line are the same sentence.
+First, the Plan issue does the job of Kubernetes' release-note block and Fedora's release-notes ticket. In a Plan issue such as `Plan: Release <Distribution> 11.0.5`, the body is the release-notes snippet itself, so the note is written and reviewed before the tag exists. The difference is scale. Kubernetes asks every pull request for its own note, and a bot enforces it. The Webship maintainer writes the note once per release, from the issue titles. That works because the issue title, the commit subject and the release-note line are the same sentence.
 
-Second, our gate is closer to the ASF's than to a badge. The ASF asks each voter to build and test the source on their own hardware. Our rule is that the pipeline is green on the exact commit to be tagged, read job by job, never from the overall badge: "an overall-green pipeline is not a green build". And no release goes out without the owner's explicit go. We do not have the ASF's signed source packages and `KEYS` file. Our tags are annotated, not signed. That is a gap to close, and OpenSSF's Scorecard has a Signed-Releases check for it.
+Second, the Webship gate is closer to the ASF's than to a badge. The ASF asks each voter to build and test the source on their own hardware. The Webship rule is that the pipeline is green on the exact commit to be tagged, read job by job, never from the overall badge: "an overall-green pipeline is not a green build". And no release goes out without the maintainer's explicit go. Webship does not have the ASF's signed source packages and `KEYS` file. Its tags are annotated, not signed. That is a gap to close, and OpenSSF's Scorecard has a Signed-Releases check for it.
 
-Third, the release procedure is written down and versioned, like Debian's checklist, PEP 101 and systemd's 27 steps. In our case the procedure lives in the release agents and in `AGENTS.md`, and each rule carries the incident that produced it.
+Third, the release procedure is written down and versioned, like Debian's checklist, PEP 101 and systemd's numbered checklist. For Webship the procedure lives in the release agents and in `AGENTS.md`, and each rule carries the incident that produced it.
 
-Fourth, the CNCF's sentence applies to us as much as to a graduated project: "Release expectations are a social contract between the project and its end users." The weekly release of webship-js and the Workspace core, announced on 2026-12-07, is such a contract. The test is keeping it.
+Fourth, the CNCF's sentence applies to Webship as much as to a graduated project: "Release expectations are a social contract between the project and its end users." The weekly release of webship-js and the Workspace core, announced on 2026-12-07, is such a contract. The test is keeping it.
 
 ## Patterns worth copying
 
@@ -435,13 +435,13 @@ Fourth, the CNCF's sentence applies to us as much as to a graduated project: "Re
 
 ## Chapter Summary
 
-- Big companies publish their rhythms: Patch Tuesday (Microsoft, SAP, Adobe), Oracle's quarterly Critical Patch Updates, Salesforce's three seasons, Shopify's quarterly API versions and Stripe's monthly dated versions (`2026-11-18.endive` as of December 2026).
+- Big companies publish their rhythms: Patch Tuesday (Microsoft, SAP, Adobe), Oracle's quarterly Critical Patch Updates, Salesforce's three seasons, Shopify's quarterly API versions and Stripe's monthly dated versions (such as `2026-11-18.endive`).
 - Deployment at scale is staged: AWS one-box, waves and bake time with automatic rollback; Azure's rings; Netflix's statistical canaries.
 - Notes take many shapes: AWS one-liners, GitHub's typed posts, Salesforce's Where/When/Why/How, Llama's model cards, .NET's JSON.
 - Foundations write the strictest rules: the ASF's three binding votes on signed, locally tested source; Eclipse's SimRel offsets; the CNCF's RELEASES.md, "a social contract"; Kubernetes' release-note block per pull request; OpenSSF's badge, Scorecard, SLSA, Sigstore and OSV.
 - The public sector offers the GOV.UK Service Standard, the GDS Way's commit rule, GOV.UK Frontend's "You can now…", the Standard for Public Code and publiccode.yml; the EU Cyber Resilience Act adds legal duties from 2026.
 - No UN body sets a format for issue titles, commits or release notes. Chapter 17 explains the recommendation that fills the gap.
-- Placed among them, Webship's practice matches the Plan-issue note, the written procedure and the green-pipeline gate with an owner's go; signed tags are a gap we name.
+- Placed among them, Webship's practice matches the Plan-issue note, the written procedure and the green-pipeline gate with a maintainer's go; signed tags are a named gap.
 
 ## Further reading
 

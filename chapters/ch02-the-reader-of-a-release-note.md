@@ -4,7 +4,7 @@
 
 A release note is written once and read many times, by people the writer will never meet. Most read only the first lines. Each comes with one question: do I need to do something?
 
-This chapter is about those readers. It names them and shows how large projects write for several at once, in layers. It sets out one rule that serves them all: write for the next action. It names the most common way notes fail, and shows how my own notes changed over thirteen years as I learned who was reading.
+This chapter is about those readers. It names them and shows how large projects write for several at once, in layers. It sets out one rule that serves them all: write for the next action. It names the most common way notes fail, and shows how one style of note changed as its writers learned who was reading.
 
 ---
 
@@ -54,7 +54,7 @@ The app-store reader has the least space and the least patience. Apple allows 4,
 
 ### The next maintainer
 
-One more reader is easy to forget: the person who opens the note a year later to find when and why something changed. Often that person is me. A note that links its issues and names its versions serves that reader for the life of the project.
+One more reader is easy to forget: the person who opens the note a year later to find when and why something changed. Often that person is the maintainer who wrote it. A note that links its issues and names its versions serves that reader for the life of the project.
 
 ## Three layers for three distances
 
@@ -117,7 +117,7 @@ if ( !blogURL || !blogURL.startsWith( "https://blog.jquery.com/" ) ) {
 
 The post is a release gate, not a courtesy. Bootstrap pairs generated GitHub release notes with a blog post per release. VS Code publishes a monthly "Updates" page while its GitHub release is a single link. DDEV writes a GitHub release with installation commands and highlights, then a blog post that thanks people by name.
 
-My own practice follows the same pattern. For the distribution, the drupal.org release node is the release of record, and GitHub is a mirror: of 41 GitHub releases on its mirror, 13 are empty or carry only GitHub's automatic "Full Changelog" link, and after 11.0.0-beta1 no GitHub release was cut at all. For webship-js and the Workspace core, the GitHub release is the record, and the webship.co release page, with its banner and the home page's "latest releases" list, is the post for people. Each Workspace release also gets a one-clause line in the project's own `releases.md`, for example "1.0.28 (the core: a help guide for using plugins, Nextcloud in the catalogue, ...)".
+Webship follows the same pattern. For the distribution, the drupal.org release node is the release of record, and GitHub is a mirror: many GitHub releases on that mirror are empty or carry only GitHub's automatic "Full Changelog" link. For webship-js and the Workspace core, the GitHub release is the record, and the webship.co release page, with its banner and the home page's "latest releases" list, is the post for people. Each Workspace release also gets a one-clause line in the project's own `releases.md`, for example "1.0.28 (the core: a help guide for using plugins, Nextcloud in the catalogue, ...)".
 
 A thin GitHub release that only points elsewhere is a known complaint. TypeScript issue #65844, opened on 2026-12-08, says: "GitHub Releases doesn't contain what's new ... Just a link to npm". If readers look in a place, put the note there.
 
@@ -205,19 +205,19 @@ After:   Updated the payment library from 4.2.0 to 4.2.3 (security fix,
          on a cart of 50 items (#123).
 ```
 
-The distribution's notes have done this for years with lines such as "Updated **OpenAPI for JSON:API** module from `3.0.2` to `3.0.4` and kept needed patches". For a distribution, dependency movement is most of the work, which is why its notes give "Updates" a section of its own (Chapter 4, Thirteen Years of Release Notes).
+The distribution's notes have done this for years with lines such as "Updated **OpenAPI for JSON:API** module from `3.0.2` to `3.0.4` and kept needed patches". For a distribution, dependency movement is most of the work, which is why its notes give "Updates" a section of its own (Chapter 4, Learning from Release Notes).
 
 ## Quantify
 
 A number turns a claim into a fact the reader can check. Storybook writes: "Core: Cut the dev server's freeze after a file edit from 39 s to 2.2 s in large projects". Tailwind CSS gives the input that used to fail: "(e.g. with `NAPI_RS_FORCE_WASI=error` or in WebContainers)". Figma gives the limit: "up to 50 MB".
 
-I try to write the same way. The webship-js 2.0.11 note says "425 of 425 are now exercised by a feature (275 before)." The Workspace 1.0.29 note gives a contrast ratio: "Their code box keeps the code colours: 12.7 to 1, where it was 1.14 to 1". The release of the first book, *Automated Functional Testing Recipes*, gives its page count and the result of the EPUB check: "The EPUB passes epubcheck with no errors or warnings."
+Webship notes follow the same rule. The webship-js 2.0.11 note says "425 of 425 are now exercised by a feature (275 before)." The Workspace 1.0.29 note gives a contrast ratio: "Their code box keeps the code colours: 12.7 to 1, where it was 1.14 to 1". The release of the first book, *Automated Functional Testing Recipes*, gives its page count and the result of the EPUB check: "The EPUB passes epubcheck with no errors or warnings."
 
 Before and after is the most useful pair of numbers. "Faster" asks the reader to believe. "From 39 s to 2.2 s" lets them measure.
 
-## Reader-first notes in my own practice
+## How a note becomes reader-first
 
-My notes did not start reader-first. They got there one reader at a time. Chapter 4 tells the full history. Here is the part about the reader.
+The distribution's notes did not start reader-first. They got there one reader at a time. Chapter 4 follows the whole style. Here is the part about the reader.
 
 In 2016 the notes of the distribution were the commit log: one line per commit, in drupal.org's `Issue #N by X: Summary` form. From 8.x-4.05, in July 2017, they had five sections: Highlighted important changes, Added, Changed, Updates and Fixes. From 2018 every note opened with how to install that exact version. In 2025 the bullets took commit types and the drupal.org "By:" credit form. In 2026 they began to answer the reader's first questions before anything else.
 
@@ -233,7 +233,7 @@ sites to Drupal ~11.4. It is not for starting new projects: start a new
 project on the latest ~11.0.0.
 ```
 
-Six notes carry that section. A reader starting a new project stops after the second sentence. That is the point.
+The notes of that line carry that section. A reader starting a new project stops after the second sentence. That is the point.
 
 ### At a glance
 
@@ -265,7 +265,7 @@ When a release changes how an existing suite behaves, the person who maintains t
 
 ### Then short again
 
-Reader-first does not mean long. In November 2026 the patch releases of the distribution (11.0.1 to 11.0.5, 10.1.3 to 10.1.5, 9.2.2 to 9.2.4) went back to a minimal form: a row of badges, the install block, and one to three bullets. When a release has one change, I drop the five-section skeleton. One example:
+Reader-first does not mean long. In November 2026 the patch releases of the distribution (11.0.1 to 11.0.5, 10.1.3 to 10.1.5, 9.2.2 to 9.2.4) went back to a minimal form: a row of badges, the install block, and one to three bullets. When a release has one change, drop the five-section skeleton. One example:
 
 ```text
 fix: #3641667 The distribution cannot install on Drupal 11.5: core reads
@@ -277,7 +277,7 @@ The rule is not "write more". The rule is "write what this reader needs, and sto
 
 ## One note for each kind of package
 
-Different packages have different readers, so at Webship each package type has its own written form. The forms live in my release checklists, so every release of a type looks the same.
+Different packages have different readers, so at Webship each package type has its own written form. The forms live in the release checklists, so every release of a type looks the same.
 
 | Package type | Main reader | Note form |
 |---|---|---|
@@ -294,7 +294,7 @@ One line never appears in any of these notes: `AI-Generated: Yes`. It belongs in
 
 ## Readers and the projects that serve them
 
-The table sums up the chapter: each reader, what they need first, a project that serves them well, and where my own notes stand.
+The table sums up the chapter: each reader, what they need first, a project that serves them well, and the form Webship uses.
 
 | Reader | Needs first | Good example | Webship practice |
 |---|---|---|---|
@@ -314,7 +314,7 @@ The table sums up the chapter: each reader, what they need first, a project that
 - Write for the next action: what changed, who is affected, and what they need to do (Drupal node/3306655). Rewrite the issue title into the result.
 - "Bug fixes and performance improvements" is true of every release and therefore says nothing. Name the change, or name the dependencies that moved.
 - Quantify: "from 39 s to 2.2 s", "425 of 425 (275 before)", "12.7 to 1, where it was 1.14 to 1".
-- My own notes now open with the reader: "Who is this release for?", "At a glance", "Upgrading from", and they go back to one bullet when one bullet is enough.
+- Reader-first notes open with the reader: "Who is this release for?", "At a glance", "Upgrading from", and they go back to one bullet when one bullet is enough.
 - `AI-Generated: Yes` belongs in commits and pull requests, never in a release note.
 
 ## Further reading

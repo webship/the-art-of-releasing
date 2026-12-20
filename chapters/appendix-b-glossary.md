@@ -46,7 +46,7 @@ These terms are used across the book. Each entry gives the meaning the book uses
 
 **Changesets.** A tool and a practice in which each pull request adds a small file declaring the version bump and the note line. The release collects them.
 
-**Checkpoints.** The checklist that ends every issue and merge or pull request in my practice, from "File an issue" to "Release": fifteen lines marked ✅, ❌ or ➖ in a drupal.org issue summary, nineteen task-list lines in a merge request, a pull request or a GitHub issue. The two review lines are never ticked by AI (Chapter 15).
+**Checkpoints.** The checklist that ends every issue and merge or pull request in this book's method, from "File an issue" to "Release": fifteen lines marked ✅, ❌ or ➖ in a drupal.org issue summary, nineteen task-list lines in a merge request, a pull request or a GitHub issue. The two review lines are never ticked by AI (Chapter 15).
 
 **CNA.** CVE Numbering Authority: an organisation allowed to assign CVE IDs. GitHub, the PSF and the Linux kernel CVE team are examples.
 
@@ -76,7 +76,7 @@ These terms are used across the book. Each entry gives the meaning the book uses
 
 **Deprecation.** A notice that something still works but will be removed in a later version. Good notes list deprecations even when nothing else is listed.
 
-**Dev release.** A release node or version that points at a moving branch, such as `11.0.x-dev`. Each new major of the distribution I release opens with one on the day its branch starts.
+**Dev release.** A release node or version that points at a moving branch, such as `11.0.x-dev`. Each new major of the distribution in this book opens with one on the day its branch starts.
 
 **DORA metrics.** Five measures of software delivery from the DORA research programme: change lead time, deployment frequency, failed deployment recovery time, change fail rate and deployment rework rate (Chapter 26).
 
@@ -102,7 +102,7 @@ These terms are used across the book. Each entry gives the meaning the book uses
 
 ## G
 
-**Gherkin.** The plain-language format of behaviour-driven tests: `Given`, `When`, `Then`. The distribution's update instructions and its acceptance tests have been written in it since 2016.
+**Gherkin.** The plain-language format of behaviour-driven tests: `Given`, `When`, `Then`. The distribution's update instructions and its acceptance tests are written in it.
 
 **GHSA.** GitHub Security Advisory identifier, of the form `GHSA-xxxx-xxxx-xxxx`. It often appears beside a CVE.
 
@@ -204,7 +204,7 @@ These terms are used across the book. Each entry gives the meaning the book uses
 
 **Staged rollout.** Increasing the share of users who get an update in steps, watching for problems between them. Google Play's version can be halted but not reversed.
 
-**Step pack.** A package of webship-js step definitions for one platform, such as WordPress, Odoo or Joomla. More than a hundred platforms have one.
+**Step pack.** A package of webship-js step definitions for one platform, such as WordPress, Odoo or Joomla. Webship publishes one for many platforms.
 
 **Support window.** The period during which a line receives fixes, often split into a bugfix phase and a security-only phase. It should be printed on the release.
 
@@ -222,7 +222,7 @@ These terms are used across the book. Each entry gives the meaning the book uses
 
 ## W
 
-**webship-js.** The Webship test tool that runs Gherkin features in real browsers with Playwright and Cucumber-js. Its releases since 2.0.6 follow the note form described in Chapter 2.
+**webship-js.** The Webship test tool that runs Gherkin features in real browsers with Playwright and Cucumber-js. Its releases from 2.0.6 on follow the note form described in Chapter 2.
 
 **Webship Workspace.** The Webship development and testing workspace, with a web dashboard and plugins. It is container-based: DDEV by default, and Docker Compose, Lando, Docksal, Podman and Kubernetes through plugins.
 

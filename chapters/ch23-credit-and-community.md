@@ -4,19 +4,19 @@
 
 A release is the work of more people than the one who tags it. Someone reported the bug. Someone reproduced it on a clean install. Someone wrote the fix, someone reviewed it, someone tested it in a browser, someone fixed the wording of the issue so the next reader understood it. When the release note names only the release, all that work disappears.
 
-This chapter opens Part V, Credit and Community. It follows credit through one of my releases, from the first comment to the last. Then it looks at how the Drupal community built the most complete credit system in open source, and how WordPress, Rust, curl, PostgreSQL, the Linux kernel, Python, Django, Firefox, Bootstrap, VS Code, GitLab, Joomla, TYPO3, Chrome and Apple each say thank you. It ends with the courtesy rules I follow, and a new question for every project: how to disclose AI help without letting it take credit that belongs to people.
+This chapter opens Part V, Credit and Community. It follows credit through one release, from the first comment to the last. Then it looks at how the Drupal community built the most complete credit system in open source, and how WordPress, Rust, curl, PostgreSQL, the Linux kernel, Python, Django, Firefox, Bootstrap, VS Code, GitLab, Joomla, TYPO3, Chrome and Apple each say thank you. It ends with courtesy rules for contributors and agents, and a new question for every project: how to disclose AI help without letting it take credit that belongs to people.
 
 ---
 
 ## Case study: following one name through a release
 
-On 2026-11-27 I released three lines of the distribution on the same day: 11.0.5, 10.1.5 and 9.2.4. Each release carried one to three fixes. Here is how the credit for one fix travels, with a sample contributor, Jane Doe, in place of a real name.
+On 2026-11-27 a large Drupal distribution released three lines on the same day: 11.0.5, 10.1.5 and 9.2.4. Each release carried one to three fixes. Here is how the credit for one fix travels, with a sample contributor, Jane Doe, in place of a real name.
 
 **1. The issue.** Jane reports that the distribution cannot install on a new Drupal minor. She writes the issue in the drupal.org template: Problem/Motivation, Steps to reproduce, Proposed resolution, Remaining tasks. The Remaining tasks hold the fifteen Checkpoints. Line 12, "Credit contributors", starts as ❌. On drupal.org, "Whenever you comment on an issue, your contribution will automatically be credited to you as an individual." Jane's report is already on the record.
 
 **2. The work.** John Doe reproduces the bug, a maintainer opens a merge request from the issue fork, and editor1 tests the fix with a fresh install in the browser. Each of them comments with what they did. Comments that move the issue forward are what credit is made from.
 
-**3. The Contribution Record.** Before the merge, each person opens the issue's Contribution Record and says whom the work was for: an organisation, a customer, or "I'm volunteering my own time". A maintainer reviews the suggested credit and saves it. This step is human. My agents follow one rule: "Issue credit lives on www.drupal.org … If crediting there is not possible, report it; do not work around it." Then line 12 becomes ✅.
+**3. The Contribution Record.** Before the merge, each person opens the issue's Contribution Record and says whom the work was for: an organisation, a customer, or "I'm volunteering my own time". A maintainer reviews the suggested credit and saves it. This step is human. Agents follow one rule: "Issue credit lives on www.drupal.org … If crediting there is not possible, report it; do not work around it." Then line 12 becomes ✅.
 
 **4. The commit.** The commit subject is the issue title in the commit-type form, and the trailers list the people:
 
@@ -28,7 +28,7 @@ By: john-doe
 By: editor1
 ```
 
-My own release commit that day reads `task: #3642043 Release <Distribution> 10.1.5`, with the body `By: rajab natshah`. Six minutes later, `chore: #3642043 Back to DEV.` returned the branch to development (`task` is the type the book recommends; `chore`, the Conventional Commits type, is the one I used then).
+The release commit that day reads `task: #3642043 Release <Distribution> 10.1.5`, with a `By:` trailer naming the release manager. Six minutes later, `chore: #3642043 Back to DEV.` returned the branch to development (`task` is the type the book recommends; `chore`, the Conventional Commits type, is the one used then).
 
 **5. The release-note line.** The bullet on the release node ends with the credit, linked to each profile:
 
@@ -45,7 +45,7 @@ My own release commit that day reads `task: #3642043 Release <Distribution> 10.1
 
 Jane gets a notification that her report shipped, with a link she can show to anyone.
 
-**The count.** The distribution's 231 release notes carry 619 contributor-credit links. My own name carries 48 of them. The other 571 name some fifty other people, most of them colleagues who did the work the notes describe. That ratio is the point of this chapter.
+**The point.** Across the distribution's release notes, most credit links name people other than the release manager: the colleagues and contributors who did the work the notes describe. That is the point of this chapter.
 
 ## Why credit belongs in the release
 
@@ -71,7 +71,7 @@ It records responsibility. The Linux kernel's `Reviewed-by:` and `Tested-by:` tr
 
 Checkpoint 12, "Credit contributors", exists for these reasons (see Chapter 15, Checkpoints). It is one of the lines an AI agent does not tick on its own.
 
-Credit sits inside a wider rule I have quoted on my blog since 2022, from the Drupal Code of Conduct:
+Credit sits inside a wider rule from the Drupal Code of Conduct:
 
 ```text
 Our work should be done transparently and we should involve as many
@@ -139,9 +139,9 @@ Every Drupal security advisory ends with three credit sections: **Reported By**,
 
 ### Thank you, Drupal community
 
-I have released software on drupal.org since 2013, more than five thousand release nodes. I learned much of what this book recommends there first.
+Much of what this book recommends was first practised on drupal.org.
 
-Thank you for the issue summary template, whose "Release notes snippet" section asks for the note while the change is fresh, by the people who made it. Thank you for the credit system, which records a reviewer, a tester and a mentor as carefully as the person who wrote the patch, and which says plainly what does not count. Thank you for fifteen years of "Issue #NNN by …:" commit lines that made `git log` a roll of honour, and for the move in November 2025 to typed subjects with `By:` trailers, which this book adopts as its standard. Thank you for the Novice tag and the mentors who sit beside newcomers at contribution days. Thank you for advisories that name the reporter, the fixer and the coordinator. Every release note I write carries that inheritance.
+Thank you for the issue summary template, whose "Release notes snippet" section asks for the note while the change is fresh, by the people who made it. Thank you for the credit system, which records a reviewer, a tester and a mentor as carefully as the person who wrote the patch, and which says plainly what does not count. Thank you for the long run of "Issue #NNN by …:" commit lines that made `git log` a roll of honour, and for the move in November 2025 to typed subjects with `By:` trailers, which this book adopts as its standard. Thank you for the Novice tag and the mentors who sit beside newcomers at contribution days. Thank you for advisories that name the reporter, the fixer and the coordinator. Every release note in this book carries that inheritance.
 
 ## WordPress: props and the Credits API
 
@@ -162,17 +162,17 @@ Props 3rkadir, dmsnell.
 Fixes #66984. See #66668.
 ```
 
-On GitHub, maintainers paste the list from the Props Bot GitHub Action into the merge commit as `Co-authored-by:` trailers. The Credits API for WordPress 7.2 returns 825 entries in its core props group.
+On GitHub, maintainers paste the list from the Props Bot GitHub Action into the merge commit as `Co-authored-by:` trailers.
 
 ## Rust: a thanks page per release
 
-Every Rust release announcement ends the same way: "Many people came together to create Rust 1.100.0. We couldn't have done it without all of you. Thanks!" The link goes to thanks.rust-lang.org, which lists every contributor for that version. For Rust 1.100.0 (12 November 2026) the page lists 447 individuals, ranked by contribution count. The site also totals contributors across Rust, Rustup, crates.io and Docs.rs. Every release, every contributor, one permanent link.
+Every Rust release announcement ends the same way: "Many people came together to create Rust 1.100.0. We couldn't have done it without all of you. Thanks!" The link goes to thanks.rust-lang.org, which lists every contributor for that version. The page ranks each individual by contribution count. The site also totals contributors across Rust, Rustup, crates.io and Docs.rs. Every release, every contributor, one permanent link.
 
 ## curl: every helper named
 
-curl's release procedure has a step for credit: "Update `docs/THANKS`". Every `RELEASE-NOTES` file opens with counters, and the 8.24.0 counters include "Contributors: 3948". After the changes and bug fixes comes a section that begins "This release would not have looked like this without help…", which names every reporter and helper for that release.
+curl's release procedure has a step for credit: "Update `docs/THANKS`". Every `RELEASE-NOTES` file opens with counters, including a running count of contributors. After the changes and bug fixes comes a section that begins "This release would not have looked like this without help…", which names every reporter and helper for that release.
 
-The list includes bots (`dependabot[bot]`) and people known only by a handle ("geeknik on github"). In 2026 it also credits AI-assisted reporters, such as "Anthropic" and "Perfloop Agent". Each security advisory credits the reporter and the fixer. curl's rule is simple: if your help shaped the release, your name is in it.
+The list includes bots (`dependabot[bot]`) and people known only by a handle ("geeknik on github"). It also credits AI-assisted reporters, such as "Anthropic" and "Perfloop Agent". Each security advisory credits the reporter and the fixer. curl's rule is simple: if your help shaped the release, your name is in it.
 
 ## PostgreSQL: authors on every item
 
@@ -188,7 +188,7 @@ The notes close with Acknowledgments: "The following individuals (in alphabetica
 
 The kernel puts credit where it cannot be lost, in the commit. `Reported-by:` "gives credit to people who find bugs and report them". `Tested-by:` "indicates that the patch has been successfully tested (in some environment) by the person named". `Reviewed-by:`, `Suggested-by:` and `Co-developed-by:` complete the set (Chapter 21 shows a full commit).
 
-Robots are credited too. The Intel kernel test robot asks fixers to add `Reported-by: kernel test robot`. From the trailers, every later list can be generated: Linus' release mail prints a shortlog by author with a commit count per name, and LWN's statistics for 6.18 counted 13,710 commits from a record 2,134 developers, 333 of them first-time contributors.
+Robots are credited too. The Intel kernel test robot asks fixers to add `Reported-by: kernel test robot`. From the trailers, every later list can be generated: Linus' release mail prints a shortlog by author with a commit count per name, and LWN's statistics for each release count the developers and name the first-time contributors.
 
 ## Python: Misc/ACKS
 
@@ -208,7 +208,7 @@ Beside it, every "What's New" entry ends "(Contributed by … in gh-NNNNN.)", an
 
 ## Django: AUTHORS and thanks in the commit
 
-Django's `AUTHORS` file has 1,184 non-empty lines and opens: "Here is an inevitably incomplete list of MUCH-APPRECIATED CONTRIBUTORS -- people who have submitted patches, reported bugs, added translations, helped answer newbie questions…". Trivial changes such as typo fixes "don't warrant adding your name to the AUTHORS file".
+Django's `AUTHORS` file opens: "Here is an inevitably incomplete list of MUCH-APPRECIATED CONTRIBUTORS -- people who have submitted patches, reported bugs, added translations, helped answer newbie questions…". Trivial changes such as typo fixes "don't warrant adding your name to the AUTHORS file".
 
 The commit guide asks committers to "Credit the contributors in the commit message: 'Thanks A for the report and B for review.' Use git's Co-Authored-By as appropriate, including anyone whose earlier work the change builds on." A commit in that style, with sample names:
 
@@ -222,7 +222,7 @@ Security reporters are thanked per CVE in the security-release post.
 
 ## Firefox: first-time contributors
 
-Firefox release notes have a section called Community Contributions. It names the people whose first code change shipped in that release, "brand new volunteers!", each with a Bugzilla link. Firefox 162 (December 2026) named 21 of them. Among applications, it is the best first-contributor practice I found. Wagtail does the same in its repository: a first-time contributor is added to `CONTRIBUTORS.md` under their preferred name, and "If in doubt … ask them how they want to be named."
+Firefox release notes have a section called Community Contributions. It names the people whose first code change shipped in that release, "brand new volunteers!", each with a Bugzilla link. Among applications, it is the best first-contributor practice in the research for this book. Wagtail does the same in its repository: a first-time contributor is added to `CONTRIBUTORS.md` under their preferred name, and "If in doubt … ask them how they want to be named."
 
 ## Bootstrap: Community appreciation
 
@@ -234,15 +234,15 @@ Each monthly VS Code Updates page ends with "Thank you", in two lists. "Contribu
 
 ## GitLab: the Notable Contributor
 
-GitLab has released every month, on the third Thursday, for 172 months in a row. Each release post features a community contributor award, first called the MVP: "every release GitLab chooses a Most Valuable Person (MVP)", and the winner gets "a featured write-up in the release post and an MVP achievement badge". The award has since been renamed Notable Contributor. Nominations are public issues with emoji votes, so the community chooses.
+GitLab releases every month, on the third Thursday. Each release post features a community contributor award, first called the MVP: "every release GitLab chooses a Most Valuable Person (MVP)", and the winner gets "a featured write-up in the release post and an MVP achievement badge". The award has since been renamed Notable Contributor. Nominations are public issues with emoji votes, so the community chooses.
 
 ## Joomla: testers with counts
 
-Joomla's GitHub release has a section for test contributions: "Thank you to all the testers…", followed by each tester's handle and the number of tests they did, such as "(27)". The 6.2.0 release counted "31+ contributors" and "116+ Pull Requests". The user-facing announcement closes: "These releases are the work of dozens of volunteers who reported, fixed and tested issues. Thank you all." Testing is counted, not only coding.
+Joomla's GitHub release has a section for test contributions: "Thank you to all the testers…", followed by each tester's handle and the number of tests they did, such as "(27)". The user-facing announcement closes: "These releases are the work of dozens of volunteers who reported, fixed and tested issues. Thank you all." Testing is counted, not only coding.
 
 ## TYPO3: Tested-by in every commit
 
-TYPO3's commits go through Gerrit, and the review trailers stay in history: `Reviewed-by:` and `Tested-by:`, including a CI bot (`Tested-by: core-ci`). On the release side, every line on get.typo3.org ends "(thanks to Name)". The 14.3.13 release (8 December 2026) carries 230 such credits on one page. A commit in that shape:
+TYPO3's commits go through Gerrit, and the review trailers stay in history: `Reviewed-by:` and `Tested-by:`, including a CI bot (`Tested-by: core-ci`). On the release side, every line on get.typo3.org ends "(thanks to Name)". A commit in that shape:
 
 ```text
 [BUGFIX] Show parent folder after deleting the current folder
@@ -320,7 +320,7 @@ for name, count in credits("11.0.4", "11.0.5").most_common():
 
 ## Courtesy rules
 
-Credit can be taken as well as given. The rules I and my agents follow are written down:
+Credit can be taken as well as given. The rules for contributors and their agents are written down:
 
 - **Search before creating.** An existing issue or merge request may already cover the change.
 - **Never duplicate someone's merge request.** Test whether its diff already applies before "porting" it into a new one.
@@ -343,7 +343,7 @@ AI assistance now shows up in commit history, and projects have started to write
 
 Tools carry these trailers into release notes. Vitest generates its notes from Conventional Commits, and every line names its authors, including co-authors from `Co-authored-by:` trailers. Its 5.1.2 release has a line credited "by @jszumski and Claude Opus 5.5". The tool read the trailer and did what it was built to do.
 
-My rule is different, on purpose. `AI-Generated: Yes` belongs in the commit and in the merge request or pull request. It never appears in a release note. A commit in my form:
+The rule in this book is different, on purpose. `AI-Generated: Yes` belongs in the commit and in the merge request or pull request. It never appears in a release note. A commit in this form:
 
 ```text
 fix: #123 Keep the session token after the account step
@@ -388,23 +388,23 @@ Who is credited besides authors:
 
 Two observations follow.
 
-On drupal.org, the distribution's credit chain is complete: the record, the trailer, the linked name on the release line and the closing comment. Its 619 links are the evidence.
+On drupal.org, the distribution's credit chain is complete: the record, the trailer, the linked name on the release line and the closing comment.
 
 On GitHub, the Webship cores are behind the best practice in these tables. The Workspace and webship-js notes link every issue and pull request, and every pull request carries the "Credit contributors" checkpoint. The notes do not yet name people or welcome first-time contributors the way Firefox and Bootstrap do. GitHub's generated "New Contributors" block, or a short thank-you section in the weekly release, would close that gap.
 
 ## Chapter Summary
 
 - Credit tells the truth about who did the work, brings contributors back, and records who checked what.
-- In my releases, credit travels from the issue comment to the drupal.org Contribution Record, the `By:` trailer, the linked name on the release-note line and the "✅ Released" comment. Across the distribution's notes there are 619 credit links; 48 carry my name.
+- In a drupal.org release, credit travels from the issue comment to the Contribution Record, the `By:` trailer, the linked name on the release-note line and the "✅ Released" comment. Most credit links name people other than the release manager.
 - Drupal's system is the most complete: automatic credit for comments, a record that names organisations, customers and volunteers, published rules for what counts (undisclosed AI does not), an abuse policy, the Novice tag and mentoring, and three named roles on every security advisory.
-- Other projects each offer a pattern: WordPress props and the Credits API, Rust's thanks page (447 names for 1.100.0), curl's THANKS (3,948 contributors), PostgreSQL's acknowledgments with reviewers and testers, kernel trailers and shortlogs, Python's ACKS, Django's AUTHORS, Firefox's first-time contributors, Bootstrap's Community appreciation, VS Code's thanks to triagers, GitLab's Notable Contributor, Joomla's tester counts, TYPO3's Tested-by, Chrome's bounty lines and Apple's Additional recognition.
+- Other projects each offer a pattern: WordPress props and the Credits API, Rust's thanks page, curl's THANKS, PostgreSQL's acknowledgments with reviewers and testers, kernel trailers and shortlogs, Python's ACKS, Django's AUTHORS, Firefox's first-time contributors, Bootstrap's Community appreciation, VS Code's thanks to triagers, GitLab's Notable Contributor, Joomla's tester counts, TYPO3's Tested-by, Chrome's bounty lines and Apple's Additional recognition.
 - all-contributors and CITATION.cff carry credit outside the release note.
 - Courtesy rules prevent credit farming: never duplicate a merge request, never rewrite another person's title, no summaries written to collect credit, never claim a human review.
-- AI help is disclosed in commits and merge requests (`Assisted-by:`, `Co-authored-by:`, `AI-Generated: Yes`), never in my release notes. Generators that read trailers, like Vitest's, should be configured on purpose.
+- AI help is disclosed in commits and merge requests (`Assisted-by:`, `Co-authored-by:`, `AI-Generated: Yes`), never in the release notes. Generators that read trailers, like Vitest's, should be configured on purpose.
 
 ## Further reading
 
-- Rajab Natshah, "Be Collaborative" (2022), quoting the Drupal Code of Conduct. https://natshah.com/blog/be-collaborative
+- Drupal Code of Conduct. https://www.drupal.org/dcoc
 - Drupal: getting credit for work on issues. https://www.drupal.org/docs/develop/issues/fields-and-other-parts-of-an-issue/getting-credit-for-work-on-issues
 - Drupal: how credit is granted for core issues. https://www.drupal.org/node/2888804
 - Drupal: abuse of the contribution credit system. https://www.drupal.org/drupalorg/docs/marketplace/abuse-of-the-contribution-credit-system

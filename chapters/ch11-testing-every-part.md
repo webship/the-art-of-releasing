@@ -4,19 +4,19 @@
 
 A release note can only promise what a test has shown. The rest of this part rests on that sentence. The pipeline of Chapter 8 is green because tests ran. The "Nothing to do" of an upgrade section is true because an update was tried. The "✅ Released" comment of Chapter 9 closes an issue whose fix was proven before it merged.
 
-This chapter covers how every part of what I release is tested, from a unit test of one function to a browser that installs a whole site from scratch and walks through it as a person would. It also covers the gates around the tests: lint jobs that really block, a 30-minute runner limit a long suite must fit inside, and a human who opens each pull request in a browser before merge. How to write the functional tests belongs to my first book, *Automated Functional Testing Recipes*, this book's companion. Here the subject is the release: which tests gate it, how they run, and how the release reports them.
+This chapter covers how every part of a release is tested, from a unit test of one function to a browser that installs a whole site from scratch and walks through it as a person would. It also covers the gates around the tests: lint jobs that really block, a 30-minute runner limit a long suite must fit inside, and a human who opens each pull request in a browser before merge. How to write the functional tests belongs to this book's companion, *Automated Functional Testing Recipes*. Here the subject is the release: which tests gate it, how they run, and how the release reports them.
 
 ---
 
 ## Testing is a release item
 
-In the distribution I have released since 2016, tests were never left to the developers alone. From the first 8.x-4 alphas, a new automated test was listed in the release notes as a change of its own:
+In the distribution, tests were never left to the developers alone. From the first 8.x-4 alphas, a new automated test was listed in the release notes as a change of its own:
 
 ```text
 Added the [ Feature: User Management - ... ] automated functional testing feature.
 ```
 
-From 2017 every major note carried two fixed footer links, one to the automated functional testing README and one to the Gherkin features. 127 of the 231 release notes link them. The CI run appears at the top of the note: a Travis CI build link in 2017, a CircleCI badge from 8.x-5.0 to 10.0.0, and from 11.0 a git.drupalcode.org pipeline badge. The README badges of a release carry the same three facts: pipeline status, the version, and "Automated Functional Testing".
+From 2017 every major note carried two fixed footer links, one to the automated functional testing README and one to the Gherkin features. The CI run appears at the top of the note: a Travis CI build link in 2017, a CircleCI badge from 8.x-5.0 to 10.0.0, and from 11.0 a git.drupalcode.org pipeline badge. The README badges of a release carry the same three facts: pipeline status, the version, and "Automated Functional Testing".
 
 Webship release notes keep the habit and add numbers. webship-js 2.0.11 opens with the round that found its fixes:
 
@@ -29,7 +29,7 @@ A shipped test is news for the people who depend on the product. It is a behavio
 
 ### Tests are the exit criteria
 
-AI agents now write much of the code in the projects I release. That makes tests more important. I wrote it down in November 2025, in "TDD & BDD in the Age of AI":
+When AI agents write much of the code, tests matter more. The post "TDD & BDD in the Age of AI" (November 2025) puts it this way:
 
 ```text
 TDD provides deterministic exit criteria for AI agents. Instead of relying on
@@ -37,7 +37,7 @@ the AI's judgment about when code is 'done,' tests force agents to iterate
 until all requirements pass.
 ```
 
-I work test first. Turn the requirement into acceptance tests in Given-When-Then. Let people refine the tests. Let the agent work until every test passes. Then add unit, functional and visual tests, and end with a human sign-off. The same post gives the release reason: tests that catch regressions at commit time keep "main branches reliably releasable". A branch that is always releasable makes a weekly train (Chapter 10) possible.
+Work test first. Turn the requirement into acceptance tests in Given-When-Then. Let people refine the tests. Let the agent work until every test passes. Then add unit, functional and visual tests, and end with a human sign-off. The same post gives the release reason: tests that catch regressions at commit time keep "main branches reliably releasable". A branch that is always releasable makes a weekly train (Chapter 10) possible.
 
 ## The layers
 
@@ -71,7 +71,7 @@ The Workspace core runs Node's own runner. Its plugin system has its own test fi
 
 What a pull request reports about its tests is evidence, so it carries numbers. Workspace pull request #1100 lists them in its Tests section: "`runtime-services.test.js` 14/14 (2 fail without the change); ... `cmd-smoke-test.sh` 308/308". "2 fail without the change" is the important half. A test that passes with and without the fix proves nothing about the fix.
 
-My evidence rule for the Checkpoints (Chapter 15) is the same rule in a table. Each box an agent may tick needs named proof:
+The evidence rule for the Checkpoints (Chapter 15) is the same rule in a table. Each box an agent may tick needs named proof:
 
 | Checkpoint | The proof it needs |
 |---|---|
@@ -86,7 +86,7 @@ My evidence rule for the Checkpoints (Chapter 15) is the same rule in a table. E
 
 ## Lint gates that really gate
 
-A lint job that may fail is a suggestion. The shared Drupal GitLab CI templates provide phpcs, phpstan, cspell, eslint and stylelint jobs, and some can be set to `allow_failure`. In every project I release they are real gates:
+A lint job that may fail is a suggestion. The shared Drupal GitLab CI templates provide phpcs, phpstan, cspell, eslint and stylelint jobs, and some can be set to `allow_failure`. In a Webship project they are real gates:
 
 ```yaml
 include:
@@ -109,7 +109,7 @@ stylelint:
   allow_failure: false
 ```
 
-The templates' ref is pinned, so an upstream change cannot alter the gate between two releases without a commit of mine. The rule against cheating the gate is written down: "Never mask a failure. No `|| true` ... no `allow_failure: true` to make a red job 'pass'."
+The templates' ref is pinned, so an upstream change cannot alter the gate between two releases without a commit in the project. The rule against cheating the gate is written down: "Never mask a failure. No `|| true` ... no `allow_failure: true` to make a red job 'pass'."
 
 On GitHub Actions the same rule is the absence of an escape:
 
@@ -139,7 +139,7 @@ Every change to a Webship site template is proven twice: on a plain Drupal base 
 
 New installs are half the users. The other half already run the previous version.
 
-**An update document per line.** Each maintained line of the distribution has an UPDATE.md, and every patch release note links it under "Updating \<A> to \<B>" (90 occurrences).
+**An update document per line.** Each maintained line of the distribution has an UPDATE.md, and every patch release note links it under "Updating \<A> to \<B>".
 
 **Update instructions in Gherkin.** From 8.x-4.05 (2017-07-09), the update steps in the release notes were written as scenarios a person could follow and a machine could later run:
 
@@ -156,7 +156,7 @@ Then we will have the site update with the new 8.4.05 version
 
 The Workspace and webship-js write the same promise as a section of every release, "Upgrading from \<previous>". It is often "Nothing to do." and sometimes a precise instruction. The Workspace's own `update` command is tested too: it must keep every settings file and the machine's own values.
 
-## Automated functional acceptance testing: Behat since 2016, webship-js today
+## Automated functional acceptance testing: from Behat to webship-js
 
 ### Behat, 2016 to 2025
 
@@ -169,11 +169,11 @@ development pages. ] automated functional test ...
 
 Test users had the same names as the manual testing users, so a failing scenario and a manual check talk about the same person.
 
-### webship-js, 2025 to today
+### webship-js, from 2025
 
 In 2025 and 2026 the suite moved to the project template and runs as webship-js: Playwright with Cucumber-js, on GitLab CI. The old Behat suite and its CircleCI configuration were removed from the profile only after "all 44 .feature files ... have been copied verbatim ... so removing them from the profile loses no test coverage". The Webship profile made the same move in its own history: `feat: #3582189 Migrate automated testing from NightwatchJS to Playwright with CucumberJS` (2026-04-01).
 
-webship-js is now a product of its own, with 71 GitHub releases from 1.0.0 (2022-05-21) to 2.0.21 (2026-12-12), and more than a hundred platforms with step packs and Workspace plugins, each proved on a real install and tested in CI (Chapter 12, The Platforms We Test).
+webship-js is a product of its own, released on GitHub from 1.0.0 (2022-05-21) on, with step packs and Workspace plugins for many platforms, each proved on a real install and tested in CI (Chapter 12, Releasing for Many Platforms).
 
 A feature reads as the product's promise. A sample in webship-js steps:
 
@@ -206,7 +206,7 @@ The Webship `fix` issue template asks for its Steps to reproduce in the same for
 
 ### Parallel jobs inside the 30-minute limit
 
-A full acceptance suite does not fit in one CI job. The shared runners on git.drupalcode.org stop a job at 30 minutes, so the suite is split with `parallel: N` and the features are shared out by scenario count, using the job's `CI_NODE_INDEX` and `CI_NODE_TOTAL`. The distribution's project template runs one parallel job per feature folder, 15 in all, each restoring a database dump that a pre-test stage installed once.
+A full acceptance suite does not fit in one CI job. The shared runners on git.drupalcode.org stop a job at 30 minutes, so the suite is split with `parallel: N` and the features are shared out by scenario count, using the job's `CI_NODE_INDEX` and `CI_NODE_TOTAL`. The distribution's project template runs one parallel job per feature folder, each restoring a database dump that a pre-test stage installed once.
 
 A generic job:
 
@@ -322,7 +322,7 @@ A round is not a test suite. It is a person, or an agent under a person's direct
 
 ## A human in the browser before every merge
 
-Automated tests check what someone thought to check. A person sees the rest: a misaligned button, a confusing message, a page that passes every assertion and is still wrong. My rule since 2026-11-22: I check each pull request in the browser myself before merging. Release nodes and closed issues are shown in the browser too (Chapter 8 and Chapter 9).
+Automated tests check what someone thought to check. A person sees the rest: a misaligned button, a confusing message, a page that passes every assertion and is still wrong. The rule: the maintainer checks each pull request in the browser before merging. Release nodes and closed issues are shown in the browser too (Chapter 8 and Chapter 9).
 
 This is also why two Checkpoints lines are never ticked by an agent: "Reviewed by human" ("Reviewed by a human" on drupal.org) and "Code review by maintainers". An agent can run every suite and attach every count. It cannot be the human.
 
@@ -370,7 +370,7 @@ The strongest gates in the world test more than the project's own code.
 
 **GCC** writes the gate into its release criteria: on primary platforms, "All regressions open in Bugzilla have been analyzed", and the DejaGNU testsuite must show "no regressions" against the previous release. FFmpeg's release checklist asks to "Ensure that the FATE regression suite still passes".
 
-The lesson I take from these gates: test your downstream users' code as well as your own. For webship-js, the equivalent of Crater is running each step pack's feature files against the new core before tagging. The pack check already loads all 65 packs together against each core release; running every pack's features on its platform is the next step, and the reusable plugin workflow above already does it for every Workspace plugin.
+The lesson from these gates: test your downstream users' code as well as your own. For webship-js, the equivalent of Crater is running each step pack's feature files against the new core before tagging. The pack check already loads all the packs together against each core release; running every pack's features on its platform is the next step, and the reusable plugin workflow above already does it for every Workspace plugin.
 
 ## The testing checklist you can copy
 
@@ -390,13 +390,13 @@ The lesson I take from these gates: test your downstream users' code as well as 
 
 ## Chapter Summary
 
-- Testing is a release item: new tests are listed in the notes, 127 notes link the functional tests and their Gherkin features, and releases report the rounds that found their fixes.
+- Testing is a release item: new tests are listed in the notes, the notes link the functional tests and their Gherkin features, and releases report the rounds that found their fixes.
 - Each layer answers its own question: unit, lint, install from scratch, update path, functional acceptance, a human in the browser, and the patch gate.
 - Unit tests report numbers, including how many fail without the change.
 - Lint jobs are real gates: `allow_failure: false`, never `|| true`, the pipeline run locally first.
 - Installs are proven from scratch in a real browser, five out of five, on a plain Drupal and a Drupal CMS base.
 - Update paths are written down per line, in Gherkin in the early notes, with a dedicated upgrade line and honest "no update path" statements for pre-releases.
-- Acceptance testing ran on Behat from 2016 and runs on webship-js (Playwright and Cucumber-js) today, in parallel jobs inside the 30-minute limit.
+- Acceptance testing ran on Behat from 2016 and moved to webship-js (Playwright and Cucumber-js), in parallel jobs inside the 30-minute limit.
 - Every Workspace plugin runs its own webship-js features through one reusable workflow; step packs are proven from their tarball; ten testing rounds preceded core 1.0.21.
 - The world's strongest gates (SQLite, Crater, autopkgtest, CTS, KernelCI, the Chromium CQ, GCC's DejaGNU) test downstream users' code. That is the next step for webship-js.
 - How to write the functional tests themselves is the subject of the companion book, *Automated Functional Testing Recipes*.

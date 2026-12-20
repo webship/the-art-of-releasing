@@ -4,7 +4,7 @@
 
 Languages and CMSs release slowly and formally. The tools in this chapter release fast: a CSS library ships four patches in five weeks, a browser ships a milestone every two weeks, an app store update goes out with 500 characters of text. Speed changes the writing. Some projects answer with a generator that turns commit subjects into notes, some with a hand-kept changelog, some with a blog post for people and nothing else.
 
-This chapter covers UI libraries, JavaScript frameworks, build and test tools, platform tools, editors and forges, and end-user applications, then the app-store rules, then the generators with a short configuration for each. My own work sits close to several of them: webship-js is built on Playwright and Cucumber-js, and Webship Workspace runs projects on DDEV by default and on Docker Compose, Lando, Docksal, Podman and Kubernetes through its plugins. Facts were read on 2026-12-09; 2026 dates are marked.
+This chapter covers UI libraries, JavaScript frameworks, build and test tools, platform tools, editors and forges, and end-user applications, then the app-store rules, then the generators with a short configuration for each. Webship sits close to several of them: webship-js is built on Playwright and Cucumber-js, and Webship Workspace runs projects on DDEV by default and on Docker Compose, Lando, Docksal, Podman and Kubernetes through its plugins. Facts were read on 2026-12-09; 2026 dates are marked.
 
 ---
 
@@ -16,7 +16,7 @@ Every release note in this chapter belongs to one of three families:
 2. **Generated notes**, built from commit types or pull request labels: Angular, Vite, ESLint, Svelte, webpack, Vitest and npm from Conventional Commits or changesets; Bootstrap, Selenium and Docker Compose from GitHub's generated notes and `.github/release.yml`.
 3. **Editorial posts** for people, not parsers: the Bootstrap and jQuery blogs, the DDEV blog, VS Code "Updates", Playwright's release-notes page, and the release pages of Firefox, Chrome, Slack, Figma, Notion and Discord.
 
-The best projects run two of them at once: a curated or generated changelog for the record and a written post for the highlights. React, Vue, Angular, Vite, ESLint, DDEV, jQuery, Prettier and Bootstrap do this. My own practice has the same two layers: the GitHub release (or the drupal.org release node) for the record, and a page on webship.co for people (see Chapter 6, Writing the Release Notes).
+The best projects run two of them at once: a curated or generated changelog for the record and a written post for the highlights. React, Vue, Angular, Vite, ESLint, DDEV, jQuery, Prettier and Bootstrap do this. The Webship practice has the same two layers: the GitHub release (or the drupal.org release node) for the record, and a page on webship.co for people (see Chapter 6, Writing the Release Notes).
 
 ## UI libraries
 
@@ -33,7 +33,7 @@ The best projects run two of them at once: a curated or generated changelog for 
 
 Commits are Conventional (`chore(release): v3.25.32`), and each release goes through a release branch and pull request. The notes name no contributors and link no issues, and the repository has no `SECURITY.md`. Clean for users. Nothing ties an entry back to its source.
 
-**Bootstrap.** Two layers. GitHub releases are generated from labelled pull requests through `.github/release.yml`, with categories such as Breaking Changes, Highlights, Features, Bug fixes and CSS, and a `skip-changelog` label to drop noise. A blog post accompanies each release. The Bootstrap 6 Alpha 2 post (2026-11-23) ends with "Community appreciation": "A big welcome to the 26 people who made their first contribution to Bootstrap in Alpha 2," followed by all 26 handles. Commits read `Area: Summary (#PR)`.
+**Bootstrap.** Two layers. GitHub releases are generated from labelled pull requests through `.github/release.yml`, with categories such as Breaking Changes, Highlights, Features, Bug fixes and CSS, and a `skip-changelog` label to drop noise. A blog post accompanies each release. The Bootstrap 6 Alpha 2 post (2026-11-23) ends with "Community appreciation": a welcome to the people who made their first contribution to Bootstrap in Alpha 2, followed by all their handles. Commits read `Area: Summary (#PR)`.
 
 **Tailwind CSS.** Keep a Changelog and SemVer, declared at the top of `CHANGELOG.md`, with an Unreleased section. Entries describe the symptom and give an example in parentheses ("e.g. with `NAPI_RS_FORCE_WASI=error` or in WebContainers"). Credit is by pull request link only.
 
@@ -100,7 +100,7 @@ The line names the area, quantifies the benefit, links the pull request and than
 
 **PHPUnit.** Keep a Changelog sections with the issue number first, and a footer: "Learn how to install or update PHPUnit 13.5 in the documentation." It uses "Soft-deprecate" as a distinct term and publishes a supported-versions page.
 
-**Behat.** Keep a Changelog and SemVer, with GitHub-style credit ("by @acoulton in #1911"). The distribution I have released since 2016 ran its acceptance suite on Behat for nine years; in 2025 to 2026 the suite moved to webship-js (Playwright and Cucumber-js) with every feature file copied verbatim.
+**Behat.** Keep a Changelog and SemVer, with GitHub-style credit ("by @acoulton in #1911"). A large Drupal distribution ran its acceptance suite on Behat for years; in 2025 to 2026 the suite moved to webship-js (Playwright and Cucumber-js) with every feature file copied verbatim.
 
 ## Code quality and package managers
 
@@ -133,7 +133,7 @@ The line names the area, quantifies the benefit, links the pull request and than
 
 **Terraform.** Changelog fragments in `.changes/`, rendered under upper-case headings. Even a quiet release says exactly what changed: "This patch release contains dependency bumps ([#39564]) and upgrades the version of Go used to build the Terraform binary to Go 1.26.11 ([#39540])."
 
-**DDEV.** A GitHub release with fixed parts (per-OS Installation, Highlights, security sections, then the generated What's Changed) and a blog post per release. Commits are Conventional with the issue in the subject: `fix(gui): stop memory growth in the tray, Logs tab and status, fixes #9275 (#9304)`. The blog thanks named contributors and the sponsors who fund two maintainers. Releases are built with GoReleaser Pro in GitHub Actions. DDEV is the default runtime of Webship Workspace; Docker Compose, Lando, Docksal, Podman and Kubernetes come through plugins.
+**DDEV.** A GitHub release with fixed parts (per-OS Installation, Highlights, security sections, then the generated What's Changed) and a blog post per release. Commits are Conventional with the issue in the subject: `fix(gui): stop memory growth in the tray, Logs tab and status, fixes #9275 (#9304)`. The blog thanks named contributors and the sponsors who fund its maintainers. Releases are built with GoReleaser Pro in GitHub Actions. DDEV is the default runtime of Webship Workspace; Docker Compose, Lando, Docksal, Podman and Kubernetes come through plugins.
 
 ## Editors and forges
 
@@ -143,11 +143,11 @@ The line names the area, quantifies the benefit, links the pull request and than
 
 **GitHub.** The GitHub Changelog posts one short entry per change, typed (Release, Improvement, Retired, Announcement), with sentence-case titles: "Dependabot alerts now pause on inactive repositories". REST API versions are date-named, and "API versions are supported for 24 months after a newer API version is released."
 
-**GitLab.** A monthly release on the third Thursday: "GitLab has been releasing every month for the last 172 months straight!" Each release post features a community award, formerly the MVP and now the Notable Contributor, chosen through public nomination issues. Commits feed the changelog through a `Changelog:` trailer (see the generators below).
+**GitLab.** A monthly release on the third Thursday, an unbroken streak that each release post counts in months. Each release post features a community award, formerly the MVP and now the Notable Contributor, chosen through public nomination issues. Commits feed the changelog through a `Changelog:` trailer (see the generators below).
 
 ## Applications
 
-**Chrome.** As of December 2026, "Chrome ships a new milestone (major version) to the stable channel every two weeks", with weekly refreshes; the older cycle was four weeks. Each update is a blog post that opens with the build numbers and the staged rollout ("will roll out over the coming days/weeks"). The security list is the gold standard for credit, with the bounty paid:
+**Chrome.** "Chrome ships a new milestone (major version) to the stable channel every two weeks", with weekly refreshes; the older cycle was four weeks. Each update is a blog post that opens with the build numbers and the staged rollout ("will roll out over the coming days/weeks"). The security list is the gold standard for credit, with the bounty paid:
 
 ```text
 [$10,000][570347667] Critical CVE-2026-141751: Use after free in Writing
@@ -156,7 +156,7 @@ Assistance. Reported by Team Allied (...) on 2026-10-06
 
 Reward, bug ID, severity, CVE, class of bug, reporter, date. "Access to bug details and links may be kept restricted until a majority of users are updated with a fix."
 
-**Firefox.** One page per version with New, Fixed, Changed, Enterprise, Developer, Web Platform and **Community Contributions**, which for 162.0 (2026-12-08) names the 21 people who made their first code change ("brand new volunteers!"). Entries are written in user words: "Right-clicking on text on macOS now selects the word or link under the pointer, matching other macOS apps." Security fixes go to separate advisories.
+**Firefox.** One page per version with New, Fixed, Changed, Enterprise, Developer, Web Platform and **Community Contributions**, which for 162.0 (2026-12-08) names the people who made their first code change ("brand new volunteers!"). Entries are written in user words: "Right-clicking on text on macOS now selects the word or link under the pointer, matching other macOS apps." Security fixes go to separate advisories.
 
 **Slack.** Desktop notes per version, mostly playful: "We tuned up the engine and gave the interiors a thorough clean." Security releases switch to plain words: "This release includes security improvements. Updating is recommended." The playful line tells users nothing. Copy the plain security line.
 
@@ -222,7 +222,7 @@ git log --pretty=format:%s 1.4.0..1.5.0 | sort
 }
 ```
 
-It suits a library where every merge may be released. It removes the human from the release decision. That is why I do not use it for the Webship cores: each release there waits for my explicit go.
+It suits a library where every merge may be released. It removes the human from the release decision. That is why the Webship cores do not use it: each release there waits for the maintainer's explicit go.
 
 **release-please.** Keeps a standing **Release PR** "kept up-to-date as additional work is merged"; merging it updates the changelog and manifest, tags and creates the GitHub release. It "assumes you are using Conventional Commit messages", and `chore` and `build` are "not a releasable unit". A `release-please-config.json` that also knows the `task` type:
 
@@ -240,7 +240,7 @@ It suits a library where every merge may be released. It removes the human from 
 }
 ```
 
-The release PR is close to my plan issue and release pull request: a reviewable place where the next release is visible before the tag.
+The release PR is close to the Plan issue and release pull request of Chapter 5: a reviewable place where the next release is visible before the tag.
 
 **Changesets.** Contributors declare intent in a Markdown file with front matter; a bot opens a "Version Packages" pull request that bumps versions and writes the changelogs. Built for monorepos. Its strength: the changelog line is written by a human at pull request time. A changeset and its configuration:
 
@@ -333,7 +333,7 @@ Where Webship sits among the tools in this chapter.
 | Spotify | None | None | None |
 | Webship cores | Hand-written | Upgrading, Added/Changed/Fixed | Issue and PR numbers |
 
-My notes are curated, two-layered and upgrade-first. Kubernetes, Storybook and Firefox credit people more fully than I do on GitHub today.
+The Webship notes are curated, two-layered and upgrade-first. Kubernetes, Storybook and Firefox credit people more fully than the Webship GitHub notes do.
 
 ## Patterns worth copying
 
@@ -356,7 +356,7 @@ The families above are the ones most web developers meet. Four more release soft
 
 Godot, Unreal Engine, Bevy and O3DE ship about two feature releases a year, or three to four for Bevy. Only Unity offers an LTS: "Released once a year" and "Supported for two years". Godot says the opposite plainly, "we do not provide long-term support (LTS) releases", and prints a support table with one level per row, such as "Receives fixes for security and platform support issues only."
 
-Three notes are worth copying. Godot opens each GitHub release with the kind of release in one sentence: "**Godot 4.7.2** is a maintenance release addressing stability and usability issues, and fixing all sorts of bugs." Unity puts "Known Issues" above the changes, so the reader who decides whether to upgrade reads the risks first. Bevy writes the note inside the pull request: each fragment in `_release-content/` carries `authors:` and `pull_requests:`, so credit is exact before release day, and the post opens with it: "Thanks to 227 contributors, 817 pull requests, community reviewers, and our generous donors".
+Three notes are worth copying. Godot opens each GitHub release with the kind of release in one sentence: "**Godot 4.7.2** is a maintenance release addressing stability and usability issues, and fixing all sorts of bugs." Unity puts "Known Issues" above the changes, so the reader who decides whether to upgrade reads the risks first. Bevy writes the note inside the pull request: each fragment in `_release-content/` carries `authors:` and `pull_requests:`, so credit is exact before release day, and the post opens with it, thanking the contributors, the pull requests, the community reviewers and the donors.
 
 O3DE shows the cost of a calendar name. Its releases are named `YY.MM`, and "26.10.0" was "released on Nov 20, 2026". A name that carries a date is a promise about the date; when it slips, the note should say so.
 

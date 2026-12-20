@@ -4,7 +4,7 @@
 
 People do not trust a release because its note says it is good. They trust it because the last ten releases came when expected, said what they were, and were supported as long as promised. Trust is a forecast that keeps coming true.
 
-This chapter covers what makes that forecast possible: a published calendar, a support window printed on the release, and an honest statement of how stable a release is. It closes with the evidence a release can carry, and the weekly rhythm I adopted for my own cores in December 2026.
+This chapter covers what makes that forecast possible: a published calendar, a support window printed on the release, and an honest statement of how stable a release is. It closes with the evidence a release can carry, and the weekly rhythm Webship set for its core packages in December 2026.
 
 ---
 
@@ -42,7 +42,7 @@ Each project shaped its calendar for its readers. The details follow.
 
 ### The Drupal Wednesdays
 
-The Drupal core release schedule sets two windows a month. The patch window is the first Wednesday, "running 1200 UTC Tuesday to 1200 UTC Thursday", with a commit freeze from 1200 UTC Tuesday. The security window is the third Wednesday: "Release windows for security releases begin at 1200 America/New York (1600 or 1700 UTC depending on the season)." The schedule is published more than a year ahead. As of December 2026 it lists 12.0.0 and 11.5.0 for the week of 7 December 2026, and 12.1.0 and 11.6.0 for the week of 14 June 2027.
+The Drupal core release schedule sets two windows a month. The patch window is the first Wednesday, "running 1200 UTC Tuesday to 1200 UTC Thursday", with a commit freeze from 1200 UTC Tuesday. The security window is the third Wednesday: "Release windows for security releases begin at 1200 America/New York (1600 or 1700 UTC depending on the season)." The schedule is published more than a year ahead: in December 2026 it already listed 12.1.0 and 11.6.0 for the week of 14 June 2027.
 
 ### Languages on a calendar
 
@@ -50,11 +50,11 @@ PHP's release process "starts the first Tuesday of July of each year, and nomina
 
 ### Libraries and vendors on a calendar
 
-curl writes its rhythm in one sentence: "We normally do releases every 8 weeks on Wednesdays." The 56 days are divided into windows: 10 days of cool-down for fixes only, a 21-day feature window, and 25 days of feature freeze. Microsoft ships its security updates on the "Second Tuesday of each month, typically published at 10:00 AM Pacific Time", and an optional preview of next month's non-security fixes in the fourth week, so administrators can test early. SAP's Security Patch Day falls on the same Tuesday, "synchronized with the Security Patch Day of other major software vendors". Oracle: "Critical Patch Updates are released on the third Tuesday of January, April, July, and October." Its next four dates, as published in December 2026, are 19 January, 20 April, 20 July and 19 October 2027. GitLab releases on the third Thursday of every month, and its handbook records that "GitLab has been releasing every month for the last 172 months straight!"
+curl writes its rhythm in one sentence: "We normally do releases every 8 weeks on Wednesdays." The 56 days are divided into windows: 10 days of cool-down for fixes only, a 21-day feature window, and 25 days of feature freeze. Microsoft ships its security updates on the "Second Tuesday of each month, typically published at 10:00 AM Pacific Time", and an optional preview of next month's non-security fixes in the fourth week, so administrators can test early. SAP's Security Patch Day falls on the same Tuesday, "synchronized with the Security Patch Day of other major software vendors". Oracle: "Critical Patch Updates are released on the third Tuesday of January, April, July, and October." Its four dates for 2027 are 19 January, 20 April, 20 July and 19 October. GitLab releases on the third Thursday of every month, and its handbook keeps count of the months it has released without a break.
 
 ### Browsers on faster trains
 
-Browser calendars moved in 2026. Chrome announced: "Starting September 2026, Chrome will move to a two-week release cycle, from the current four-week cycle." The first release on the new cycle was Chrome 153 on 8 September 2026. "Extended Stable will continue with its existing eight-week cycle." Firefox's published calendar, as of December 2026, shows release days 14 days apart (163 on 12 January 2027, 164 on 26 January). The page states no cadence in words. The spacing comes from the dates.
+Browser calendars moved in 2026. Chrome announced: "Starting September 2026, Chrome will move to a two-week release cycle, from the current four-week cycle." The first release on the new cycle was Chrome 153 on 8 September 2026. "Extended Stable will continue with its existing eight-week cycle." Firefox's published calendar shows release days 14 days apart (163 on 12 January 2027, 164 on 26 January). The page states no cadence in words. The spacing comes from the dates.
 
 ### A calendar you can compute
 
@@ -105,7 +105,7 @@ OpenJDK puts an expiry date on each update: "It is not recommended that this ver
 
 ### Support tables
 
-Several projects publish a table every release refers to. PHP's supported-versions page, as of 8 December 2026:
+Several projects publish a table every release refers to. PHP's supported-versions page gives each branch three dates:
 
 | Branch | Initial release | Active support until | Security support until |
 |---|---|---|---|
@@ -119,7 +119,7 @@ The rule behind it is two sentences: "Each release branch of PHP is fully suppor
 
 Other projects state the rule and let the reader work out the dates:
 
-| Project | Support rule (as of December 2026) |
+| Project | Support rule |
 |---|---|
 | Drupal core | each major "between 4 and 4.5 years" |
 | Python | 2 years of bugfixes, then 3 years of security fixes |
@@ -131,7 +131,7 @@ Other projects state the rule and let the reader work out the dates:
 | OpenBSD | "the two most recent OpenBSD releases" |
 | Linux | longterm kernels, each with a projected end of life |
 
-Python's version page names each status in a sentence. It is the clearest support vocabulary I know. **Bugfix**, then **security**: "After two years (18 months for versions before 3.13), only security fixes are accepted and no more binaries are released." Then **end-of-life**: "Five years after a release, support ends."
+Python's version page names each status in a sentence. It is a clear support vocabulary to copy. **Bugfix**, then **security**: "After two years (18 months for versions before 3.13), only security fixes are accepted and no more binaries are released." Then **end-of-life**: "Five years after a release, support ends."
 
 ### A support statement you can copy
 
@@ -163,7 +163,7 @@ For a small project, the support statement can be four lines at the end of each 
 
 ### Several lines at once
 
-Supporting more than one line costs work on every release. The distribution I release has done it for most of its life. In 2018, three lines were maintained at once (8.x-4, 8.x-5 and 8.x-6), and on 2018-11-01 two of them were released the same day, with the third the next day. In November 2026, three lines were released on one day: 11.0.5, 10.1.5 and 9.2.4, on 2026-11-27. Each line has a reason to exist that its note states. The 9.2 line exists so that older sites can reach Drupal 11.4; its notes say who it is for (Chapter 2).
+Supporting more than one line costs work on every release. A large Drupal distribution shows the cost. In 2018, three lines were maintained at once (8.x-4, 8.x-5 and 8.x-6), and on 2018-11-01 two of them were released the same day, with the third the next day. In November 2026, three lines were released on one day: 11.0.5, 10.1.5 and 9.2.4, on 2026-11-27. Each line has a reason to exist that its note states. The 9.2 line exists so that older sites can reach Drupal 11.4; its notes say who it is for (Chapter 2).
 
 ## Honest stability statements
 
@@ -171,7 +171,7 @@ The third question, "how far can I rely on it today?", is where trust is lost mo
 
 ### Say what a pre-release is not
 
-Chapter 1 quoted the first alpha of the distribution's 10.0 line. Its two warnings are the shortest honest stability statement I have written:
+Chapter 1 quoted the first alpha of the distribution's 10.0 line. Its two warnings are a short, honest stability statement:
 
 ```markdown
 ### Only for testing!. Do not use in production or live sites yet!.
@@ -230,7 +230,7 @@ No changes on features in this release, All major changes will go into
 the **10.0.x** branch
 ```
 
-The 9.0.15 note repeats it: "No addition. All new additions will be in ~10.0.0". Today I would write the pair as one line:
+The 9.0.15 note repeats it: "No addition. All new additions will be in ~10.0.0". The pair fits in one line:
 
 ```markdown
 No new features or feature changes in 9.0.x. They go into 10.0.x.
@@ -259,15 +259,15 @@ The large projects publish the dates far ahead:
 - Ruby names its phases ("normal maintenance", "legacy maintenance", "eol") and publishes the expected end date of each line, for example 3.3 until 2027-03-31.
 - GitHub's REST API versions are "supported for 24 months after a newer API version is released."
 
-An end-of-life notice should answer the same three questions as any note: what ends, who is affected, and what to do. The 9.2 line of the distribution is my answer to the third question for older sites: a line whose only purpose is the upgrade path.
+An end-of-life notice should answer the same three questions as any note: what ends, who is affected, and what to do. The 9.2 line of the distribution answers the third question for older sites: a line whose only purpose is the upgrade path.
 
 ## Trust and evidence
 
-A calendar, a support window and an honest statement are promises. Evidence lets a reader check them. The rule I keep is short: **evidence over badges**.
+A calendar, a support window and an honest statement are promises. Evidence lets a reader check them. The rule is short: **evidence over badges**.
 
 ### The note shows the tests
 
-For eight years, the notes of the distribution have linked the automated functional test suite and its Gherkin features: 127 notes carry those two links. The CI result is shown at the top of the note, first as a Travis CI build link, then as a CircleCI badge, and from 11.0 as a git.drupalcode.org pipeline badge. Since 8.x-4.05 the update instructions themselves have been written in Gherkin:
+The notes of the distribution link the automated functional test suite and its Gherkin features. The CI result is shown at the top of the note, first as a Travis CI build link, then as a CircleCI badge, and from 11.0 as a git.drupalcode.org pipeline badge. From 8.x-4.05 on, the update instructions themselves were written in Gherkin:
 
 ```gherkin
 When we run drush "updb" or go to "/update.php"
@@ -278,7 +278,7 @@ Then we will have the site update with the new 8.4.05 version
 
 ### A green badge is not a green build
 
-The badge is a summary, and a summary can hide a failure. My release checklist carries the rule that came from that lesson: "an overall-green pipeline is not a green build", because some jobs are allowed to fail. Before I tag, I read the per-job status, not the badge. "Re-running one failed job proves nothing (stale dependency lock); trigger a genuinely new pipeline." Chapter 7, Pre-Release: The Gates Before the Tag, sets out the full list.
+The badge is a summary, and a summary can hide a failure. The release checklist carries the rule that came from that lesson: "an overall-green pipeline is not a green build", because some jobs are allowed to fail. Before the tag, read the per-job status, not the badge. "Re-running one failed job proves nothing (stale dependency lock); trigger a genuinely new pipeline." Chapter 7, Pre-Release: The Gates Before the Tag, sets out the full list.
 
 ### Numbers in the note
 
@@ -296,11 +296,11 @@ Webship's version of "test your users' code" is the step packs. A step pack is p
 
 ## Weekly core releases
 
-My own calendar changed in December 2026. The reason is in the numbers.
+The Webship core calendar changed in December 2026. The reason is the pace before it.
 
-During the 1.0.0 ladder and the ten testing rounds that followed, Webship Workspace published 71 releases in 28 days, from v1.0.0-beta2 on 2026-11-09 to v1.0.68 on 2026-12-06. webship-js went from 2.0.7 to 2.0.20 in 17 days. Each of those releases was tested and documented. But a user who updates on Monday and finds three new versions by Friday cannot plan.
+During the 1.0.0 ladder and the testing rounds that followed, Webship Workspace often published more than one release a day, from v1.0.0-beta2 on 2026-11-09 to v1.0.68 on 2026-12-06, and webship-js moved from 2.0.7 to 2.0.20 in under three weeks. Each of those releases was tested and documented. But a user who updates on Monday and finds three new versions by Friday cannot plan.
 
-So since 2026-12-07 the rule is: **webship-js and the Workspace core release once a week; step packs and plugins release when they are ready.** Everyone installs the cores, so they get a rhythm. A pack or a plugin serves the people of one platform, and it goes out when its own work is done and proved.
+So from 2026-12-07 the rule is: **webship-js and the Workspace core release once a week; step packs and plugins release when they are ready.** Everyone installs the cores, so they get a rhythm. A pack or a plugin serves the people of one platform, and it goes out when its own work is done and proved.
 
 The first weekly releases show the rhythm. On 2026-12-08 the notes for Workspace core 1.0.69 (four merged pull requests since v1.0.68) and webship-js 2.0.21 (29 commits since 2.0.20) were drafted, with the release page body, the banner and the line for `releases.md`. Nothing was tagged that day. Anything merged before release day was added. Workspace 1.0.69 shipped on 2026-12-11 and webship-js 2.0.21 on 2026-12-12. That is a small train: the date is set, and what is ready rides it.
 
@@ -317,7 +317,7 @@ Weekly is not unusual. In 2026 Chrome moved to two weeks, Firefox's calendar sho
 | Rust | six weeks, Thursday | stable only | "Compatibility Notes" |
 | curl | 8 weeks, Wednesday | versions page | changes, bugfixes, refs |
 | Microsoft | second Tuesday | lifecycle pages | KB "Known issues" |
-| Webship cores | weekly, since 2026-12-07 | the lines named in each note | "Stability of ...", "Upgrading from" |
+| Webship cores | weekly, from 2026-12-07 | the lines named in each note | "Stability of ...", "Upgrading from" |
 
 ## Chapter Summary
 
@@ -328,7 +328,7 @@ Weekly is not unusual. In 2026 Chrome moved to two weeks, Firefox's calendar sho
 - State stability honestly: what a pre-release is not ("Only for testing!"), what a stable release still depends on ("Stability of 11.0.0"), what a release does not include, and what was taken back.
 - Say what each line accepts ("No additions in this release"), and announce end of life early and often.
 - Show evidence, not badges: per-job status, tests linked from the note, numbers a reader can repeat.
-- Since 2026-12-07, webship-js and the Workspace core release once a week; packs and plugins release when ready.
+- From 2026-12-07, webship-js and the Workspace core release once a week; packs and plugins release when ready.
 
 ## Further reading
 
