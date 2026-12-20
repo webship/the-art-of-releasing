@@ -15,7 +15,7 @@
   </div>
   <div class="cover-authors">
     <p class="cover-author">Rajab Natshah</p>
-    <p class="cover-coauthors">First draft</p>
+    <p class="cover-coauthors">First edition</p>
   </div>
 </div>
 <!--COVER:END-->
@@ -88,7 +88,7 @@
 
 To everyone who has pressed the release button and then stayed to answer the first issue.
 
-A release is a promise made in public. This book is for the people who keep that promise: the maintainers who write the note before the tag, the testers who run the suite one more time, and the reviewers whose names rarely reach the front page.
+A release is a promise made in public. This book is for the people who keep it: maintainers who write the note before the tag, testers who run the suite once more, and reviewers whose names rarely reach the front page.
 
 <div class="page-break"></div>
 
@@ -96,31 +96,31 @@ A release is a promise made in public. This book is for the people who keep that
 
 ### The open-source communities
 
-Everything in this book was learned from people who published their way of working so that others could copy it. The Linux kernel wrote down its stable rules. Rust gave every release a page of thanks. curl names every reporter, bots included. PostgreSQL credits reviewers and testers, not only authors. Python, PHP, Go, Debian, Kubernetes, WordPress, TYPO3, Django and hundreds of other projects keep their release processes in plain sight, in documents anyone can read and improve. Part IV of this book is a long thank-you to them, with a link to every source in Appendix A.
+I learned everything in this book from people who published their way of working so others could copy it. The Linux kernel wrote down its stable rules. Rust gave every release a page of thanks. curl names every reporter, bots included. PostgreSQL credits reviewers and testers, not only authors. Python, PHP, Go, Debian, Kubernetes, WordPress, TYPO3, Django and hundreds of other projects keep their release processes in public documents anyone can read and improve. Part IV of this book is a long thank-you to them, with a link to every source in Appendix A.
 
 To every maintainer, release manager, packager, tester, translator and issue reporter whose public work made this book possible: thank you.
 
 ### The Drupal community
 
-I have released Drupal software since 2013. Almost everything I know about releasing well, I learned in the Drupal issue queues, and I want to say thank you with specifics.
+I have released Drupal software since 2013. I learned most of what I know about releasing in the Drupal issue queues. Here is my thank-you, item by item.
 
 Thank you for the **release node**: one page per release, with the install command, the notes and the support statement, written by the maintainer who made it.
 
-Thank you for the **issue summary template**, and for its last section, the **Release notes snippet**, which taught me to write the note while the change is still fresh, in the issue, before the tag exists.
+Thank you for the **issue summary template**, and for its last section, the **Release notes snippet**, which taught me to write the note in the issue, while the change is fresh, before the tag exists.
 
-Thank you for the **credit system**: a contribution record on every issue, organisations and volunteers recorded side by side, published rules for what earns credit, and a policy against farming it. Few communities have taken the work of saying "thank you" so seriously.
+Thank you for the **credit system**: a contribution record on every issue, organisations and volunteers recorded side by side, published rules for what earns credit, and a policy against farming it. Few communities take "thank you" this seriously.
 
-Thank you for the **commit format**. For fifteen years, `Issue #NNN by name: Summary` made every `git log` a roll of honour. In November 2025, Drupal core adopted Conventional Commits with its own type list and `By:` trailers (https://www.drupal.org/node/3586390). This book recommends that format to every ecosystem, because it is clear, typed, and generous to contributors.
+Thank you for the **commit format**. For fifteen years, `Issue #NNN by name: Summary` made every `git log` a roll of honour. In November 2025, Drupal core adopted Conventional Commits with its own type list and `By:` trailers (https://www.drupal.org/node/3586390). This book recommends that format to every ecosystem: it is clear, typed and generous to contributors.
 
 Thank you for the **calendar**: patch releases on the first Wednesday, security releases on the third, and a schedule published more than a year ahead. And thank you to the Security Team, whose advisories score risk openly and name who reported, who fixed and who coordinated.
 
-Thank you to the core committers, release managers, mentors and contributors who built these standards and keep them, issue after issue.
+Thank you to the core committers, release managers, mentors and contributors who built these standards and keep them.
 
 ### Colleagues and family
 
 Thank you to the colleagues who planned, reviewed, tested and credited releases with me over the years. More than six hundred credit links in the release notes of one distribution name them, and the most credited people in that count are team members, ahead of me.
 
-Thank you to Mohammed Razem, for the room to practise this craft for many years, and for arguing by example that giving back to the projects we depend on is part of the job.
+Thank you to Mohammed Razem, for the room to practise this craft for many years, and for showing by example that giving back to the projects we depend on is part of the job.
 
 Thank you to Tasneem Natshah and Shaimaa Natshah, my co-authors on *Automated Functional Testing Recipes*. Tasneem published the webship-js 1.x releases from 2022 to 2026; the testing chapters of this book stand on that work.
 
@@ -131,7 +131,7 @@ Thank you to Tasneem Natshah and Shaimaa Natshah, my co-authors on *Automated Fu
 The book has seven parts and five appendices.
 
 - **Part I, Why Releases Matter**, defines a release, its readers, and the trust a calendar and an honest note build.
-- **Part II, The Method**, is the heart of the book: how I release software, from the Plan issue to Back to DEV, and how every part is tested before the tag. It ends with the platforms Webship tests.
+- **Part II, The Method**, is the core of the book: how I release software, from the Plan issue to Back to DEV, and how every part is tested before the tag. It ends with the platforms Webship tests.
 - **Part III, Issues and Commits**, covers notifications, issue titles, issue bodies, Checkpoints and commit messages, and answers a question honestly: is there an international standard for them?
 - **Part IV, How the World Releases**, sets the method beside languages, CMSs, frameworks, developer tools, applications, operating systems, mobile platforms, big companies, foundations and the public sector. It describes patterns, not encyclopedias.
 - **Part V, Credit and Community**, is about thanking people properly.
@@ -154,9 +154,9 @@ My release work for a large Drupal distribution, which I have released since 201
 - `type: #issue Summary` is the commit and title format the book recommends; Chapter 16 explains it.
 - The marks ✅, ❌ and ➖ mean done, not done, and not applicable, as they appear in real issues.
 
-### This is a first draft
+### Editions and errors
 
-This edition, 1.0.0-alpha1, is a pre-release. Like any alpha, it is published so that readers can find what is wrong. Please report errors as issues at https://github.com/webship/the-art-of-releasing/issues.
+The book is released the way it recommends releasing software. Each edition is a tagged release with its own notes, a PDF and an EPUB: https://github.com/webship/the-art-of-releasing/releases. Please report errors and suggestions as issues at https://github.com/webship/the-art-of-releasing/issues.
 
 Webship.co offers this book and *Automated Functional Testing Recipes* as part of its help and services: https://webship.co
 
@@ -171,21 +171,21 @@ Webship.co offers this book and *Automated Functional Testing Recipes* as part o
 
 ---
 
-A release is the moment a piece of work stops being mine and becomes somebody else's. Before the tag, a change can still be reworded, reverted or held back. After the tag, people install it, build on it and decide whether to trust the next one. Everything in this book follows from that moment.
+A release is the moment a piece of work stops being mine and becomes somebody else's. Before the tag, I can still reword, revert or hold back a change. After the tag, people install it, build on it and decide whether to trust the next one. The rest of this book follows from that moment.
 
-This chapter defines the word. It walks one real release from the first issue to the published package, separates a release from a deployment and from a change, names the parts every release has, compares the ways projects number their versions, and sets out two rules I hold to on every line I maintain: the release ladder, and the immutable tag.
+This chapter defines the word. It follows one real release from the first issue to the published package. It separates a release from a deployment and from a change, names the parts of a release, and compares version schemes. It ends with two rules I keep on every line I maintain: the release ladder and the immutable tag.
 
 ---
 
 ## Case study: webship-js 2.0.11, one afternoon from round to release
 
-webship-js is the Webship test tool that runs Gherkin features in a real browser with Playwright and Cucumber-js. Version 2.0.10 was published on 2026-11-13. On 2026-11-16 we ran a testing round with one goal: take every built-in step through a feature, in Chromium, Firefox and WebKit, on Node 20, 22 and 24. This is how that round became a release on the same afternoon. All times are UTC and come from the public repository.
+webship-js is the Webship test tool that runs Gherkin features in a real browser with Playwright and Cucumber-js. Version 2.0.10 was published on 2026-11-13. On 2026-11-16 we ran a testing round with one goal: take every built-in step through a feature, in Chromium, Firefox and WebKit, on Node 20, 22 and 24. The round became a release the same afternoon. All times are UTC, from the public repository.
 
-**1. Each finding became an issue.** Two issues prepared the ground: the issue and pull request templates (#336, opened at 12:01) and the CI workflow (#338, 13:16). The first finding of the round followed at 13:29 (#340, "Step examples name steps that do not exist, and nothing checks the examples"). The titles state the fact, not the request. #363 reads: "The text, element and wait assertions fail with a raw Playwright timeout: no word on what was looked for, no hint".
+**1. Each finding became an issue.** Two issues prepared the ground: the issue and pull request templates (#336, opened at 12:01) and the CI workflow (#338, 13:16). The first finding of the round followed at 13:29 (#340, "Step examples name steps that do not exist, and nothing checks the examples"). The titles state the fact, not a request. #363 reads: "The text, element and wait assertions fail with a raw Playwright timeout: no word on what was looked for, no hint".
 
-**2. Each issue got its own pull request.** #387 fixed #363. Its description gives the proof in numbers: 27 scenarios that must fail, each checked for the message it must fail with, and the whole suite passing locally in Chromium, "487 scenarios, 2444 steps, 9 min 13 s". The commit carries `AI-Generated: Yes` and a `Co-Authored-By` trailer. The Checkpoints list ends the description, and the two review lines stay unticked, because no human had reviewed it yet. The pull request was merged at 15:36.
+**2. Each issue got its own pull request.** #387 fixed #363. Its description gives the proof in numbers: 27 scenarios that must fail, each checked for the message it must fail with, and the whole suite passing locally in Chromium, "487 scenarios, 2444 steps, 9 min 13 s". The commit carries `AI-Generated: Yes` and a `Co-Authored-By` trailer. The Checkpoints list ends the description. The two review lines stay unticked: no human had reviewed it yet. The pull request was merged at 15:36.
 
-**3. The release issue carried the notes.** At 16:38 I opened #392, "Release Webship-js 2.0.11". Its body was the release note itself: "28 pull requests merged since 2.0.10", one line per change, each with the pull request and the issue it closed. The notes existed, and could be read and corrected, before any tag existed.
+**3. The release issue carried the notes.** At 16:38 I opened #392, "Release Webship-js 2.0.11". Its body was the release note itself: "28 pull requests merged since 2.0.10", one line per change, each with the pull request and the issue it closed. The notes could be read and corrected before any tag existed.
 
 **4. The release pull request changed one line.** #393 says: "Version 2.0.11 in `package.json`. Nothing else changes. After the merge and a green run on `2.0.x`: the tag `2.0.11`, `npm publish` and the GitHub release." It was merged at 16:52.
 
@@ -197,26 +197,26 @@ webship-js is the Webship test tool that runs Gherkin features in a real browser
 
 **8. The next release came from the next round.** 2.0.12 was published at 03:50 the following morning, from a second round that read the book *Automated Functional Testing Recipes* against the tool: 57 pull requests.
 
-From the first finding to the package on npm took about three hours and forty minutes; from the first issue of the release, about five hours. From the release issue to npm took under thirty minutes, because by then there was nothing left to decide.
+From the first finding to the package on npm took about three hours and forty minutes; from the first issue of the release, about five hours. From the release issue to npm took under thirty minutes. By then nothing was left to decide.
 
 One honest note. Under the title rule this book recommends (see Chapter 16, Commit Messages), the release issue would read `task: #392 Release webship-js 2.0.11`. The rule settled later; the record keeps the old title.
 
 ## A release is a promise
 
-The case study shows the mechanics. Underneath them is a promise with four parts:
+The case study shows the mechanics. Behind them is a promise in four parts:
 
 - **This exact thing.** The version names one set of files, and it will always name the same set.
 - **Works as described.** The notes say what changed, and the evidence says it was tested.
 - **For these people.** The notes say who should take it and who should wait.
 - **For this long.** The support statement says when the promise ends.
 
-Each later chapter strengthens one of those parts. The version and the tag make the first part true (this chapter). The release notes and the tests make the second part believable (Chapters 6 and 11). The reader-first note makes the third part explicit (Chapter 2). The calendar and the support window make the fourth part dependable (Chapter 3).
+Later chapters each strengthen one part. The version and the tag make the first part true (this chapter). The release notes and the tests make the second part believable (Chapters 6 and 11). The reader-first note makes the third part explicit (Chapter 2). The calendar and the support window make the fourth part dependable (Chapter 3).
 
-The promise is the reason a release differs from a merge. A merge tells the team that the branch moved. A release tells everyone else that they may now rely on it.
+The promise is what makes a release different from a merge. A merge tells the team the branch moved. A release tells everyone else they may now rely on it.
 
 ## Release, deployment and change
 
-Three words are often used as if they meant the same thing. They do not, and keeping them apart makes every later decision easier.
+People often use these three words as if they meant the same thing. They do not. Keeping them apart makes later decisions easier.
 
 **Release.** ITIL 4, the IT service management framework, defines the purpose of its release management practice as "to make new and changed services and features available for use". It treats deployment management as a separate practice, and AXELOS, its publisher, argues that release management is "different to change enablement".
 
@@ -232,15 +232,15 @@ Three words are often used as if they meant the same thing. They do not, and kee
 
 Google's site reliability engineering (SRE) book shows why the split matters. Its release engineering chapter rests on four principles: a self-service model, high velocity, hermetic builds, and the enforcement of policies and procedures. Its chapter on reliable launches describes flag frameworks that "roll out many changes in parallel, each to a few servers, users, entities, or datacenters" and can "independently revert each such change immediately". With a feature flag, code can be deployed without being released. Martin Fowler's article on feature toggles adds the cost: "Savvy teams view their Feature Toggles as inventory which comes with a carrying cost."
 
-The split also explains a common failure. Spotify told a user on its community forum that "we really don't post or share release notes anymore since features are rolled out and changed/improved often." Continuous deployment and staged flags make one note per version harder to write. They do not remove the reader's need to know what changed. The honest answer is to describe the rollout, not to stop writing.
+The split also explains a common failure. Spotify told a user on its community forum that "we really don't post or share release notes anymore since features are rolled out and changed/improved often." Continuous deployment and staged flags make one note per version harder to write. The reader still needs to know what changed. The honest answer is to describe the rollout, not to stop writing.
 
-Mobile stores show the opposite limit. Apple's phased release goes from 1% to 100% over seven days and can be paused. Google Play's staged rollout can be halted, but "no additional users will receive the app version", and nobody is rolled back. A store release cannot be taken back from the people who already have it. That makes the release, not the deployment, the point of no return.
+Mobile stores show the opposite limit. Apple's phased release goes from 1% to 100% over seven days and can be paused. Google Play's staged rollout can be halted, but "no additional users will receive the app version", and nobody is rolled back. A store release cannot be taken back from people who already have it. The release, not the deployment, is the point of no return.
 
-For the projects I maintain, the three are close together. A Composer package, an npm package or a Drupal project has no servers of mine to deploy to. The release is the tag, the package and the note, and the deployment happens on each user's site, at a time they choose. That is why the note and the support statement carry so much weight: they are the only part of the release I can still talk to the user through.
+For the projects I maintain, the three are close together. A Composer package, an npm package or a Drupal project has no servers of mine to deploy to. The release is the tag, the package and the note, and the deployment happens on each user's site, at a time they choose. So the note and the support statement carry the weight: they are the only part of the release through which I still speak to the user.
 
 ## The parts of a release
 
-Every release I have studied for this book, from a Linux kernel to an app-store update, has the same six parts. Some projects make a part thin. None leaves one out without the reader noticing.
+Every release I studied for this book, from a Linux kernel to an app-store update, has the same six parts. Some projects make a part thin. None leaves one out without the reader noticing.
 
 | Part | What it answers | Examples |
 |---|---|---|
@@ -328,7 +328,7 @@ The distribution I have released since 2016 lived through this. Its versions fol
 
 ### Declared exceptions
 
-Two well-known projects say plainly that they do not follow SemVer, and saying so is itself a service to the reader.
+Two well-known projects say plainly that they do not follow SemVer. Saying so helps the reader.
 
 WordPress: "WordPress version numbers have three parts, and the first two define a major release ... 4.0 is no bigger than 3.9 or 4.1."
 
@@ -351,11 +351,11 @@ Whatever the scheme, write it down. A project that says "we follow SemVer" or "w
 
 ### The tag prefix
 
-The tag prefix is a small decision that should still be written down. At Webship, Drupal projects use bare tags (`11.0.2`). webship/patches uses `11.0.N`, where only the last segment increments, and webship/drupal-patches keeps one branch per Drupal core `MAJOR.MINOR` with semantic versions inside it (`11.4.0`, `11.4.1`). The npm packages of the Workspace, its plugins and the step packs use a `v` prefix (`v1.0.68`). webship-js itself is tagged without one (`2.0.11`). Each convention follows the registry that reads it.
+The tag prefix is a small decision. Write it down anyway. At Webship, Drupal projects use bare tags (`11.0.2`). webship/patches uses `11.0.N`, where only the last segment increments, and webship/drupal-patches keeps one branch per Drupal core `MAJOR.MINOR` with semantic versions inside it (`11.4.0`, `11.4.1`). The npm packages of the Workspace, its plugins and the step packs use a `v` prefix (`v1.0.68`). webship-js itself is tagged without one (`2.0.11`). Each convention follows the registry that reads it.
 
 ## The release ladder
 
-A release ladder is the set of steps a version climbs before it is called stable. The names are nearly universal; the rungs differ.
+A release ladder is the set of steps a version climbs before it is called stable. The names are nearly universal. The rungs differ.
 
 | Rung | Promise | Who may use it |
 |---|---|---|
@@ -376,7 +376,7 @@ Projects write their rungs down.
 
 ### The ladder in my own practice
 
-Every new major of the distribution opens with a `-dev` release node on the day its branch starts: `9.0.x-dev` on 2020-06-04, `10.0.x-dev` on 2022-05-05, `11.0.x-dev` on 2026-01-11. The ladder above it has been as long as the work needed:
+Every new major of the distribution opens with a `-dev` release node on the day its branch starts: `9.0.x-dev` on 2020-06-04, `10.0.x-dev` on 2022-05-05, `11.0.x-dev` on 2026-01-11. The ladder above it was as long as the work needed:
 
 | Line | Alphas | Betas | RCs | Stable |
 |---|---|---|---|---|
@@ -384,11 +384,11 @@ Every new major of the distribution opens with a `-dev` release node on the day 
 | `10.0` | 2 | 2 | 3 | 10.0.0 |
 | `11.0` | 3 | 2 | 1 | 11.0.0 (2026-09-08) |
 
-The ladder can also be short when the work is already proven. Webship Workspace went from 1.0.0-alpha1 through beta1, beta2 and rc1 to 1.0.0 on one day, 2026-11-09, and then to 1.0.N releases. Even on one day, each rung was a real, published version that could be installed and tested before the next one.
+The ladder can also be short when the work is already proven. Webship Workspace went from 1.0.0-alpha1 through beta1, beta2 and rc1 to 1.0.0 on one day, 2026-11-09, and then to 1.0.N releases. Even on one day, each rung was a published version that people could install and test before the next.
 
 ### Each rung carries its own warning
 
-A pre-release must say what it is not. The first alpha of the distribution's 10.0 line opened with two lines I would write again today:
+A pre-release must say what it is not. The first alpha of the distribution's 10.0 line opened with two warnings. I would keep the message today and tighten the words. Before:
 
 ```markdown
 ### Only for testing!. Do not use in production or live sites yet!.
@@ -397,11 +397,19 @@ A pre-release must say what it is not. The first alpha of the distribution's 10.
 managed when the stable 10.0.0 goes out!.
 ```
 
+After:
+
+```markdown
+### For testing only. Do not use on a live site.
+
+### There is no update path from this release. It starts with 10.0.0.
+```
+
 Drupal's security policy draws the same line from the other side: alpha, beta and RC releases are not covered by security advisories. A reader who installs a pre-release should know they are on their own, and the note is where they learn it. Chapter 3 returns to these honest stability statements.
 
 ### Sort pre-releases by number, not by text
 
-One small trap deserves a rule. The release agents for recipes carry it: "Each component's first not-yet-released pre-release ... do NOT string-sort, `beta10` < `beta2` lexically." A list sorted as text puts `beta10` before `beta2`. SemVer avoids this with dot-separated numeric identifiers (`1.0.0-beta.10`), and tools that compare versions properly do the rest. A script that picks "the latest tag" with a plain `sort` will one day pick the wrong one:
+One small trap needs a rule. My release checklist for recipes carries it: "Each component's first not-yet-released pre-release ... do NOT string-sort, `beta10` < `beta2` lexically." A list sorted as text puts `beta10` before `beta2`. SemVer avoids this with dot-separated numeric identifiers (`1.0.0-beta.10`), and tools that compare versions properly do the rest. A script that picks "the latest tag" with a plain `sort` will one day pick the wrong one:
 
 ```bash
 # Wrong: text order puts 11.0.0-beta10 before 11.0.0-beta2
@@ -413,9 +421,9 @@ git tag --list '11.0.0-beta*' --sort=version:refname | tail -n 1
 
 ## Tags are immutable
 
-The last rule of this chapter is short. **A released tag never moves.** In the words of the release agents I use: "Re-release = a NEW tag, never `git tag -f`", because "Packagist rejects moved tags".
+The last rule is short. **A released tag never moves.** In the words of my release checklist: "Re-release = a NEW tag, never `git tag -f`", because "Packagist rejects moved tags".
 
-The rule is older than any registry. SemVer says that when a breaking change ships by mistake in a minor release, the fix is a new release that restores compatibility, and the released version is never modified. Keep a Changelog keeps a bad version in the record and marks it: `## [0.0.5] - 2014-12-13 [YANKED]`. A moved tag breaks both promises at once. Two people who installed "2.0.11" now hold different code, and the note describes only one of them.
+The rule is older than any registry. SemVer says that when a breaking change ships by mistake in a minor release, the fix is a new release that restores compatibility, and the released version is never modified. Keep a Changelog keeps a bad version in the record and marks it: `## [0.0.5] - 2014-12-13 [YANKED]`. A moved tag breaks both promises. Two people who installed "2.0.11" now hold different code, and the note describes only one of them.
 
 The working practice has five steps:
 
@@ -444,7 +452,7 @@ For the distribution, the verification goes on after the tag. packages.drupal.or
 
 ## Webship among the big projects
 
-The table places the practice described in this chapter beside four projects with long records. Each row comes from the sources in Further reading.
+The table sets this chapter's practice beside four projects with long records. Each row comes from the sources in Further reading.
 
 | Project | Scheme | Ladder | Tag | Release of record |
 |---|---|---|---|---|
@@ -454,7 +462,7 @@ The table places the practice described in this chapter beside four projects wit
 | curl | `X.Y.Z` | 8-week windows | signed `curl-8_24_0` | `RELEASE-NOTES` |
 | Webship | SemVer, bare or `v` | dev, alpha, beta, rc | annotated | node or GitHub release |
 
-The scale is very different. The forms are not. Each project names one version, ties it to one tagged commit, publishes notes in a fixed place, and climbs some kind of ladder first. That common shape is what this book calls the art of releasing.
+The scale differs. The forms do not. Each project names one version, ties it to one tagged commit, publishes notes in a fixed place, and climbs a ladder first. This book calls that common shape the art of releasing.
 
 ## Chapter Summary
 
@@ -520,15 +528,15 @@ The scale is very different. The forms are not. Each project names one version, 
 
 ---
 
-A release note is written once and read many times, by people the writer will never meet. Most of them read only the first lines. Each of them came with one question: do I need to do something?
+A release note is written once and read many times, by people the writer will never meet. Most read only the first lines. Each comes with one question: do I need to do something?
 
-This chapter is about those readers. It names who they are, shows how the large projects write for several of them at once in layers, sets out the one rule that serves all of them (write for the next action), names the most common way notes fail, and shows how my own notes changed over thirteen years as I learned who was reading.
+This chapter is about those readers. It names them and shows how large projects write for several at once, in layers. It sets out one rule that serves them all: write for the next action. It names the most common way notes fail, and shows how my own notes changed over thirteen years as I learned who was reading.
 
 ---
 
 ## Who reads a release note
 
-The writer of a note usually pictures one reader: someone like themselves, who knows the code. That reader matters least. They can read the commits. The note exists for everyone else.
+The writer of a note usually pictures one reader: someone like themselves, who knows the code. That reader matters least. They can read the commits. The note is for everyone else.
 
 | Reader | First question | What serves them |
 |---|---|---|
@@ -540,7 +548,7 @@ The writer of a note usually pictures one reader: someone like themselves, who k
 | Security team | Which advisory, which version fixes it? | IDs, severity, fixed versions |
 | App-store user | Why should I install this? | a few plain sentences |
 
-The projects that write well have found a form for each of these readers.
+Projects that write well have a form for each of these readers.
 
 ### Users
 
@@ -552,7 +560,7 @@ A site owner needs to know whether to act today. Drupal's security release 11.4.
 
 ### Administrators
 
-An administrator rolls a release out to many machines and needs to know what might go wrong. Every Windows update article has a Known issues block with Symptoms, Workaround and Next steps. The December 2026 article lists "Files synced through Autodesk Desktop Connector might become unreadable" beside its fixes. Apple's developer release notes give known issues with a **Workaround:** line. Android's platform notes add a sentence every tracker owner should copy: "These issues are already known, so there's no need to file additional reports."
+An administrator rolls a release out to many machines and needs to know what might break. Every Windows update article has a Known issues block with Symptoms, Workaround and Next steps. The December 2026 article lists "Files synced through Autodesk Desktop Connector might become unreadable" beside its fixes. Apple's developer release notes give known issues with a **Workaround:** line. Android's platform notes add a sentence every tracker owner should copy: "These issues are already known, so there's no need to file additional reports."
 
 ### Developers
 
@@ -560,7 +568,7 @@ A developer needs the breaking changes and a path through them. PHP's release an
 
 ### Packagers
 
-A packager rebuilds the release for a distribution and cares what moved underneath. Terraform's 1.17.3 note says exactly that and nothing more: "This patch release contains dependency bumps ([#39564]) and upgrades the version of Go used to build the Terraform binary to Go 1.26.11 ([#39540])." Debian's point-release announcement says what it is not: "Please note that the point release does not constitute a new version of Debian 13 but only updates some of the packages included."
+A packager rebuilds the release for a distribution and cares what moved underneath. Terraform's 1.17.3 note says that and nothing more: "This patch release contains dependency bumps ([#39564]) and upgrades the version of Go used to build the Terraform binary to Go 1.26.11 ([#39540])." Debian's point-release announcement says what it is not: "Please note that the point release does not constitute a new version of Debian 13 but only updates some of the packages included."
 
 ### Security teams
 
@@ -572,11 +580,11 @@ The app-store reader has the least space and the least patience. Apple allows 4,
 
 ### The next maintainer
 
-One more reader is easy to forget: the person who opens the note a year later to find out when something changed and why. Often that person is me. A note that links its issues and names its versions serves that reader for as long as the project lives.
+One more reader is easy to forget: the person who opens the note a year later to find when and why something changed. Often that person is me. A note that links its issues and names its versions serves that reader for the life of the project.
 
 ## Three layers for three distances
 
-No single page can serve all those readers. The strongest projects write three layers, each for a different distance from the code: a highlight post for everyone, a reference note for the person upgrading, and the full log for the record.
+No single page serves all those readers. The strongest projects write three layers, each for a different distance from the code: a highlight post for everyone, a reference note for the person upgrading, and the full log for the record.
 
 | Project | Highlight post | Reference note | Full log |
 |---|---|---|---|
@@ -623,7 +631,7 @@ WordPress adds a layer before the release. During beta, the team publishes dev n
 
 ## Two layers at the least
 
-A small project does not need three layers. It needs two: a complete record, and a short post for people. Keep a Changelog states the first principle plainly: "Changelogs are _for humans_, not machines." Its tagline warns against the shortcut: "Don't let your friends dump git logs into changelogs."
+A small project needs two layers, not three: a complete record, and a short post for people. Keep a Changelog states the first principle plainly: "Changelogs are _for humans_, not machines." Its tagline warns against the shortcut: "Don't let your friends dump git logs into changelogs."
 
 jQuery makes the second layer impossible to skip. Its release tool refuses to run without a blog post:
 
@@ -635,13 +643,13 @@ if ( !blogURL || !blogURL.startsWith( "https://blog.jquery.com/" ) ) {
 
 The post is a release gate, not a courtesy. Bootstrap pairs generated GitHub release notes with a blog post per release. VS Code publishes a monthly "Updates" page while its GitHub release is a single link. DDEV writes a GitHub release with installation commands and highlights, then a blog post that thanks people by name.
 
-My own practice fits the same pattern. For the distribution, the drupal.org release node is the release of record, and GitHub is a mirror: of 41 GitHub releases on its mirror, 13 are empty or carry only GitHub's automatic "Full Changelog" link, and after 11.0.0-beta1 no GitHub release was cut at all. For webship-js and the Workspace core, the GitHub release is the record, and the webship.co release page, with its banner and the home page's "latest releases" list, is the post for people. Each Workspace release also gets a one-clause line in the project's own `releases.md`, for example "1.0.28 (the core: a help guide for using plugins, Nextcloud in the catalogue, ...)".
+My own practice follows the same pattern. For the distribution, the drupal.org release node is the release of record, and GitHub is a mirror: of 41 GitHub releases on its mirror, 13 are empty or carry only GitHub's automatic "Full Changelog" link, and after 11.0.0-beta1 no GitHub release was cut at all. For webship-js and the Workspace core, the GitHub release is the record, and the webship.co release page, with its banner and the home page's "latest releases" list, is the post for people. Each Workspace release also gets a one-clause line in the project's own `releases.md`, for example "1.0.28 (the core: a help guide for using plugins, Nextcloud in the catalogue, ...)".
 
-A thin GitHub release that only points elsewhere is a known complaint. TypeScript issue #65844, opened on 2026-12-08, says: "GitHub Releases doesn't contain what's new ... Just a link to npm". If a reader is likely to look in a place, the note should be there.
+A thin GitHub release that only points elsewhere is a known complaint. TypeScript issue #65844, opened on 2026-12-08, says: "GitHub Releases doesn't contain what's new ... Just a link to npm". If readers look in a place, put the note there.
 
 ## Write for the next action
 
-One rule serves every reader in the table above. Drupal states it best, in its guide to writing core release notes. Each snippet should "explain what changed, who is affected, and what (if anything) the affected users need to do as a result."
+One rule serves every reader in the table. Drupal states it best, in its guide to writing core release notes. Each snippet should "explain what changed, who is affected, and what (if anything) the affected users need to do as a result."
 
 That is three questions:
 
@@ -649,13 +657,13 @@ That is three questions:
 2. **Who is affected?** So everyone else can stop reading.
 3. **What do they need to do?** Including "nothing", said plainly.
 
-Other projects arrive at the same rule from different directions. Kubernetes asks every pull request, "Does this PR introduce a user-facing change?", and requires a release-note block or `NONE`. Its guide says: "Write your release notes in the past tense", "Keep your release notes relevant to the end user", and include "action required" when an upgrade needs action. Its example reads like a finished note: "Fixed a bug that prevents dry-run from being honored for the pod/eviction sub-resource."
+Other projects reach the same rule by other routes. Kubernetes asks every pull request, "Does this PR introduce a user-facing change?", and requires a release-note block or `NONE`. Its guide says: "Write your release notes in the past tense", "Keep your release notes relevant to the end user", and include "action required" when an upgrade needs action. Its example reads like a finished note: "Fixed a bug that prevents dry-run from being honored for the pod/eviction sub-resource."
 
 OpenJDK writes the note inside the bug tracker, as a sub-task of the fix, and makes the engineer who owns the issue responsible for it: "The release note should be generated before the fix is reviewed". The note "should describe changes that are important for a user to take into account when they are upgrading", and its one-sentence summary should "succinctly describe what has actually changed, not be the original bug title". The guide warns that "the release notes are often copied verbatim (including typos)", so the wording gets "rather picky review comments".
 
 ### From issue title to note line
 
-The last OpenJDK rule is the one most often missed. An issue title describes a problem. A note line describes the result. Here is the pair from the webship-js case study in Chapter 1:
+The last OpenJDK rule is the one most often missed. An issue title describes a problem. A note line describes the result. Here is the pair from the Chapter 1 case study:
 
 ```text
 Issue #363 (the problem):
@@ -668,7 +676,7 @@ Release note line in 2.0.11 (the result):
   timeout (#363).
 ```
 
-The note keeps the subject of the title, so a reader can trace it, and replaces the complaint with what now happens. It names the old behaviour once ("instead of a raw 45-second timeout"), so a reader who saw that error knows this line is about them.
+The note keeps the subject of the title, so a reader can trace it, and replaces the complaint with what now happens. It names the old behaviour once ("instead of a raw 45-second timeout"), so a reader who saw that error knows the line is for them.
 
 The same discipline works in any tracker. An OpenJDK release-note sub-task might read:
 
@@ -712,9 +720,17 @@ The phrase fails for three reasons:
 - **It hides security fixes** that users should hurry to install.
 - **It wastes the one place** where users read about the product.
 
-Whimsy fails the same way. Slack's desktop note for 4.53.304 reads: "We tuned up the engine and gave the interiors a thorough clean." Slack's security releases, though, switch to plain words: "This release includes security improvements. Updating is recommended." That second sentence is the part worth copying.
+Whimsy fails the same way. Slack's desktop note for 4.53.304 reads: "We tuned up the engine and gave the interiors a thorough clean." Slack's security releases, though, switch to plain words: "This release includes security improvements. Updating is recommended." Copy that second sentence.
 
-A release with nothing visible to users can still be described precisely. Terraform's note above is the model: two changes, named, with their pull requests. When a release only moves dependencies, say which and to what. The distribution's notes have done this for years with lines such as "Updated **OpenAPI for JSON:API** module from `3.0.2` to `3.0.4` and kept needed patches". For a distribution, dependency movement is most of the work, which is why its notes give "Updates" a section of its own (Chapter 4, Thirteen Years of Release Notes).
+A release with nothing visible to users can still be described precisely. Terraform's note above is the model: two changes, named, with their pull requests. When a release only moves dependencies, say which and to what. A generic before and after:
+
+```text
+Before:  Bug fixes and performance improvements.
+After:   Updated the payment library from 4.2.0 to 4.2.3 (security fix,
+         GHSA-xxxx-xxxx-xxxx). Cart pages load in 0.8 s, down from 1.9 s,
+         on a cart of 50 items (#123).
+```
+ The distribution's notes have done this for years with lines such as "Updated **OpenAPI for JSON:API** module from `3.0.2` to `3.0.4` and kept needed patches". For a distribution, dependency movement is most of the work, which is why its notes give "Updates" a section of its own (Chapter 4, Thirteen Years of Release Notes).
 
 ## Quantify
 
@@ -722,11 +738,11 @@ A number turns a claim into a fact the reader can check. Storybook writes: "Core
 
 I try to write the same way. The webship-js 2.0.11 note says "425 of 425 are now exercised by a feature (275 before)." The Workspace 1.0.29 note gives a contrast ratio: "Their code box keeps the code colours: 12.7 to 1, where it was 1.14 to 1". The release of the first book, *Automated Functional Testing Recipes*, gives its page count and the result of the EPUB check: "The EPUB passes epubcheck with no errors or warnings."
 
-Before and after is the most useful pair of numbers. "Faster" asks the reader to believe. "From 39 s to 2.2 s" asks them to measure.
+Before and after is the most useful pair of numbers. "Faster" asks the reader to believe. "From 39 s to 2.2 s" lets them measure.
 
 ## Reader-first notes in my own practice
 
-My notes did not start reader-first. They became so, one reader at a time. Chapter 4 tells the full history; here is the part that concerns the reader.
+My notes did not start reader-first. They got there one reader at a time. Chapter 4 tells the full history. Here is the part about the reader.
 
 In 2016 the notes of the distribution were the commit log: one line per commit, in drupal.org's `Issue #N by X: Summary` form. From 8.x-4.05, in July 2017, they had five sections: Highlighted important changes, Added, Changed, Updates and Fixes. From 2018 every note opened with how to install that exact version. In 2025 the bullets took commit types and the drupal.org "By:" credit form. In 2026 they began to answer the reader's first questions before anything else.
 
@@ -742,7 +758,7 @@ sites to Drupal ~11.4. It is not for starting new projects: start a new
 project on the latest ~11.0.0.
 ```
 
-Six notes carry that section. A reader who is starting a new project stops reading after the second sentence, which is the point.
+Six notes carry that section. A reader starting a new project stops after the second sentence. That is the point.
 
 ### At a glance
 
@@ -750,7 +766,7 @@ The 9.2.0, 9.2.1 and 11.0.0 notes carry "At a glance": five or six plain sentenc
 
 ### Upgrading from
 
-Every Workspace and webship-js 2.x note has an "Upgrading from" section right after the summary. Often its whole text is "Nothing to do." When there is something to do, it says exactly what. From Workspace 1.0.29:
+Every Workspace and webship-js 2.x note has an "Upgrading from" section right after the summary. Often its whole text is "Nothing to do." When there is something to do, it says what. From Workspace 1.0.29:
 
 ```markdown
 ## What changed since 1.0.28
@@ -770,11 +786,11 @@ The summary is one sentence of outcomes, written for a person, not a list of com
 
 ### A behaviour change gets its own heading
 
-When a release makes an existing suite behave differently, the reader who maintains that suite must not miss it. webship-js 2.0.6 gave it a heading of its own, "Behaviour change for a11y gates", and said: "The impact gate is now cumulative: ... Suites that gated on serious alone get stricter". This is the same idea as Rust's "Compatibility Notes" and Kubernetes' "action required", applied to a test tool.
+When a release changes how an existing suite behaves, the person who maintains that suite must not miss it. webship-js 2.0.6 gave it a heading of its own, "Behaviour change for a11y gates", and said: "The impact gate is now cumulative: ... Suites that gated on serious alone get stricter". This is the same idea as Rust's "Compatibility Notes" and Kubernetes' "action required", applied to a test tool.
 
 ### Then short again
 
-Reader-first does not mean long. In November 2026 the patch releases of the distribution (11.0.1 to 11.0.5, 10.1.3 to 10.1.5, 9.2.2 to 9.2.4) went back to a minimal form: a row of badges, the install block, and one to three bullets. When a release has one change, the five-section skeleton is dropped. One example:
+Reader-first does not mean long. In November 2026 the patch releases of the distribution (11.0.1 to 11.0.5, 10.1.3 to 10.1.5, 9.2.2 to 9.2.4) went back to a minimal form: a row of badges, the install block, and one to three bullets. When a release has one change, I drop the five-section skeleton. One example:
 
 ```text
 fix: #3641667 The distribution cannot install on Drupal 11.5: core reads
@@ -786,7 +802,7 @@ The rule is not "write more". The rule is "write what this reader needs, and sto
 
 ## One note for each kind of package
 
-Different packages have different readers, so at Webship each package type has its own documented form. The forms are kept in the release agents, so every release of a type looks the same.
+Different packages have different readers, so at Webship each package type has its own written form. The forms live in my release checklists, so every release of a type looks the same.
 
 | Package type | Main reader | Note form |
 |---|---|---|
@@ -803,7 +819,7 @@ One line never appears in any of these notes: `AI-Generated: Yes`. It belongs in
 
 ## Readers and the projects that serve them
 
-The table brings the chapter together: each reader, what they need first, a project that serves them well, and where my own notes stand.
+The table sums up the chapter: each reader, what they need first, a project that serves them well, and where my own notes stand.
 
 | Reader | Needs first | Good example | Webship practice |
 |---|---|---|---|
@@ -881,21 +897,21 @@ The table brings the chapter together: each reader, what they need first, a proj
 
 ---
 
-People do not trust a release because its note says it is good. They trust it because the last ten releases came when they were expected, said what they were, and were supported for as long as promised. Trust is a forecast that keeps coming true.
+People do not trust a release because its note says it is good. They trust it because the last ten releases came when expected, said what they were, and were supported as long as promised. Trust is a forecast that keeps coming true.
 
-This chapter is about the three things that make that forecast possible: a published calendar, a support window printed on the release, and statements that say honestly how stable a release is. It closes with the evidence a release can carry, and with the weekly rhythm I adopted for my own cores in December 2026.
+This chapter covers what makes that forecast possible: a published calendar, a support window printed on the release, and an honest statement of how stable a release is. It closes with the evidence a release can carry, and the weekly rhythm I adopted for my own cores in December 2026.
 
 ---
 
 ## Trust is a record, not a claim
 
-Every reader of Chapter 2 asks, sooner or later, three questions that no single note can answer:
+Every reader of Chapter 2 asks, sooner or later, three questions no single note can answer:
 
 1. **When is the next one?** So they can plan the work to take it.
 2. **How long will this one be supported?** So they know when they must move.
 3. **How far can I rely on it today?** So they can decide whether to take it at all.
 
-The first question is answered by a calendar, the second by a support statement, the third by an honest stability statement. All three are written before the reader needs them, and all three are judged later against what actually happened. A project that publishes a calendar and keeps it earns more trust than one that publishes nothing, and a project that publishes a calendar and misses it loses more. That is why the best projects write their calendars carefully and their exceptions in advance.
+The first question is answered by a calendar, the second by a support statement, the third by an honest stability statement. All three are written before the reader needs them, and judged later against what happened. A project that publishes a calendar and keeps it earns more trust than one that publishes nothing. A project that publishes one and misses it loses more. So the best projects write their calendars carefully and their exceptions in advance.
 
 ## Published calendars
 
@@ -917,7 +933,7 @@ The mature projects in this book publish their dates before the work starts. The
 | PostgreSQL | minors: second Thursday of Feb, May, Aug, Nov | "at least once every three months" |
 | Chrome | every two weeks | since Chrome 153, September 2026 |
 
-The details behind each row are worth reading, because each project shaped its calendar for its readers.
+Each project shaped its calendar for its readers. The details follow.
 
 ### The Drupal Wednesdays
 
@@ -933,11 +949,11 @@ curl writes its rhythm in one sentence: "We normally do releases every 8 weeks o
 
 ### Browsers on faster trains
 
-Browser calendars moved in 2026. Chrome announced: "Starting September 2026, Chrome will move to a two-week release cycle, from the current four-week cycle." The first release on the new cycle was Chrome 153 on 8 September 2026. "Extended Stable will continue with its existing eight-week cycle." Firefox's published calendar, as of December 2026, shows release days 14 days apart (163 on 12 January 2027, 164 on 26 January). The page states no cadence in words; the spacing is read from the dates.
+Browser calendars moved in 2026. Chrome announced: "Starting September 2026, Chrome will move to a two-week release cycle, from the current four-week cycle." The first release on the new cycle was Chrome 153 on 8 September 2026. "Extended Stable will continue with its existing eight-week cycle." Firefox's published calendar, as of December 2026, shows release days 14 days apart (163 on 12 January 2027, 164 on 26 January). The page states no cadence in words. The spacing comes from the dates.
 
 ### A calendar you can compute
 
-A rule such as "the second Tuesday" is easy to state and easy to get wrong in a script. The same small function computes all of them:
+A rule such as "the second Tuesday" is easy to state and easy to get wrong in a script. One small function computes them all:
 
 ```python
 import calendar
@@ -959,20 +975,20 @@ print(nth_weekday(2027, 1, calendar.TUESDAY, 3))     # Oracle CPU: 2027-01-19
 
 ### The date is fixed, the scope is not
 
-A calendar only works if the date wins over the feature. Mark Reinhold, proposing OpenJDK's six-month train in 2017, stated the rule: "Any particular feature, large or small, is merged only when it's nearly finished. If a feature misses the current train then that's unfortunate but it's not the end of the world, since the next train will already be waiting". Rust's book says the same of its train: "every six weeks, a release 'leaves the station'". The Linux kernel has a two-week merge window, and after it closes, "only patches which fix problems should be submitted to the mainline."
+A calendar works only if the date wins over the feature. Mark Reinhold, proposing OpenJDK's six-month train in 2017, stated the rule: "Any particular feature, large or small, is merged only when it's nearly finished. If a feature misses the current train then that's unfortunate but it's not the end of the world, since the next train will already be waiting". Rust's book says the same of its train: "every six weeks, a release 'leaves the station'". The Linux kernel has a two-week merge window, and after it closes, "only patches which fix problems should be submitted to the mainline."
 
-A fixed date still needs judgement at the end. Linus Torvalds' mail for Linux 6.18 shows the judgement in plain words: "there was nothing that made me feel like this needs more time to cook. So 6.18 is tagged and pushed out."
+A fixed date still needs judgement at the end. Linus Torvalds' mail for Linux 6.18 shows it in plain words: "there was nothing that made me feel like this needs more time to cook. So 6.18 is tagged and pushed out."
 
 ### Write the exceptions into the calendar
 
-A calendar that pretends nothing can change will be broken, and the reader will remember. The good ones write the exceptions in:
+A calendar that pretends nothing can change will break, and the reader will remember. Good calendars write the exceptions in:
 
 - Drupal: "Not all core security windows will include a core security release," so sites should be ready whenever one is announced.
 - .NET: patches ship on Patch Tuesday, "however there is no guarantee that there will be a .NET release on any given Patch Tuesday".
 - Microsoft ships out-of-band updates "as needed"; Oracle issues Security Alerts for emergencies.
 - Fedora holds a Go/No-Go meeting against written release criteria. When the answer is no, it says so and gives a new date: "due to outstanding blocker bugs F44 Final was declared NO-GO in today's Go/No-GO meeting".
 
-An announced No-Go is a kept promise of a different kind: the project promised to ship only what met its criteria, and it did.
+An announced No-Go is a kept promise of another kind: the project promised to ship only what met its criteria, and it did.
 
 ## Support windows printed on the release
 
@@ -984,7 +1000,7 @@ OpenJDK puts an expiry date on each update: "It is not recommended that this ver
 
 ### Support tables
 
-Several projects publish a table that every release refers to. PHP's supported-versions page, as of 8 December 2026:
+Several projects publish a table every release refers to. PHP's supported-versions page, as of 8 December 2026:
 
 | Branch | Initial release | Active support until | Security support until |
 |---|---|---|---|
@@ -994,7 +1010,7 @@ Several projects publish a table that every release refers to. PHP's supported-v
 | 8.5 | 20 Nov 2025 | 31 Dec 2027 | 31 Dec 2029 |
 | 8.6 | 19 Nov 2026 | 31 Dec 2028 | 31 Dec 2030 |
 
-The rule behind it is two sentences: "Each release branch of PHP is fully supported for two years from its initial stable release." After that, "each branch is then supported for two additional years for critical security issues only." Support ends on 31 December, not on the anniversary, which makes the table easy to remember.
+The rule behind it is two sentences: "Each release branch of PHP is fully supported for two years from its initial stable release." After that, "each branch is then supported for two additional years for critical security issues only." Support ends on 31 December, not on the anniversary, so the table is easy to remember.
 
 Other projects state the rule and let the reader work out the dates:
 
@@ -1010,7 +1026,7 @@ Other projects state the rule and let the reader work out the dates:
 | OpenBSD | "the two most recent OpenBSD releases" |
 | Linux | longterm kernels, each with a projected end of life |
 
-Python's version page names each status in a sentence, which is the clearest support vocabulary I know. **Bugfix**, then **security**: "After two years (18 months for versions before 3.13), only security fixes are accepted and no more binaries are released." Then **end-of-life**: "Five years after a release, support ends."
+Python's version page names each status in a sentence. It is the clearest support vocabulary I know. **Bugfix**, then **security**: "After two years (18 months for versions before 3.13), only security fixes are accepted and no more binaries are released." Then **end-of-life**: "Five years after a release, support ends."
 
 ### A support statement you can copy
 
@@ -1042,11 +1058,11 @@ For a small project, the support statement can be four lines at the end of each 
 
 ### Several lines at once
 
-Supporting more than one line is a promise that costs work every release. The distribution I release has done it for most of its life. In 2018, three lines were maintained at once (8.x-4, 8.x-5 and 8.x-6), and on 2018-11-01 two of them were released the same day, with the third the next day. In November 2026, three lines were released on one day: 11.0.5, 10.1.5 and 9.2.4, on 2026-11-27. Each line has a reason to exist that its note states. The 9.2 line exists so that older sites can reach Drupal 11.4; its notes say who it is for (Chapter 2).
+Supporting more than one line costs work on every release. The distribution I release has done it for most of its life. In 2018, three lines were maintained at once (8.x-4, 8.x-5 and 8.x-6), and on 2018-11-01 two of them were released the same day, with the third the next day. In November 2026, three lines were released on one day: 11.0.5, 10.1.5 and 9.2.4, on 2026-11-27. Each line has a reason to exist that its note states. The 9.2 line exists so that older sites can reach Drupal 11.4; its notes say who it is for (Chapter 2).
 
 ## Honest stability statements
 
-The third question, "how far can I rely on it today?", is where trust is most easily lost. A release that sounds more stable than it is will be found out. A release that says exactly how stable it is will be forgiven its limits.
+The third question, "how far can I rely on it today?", is where trust is lost most easily. A release that sounds more stable than it is will be found out. A release that says how stable it is will be forgiven its limits.
 
 ### Say what a pre-release is not
 
@@ -1063,9 +1079,9 @@ The first line says who must not use it. The second says what is missing, and wh
 
 ### Say what a stable release still depends on
 
-A stable release can still rest on parts that are not stable, and the reader deserves to know which. The 11.0.0 note of the distribution has a section titled "Stability of 11.0.0". It explains that the stable release still needs `minimum-stability: dev`, because four upstream packages have no stable release yet. For each one, it names the package, its newest release, and the upstream issue that asks for a stable. A reader who sees `dev` in their lock file knows why, and knows where to follow it.
+A stable release can still rest on parts that are not stable. The reader should know which. The 11.0.0 note of the distribution has a section titled "Stability of 11.0.0". It explains that the stable release still needs `minimum-stability: dev`, because four upstream packages have no stable release yet. For each one, it names the package, its newest release, and the upstream issue that asks for a stable. A reader who sees `dev` in their lock file knows why, and knows where to follow it.
 
-A section of that kind can be copied as it is:
+A section of that kind can be copied as is:
 
 ```markdown
 ### Stability of ShopDemo 3.0.0
@@ -1083,13 +1099,13 @@ When both have stable releases, a patch release will drop the setting.
 
 ### Say what a release does not include
 
-Drupal's security release 11.4.14 does something uncommon. Its "Important update information" names what the release leaves out: "Symfony has issued a security update today that is not included in this release", "Sites are responsible for managing third-party dependency updates." and "It is recommended that you update Symfony along with this release." Without those three sentences, a site owner would update Drupal and believe they were safe.
+Drupal's security release 11.4.14 does something uncommon. Its "Important update information" names what the release leaves out: "Symfony has issued a security update today that is not included in this release", "Sites are responsible for managing third-party dependency updates." and "It is recommended that you update Symfony along with this release." Without those three sentences, a site owner would update Drupal and think they were safe.
 
 Debian's point releases are equally careful about what they are: "Please note that the point release does not constitute a new version of Debian 13 but only updates some of the packages included."
 
 ### Say when something was taken back
 
-Zoom's release notes for 30 November 2026 (iOS 7.2.6) record a retraction: two new FIPS policies were pulled and "will return in an upcoming release". Foundation's 6.9 note explains why a change was deferred: moving `@include` to `@use` "will need to be moved to the F7 release". Every Windows update article has a Known issues block, with Symptoms, Workaround and Next steps. Each of these admits a limit in public, and each makes the next note more believable.
+Zoom's release notes for 30 November 2026 (iOS 7.2.6) record a retraction: two new FIPS policies were pulled and "will return in an upcoming release". Foundation's 6.9 note explains why a change was deferred: moving `@include` to `@use` "will need to be moved to the F7 release". Every Windows update article has a Known issues block, with Symptoms, Workaround and Next steps. Each admits a limit in public, and each makes the next note more believable.
 
 ### Say which rule you follow
 
@@ -1097,7 +1113,7 @@ TypeScript says plainly that it does not follow SemVer, and what it promises ins
 
 ## Line-policy statements
 
-When a project keeps more than one line, the reader needs to know what each line will accept. Otherwise they wait for a feature on a line that will never get it.
+When a project keeps more than one line, the reader needs to know what each line accepts. Otherwise they wait for a feature on a line that will never get it.
 
 The 9.0.10 note of the distribution says it in two lines:
 
@@ -1109,7 +1125,11 @@ No changes on features in this release, All major changes will go into
 the **10.0.x** branch
 ```
 
-The 9.0.15 note repeats it: "No addition. All new additions will be in ~10.0.0".
+The 9.0.15 note repeats it: "No addition. All new additions will be in ~10.0.0". Today I would write the pair as one line:
+
+```markdown
+No new features or feature changes in 9.0.x. They go into 10.0.x.
+```
 
 The large projects write the same policy as a rule:
 
@@ -1122,7 +1142,7 @@ The rule and the note line do the same job at two distances. The rule tells cont
 
 ## End-of-life notices
 
-The end of support is the one release event that every user of a line will meet. It deserves its own notice, written early, and repeated in the notes of every release that comes before it.
+The end of support is the one release event every user of a line will meet. It needs its own notice, written early and repeated in the notes of every release before it.
 
 The distribution's notes carried end-of-life notices for the platforms beneath it: "Drupal 9 is end of life", with a link to the public service announcement PSA-2023-11-01, "Drush 11 is end of life", and "What to do about Drupal 9's and Drush 11's end of life?". The reader of a distribution often learns about the end of its platform from the distribution, so the distribution must say it.
 
@@ -1138,7 +1158,7 @@ An end-of-life notice should answer the same three questions as any note: what e
 
 ## Trust and evidence
 
-A calendar, a support window and an honest statement are promises. Evidence is what lets a reader check them. The rule I keep is short: **evidence over badges**.
+A calendar, a support window and an honest statement are promises. Evidence lets a reader check them. The rule I keep is short: **evidence over badges**.
 
 ### The note shows the tests
 
@@ -1153,11 +1173,11 @@ Then we will have the site update with the new 8.4.05 version
 
 ### A green badge is not a green build
 
-The badge is a summary, and a summary can hide a failure. The release agents carry the rule that came from that lesson: "an overall-green pipeline is not a green build", because some jobs are allowed to fail. Before I tag, the per-job status is read, not the badge. "Re-running one failed job proves nothing (stale dependency lock); trigger a genuinely new pipeline." Chapter 7, Pre-Release: The Gates Before the Tag, sets out the full list.
+The badge is a summary, and a summary can hide a failure. My release checklist carries the rule that came from that lesson: "an overall-green pipeline is not a green build", because some jobs are allowed to fail. Before I tag, I read the per-job status, not the badge. "Re-running one failed job proves nothing (stale dependency lock); trigger a genuinely new pipeline." Chapter 7, Pre-Release: The Gates Before the Tag, sets out the full list.
 
 ### Numbers in the note
 
-Evidence is strongest when it is a number a reader can repeat. Some from the releases in this book:
+Evidence is strongest as a number a reader can repeat. Some from the releases in this book:
 
 - webship-js 2.0.11: every one of the 425 built-in steps through a feature, in Chromium, Firefox and WebKit, on Node 20, 22 and 24.
 - A fix to a project template: "Validated by 5/5 browser installs".
@@ -1171,15 +1191,17 @@ Webship's version of "test your users' code" is the step packs. A step pack is p
 
 ## Weekly core releases
 
-My own calendar changed in December 2026, and the reason is in the numbers.
+My own calendar changed in December 2026. The reason is in the numbers.
 
-During the 1.0.0 ladder and the ten testing rounds that followed, Webship Workspace published 71 releases in 28 days, from v1.0.0-beta2 on 2026-11-09 to v1.0.68 on 2026-12-06. webship-js went from 2.0.7 to 2.0.20 in 17 days. Every one of those releases was real, tested and documented. But a user who updates on Monday and finds three new versions by Friday cannot plan.
+During the 1.0.0 ladder and the ten testing rounds that followed, Webship Workspace published 71 releases in 28 days, from v1.0.0-beta2 on 2026-11-09 to v1.0.68 on 2026-12-06. webship-js went from 2.0.7 to 2.0.20 in 17 days. Each of those releases was tested and documented. But a user who updates on Monday and finds three new versions by Friday cannot plan.
 
-So since 2026-12-07 the rule is: **webship-js and the Workspace core release once a week; step packs and plugins release when they are ready.** The cores are what everyone installs, and they get a rhythm. A pack or a plugin is used by the people of one platform, and it goes out when its own work is done and proved.
+So since 2026-12-07 the rule is: **webship-js and the Workspace core release once a week; step packs and plugins release when they are ready.** Everyone installs the cores, so they get a rhythm. A pack or a plugin serves the people of one platform, and it goes out when its own work is done and proved.
 
-The first weekly releases show how the rhythm works. On 2026-12-08 the notes for Workspace core 1.0.69 (four merged pull requests since v1.0.68) and webship-js 2.0.21 (29 commits since 2.0.20) were drafted, with the release page body, the banner and the line for `releases.md`. Nothing was tagged. The releases are due about 2026-12-13, and anything merged before then will be added on release day. That is a small train: the date is fixed, and what is ready rides it.
+The first weekly releases show the rhythm. On 2026-12-08 the notes for Workspace core 1.0.69 (four merged pull requests since v1.0.68) and webship-js 2.0.21 (29 commits since 2.0.20) were drafted, with the release page body, the banner and the line for `releases.md`. Nothing was tagged that day. Anything merged before release day was added. Workspace 1.0.69 shipped on 2026-12-11 and webship-js 2.0.21 on 2026-12-12. That is a small train: the date is set, and what is ready rides it.
 
-Weekly is not unusual. In 2026 Chrome moved to two weeks, Firefox's calendar shows two weeks, and Laravel releases minor and patch versions weekly. What matters is not the length of the interval but that it is published and kept.
+The record also shows a rhythm is easier to state than to keep. Between 2026-12-11 and 2026-12-19 the Workspace core published six releases, 1.0.69 to 1.0.74, while webship-js kept to one. A fix that users need does not wait for the train. The rule still holds as the default, and every extra release has its own note.
+
+Weekly is not unusual. In 2026 Chrome moved to two weeks, Firefox's calendar shows two weeks, and Laravel releases minor and patch versions weekly. The length of the interval matters less than publishing it and keeping it.
 
 ## Webship among the big projects
 
@@ -1271,15 +1293,15 @@ Weekly is not unusual. In 2026 Chrome moved to two weeks, Firefox's calendar sho
 
 ---
 
-My first release node on drupal.org is dated 2013-10-02. Since then I have authored about 5,262 of them, more than five thousand pages that each tell a reader what changed in one version of one project. Most are a single line. Some run to several screens, with an install block, five sections of changes, screenshots, update steps and links to the tests that ran.
+My first release node on drupal.org is dated 2013-10-02. Since then I have authored about 5,262 of them. Each tells a reader what changed in one version of one project. Most are a single line. Some run to several screens, with an install block, five sections of changes, screenshots, update steps and links to the tests that ran.
 
-This chapter opens Part II, The Method. It starts with one small release walked from the first issue to the last comment. Then it shows the numbers behind thirteen years of notes, and the timeline of the note style from 2012 to 2026: how it grew from commit dumps into a fixed skeleton, took in testing, security, credits and install instructions, and became short again when short was enough. Each era is shown with a verbatim example. Where the product name appears in a quoted example, it is replaced by "the distribution".
+This chapter opens Part II, The Method. It follows one small release from the first issue to the last comment. Then it gives the numbers behind thirteen years of notes, and the timeline of the note style from 2012 to 2026. The style grew from commit dumps into a fixed skeleton, took in testing, security, credits and install instructions, and became short again when short was enough. Each era has a verbatim example. Where a quoted example names the product, "the distribution" replaces it.
 
 ---
 
 ## Case study: one bullet for Web Config 11.0.2
 
-Web Config is one of the fourteen `web*` component modules of Webship, a Drupal distribution. In July 2026 the whole Webship line moved to Drupal ~11.4.0. Web Config 11.0.2 was the first component released in that round. Its release note is one bullet long, and every step behind that bullet left a record.
+Web Config is one of the fourteen `web*` component modules of Webship, a Drupal distribution. In July 2026 the whole Webship line moved to Drupal ~11.4.0. Web Config 11.0.2 was the first component released in that round. Its release note is one bullet. Every step behind that bullet left a record.
 
 **1. The issue.** On 2026-07-23 at 00:27 UTC I opened work item #3591752 on the project's GitLab queue: "Update Web Config to support Drupal ~11.4.0". The body states the fact first: the module "declares `core_version_requirement: ~11.3.0` and requires `drupal/core: ~11.3.0`". The proposed resolution is two bumps, one in `webconfig.info.yml` and one in `composer.json`. API and data model changes are "None". The last section is the release-notes snippet: "Web Config now supports Drupal ~11.4.0."
 
@@ -1289,7 +1311,7 @@ Web Config is one of the fourteen `web*` component modules of Webship, a Drupal 
 chore: #3591752 Update Web Config to support Drupal ~11.4.0
 ```
 
-The book's standard type for this kind of change is `task` (see Chapter 16, Commit Messages), so under that standard the line reads `task: #3591752 Update Web Config to support Drupal ~11.4.0`. `chore` is the common Conventional Commits alias for the same thing, and it is what the Webship history shows for the ~11.4.0 updates.
+The book's standard type for this kind of change is `task` (see Chapter 16, Commit Messages), so under that standard the line reads `task: #3591752 Update Web Config to support Drupal ~11.4.0`. `chore` is the common Conventional Commits alias for the same thing. The Webship history uses it for the ~11.4.0 updates.
 
 **3. The plan.** Before any tag, the round was written down: the release set (fourteen modules and one theme, with two projects deliberately left out), the versions (three components to 11.0.1, the rest to 11.0.2), and the order (components first, then the profile rollup, then the project template). The profile's own Plan issue, "Plan: Release Webship 11.0.0-rc1", later rolled up 69 component issues, this one among them. Chapter 5, The Plan Issue, walks through that issue.
 
@@ -1306,13 +1328,13 @@ The book's standard type for this kind of change is `task` (see Chapter 16, Comm
 </ul>
 ```
 
-Only the number is a link, and it points to the work item, never to a short link that resolves to another project. There is no short description and no heading. The box "This release will not be covered for security advisories" is ticked. The tag message also listed "Speed up the eslint/stylelint CI jobs", but that change had no tracked issue of its own, so it is not in the note.
+Only the number is a link. It points to the work item, never to a short link that resolves to another project. There is no short description and no heading. The box "This release will not be covered for security advisories" is ticked. The tag message also listed "Speed up the eslint/stylelint CI jobs". That change had no issue of its own, so it is not in the note.
 
-**7. The close.** The work item received two labels, `webconfig-11.0.2` and `state::fixed`, then the comment `✅ Released [webconfig-11.0.2](https://www.drupal.org/project/webconfig/releases/11.0.2)`, and was closed at 12:21 UTC, twelve minutes after the tag. I opened the closed item in the browser and took a screenshot so the product owner could see the labels, the comment and the state.
+**7. The close.** The work item received two labels, `webconfig-11.0.2` and `state::fixed`, then the comment `✅ Released [webconfig-11.0.2](https://www.drupal.org/project/webconfig/releases/11.0.2)`, and was closed at 12:21 UTC, twelve minutes after the tag. I opened the closed item in the browser and took a screenshot, so the product owner could see the labels, the comment and the state.
 
 **8. The rollup.** The same evening, at 19:16 UTC, the profile's 11.0.0-rc1 release was published. The work item now carries a third label, `webship-11.0.0-rc1`, so a reader of either release can find it.
 
-One bullet, eight steps, and nothing in the note that a reader cannot trace back to an issue, a commit and a tag.
+One bullet, eight steps. Every word of the note traces back to an issue, a commit and a tag.
 
 ## The numbers
 
@@ -1320,7 +1342,7 @@ The numbers below come from the drupal.org release nodes, the git history and th
 
 ### Across drupal.org
 
-The drupal.org API query for release nodes I authored runs to about 5,262 nodes, from 2013-10-02 to December 2026. The spread follows the work. The early pages are the distribution and a few small modules. By 2021 they are media, layout and theme components. In 2026 they are site templates, recipes, an API module and its starter, and the Webship components.
+The drupal.org API query for release nodes I authored runs to about 5,262 nodes, from 2013-10-02 to December 2026. The spread follows the work. The early nodes are the distribution and a few small modules. By 2021 they are media, layout and theme components. In 2026 they are site templates, recipes, an API module and its starter, and the Webship components.
 
 A typical component release node is a single bullet. A distribution release node can be a long page.
 
@@ -1355,26 +1377,26 @@ By stability, the 231 nodes are 152 stable, 31 alpha, 26 beta, 8 rc and 14 devel
 | 2018 | 32 | 2026 | 26 |
 | 2019 | 19 | | |
 
-The peaks have reasons. 2016 is the alpha and beta ladder of the 8.x-4 line. 2018 is three lines maintained at once. 2026 is the ladder of the 11.0 line plus three maintained lines released on the same day, up to three lines in one day.
+The peaks have reasons. 2016 is the alpha and beta ladder of the 8.x-4 line. 2018 is three lines maintained at once. 2026 is the ladder of the 11.0 line plus three maintained lines, released up to three in one day.
 
 The distribution also has 41 GitHub releases, 13 of them empty or only GitHub's automatic "Full Changelog" link. After 11.0.0-beta1 no GitHub release was cut at all. The drupal.org release node is the release of record. GitHub is a mirror.
 
 ### Webship on GitHub
 
-The Webship organisation on GitHub holds 350 repositories. 256 of them have releases, 1,091 GitHub releases in all, as of December 2026.
+On 2026-12-20 the Webship organisation on GitHub held 412 public repositories. 338 of them have releases, 1,893 GitHub releases in all.
 
 | Repository | Releases | Range |
 |---|---|---|
-| workspace | 71 | v1.0.0-beta2 (2026-11-09) to v1.0.68 (2026-12-06) |
-| webship-js | 70 | 1.0.0 (2022-05-21) to 2.0.20 (2026-11-28) |
-| patches | 26 | |
-| drupal-core-steps | 17 | v2.0.0-beta1 to v2.2.7 |
+| workspace | 77 | v1.0.0-beta2 (2026-11-09) to v1.0.74 (2026-12-19) |
+| webship-js | 71 | 1.0.0 (2022-05-21) to 2.0.21 (2026-12-12) |
+| patches | 30 | to 12.0.21 (2026-12-19) |
+| drupal-core-steps | 22 | v2.0.0-beta1 to v2.3.2 (2026-12-19) |
 
-Since 2026-12-07 webship-js and the Workspace core release once a week. Step packs and plugins release when they are ready. About a hundred platforms now have a webship-js step pack and a Webship Workspace plugin, and each is proved on a real install and tested in CI before it is released (see Chapter 12, The Platforms We Test).
+Since 2026-12-07 webship-js and the Workspace core release once a week. Step packs and plugins release when they are ready. More than a hundred platforms now have a webship-js step pack and a Webship Workspace plugin, and each is proved on a real install and tested in CI before it is released (see Chapter 12, The Platforms We Test).
 
 ## The timeline of the note style
 
-The style did not arrive whole. Each era added something a reader needed, and a few eras removed what the reader did not. The sections below follow the eras in order, each with a verbatim example.
+The style did not arrive whole. Each era added something a reader needed, and a few removed what the reader did not need. The sections below follow the eras in order.
 
 ### Before me: 2012 to 2016
 
@@ -1390,11 +1412,20 @@ Issue #2752719 by KWANGSUNG CHOI: Have a build <distribution> make file
 
 That is the first bullet of 8.x-4.0-alpha2 (2016-06-26), with the product name replaced. The notes of this era used bracketed project names (`[Entity Browser]`), a branch prefix (`[8.4.x]`), and "from A to B" for every version move. New automated tests were already release items: "Added the [ Feature: … ] Automated testing feature." Seventeen alphas and betas came out in eight months, then rc1, then the stable 8.x-4.0 on 2017-03-21.
 
-A commit log is honest but noisy. It lists the work in the order it happened, not in the order a reader cares about.
+A commit log is honest but noisy. It lists the work in the order it happened, not in the order a reader cares about. One line from that era, and how I would write it today:
+
+```text
+Before:  Issue #2752719 by KWANGSUNG CHOI: Have a build <distribution> make file
+After:   feat: #2752719 Add a build make file for the distribution
+
+         By: KWANGSUNG CHOI
+```
+
+The type tells the reader the kind of change, and the credit moves to a trailer (Chapter 16, Commit Messages).
 
 ### The five-section skeleton: since 2017-07
 
-8.x-4.05 (2017-07-09) introduced the structure that every major note of the distribution has kept for nine years:
+8.x-4.05 (2017-07-09) introduced the structure every major note of the distribution has kept for nine years:
 
 ```markdown
 ### Highlighted important changes since <previous>:
@@ -1404,7 +1435,7 @@ A commit log is honest but noisy. It lists the work in the order it happened, no
 ### Fixes since <previous>:
 ```
 
-Its first heading read `### 8.4.05 Highlighted important changes since the last release:`. The counts over all 231 nodes show how steady the skeleton has been:
+Its first heading read `### 8.4.05 Highlighted important changes since the last release:`. The counts over all 231 nodes show how steady the skeleton is:
 
 | Heading | Notes |
 |---|---|
@@ -1420,7 +1451,7 @@ From about 8.x-8.4 (2020), "since \<previous>" became a link to the previous rel
 
 ### The footer that links the tests: since 2017-08
 
-Two releases later, 8.x-4.06 (2017-08-09), a fixed footer of four headings appeared, and it stayed until 2026:
+Two releases later, 8.x-4.06 (2017-08-09) added a fixed footer of four headings. It stayed until 2026:
 
 | Footer heading | Links to | Notes |
 |---|---|---|
@@ -1429,7 +1460,7 @@ Two releases later, 8.x-4.06 (2017-08-09), a fixed footer of four headings appea
 | Automated Functional Testing | tests/README.md | 127 |
 | Gherkin features | tests/features README | 127 |
 
-For eight years, every note links the automated functional test suite and its Gherkin features. Testing is part of the release note, not a separate story.
+For eight years, every note linked the automated functional test suite and its Gherkin features. Testing is part of the release note, not a separate story.
 
 The update instructions themselves were written in Gherkin. 8.x-4.05 ends with steps like these:
 
@@ -1451,7 +1482,7 @@ Updated [Custom Permissions] module from 8.1.0 to 8.1.1, as [Custom Permissions
 module had a - Moderately critical - Access bypass - SA-CONTRIB-2017-083]
 ```
 
-The project never cut a release node of the type "Security update". A dependency's advisory rides in a routine patch release, and the advisory is linked in the body. The release agents encode the same rule today: never tick "Security update", list the advisory links in the body. Chapter 24, Security Releases, discusses this choice.
+The project never cut a release node of the type "Security update". A dependency's advisory rides in a routine patch release, with the advisory linked in the body. My release checklist keeps the same rule today: never tick "Security update", list the advisory links in the body. Chapter 24, Security Releases, discusses this choice.
 
 One note may stack two "Highlighted" blocks when it covers a skipped release: 8.x-4.12 lists the changes since 8.4.11 and since 8.4.10.
 
@@ -1472,7 +1503,7 @@ In this era the bullets gained bold names and code versions, and a tail that kee
 Updated **OpenAPI for JSON:API** module from `3.0.2` to `3.0.4` and kept needed patches
 ```
 
-"And removed committed patches" and "and kept needed patches" became fixed phrases. A reader who maintains a site with local patches learns from one line whether to remove theirs.
+"And removed committed patches" and "and kept needed patches" became fixed phrases. A reader with local patches learns from one line whether to remove theirs.
 
 The notes also learned to say what a release is not:
 
@@ -1498,7 +1529,7 @@ Since November 2025 it is `By: [name](https://www.drupal.org/u/<name>)` at the e
 
 10.1.0-beta1 (2025-11-04) is the first note whose bullets carry commit types and the drupal.org "By:" credit form, in the order `[#N] type: Summary`. From 11.0.0-alpha3 the order is `type: [#N] Summary`, the form used today. The git history switched to typed subjects on 2025-11-19, in line with the format Drupal core adopted in November 2025.
 
-The point is the one rule that runs through Part III of this book: the issue title, the commit subject and the release-note line are the same sentence with the same type.
+This is the one rule that runs through Part III: the issue title, the commit subject and the release-note line are the same sentence with the same type.
 
 ### Reader-first notes: 2026
 
@@ -1520,7 +1551,7 @@ recipes key as a flat list; the browser installer keeps its session token after 
 account step.
 ```
 
-The five sections are dropped when there are one or two changes. The CHANGELOG uses a single `### Changes since 11.0.3` list for them. A skeleton with four empty headings is noise, and the notes now say so by leaving them out.
+The five sections are dropped when there are one or two changes. The CHANGELOG uses a single `### Changes since 11.0.3` list for them. A skeleton with four empty headings is noise, so the notes leave them out.
 
 ## The eras at a glance
 
@@ -1539,7 +1570,7 @@ The five sections are dropped when there are one or two changes. The CHANGELOG u
 
 ## One documented form per package type
 
-Webship releases many kinds of packages, and each kind has its own note form, written down in its release agent so that it does not drift. The forms are deliberately different, because the readers are different.
+Webship releases many kinds of packages. Each kind has its own note form, written down in its release checklist so it does not drift. The forms differ on purpose, because the readers differ.
 
 | Package type | Note form | Example |
 |---|---|---|
@@ -1583,7 +1614,7 @@ the sum of all the parts, whether created by humans or machines, comes
 together in a successful, well-executed release.
 ```
 
-I called it my dream job in the same post, and thirteen years of notes are the record of why. The notes changed form many times. What they were for did not: to tell the people who depend on the work what changed, so they can trust the next release.
+I called it my dream job in the same post. Thirteen years of notes are the record of why. The notes changed form many times. Their purpose did not: to tell the people who depend on the work what changed, so they can trust the next release.
 
 ## Beside the world
 
@@ -1598,11 +1629,11 @@ Other projects reached fixed shapes too, some much earlier. The comparison shows
 | Kubernetes | By kind and SIG, "action required" | Release Signal role | Author and SIG per line |
 | Drupal core | Important update information… | Not in the note | Blog counts, `By:` in commits |
 
-Two things stand out. First, the projects with the longest-lived skeletons chose the section names early and then refused to rename them: Rust's "Compatibility Notes", PostgreSQL's "Migration to Version N", curl's counters block. Second, almost nobody links the test suite from the release note itself. Rust's Crater and Kubernetes' Release Signal role are strong gates, but the reader of the note does not see them. Linking the tests in the note was an early choice here and it has held.
+Two things stand out. First, the projects with the longest-lived skeletons chose the section names early and then refused to rename them: Rust's "Compatibility Notes", PostgreSQL's "Migration to Version N", curl's counters block. Second, almost nobody links the test suite from the release note itself. Rust's Crater and Kubernetes' Release Signal role are strong gates, but the reader of the note does not see them. Linking the tests in the note was an early choice here, and it has held.
 
 ## Chapter Summary
 
-- About 5,262 release nodes since 2013-10-02; 204 of the distribution's 231 nodes; 1,091 Webship GitHub releases across 256 repositories, as of December 2026.
+- About 5,262 release nodes since 2013-10-02; 204 of the distribution's 231 nodes; 1,893 Webship GitHub releases across 338 repositories, as of 2026-12-20.
 - A one-bullet component release still has an issue, a typed commit, a plan, a green gate, an annotated tag, a release node and a "✅ Released" comment, all traceable.
 - The note style moved from commit dumps (2016) to the five-section skeleton (2017), a footer that links the tests (2017 to 2026), install-first visual notes (2018 to 2024), commit-type bullets (2025) and reader-first notes (2026), then short again when short was enough.
 - "Updates" has been its own section since 2017, and security advisories ride inside it with their links.
@@ -1629,17 +1660,17 @@ Two things stand out. First, the projects with the longest-lived skeletons chose
 
 ---
 
-I open a Plan issue before I tag. Its title is `Plan: Release <Project> <version>`, and its body is the release note itself, written as a release-notes snippet. When the tag is created, the note has already been read, corrected and agreed. The release node is a paste.
+I open a Plan issue before I tag. Its title is `Plan: Release <Project> <version>`, and its body is the release note itself, written as a release-notes snippet. By the time I tag, the note has been read, corrected and agreed. The release node is a paste.
 
-This chapter describes the Plan issue: the simple form for a single project, the rollup form for a distribution, the completeness check that decides what belongs in a rollup, and the labels that tie each shipped issue to its release. Then it places the Plan issue beside the ways other projects draft their notes before release day: Drupal's release-notes snippet, OpenJDK's release-note sub-tasks, Rust's tracking issues, TypeScript's Iteration Plan issues, Kubernetes' pull-request blocks, and the news fragments of Python, Plone, CMake and Meson. It ends with Plan issue templates for GitHub and GitLab.
+This chapter covers the simple Plan issue for a single project, the rollup form for a distribution, the completeness check that decides what belongs in a rollup, and the labels that tie each shipped issue to its release. Then it sets the Plan issue beside the ways other projects draft their notes before release day: Drupal's release-notes snippet, OpenJDK's release-note sub-tasks, Rust's tracking issues, TypeScript's Iteration Plan issues, Kubernetes' pull-request blocks, and the news fragments of Python, Plone, CMake and Meson. It ends with Plan issue templates for GitHub and GitLab.
 
 ---
 
 ## Why a plan issue
 
-A release note written on release day is written by one person, in a hurry, from memory or from `git log`. It misses things, and nobody reviews it, because the release is already out.
+A note written on release day is written by one person, in a hurry, from memory or from `git log`. It misses things. Nobody reviews it, because the release is already out.
 
-A Plan issue moves the note to before the tag. It gives the release a place where:
+A Plan issue moves the note before the tag. It gives the release a place where:
 
 - the note is drafted while the changes are fresh;
 - the owner can read it and say "yes" or "not yet" before anything is published;
@@ -1670,17 +1701,22 @@ The body is only a release-notes snippet: one heading and the bullets, each in t
   profile recipes key as a flat list
 ```
 
-That is the whole body of "Plan: Release \<Distribution> 11.0.5", a patch release of November 2026. The issue sits in the queue, the owner reads one line, and the line becomes the release node.
+That is the whole body of "Plan: Release \<Distribution> 11.0.5", a patch release of November 2026. The owner reads one line, and the line becomes the release node.
 
 Three rules keep the simple form useful:
 
 1. **One bullet per shipped issue, in the issue's own words.** The title of each issue, its commit subject and its bullet are one sentence (see Chapter 13, Notifications and the Issue Title).
 2. **No bookkeeping.** Since 2026-07-09 the Plan issue and Back to DEV are not bullets in the note. A reader does not need to know that a release was released.
-3. **Facts, not requests.** "Titles and bodies state the fact, not the request." The snippet says what the release does, not what someone hoped it would do.
+3. **Facts, not requests.** "Titles and bodies state the fact, not the request." The snippet says what the release does, not what someone hoped it would do. A generic before and after:
+
+```text
+Before:  - Please fix the cart, it loses items sometimes
+After:   - fix: #124 Keep the cart when a session token is renewed
+```
 
 ## The rollup form
 
-A distribution ships many packages at once. Its release note rolls up the changes of every component since the previous distribution release. For that, the Plan issue carries more.
+A distribution ships many packages at once. Its note rolls up the changes of every component since the previous distribution release, so its Plan issue carries more.
 
 The rollup for the Webship profile, "Plan: Release Webship 11.0.0-rc1" (work item #3582191, July 2026), rolled up 69 issues from the profile and its fourteen components. Its body had four parts:
 
@@ -1702,7 +1738,7 @@ The notes follow the five-section skeleton of Chapter 4, adapted to work items. 
   Converted **Web Admin** to ship a `webadmin/default` recipe
 ```
 
-The sorting rules are written down, so the same change lands in the same section every time:
+The sorting rules are written down, so the same kind of change lands in the same section every time:
 
 | Section | What goes there |
 |---|---|
@@ -1723,17 +1759,17 @@ the whole <strong>Webship</strong> distribution</li>
 </ul>
 ```
 
-Keeping both forms in the issue costs a few minutes. It removes the last-minute conversion, which is where formatting errors enter a note.
+Keeping both forms in the issue costs a few minutes. It removes the last-minute conversion, where formatting errors enter a note.
 
 ### A plan for a project with no queue
 
-Some projects have their issue queue turned off. The Webship project template is one: its `composer.json` sends issues to the profile's queue. Its Plan issue, "Plan: Release Webship Project 11.0.0-rc1" (#3582193), therefore lives in the profile's queue, and the release merge request refers to it there. The same Plan issue later carried the template's Back to DEV merge request. One plan, one release, one record, wherever the queue happens to be.
+Some projects have their issue queue turned off. The Webship project template is one: its `composer.json` sends issues to the profile's queue. Its Plan issue, "Plan: Release Webship Project 11.0.0-rc1" (#3582193), therefore lives in the profile's queue, and the release merge request refers to it there. The same Plan issue later carried the template's Back to DEV merge request. One plan, one release, one record, wherever the queue is.
 
 ## The completeness check
 
-A rollup is only as good as its list. The question is simple: which closed issues have not yet shipped in a released rollup? The answer is not simple, because the obvious source, the labels, is incomplete.
+A rollup is only as good as its list. The question is simple: which closed issues have not yet shipped in a released rollup? The answer is harder, because the obvious source, the labels, is incomplete.
 
-The rule I follow: judge what was released from the actual release nodes and the CHANGELOG, not from labels. The rule carries its origin. For the 11.0.0-rc1 rollup, the candidates were checked against three released lists: the CHANGELOG of alpha1, the issue list on the beta1 release node, and the rc1 plan itself. Two issues, a Web Dev change (#3530755) and a Web Admin change (#3531992), had shipped in beta1 with only their module labels and a beta label. Had the labels been trusted, both would have appeared again in rc1 as if they were new. They were removed.
+My rule: judge what was released from the actual release nodes and the CHANGELOG, not from labels. It came from this case. For the 11.0.0-rc1 rollup, the candidates were checked against three released lists: the CHANGELOG of alpha1, the issue list on the beta1 release node, and the rc1 plan itself. Two issues, a Web Dev change (#3530755) and a Web Admin change (#3531992), had shipped in beta1 with only their module labels and a beta label. Had the labels been trusted, both would have appeared again in rc1 as if they were new. They were removed.
 
 The check, step by step:
 
@@ -1761,21 +1797,21 @@ For projects whose history uses typed commit subjects, the first step can start 
 git log --pretty=format:%s 11.0.0-beta1..11.x | sort
 ```
 
-The output is a draft. It is not the note: a commit list holds work that readers do not need, and misses the sentence that explains why a change matters.
+The output is a draft, not the note. A commit list holds work readers do not need, and misses the sentence that explains why a change matters.
 
 ## Tags that tie issues to releases
 
-Labels do one job in this method: they let a reader go from an issue to its release, and from a release to its issues. Each shipped issue carries:
+Labels do one job here: they let a reader go from an issue to its release, and from a release to its issues. Each shipped issue carries:
 
 - `<project>-<version>`, for the component release that shipped it, e.g. `webconfig-11.0.2`;
 - `<distribution>-<version>`, for the rollup that included it, e.g. `webship-11.0.0-rc1`;
 - `state::fixed`, on GitLab work items.
 
-Then the close comment links the release node: `✅ Released [webship-11.0.0-rc1](<release node URL>)`. The same comment goes on every rolled-up component issue, so a person who follows any one issue learns that it shipped and where. Chapter 9, Post-Release and Back to DEV, covers the close cycle in full.
+Then the close comment links the release node: `✅ Released [webship-11.0.0-rc1](<release node URL>)`. The same comment goes on every rolled-up component issue, so anyone following one issue learns that it shipped and where. Chapter 9, Post-Release and Back to DEV, covers the close cycle in full.
 
 ## Beside the world: notes drafted before release day
 
-The Plan issue is one answer to a problem every large project has. The table places it beside the others.
+The Plan issue is one answer to a problem every large project has. The table sets it beside the others.
 
 | Project | Where the note is drafted | Who drafts it | When |
 |---|---|---|---|
@@ -1807,7 +1843,7 @@ That sweep is Rust's completeness check. It exists for the same reason the Websh
 
 ### TypeScript: the Iteration Plan
 
-TypeScript opens an Iteration Plan issue for each release, for example "TypeScript 7.1 Iteration Plan" (#63703), with a dated table: 7.1 Beta on 2026-10-06, RC on 2026-12-01, Stable still to be dated, as of December 2026. The Iteration Plan is a schedule and a scope list, not the note. The note is the "Announcing TypeScript" blog post. It shows the other half of what a Plan issue does: it makes the release visible as a planned event before it happens.
+TypeScript opens an Iteration Plan issue for each release, for example "TypeScript 7.1 Iteration Plan" (#63703), with a dated table: 7.1 Beta on 2026-10-06, RC on 2026-12-01, Stable still to be dated, as of December 2026. The Iteration Plan is a schedule and a scope list, not the note. The note is the "Announcing TypeScript" blog post. It shows the other half of a Plan issue's job: it makes the release visible as a planned event before it happens.
 
 ### Kubernetes: a block in every pull request
 
@@ -1821,7 +1857,7 @@ Fragments and the Plan issue solve different halves. A fragment captures the sen
 
 ### What they share
 
-Every project in the table moves the note away from release day. None trusts a tool's output alone: Rust says the issue is the source of truth, Drupal and Webship check the released lists, Kubernetes blocks the merge. And each keeps the sentence close to the person who made the change.
+Every project in the table moves the note away from release day. None trusts a tool's output alone: Rust says the issue is the source of truth, Drupal and Webship check the released lists, Kubernetes blocks the merge. Each keeps the sentence close to the person who made the change.
 
 ## Templates you can copy
 
@@ -1978,9 +2014,9 @@ Chapter 30 shows which kinds of package need a Plan issue and which go straight 
 
 ---
 
-A release note has one job: to let a reader decide what to do about this version, and then do it. Install it, update to it, wait for the next one, or read further. Everything in the note serves that decision, or it goes.
+A release note has one job: to let a reader decide what to do about this version, and then do it. Install it, update to it, wait for the next one, or read further. Every line in the note serves that decision, or it goes.
 
-This chapter is the craft of the note itself. It starts with the five sections I have used since 2017, and why "Updates" is a section of its own. Then it gives the other forms: Added, Changed and Fixed for templates; the bare list for patch packages; the narrative with "Upgrading from" for the Workspace and webship-js; one bullet for a component. Then the parts around the list: the install block, "Who is this release for?", "At a glance", the footer that links the tests, the credits. Beside each part stands what other projects do: Keep a Changelog, Kubernetes, PostgreSQL, GCC, Redis, curl, Go and Terraform. The chapter ends with worked notes for a PHP package, a Python package, a Rust crate, an npm package, a Go module and a Java library.
+This chapter is about the note itself. It starts with the five sections I have used since 2017, and why "Updates" has a section of its own. Then it gives the form for each other kind of package, and the parts around the list: the install block, "Who is this release for?", "At a glance", the test footer and the credits. Beside each part is what other projects do. The chapter ends with worked notes in PHP, Python, Rust, npm, Go and Java.
 
 ---
 
@@ -1996,7 +2032,7 @@ Three readers come to a note, and each reads a different part:
 | The person doing the update | "Upgrading from", the install block | Steps, or "Nothing to do." |
 | The person tracing a change | The bullets | Issue number, type, who |
 
-So the note is written top down: the decision first, the steps next, the record last. Chapter 2, The Reader of a Release Note, describes these readers at length.
+So I write the note top down: the decision first, the steps next, the record last. Chapter 2, The Reader of a Release Note, describes these readers in full.
 
 ## The five sections
 
@@ -2024,7 +2060,7 @@ Each heading has a fixed meaning:
 
 ### Why "Updates" is its own section
 
-In a distribution, dependency movement is most of the work. A typical patch release of a Drupal distribution moves core, a dozen contributed modules, some JavaScript libraries and the patches that sit on top of them. If those lines go under "Changed", they bury the two behaviour changes a site builder must know. If they go nowhere, the site builder cannot tell why a module's behaviour shifted after the update.
+In a distribution, dependency movement is most of the work. A typical patch release of a Drupal distribution moves core, a dozen contributed modules, some JavaScript libraries and the patches on top of them. Under "Changed", those lines bury the two behaviour changes a site builder must know. Left out, they leave the site builder unable to tell why a module behaves differently after the update.
 
 So every bump is a named line, in a fixed grammar:
 
@@ -2033,9 +2069,9 @@ Updated **Password Policy** module from ~3.0 to ~4.0 and removed committed patch
 Updated **OpenAPI for JSON:API** module from `3.0.2` to `3.0.4` and kept needed patches
 ```
 
-The name is bold, the versions are code, and the "from A to B" makes the size of the move visible. The tail does the patch bookkeeping. "Removed committed patches" tells a reader with local copies of those patches to remove them. "Kept needed patches" tells them nothing upstream changed for their patches.
+The name is bold, the versions are code, and "from A to B" shows the size of the move. The tail does the patch bookkeeping. "Removed committed patches" tells a reader with local copies of those patches to remove them. "Kept needed patches" tells them nothing upstream changed for their patches.
 
-Security advisories ride in the same line. When a dependency had an advisory, the advisory is named in the bump and linked:
+Security advisories ride in the same line. When a dependency had an advisory, the bump names and links it:
 
 ```text
 Updated [Custom Permissions] module from 8.1.0 to 8.1.1, as [Custom Permissions
@@ -2056,11 +2092,11 @@ recipes key as a flat list; the browser installer keeps its session token after 
 account step.
 ```
 
-Four empty headings around one line would tell the reader nothing they could not see from the line.
+Four empty headings around one line tell the reader nothing the line does not.
 
 ## The form for each kind of package
 
-Webship releases several kinds of packages, and each has a note form written into its release agent. The forms differ because their readers differ.
+Webship releases several kinds of packages, and each has a note form written into its release checklist. The forms differ because their readers differ.
 
 ### One bullet for a component
 
@@ -2072,7 +2108,7 @@ A Webship component module or theme is released when one or two of its issues ar
 
 Only `#<iid>` is a link, to the work item. There is no heading, no short description and no Plan or Back to DEV line. Chapter 4 walks through one such release, Web Config 11.0.2.
 
-The reader of a component note is usually a maintainer of a site that uses it, who arrived from the update report. One line with a type and an issue number is what they need: is it a fix, a feature or an update, and where do I read more.
+The reader of a component note is usually a site maintainer who arrived from the update report. One line with a type and an issue number is enough: is it a fix, a feature or an update, and where do I read more.
 
 ### Added, Changed, Fixed for templates
 
@@ -2143,7 +2179,7 @@ Install or update: `npm install -g @webship.co/workspace@1.0.29`, then
 `webship-workspace update ~/workspace`.
 ```
 
-The "Upgrading from" section of webship-js 2.0.20 (2026-11-28) is two short lines: "Nothing to do. A scenario that failed on a strict match where only one field was visible now passes." Nothing to do is a real answer, and it is the one the reader hopes for. The note says it plainly instead of leaving the reader to infer it.
+The "Upgrading from" section of webship-js 2.0.20 (2026-11-28) is two short lines: "Nothing to do. A scenario that failed on a strict match where only one field was visible now passes." "Nothing to do" is a real answer, and the one the reader hopes for. The note says it plainly instead of leaving the reader to guess.
 
 When a release does change behaviour, the note gives it a heading of its own. webship-js 2.0.6 has `### Behaviour change for a11y gates`: "The impact gate is now cumulative: … Suites that gated on serious alone get stricter".
 
@@ -2184,7 +2220,7 @@ When a stable release still depends on unstable upstream packages, the note says
 
 ### The footer that links the tests
 
-From 2017 to 2026 the distribution's notes ended with four headings: how to update from the previous version, the updated CHANGELOG, the automated functional testing suite, and its Gherkin features. 127 notes link the tests. The reader who wants to know what was checked before the release can open the features and read them in plain language:
+From 2017 to 2026 the distribution's notes ended with four headings: how to update from the previous version, the updated CHANGELOG, the automated functional testing suite, and its Gherkin features. 127 notes link the tests. A reader who wants to know what was checked can open the features and read them in plain language:
 
 ```markdown
 ### Updating <Distribution> 10.1.4 to 10.1.5
@@ -2216,11 +2252,11 @@ The credit of record stays where the platform keeps it, the drupal.org contribut
 
 ### Never "AI-Generated" in a note
 
-I disclose AI help in the commit and in the merge request, with one line, `AI-Generated: Yes`. I never put that line in a release note. The note describes the release for its reader. The commit and the merge request record how the change was made, for the reviewer and for history. Putting process lines in the note adds a sentence that no reader acts on. The release agents state the rule in the same words: never an "AI-Generated" line in a release note.
+I disclose AI help in the commit and the merge request, with one line: `AI-Generated: Yes`. I never put that line in a release note. The note describes the release for its reader. The commit and the merge request record how the change was made, for the reviewer and for history. A process line in the note is a sentence no reader acts on. My release checklist states the rule the same way: never an "AI-Generated" line in a release note.
 
 ### Written for the reader, not copied from the pull request
 
-The pull request and the release note are written for two different people. The pull request is for the reviewer who decides whether to merge: it carries the proof, the tables of local runs, the questions, `Closes #N`, the AI disclosure and the Checkpoints. The release note is for the user who decides whether to upgrade. It is tempting, on a busy night, to paste the first into the second. A few of the newest Webship pack releases did exactly that, and Chapter 12 shows what came out: a note of sixty lines, with sentences addressed to a reviewer and process lines no user can act on.
+The pull request and the release note are written for two different people. The pull request is for the reviewer who decides whether to merge: it carries the proof, the tables of local runs, the questions, `Closes #N`, the AI disclosure and the Checkpoints. The release note is for the user who decides whether to upgrade. On a busy night it is tempting to paste the first into the second. A few of the newest Webship pack releases did that, and Chapter 12 shows the result: a note of sixty lines, with sentences addressed to a reviewer and process lines no user can act on.
 
 The cure is a short edit, not a new text:
 
@@ -2230,9 +2266,26 @@ The cure is a short edit, not a new text:
 - Turn each order into the record: the issue said "Fix", the note says it under "Fixed" (Chapter 13).
 - End with how to install or upgrade.
 
+A generic before and after:
+
+```markdown
+Before:
+  Closes #124. As discussed in your review, I moved the token check into
+  the session service. Local runs: 212 scenarios green on Chromium.
+  AI-Generated: Yes
+  - [x] Testing to ensure no regression
+
+After:
+  ### Fixed
+  - fix: #124 Keep the cart when a session token is renewed. Tested on
+    Chromium, Firefox and WebKit (#131).
+
+  Install: `composer require acme/shopdemo:^2.4`
+```
+
 ## Beside the world
 
-The parts above have counterparts in many projects. The table names the ones most worth copying, each with what it adds.
+The parts above have counterparts in many projects. The table names the ones most worth copying.
 
 | Project | Part | What it adds |
 |---|---|---|
@@ -2255,7 +2308,7 @@ The five sections of this chapter map onto it closely: Added and Fixed are the s
 
 Kubernetes asks authors to "Write your release notes in the past tense" and to "Keep your release notes relevant to the end user". Upgrade steps carry "action required". The guide's example: "Fixed a bug that prevents dry-run from being honored for the pod/eviction sub-resource." Each line in the compiled CHANGELOG credits its pull request, author and SIG.
 
-Past tense or imperative is a house choice. Webship bullets use the imperative of the commit subject, because the bullet is the commit subject. What matters is to choose one and keep it.
+Past tense or imperative is a house choice. Webship bullets use the imperative of the commit subject, because the bullet is the commit subject. Choose one and keep it.
 
 ### PostgreSQL: Migration first
 
@@ -2280,7 +2333,7 @@ Every Redis release note opens with an urgency level, such as LOW, MODERATE, HIG
 Update urgency: `SECURITY`: There are security fixes in the release.
 ```
 
-An operator with forty services can triage from that one line. It is the most compact form of "Who is this release for?".
+An operator with forty services can triage from that one line. It is the shortest form of "Who is this release for?".
 
 ### curl: counters and credits
 
@@ -2300,7 +2353,7 @@ It is the shortest complete note in this chapter: what kind, which areas, and wh
 
 ### Terraform: a precise "nothing to see"
 
-Terraform 1.17.3 had nothing a user would notice. Its note still says exactly what changed: "This patch release contains dependency bumps ([#39564]) and upgrades the version of Go used to build the Terraform binary to Go 1.26.11 ([#39540])." That is the opposite of "Bug fixes and performance improvements", the phrase a whole site exists to collect from app stores. A release with nothing to see still has something to say, and the precise sentence costs no more than the empty one.
+Terraform 1.17.3 had nothing a user would notice. Its note still says exactly what changed: "This patch release contains dependency bumps ([#39564]) and upgrades the version of Go used to build the Terraform binary to Go 1.26.11 ([#39540])." That is the opposite of "Bug fixes and performance improvements", the phrase a whole site exists to collect from app stores. A release with nothing to see still has something to say. The precise sentence costs no more than the empty one.
 
 ## From commit type to section
 
@@ -2316,7 +2369,7 @@ When the commit subjects are typed, the sorting is mostly mechanical. This is th
 | `docs` | Added or Changed, when user-facing | hidden |
 | `revert` | Changed | Removed or Changed |
 
-The mapping drafts the note. A person finishes it: picks the Highlighted lines, rewrites a bullet that only makes sense to the author, and drops the lines no reader needs.
+The mapping drafts the note. A person finishes it: picks the Highlighted lines, rewrites any bullet that only its author understands, and drops the lines no reader needs.
 
 ## Worked examples in several ecosystems
 
@@ -2507,15 +2560,15 @@ Chapter 31 covers the changelog that stands beside the note: who reads which, on
 
 ---
 
-A tag is cheap to create and impossible to take back. Packagist rejects a moved tag, and a site that installed the release keeps it. A second try is a new tag, never `git tag -f`. So the work of a release is mostly done before the tag, at a series of gates. Each gate is a question with a yes or no answer, and the tag waits until every answer is yes.
+A tag is cheap to create and impossible to take back. Packagist rejects a moved tag, and a site that installed the release keeps it. A second try is a new tag, never `git tag -f`. So most of the work of a release happens before the tag, at a series of gates. Each gate is a yes or no question. The tag waits until every answer is yes.
 
-This chapter walks through the gates I keep, in the order a change meets them: an issue first, a merge request from a fork, honest Checkpoints, a green gate run locally before pushing, a merge by the human owner only, the Plan issue, the completeness check, the release-prep merge request, install and update tests on a real site, topological order for a release train, and the owner's go before every release. Beside them stand the gates of Fedora, Debian, FreeBSD, GCC, SQLite, the Apache Software Foundation, OpenSSL and Ubuntu. The chapter ends with a pre-release checklist and CI configuration for GitHub Actions and GitLab CI.
+This chapter goes through the eleven gates I keep, in the order a change meets them, from an issue first to the owner's go. Beside them are the gates of Fedora, Debian, FreeBSD, GCC, SQLite, the Apache Software Foundation, OpenSSL and Ubuntu. The chapter ends with a pre-release checklist and CI configuration for GitHub Actions and GitLab CI.
 
 ---
 
 ## The gates in order
 
-Each gate below states its rule, the reason it exists, and how it is checked.
+Each gate below gives its rule, its reason, and how it is checked.
 
 | Gate | Rule | Checked by |
 |---|---|---|
@@ -2535,7 +2588,7 @@ Each gate below states its rule, the reason it exists, and how it is checked.
 
 "No MR without an issue." Every change, however small, starts with an issue that states the fact: what is wrong or missing, for whom, and what the change will do. The issue gives the change its number, and the number travels into the commit subject, the merge request title and the release-note line (see Chapter 13, Notifications and the Issue Title).
 
-The reason is traceability. A release note is a list of issues. A change with no issue cannot be listed, so either it is left out of the note, which hides it, or it is listed with no link, which leaves the reader nowhere to go.
+The reason is traceability. A release note is a list of issues. A change with no issue cannot be listed properly. Left out, it is hidden. Listed with no link, it leaves the reader nowhere to go.
 
 ## Gate 2: a merge request from a fork
 
@@ -2549,7 +2602,7 @@ all runtime-*.test.js and dashboard-runtime.test.js 182/182;
 cmd-smoke-test.sh 308/308.
 ```
 
-"2 fail without the change" is the important part. It shows the new test fails on the old code and passes on the new, so the test proves the change and not only itself.
+"2 fail without the change" is the key part. The new test fails on the old code and passes on the new, so it proves the change and not only itself.
 
 ## Gate 3: honest Checkpoints
 
@@ -2562,11 +2615,11 @@ The fifteen Checkpoints run from "File an issue about this project" to "Release"
 | Accessibility and Readability | An axe run; phpcs, phpstan, eslint, stylelint, cspell results |
 | Update Release Notes | The drafted snippet in the issue |
 
-"Comment, then tick." "Never tick from intent." Two lines are never ticked by an AI agent: "Reviewed by a human" and "Code review by maintainers". On pull request #1100 the first five lines are ticked and the rest are not, including both review lines. A review claim above an unticked review box would be false on its face, so the description makes none.
+"Comment, then tick." "Never tick from intent." Two lines are never ticked by an AI agent: "Reviewed by a human" and "Code review by maintainers". On pull request #1100 the first five lines are ticked and the rest are not, including both review lines. A review claim above an unticked review box would be false, so the description makes none.
 
 ## Gate 4: green locally before pushing
 
-A red pipeline after a push costs a CI run, a notification to everyone watching, and a second push. So the gate runs locally first.
+A red pipeline after a push costs a CI run, a notification to everyone watching, and a second push. So I run the gate locally first.
 
 For projects on git.drupalcode.org, I run the GitLab pipeline on my own machine with `gitlab-ci-local`, pinned to a version, with the variables that point the Drupal CI templates at their repository:
 
@@ -2590,13 +2643,13 @@ bash core/scripts/tests/cmd-smoke-test.sh
 ddev test-dashboard browser
 ```
 
-The rule has two halves: "Never ask for a merge on a red pipeline." And: "Never mask a failure. No `|| true` … no `allow_failure: true` to make a red job 'pass'." A gate that can be switched off by the person it gates is not a gate.
+The rule has two halves: "Never ask for a merge on a red pipeline." And: "Never mask a failure. No `|| true` … no `allow_failure: true` to make a red job 'pass'." A gate that the person it gates can switch off is not a gate.
 
 ## Gate 5: the human owner merges
 
-Agents never merge a merge request. They open it ready for review, list its address, open it in the browser, and stop. The owner reads it, checks it in the browser, and merges. My own rule since 2026-11-22: I check each pull request in the browser myself before merging.
+Agents never merge. They open the merge request ready for review, give its address, open it in the browser, and stop. The owner reads it, checks it in the browser, and merges. My own rule since 2026-11-22: I check each pull request in the browser myself before merging.
 
-This gate is the one place where the release process insists on a person. Everything before it can be automated, and much of it is. The merge is the decision that this change belongs in the product, and that decision has an owner.
+This is the one gate that insists on a person. Everything before it can be automated, and much of it is. The merge decides that this change belongs in the product, and that decision has an owner.
 
 ## Gate 6: the Plan issue
 
@@ -2608,7 +2661,7 @@ For a rollup, every closed issue since the last released rollup is either in the
 
 ## Gate 8: the release-prep merge request
 
-Packages that carry their own version, the distribution profile and the recipes, need a commit that turns the development branch into a release. It is a merge request of its own, made of small, separate commits:
+Packages that carry their own version, such as the distribution profile and the recipes, need a commit that turns the development branch into a release. It is a merge request of its own, made of small, separate commits:
 
 1. **`composer.json`:** the version, and the sibling pins from `x-dev` to `~X.Y.0`.
 2. **`README.md`:** the badges: pipeline status, the version shield, Automated Functional Testing.
@@ -2633,11 +2686,11 @@ One detail shows how small gates catch real failures. A committed `version:` key
 
 ## Gate 9: install and update on a real site
 
-A green unit suite does not prove that a site can be installed. The last technical gate is a real install, in a real browser, from the packages as they will be released.
+A green unit suite does not prove a site can be installed. The last technical gate is a real install, in a real browser, from the packages as they will ship.
 
 For the Webship distribution I build a fresh project with the workspace builder (a `cmd-*.sh` script over DDEV), run the Drupal installer in the browser, and check the result. Repeat rounds drop the database (`ddev drush sql-drop -y`) and run `/core/install.php` again. Site templates prove every change twice, on a plain Drupal base and on a Drupal CMS base.
 
-The gate has caught what CI did not. The Webship project template once shipped `allow-plugins.symfony/runtime: false` in `composer.json`. CI was green. But no `autoload_runtime.php` was generated, so every request failed and the installer could not load. The fix was one boolean, and the release record says how it was proved: "Validated by 5/5 browser installs."
+This gate has caught what CI missed. The Webship project template once shipped `allow-plugins.symfony/runtime: false` in `composer.json`. CI was green. But no `autoload_runtime.php` was generated, so every request failed and the installer could not load. The fix was one boolean, and the release record says how it was proved: "Validated by 5/5 browser installs."
 
 Update paths get their own gate. Each line of the distribution has an UPDATE.md, early notes wrote the update steps in Gherkin, and pre-releases say plainly when there is no update path yet. The 9.2 line exists only as an upgrade bridge, and its note tells the reader to "Plan an upgrade and QA window, and regression-test the existing flows".
 
@@ -2652,7 +2705,7 @@ Chapter 11, Testing Every Part, describes these suites in full.
 
 ## Gate 10: topological order for trains
 
-When a release covers several packages that depend on each other, the order matters. "Releasing out of order publishes packages that cannot be installed." A profile that requires `~1.2.0` of a recipe cannot be installed until that recipe's 1.2.0 exists on the package server.
+When a release covers packages that depend on each other, order matters. "Releasing out of order publishes packages that cannot be installed." A profile that requires `~1.2.0` of a recipe cannot be installed until that recipe's 1.2.0 exists on the package server.
 
 The orders I follow are written down:
 
@@ -2664,13 +2717,13 @@ Between steps, the next package waits until the previous one is really available
 
 ## Gate 11: the owner says go
 
-"Confirm with the user before each release. He releases one at a time." "Never release without explicit approval." Every release, including a one-line component release, waits for the owner's go. A train of fifteen components is fifteen confirmations.
+My rule for the agents that help me: confirm with me before each release, one release at a time, and never release without explicit approval. Every release, including a one-line component release, waits for the owner's go. A train of fifteen components is fifteen confirmations.
 
-This gate looks slow, and it is meant to. It is the last moment to say "not today", and it costs a few seconds per release. It also means no release ever surprises the person who answers for it.
+This gate looks slow, on purpose. It is the last moment to say "not today", and it costs a few seconds per release. No release ever surprises the person who answers for it.
 
 ## Beside the world
 
-Large projects have built gates of their own, some much stricter. Each one below adds something worth copying.
+Large projects have their own gates, some much stricter. Each below adds something worth copying.
 
 | Project | Gate | What it adds |
 |---|---|---|
@@ -2713,11 +2766,21 @@ OpenSSL's release criteria include: "All open GitHub issues/PRs older than 2 wee
 
 ### Ubuntu: the SRU template
 
-A Stable Release Update to Ubuntu needs a bug with four sections: **[ Impact ]**, **[ Test Plan ]** with "detailed instructions how to reproduce the bug", **[ Where problems could occur ]**, and **[ Other Info ]**. In "Where problems could occur", the risk must never be written as "None" or "Low". The author must think about "what the upload changes in the software" and say where it could break.
+A Stable Release Update to Ubuntu needs a bug with four sections: **[ Impact ]**, **[ Test Plan ]** with "detailed instructions how to reproduce the bug", **[ Where problems could occur ]**, and **[ Other Info ]**. In "Where problems could occur", the risk must never be written as "None" or "Low". The author must think about "what the upload changes in the software" and say where it could break. A generic before and after:
+
+```text
+Before:  [ Where problems could occur ]
+         Low risk.
+
+After:   [ Where problems could occur ]
+         The change touches session renewal. A site with a custom session
+         handler could lose the cart on renewal. To check, renew a session
+         with items in the cart and confirm the items stay.
+```
 
 ### What to take from them
 
-Three ideas stand out, and each fits a small project as well as a large one:
+Three ideas stand out. Each fits a small project as well as a large one:
 
 1. **Write the criteria down before the release.** Fedora, GCC and OpenSSL judge against a list, so the decision does not depend on who is in the room.
 2. **Give exceptions a path that leaves a record.** Debian's unblock bugs and FreeBSD's `Approved by: re` make the exception visible later.
@@ -2759,7 +2822,7 @@ This is the checklist I work through, written generically. Chapter 27, Templates
 
 ## CI that gates the tag
 
-The configuration below makes the gates mechanical where they can be. The jobs that matter cannot fail quietly, the pipeline also runs on tags, and the tag pipeline must be green before anything is published.
+The configuration below makes the gates mechanical where it can. The jobs that matter cannot fail quietly, the pipeline also runs on tags, and the tag pipeline must be green before anything is published.
 
 ### GitHub Actions
 
@@ -2863,7 +2926,7 @@ On GitLab, the same question reads the jobs of a pipeline, not its badge. A pipe
 set -euo pipefail
 api="https://gitlab.example.com/api/v4"
 proj="$(printf %s "$1" | sed 's#/#%2F#g')"
-curl -sf --header "PRIVATE-TOKEN: $(cat ~/.config/gitlab-token)" \
+curl -sf --header "Authorization: Bearer $(cat ~/.config/gitlab-token)" \
   "$api/projects/$proj/pipelines/$2/jobs?per_page=100" \
   | jq -r '.[] | "\(.name)\t\(.status)\t\(.allow_failure)"' \
   | tee /dev/stderr \
@@ -2871,7 +2934,7 @@ curl -sf --header "PRIVATE-TOKEN: $(cat ~/.config/gitlab-token)" \
                END {exit bad}'
 ```
 
-The script prints each job and fails if any job, allowed to fail or not, is anything but a success. A job allowed to fail is still a job that failed, and the person deciding on the tag should see it.
+The script prints each job and fails if any job, allowed to fail or not, is anything but a success. A job allowed to fail is still a job that failed. The person deciding on the tag should see it.
 
 ## Chapter Summary
 
@@ -2908,13 +2971,13 @@ The script prints each job and fails if any job, allowed to fail or not, is anyt
 
 The release itself is the shortest part of the work. The Plan issue is open, the notes are written and reviewed, the gates of Chapter 7 are green. What is left is an hour of small, ordered acts: confirm the exact commit, write the tag, push it to every remote, wait for the package to exist, write the release page, and publish to the registry. Each act is easy. Each one, done out of order or assumed instead of checked, has cost me a release at least once.
 
-This chapter walks that hour step by step, with the commands I run and the checks that follow each of them. Beside my practice stand the projects that have made the release day a written runbook: Rust's Thursday, curl's signed tag and reproducible tarballs, the Apache Software Foundation's signed source and `KEYS` file, LLVM's signed tags on Tuesdays, and the supply-chain work (Sigstore, npm provenance, SLSA, OpenSSF Scorecard) that turns "I released it" into something a stranger can verify.
+This chapter goes through that hour step by step, with the commands I run and the check after each. Beside my practice are the projects that made release day a written runbook: Rust's Thursday, curl's signed tag and reproducible tarballs, the Apache Software Foundation's signed source and `KEYS` file, LLVM's signed tags on Tuesdays, and the supply-chain tools (Sigstore, npm provenance, SLSA, OpenSSF Scorecard) that turn "I released it" into something a stranger can verify.
 
 ---
 
 ## The hour in seven steps
 
-My release agents and I follow the same seven steps for every package, whatever the forge or the registry:
+I follow the same seven steps for every package, whatever the forge or the registry, and so do the agents that help me:
 
 1. **Green CI on the exact commit to be tagged.** Per-job status, not the badge.
 2. **An annotated tag** on that commit, pushed to the canonical remote and to the mirror, and read back from both with `git ls-remote`.
@@ -2924,11 +2987,11 @@ My release agents and I follow the same seven steps for every package, whatever 
 6. **The GitHub release** where the repository is GitHub-first: title equal to the tag, "Latest" set on purpose.
 7. **The registry publish**, one package at a time, after the lock file is committed.
 
-Two rules sit above all seven. I ask the owner before every release ("Confirm with the user before each release. He releases one at a time."), and a tag that has been pushed is never moved. A re-release is a new tag.
+Two rules sit above all seven. The owner says go before every release, one release at a time. And a pushed tag never moves: a re-release is a new tag.
 
 ## Green CI on the exact commit
 
-"The pipeline is green" is the sentence that has misled me most often. A pipeline badge is green when every job that is not allowed to fail has passed. In a Drupal project built on the shared GitLab CI templates, phpcs, phpstan and stylelint can be marked `allow_failure`, so the badge can be green while the code fails its own standards. The rule my agents carry says it plainly: "an overall-green pipeline is not a green build".
+"The pipeline is green" is the sentence that has misled me most. A pipeline badge is green when every job that is not allowed to fail has passed. In a Drupal project built on the shared GitLab CI templates, phpcs, phpstan and stylelint can be marked `allow_failure`, so the badge can be green while the code fails its own standards. My release checklist says it plainly: "an overall-green pipeline is not a green build".
 
 So I read the jobs, not the badge. On GitLab:
 
@@ -2937,11 +3000,11 @@ SHA=$(git rev-parse origin/1.4.x)
 API="https://gitlab.example.com/api/v4/projects/42"
 
 # The pipeline for this exact commit.
-curl -s --header "PRIVATE-TOKEN: $GITLAB_TOKEN" "$API/pipelines?sha=$SHA" \
+curl -s --header "Authorization: Bearer $GITLAB_TOKEN" "$API/pipelines?sha=$SHA" \
   | jq '.[0] | {id, status, ref}'
 
 # Every job, with its allow_failure flag.
-curl -s --header "PRIVATE-TOKEN: $GITLAB_TOKEN" "$API/pipelines/$PIPELINE_ID/jobs" \
+curl -s --header "Authorization: Bearer $GITLAB_TOKEN" "$API/pipelines/$PIPELINE_ID/jobs" \
   | jq -r '.[] | "\(.status)\t\(.allow_failure)\t\(.name)"'
 ```
 
@@ -2964,14 +3027,14 @@ A new pipeline is one command:
 
 ```bash
 # GitLab: a fresh pipeline on the branch.
-curl -s --request POST --header "PRIVATE-TOKEN: $GITLAB_TOKEN" \
+curl -s --request POST --header "Authorization: Bearer $GITLAB_TOKEN" \
   "$API/pipeline?ref=1.4.x" | jq '{id, status}'
 
 # GitHub: a fresh run of the CI workflow.
 gh workflow run ci.yml --repo acme/shopdemo --ref 1.4.x
 ```
 
-The world has the same instinct and gives it a name. Kubernetes has a "Release Signal" role in its release team, whose only job is to say whether CI is green. Chromium's Commit Queue "runs a curated set of test suites across a curated set of platforms" and submits a change only when "there are no new regressions introduced". GCC writes the gate into release criteria per series: for primary platforms, the DejaGNU testsuite must show "no regressions" against the previous release. The common lesson is that green must be defined before release day, in writing, so that nobody negotiates it in the moment.
+Other projects share the instinct and give it a name. Kubernetes has a "Release Signal" role in its release team, whose only job is to say whether CI is green. Chromium's Commit Queue "runs a curated set of test suites across a curated set of platforms" and submits a change only when "there are no new regressions introduced". GCC writes the gate into release criteria per series: for primary platforms, the DejaGNU testsuite must show "no regressions" against the previous release. The common lesson: define green before release day, in writing, so nobody negotiates it in the moment.
 
 ## The annotated tag
 
@@ -2987,7 +3050,7 @@ git ls-remote origin refs/tags/1.4.0
 git ls-remote github refs/tags/1.4.0
 ```
 
-`git ls-remote` asks the server, not my local copy. A push that printed no error can still have gone to the wrong remote, and a tag that exists only on the mirror will not be packaged by the canonical host. The check costs two seconds.
+`git ls-remote` asks the server, not my local copy. A push with no error can still have gone to the wrong remote, and a tag only on the mirror will not be packaged by the canonical host. The check costs two seconds.
 
 A real one, from the Webship profile's 11.0.0-rc1. The release-prep commit set the released module versions at 17:47 UTC on 2026-07-25, and the tag was written on that commit six minutes later:
 
@@ -3003,11 +3066,11 @@ commit 3912e78bbcf0fb15879a29f3c886288a0dd8cac4
 When there is no local clone, the forge's API writes the same tag. On GitLab:
 
 ```bash
-curl -s --request POST --header "PRIVATE-TOKEN: $GITLAB_TOKEN" \
+curl -s --request POST --header "Authorization: Bearer $GITLAB_TOKEN" \
   "$API/repository/tags?tag_name=1.4.0&ref=$SHA&message=shopdemo%201.4.0"
 ```
 
-On GitHub, the annotated tag is a tag object first, then a ref that points to it. This is how the webship/patches release agent writes its tags:
+On GitHub, the annotated tag is a tag object first, then a ref that points to it. This is how I write the webship/patches tags:
 
 ```bash
 tagobj=$(gh api repos/acme/shopdemo/git/tags --method POST \
@@ -3019,11 +3082,11 @@ gh api repos/acme/shopdemo/git/refs --method POST \
 
 ### Tag names follow the registry
 
-The tag name is not a matter of taste; each registry reads it in its own way. Drupal projects and Composer packages at Webship use bare tags (`11.0.2`). webship/patches uses `11.0.N`, where only the last segment moves. webship/drupal-patches keeps one branch per Drupal core MAJOR.MINOR, with SemVer inside the minor (`11.4.0`, `11.4.1`). The npm packages (the Workspace, its plugins, the step packs) use a `v` prefix (`v1.0.68`). Go modules require the `v` prefix. LLVM writes `llvmorg-23.1.7`; curl writes `curl-8_24_0`. Whatever the scheme, write it down once and keep it.
+The tag name is not a matter of taste. Each registry reads it in its own way. Drupal projects and Composer packages at Webship use bare tags (`11.0.2`). webship/patches uses `11.0.N`, where only the last segment moves. webship/drupal-patches keeps one branch per Drupal core MAJOR.MINOR, with SemVer inside the minor (`11.4.0`, `11.4.1`). The npm packages (the Workspace, its plugins, the step packs) use a `v` prefix (`v1.0.68`). Go modules require the `v` prefix. LLVM writes `llvmorg-23.1.7`; curl writes `curl-8_24_0`. Whatever the scheme, write it down once and keep it.
 
 ### Tags never move
 
-A pushed tag is a promise to everyone who has already fetched it. "Re-release = a NEW tag, never `git tag -f`", and the reason is practical as well as moral: "Packagist rejects moved tags". Semantic Versioning says the same about a broken release: fix it, release a new version, and never modify the released version. If 1.4.0 is wrong, the answer is 1.4.1.
+A pushed tag is a promise to everyone who has fetched it. "Re-release = a NEW tag, never `git tag -f`", and the reason is practical as well as moral: "Packagist rejects moved tags". Semantic Versioning says the same about a broken release: fix it, release a new version, and never modify the released version. If 1.4.0 is wrong, the answer is 1.4.1.
 
 ### The tag pipeline
 
@@ -3052,7 +3115,7 @@ I poll the pipeline for the tag (`pipelines?ref=1.4.0`) until it reports `succes
 
 ## Packaging: verified, not assumed
 
-Between the tag and the user stands a packager I do not control. The rule is to ask the packager, not to trust the clock.
+Between the tag and the user is a packager I do not control. The rule: ask the packager, do not trust the clock.
 
 - **packages.drupal.org** can be up to an hour behind the tag. A recipe that requires a sibling released ten minutes ago may not resolve yet.
 - **Packagist**: read the p2 metadata (`repo.packagist.org/p2/<vendor>/<package>.json`), not a CDN-cached page.
@@ -3094,7 +3157,7 @@ For a Drupal project, the release of record is the release node on drupal.org, n
 5. Save. If drupal.org warns that the node was "changed by another user", it is the packaging daemon writing the archive hashes at the same moment; re-apply the body and save again.
 6. **Read the node back.** "A redirect is not a saved node." I open `/project/<p>/releases/<VER>` and check the body, the links and the tag.
 
-The owner watches this step in a real browser ("He wants to see it."). A release node is public the moment it is saved, and it is the page people link to for years.
+I watch this step in a real browser. A release node is public the moment it is saved, and people link to it for years.
 
 A component release node at Webship is a single bullet per shipped work item. The webconfig 11.0.2 node, in full:
 
@@ -3130,7 +3193,7 @@ gh release create 1.5.0-rc1 --repo acme/shopdemo --title "1.5.0-rc1" \
 GitLab has the same object. With the API or `glab`:
 
 ```bash
-curl -s --request POST --header "PRIVATE-TOKEN: $GITLAB_TOKEN" \
+curl -s --request POST --header "Authorization: Bearer $GITLAB_TOKEN" \
   --header "Content-Type: application/json" \
   --data '{"tag_name":"1.4.0","name":"1.4.0","description":"See CHANGELOG.md"}' \
   "$API/releases"
@@ -3153,7 +3216,7 @@ The body follows the package type (Chapter 6, Writing the Release Notes). For th
 
 For webship/patches the body is a list and nothing else: one bullet per merged pull request, starting with Add, Change or Remove. The narrative lives in CHANGELOG.md and the issue.
 
-Together, the release node (or the CHANGELOG) and the GitHub release form the two layers that jQuery, Bootstrap and VS Code also keep: a complete record for the reader who needs every line, and a short page for the person deciding whether to upgrade.
+Together, the release node (or the CHANGELOG) and the GitHub release are the two layers jQuery, Bootstrap and VS Code also keep: a complete record for the reader who needs every line, and a short page for the person deciding whether to upgrade.
 
 ## npm: one package at a time, after the lock
 
@@ -3164,7 +3227,7 @@ The Workspace and its plugins are versioned together and published to npm in a f
 3. Push the branch with the `v<version>` tag, publish with `npm publish --access public`, and create the GitHub release.
 4. Wait until `npm view @webship.co/workspace-<name>@<version> version` answers before the next package that depends on it.
 
-The lesson behind step 2 is written into the Workspace's own release document: "The 1.0.0 round pushed every version commit before any package was published and left the regenerated lock files uncommitted, so the CI of every plugin was red from that commit until 1.0.2." CI runs `npm ci`, which refuses a lock file that disagrees with `package.json`. The fix was not cleverness; it was order.
+The lesson behind step 2 is written into the Workspace's own release document: "The 1.0.0 round pushed every version commit before any package was published and left the regenerated lock files uncommitted, so the CI of every plugin was red from that commit until 1.0.2." CI runs `npm ci`, which refuses a lock file that disagrees with `package.json`. The fix was order, not cleverness.
 
 ```bash
 for pkg in workspace-plugin-api workspace-hosting workspace-forge workspace; do
@@ -3178,7 +3241,25 @@ for pkg in workspace-plugin-api workspace-hosting workspace-forge workspace; do
 done
 ```
 
-The loop is a sketch of the order; in practice I run it one package at a time and read each result before the next.
+The loop sketches the order. In practice I run one package at a time and read each result before the next.
+
+### A new package name waits for review
+
+The first publish of a new package name is different. In late 2026 npm held the first version of several new Webship step packs for review. `npm publish` printed the usual line, `+ @webship-js/<platform>-steps@2.0.0`, but the registry showed only a placeholder, `0.0.0-stage`, described as a "Temporary package placeholder for staged publishing". `dist-tags.latest` pointed at the placeholder, and `npm view @webship-js/<platform>-steps@2.0.0` answered 404 until the review passed. Then 2.0.0 appeared, with nothing more to do.
+
+Three rules came out of it:
+
+1. **Publish once.** The version number is taken from the moment `npm publish` succeeds. Publishing again to "fix" the missing version only fails, and a new version number to work around it leaves a gap in the history for no reason.
+2. **Check the registry later, not in a tight loop.** For a new name, the `until npm view` loop above can wait for hours. Read the registry document instead, and come back to it:
+
+```bash
+curl -s https://registry.npmjs.org/@webship-js%2F<platform>-steps \
+  | jq '{latest: ."dist-tags".latest, versions: (.versions | keys)}'
+```
+
+3. **Hold what depends on it.** A Workspace plugin whose CI installs the new pack from npm stays red until the pack is visible. Its release waits; its notes already say which pack version it needs.
+
+Other registries have their own first-time gates: a new crate name is claimed on its first `cargo publish`, a new PyPI project can be set up with a pending trusted publisher before it exists, and Maven Central asks the publisher to prove the namespace first. Treat the first release of a new name as a small project of its own, and give it time.
 
 ## Publishing in other ecosystems
 
@@ -3247,19 +3328,19 @@ From v2 on, the module path itself carries the major (`example.com/shopdemo/v2`)
 
 ## How the world proves a release
 
-My release proves itself through order and read-backs. The projects below go further: they make the release verifiable by someone who was not there.
+My release proves itself through order and read-backs. The projects below go further: someone who was not there can verify the release.
 
 ### Rust: the release day as a runbook
 
 The Rust Forge writes release week down by the day. The Friday before, a pull request bumps `src/version`. On Monday the release team promotes the branches, prioritising "landing the stable promotion first (to maximize the pre-release testing period)". On Tuesday a Crater run tests the new beta against the ecosystem. Thursday is release day, which must "start and finish within the release day (in UTC)", and "As of September 2024 a release takes between 75 and 90 minutes to complete." Then the blog post is merged and the release announced. "Publishing releases require authentication, and only authorized members of the release team can invoke it."
 
-The lesson is not the length of the day but the fact that it is written. A runbook lets anyone on the team release, and lets everyone check that the release was done the same way as the last one.
+The lesson is not the length of the day but that it is written. A runbook lets anyone on the team release, and lets everyone check that the release was done like the last one.
 
 ### curl: the signed tag and the reproducible tarball
 
 curl releases every eight weeks on Wednesdays. Its `RELEASE-PROCEDURE.md` is short and public: edit `RELEASE-NOTES`, update `docs/THANKS`, write a GPG-signed annotated tag (`curl-8_24_0`), build the tarballs reproducibly (`dmaketgz`) and GPG-sign them, then mail curl-users, curl-announce and curl-library, with each security advisory also sent to oss-security. The last step reads "suitable beverage intake is encouraged for the festivities".
 
-Reproducible builds make the signature mean something. The definition is exact: "A build is reproducible if given the same source code, build environment and build instructions, any party can recreate bit-by-bit identical copies of all specified artifacts." A signature proves who released the archive; reproducibility proves the archive matches the source.
+Reproducible builds give the signature its meaning. The definition is exact: "A build is reproducible if given the same source code, build environment and build instructions, any party can recreate bit-by-bit identical copies of all specified artifacts." A signature proves who released the archive; reproducibility proves the archive matches the source.
 
 ### The Apache Software Foundation: signed source and KEYS
 
@@ -3331,7 +3412,7 @@ OpenSSF Scorecard turns all of this into a score. Its Signed-Releases check look
 | CPython | per release | Sigstore (3.14+) | PEP 101 runbook |
 | Webship | annotated | not yet | per-job green, read-back |
 
-The table is honest about where I stand. My tags are annotated and checked on every remote, my packages are verified at the registry, and every release page is read back. The tags shown in this chapter are not signed, and the npm packages are not yet published with provenance. Those are the next two steps, and the commands above are the ones I would add.
+The table shows where I stand. My tags are annotated and checked on every remote, my packages are verified at the registry, and every release page is read back. The tags in this chapter are not signed, and the npm packages are not yet published with provenance. Those are my next two steps, with the commands above.
 
 ## A release-day checklist you can copy
 
@@ -3361,6 +3442,7 @@ Chapter 30 turns this chapter into one method per kind of package: module, theme
 - The drupal.org release node is made in the browser and read back; "a redirect is not a saved node".
 - GitHub releases take the tag as title, are created with `--latest=false`, and get "Latest" set explicitly.
 - npm packages go one at a time, types to core, each after its lock file is committed: the 1.0.0 lesson.
+- The first publish of a new npm name can wait for review under `0.0.0-stage`. Publish once, check the registry later, and hold what depends on it.
 - Rust, curl, the ASF and LLVM show the next level: a written runbook, signed tags, signed and reproducible source, and public keys. Sigstore, npm provenance, SLSA and Scorecard make it verifiable by strangers.
 
 ## Further reading
@@ -3390,6 +3472,8 @@ Chapter 30 turns this chapter into one method per kind of package: module, theme
 - Webship Workspace v1.0.68 release. https://github.com/webship/workspace/releases/tag/v1.0.68
 - Web Config 11.0.2 release node. https://www.drupal.org/project/webconfig/releases/11.0.2
 - Webship patches releases. https://github.com/webship/patches/releases
+- PyPI: creating a project through a pending trusted publisher. https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/
+- Maven Central: register a namespace. https://central.sonatype.org/register/namespace/
 
 
 ---
@@ -3398,9 +3482,9 @@ Chapter 30 turns this chapter into one method per kind of package: module, theme
 
 ---
 
-A release page is up, the registry answers, and it is tempting to call the work done. It is not. Every issue that shipped still says "open" or "needs review". The branch still requires the exact versions the release pinned, so the next merge would be built against yesterday's packages. The mirror is a commit behind. The changelog still calls the shipped work "Unreleased". Nobody outside the team knows the release exists.
+The release page is up and the registry answers. The work is not done. Every shipped issue still says "open" or "needs review". The branch still requires the versions the release pinned, so the next merge would build against yesterday's packages. The mirror is a commit behind. The changelog still calls the shipped work "Unreleased". Nobody outside the team knows the release exists.
 
-Post-release is the half of the release that the reader sees later: the issue that says "✅ Released" with a link, the changelog that moved forward, the announcement, the branch that is ready for the next change. This chapter covers it in the order I do it, with the mechanic at its centre that I have repeated 171 times since 2017: Back to DEV.
+Post-release is the half of the release that the reader sees later: the issue that says "✅ Released" with a link, the changelog that moved forward, the announcement, the branch ready for the next change. This chapter covers it in the order I do it. At its centre is a step I have repeated 171 times since 2017: Back to DEV.
 
 ---
 
@@ -3422,11 +3506,11 @@ None of these changes the code that shipped. All of them change what the next pe
 
 ## Closing the issues
 
-An issue that shipped should say so, in the issue, with a link to the release. A person who lands on it from a search a year later should not have to work out from dates whether the fix is in the version they run.
+A shipped issue says so, in the issue, with a link to the release. A person who finds it a year later should not have to guess from dates whether the fix is in their version.
 
 ### On the drupal.org node queue
 
-For a project whose issues live on drupal.org, each shipped change issue gets three saves:
+On drupal.org, each shipped issue gets three saves:
 
 1. **Tags.** The line tag and the release tag are added (for example `<line>, <p>-<VER>`), the "Update Release Notes" mark in the Remaining tasks flips from ❌ to ✅, and the status moves to Needs review.
 2. **Review queue.** The issue passes through the maintainers' review queue.
@@ -3444,31 +3528,31 @@ After:
 ✅ Release <line>, <p>-<VER>        (the <p>-<VER> token links to the release node)
 ```
 
-The comment is one line and nothing more:
+The comment is one line:
 
 ```html
 ✅ Released <a href="https://www.drupal.org/project/<p>/releases/<VER>"><p>-<VER></a>
 ```
 
-The form is older than the agents that post it now. In August 2022 a post of mine about a testing command ended with the same line for that module's release, "✅ Released behat_ui-4.0.2", and a link to the release node. Of all the forms in this book, it is the one that has not changed.
+The form is older than the agents that post it now. In August 2022 a post of mine about a testing command ended with the same line, "✅ Released behat_ui-4.0.2", linked to the release node. Of all the forms in this book, it is the one that has not changed.
 
-The human lines stay as they are. "Reviewed by a human", "Code review by maintainers", "Full testing and approval", "Credit contributors" and "Review with the product owner" are left ❌ unless the maintainer directs otherwise at release close. An agent that closes issues does not tick them; a review claim sitting above an unticked review checkbox "is false on its face".
+The human lines stay as they are. "Reviewed by a human", "Code review by maintainers", "Full testing and approval", "Credit contributors" and "Review with the product owner" stay ❌ unless the maintainer says otherwise at release close. An agent that closes issues does not tick them. A review claim above an unticked review box is false on its face.
 
 The status walk is also step 9 of the issue method in Chapter 28.
 
 ### On GitLab work items
 
-Webship's modules keep their issues as GitLab work items on git.drupalcode.org. The close cycle there is a label pair, a comment and a close:
+Webship's modules keep their issues as GitLab work items on git.drupalcode.org. The close there is two labels, a comment and a close:
 
 ```bash
 API="https://git.drupalcode.org/api/v4/projects/project%2Fwebconfig"
 IID=3591752
 
-curl -s --request PUT --header "PRIVATE-TOKEN: $TOKEN" \
+curl -s --request PUT --header "Authorization: Bearer $TOKEN" \
   "$API/issues/$IID?add_labels=webconfig-11.0.2,state::fixed&state_event=close"
 
 NODE="https://www.drupal.org/project/webconfig/releases/11.0.2"
-curl -s --request POST --header "PRIVATE-TOKEN: $TOKEN" \
+curl -s --request POST --header "Authorization: Bearer $TOKEN" \
   --data-urlencode "body=✅ Released [webconfig-11.0.2]($NODE)" \
   "$API/issues/$IID/notes"
 ```
@@ -3479,11 +3563,11 @@ The comment, as it reads on the work item:
 ✅ Released [webconfig-11.0.2](https://www.drupal.org/project/webconfig/releases/11.0.2)
 ```
 
-Then I open the closed item in the browser and take a screenshot for the owner: the Closed state, the two labels, the comment. "The user wants to eyeball every commented issue."
+Then I open the closed item in the browser and take a screenshot: the Closed state, the two labels, the comment. Every commented issue is checked by eye.
 
 ### On GitHub
 
-On GitHub the pull request's `Closes #<id>` closes the issue at merge. What is left is the Release line of the Checkpoints, ticked with a link:
+On GitHub, `Closes #<id>` in the pull request closes the issue at merge. What is left is the Release line of the Checkpoints, ticked with a link:
 
 ```markdown
 - [x] Release: released in https://github.com/webship/patches/releases/tag/<tag>
@@ -3491,19 +3575,19 @@ On GitHub the pull request's `Closes #<id>` closes the issue at merge. What is l
 
 ## Rollups
 
-A distribution or a profile ships many component releases at once. Its release closes its own Plan issue, and then every rolled-up component issue gets the same kind of line, pointing at the rollup:
+A distribution or a profile ships many component releases at once. Its release closes its own Plan issue. Then every rolled-up component issue gets the same line, pointing at the rollup:
 
 ```markdown
 ✅ Released [webship-11.0.0-rc1](<release node of webship 11.0.0-rc1>)
 ```
 
-The completeness of a rollup is judged from the actual release-node lists and the CHANGELOG, "not from labels". Labels are applied by people and agents in a hurry; "labels are incomplete". The list of what shipped is the list of what the release pages say shipped since the last released rollup. Each rolled-up issue is then tagged `webship-<version>`, so the next rollup can find it.
+A rollup is checked against the release-node lists and the CHANGELOG, not against labels. People and agents add labels in a hurry, and labels are incomplete. What shipped is what the release pages say shipped since the last rollup. Each rolled-up issue is then tagged `webship-<version>`, so the next rollup can find it.
 
 ## Back to DEV
 
 ### The mechanic
 
-A distribution requires its own sibling packages. While work is in progress, the branch must follow the development line of each sibling, so that a change merged in one is tested with the others the same day. A release must do the opposite: point at released, immutable versions, so that the tag installs the same way forever.
+A distribution requires its sibling packages. During development, the branch follows the development line of each sibling, so a change merged in one is tested with the others the same day. A release does the opposite: it points at released, immutable versions, so the tag installs the same way forever.
 
 The answer is three commits and a tag:
 
@@ -3528,7 +3612,7 @@ The first Back to DEV commit in the distribution's history is `Issue #2902802: B
 | 2020 | 16 | 2025 | 22 |
 | 2021 | 13 | 2026 | 19 |
 
-2018 is the year three lines were maintained at once; each of their releases needed its own return. The subject changed with the commit format (Chapter 16, Commit Messages), from `Issue #N: Back to DEV` to `chore: #N Back to DEV.`. In the book's standard the type is `task` (Drupal core's replacement for `chore`, which remains the common Conventional Commits alias): `task: #N Back to DEV`.
+In 2018 three lines were maintained at once, and each release needed its own return. The subject changed with the commit format (Chapter 16, Commit Messages), from `Issue #N: Back to DEV` to `chore: #N Back to DEV.`. In the book's standard the type is `task` (Drupal core's replacement for `chore`, which remains the common Conventional Commits alias): `task: #N Back to DEV`.
 
 ### A real diff: the Webship profile, 11.0.0-rc1
 
@@ -3569,11 +3653,11 @@ And the profile's own version:
  package: Webship
 ```
 
-The diff is minimal on purpose. The release agents carry the rule: "NEVER reindent, reorder, or `composer normalize`". A reformatted file turns a 14-line change into a whole-file diff that nobody can review.
+The diff is minimal on purpose. My rule: never reindent, reorder or `composer normalize`. A reformatted file turns a 14-line change into a whole-file diff that nobody can review.
 
 ### Project templates: the locks stay on the tag
 
-A project template (the package people `composer create-project` from) ships a `composer.lock` on the tag, so that a new project starts from a tested set of versions. The branch must not keep it. The Webship Project template's 11.0.0-rc1 shows both halves. The release commit `fix: #3582193 Release Webship Project 11.0.0-rc1` added the lock files:
+A project template (the package people `composer create-project` from) ships a `composer.lock` on the tag, so a new project starts from a tested set of versions. The branch does not keep it. The Webship Project template's 11.0.0-rc1 shows both halves. The release commit `fix: #3582193 Release Webship Project 11.0.0-rc1` added the lock files:
 
 ```text
  composer.lock     | 13629 ++++++++++++++++++++
@@ -3610,11 +3694,11 @@ A site template on its first alpha used stability flags instead of a dev branch 
 
 ### Who merges it
 
-The Back to DEV change goes through a merge request on the same Plan issue, or on a new `task: Back to DEV` issue, like any other change. The owner merges it. An agent opens it and stops.
+Back to DEV goes through a merge request on the same Plan issue, or on a new `task: Back to DEV` issue, like any other change. The owner merges it. An agent opens it and stops.
 
 ### The same idea in other ecosystems
 
-Drupal core's own tags carried the idea in their messages for years. Its release tags read "Drupal 10.1.8" and "Merged 10.1.8.", and the next commit read "Back to dev.". The pattern is older than any one project, and each ecosystem spells it its own way.
+Drupal core's tags carried the idea for years. A release tag read "Drupal 10.1.8" and "Merged 10.1.8.", and the next commit read "Back to dev.". The pattern is older than any one project, and each ecosystem spells it its own way.
 
 **Maven.** The Maven Release Plugin's `release:prepare` is a Back to DEV built into the tool. It writes two commits: one that sets the release version and is tagged, and one that sets the next development version with the `-SNAPSHOT` suffix.
 
@@ -3630,7 +3714,7 @@ Drupal core's own tags carried the idea in their messages for years. Its release
 +  <version>1.4.1-SNAPSHOT</version>
 ```
 
-**npm.** The registry needs no development marker, because nobody installs from a branch by name. Some projects still bump the branch to a pre-release after a release, so that a build from the branch cannot be mistaken for the release:
+**npm.** The registry needs no development marker, because nobody installs from a branch by name. Some projects still bump the branch to a pre-release, so a build from the branch cannot pass for the release:
 
 ```bash
 npm version prepatch --preid dev --no-git-tag-version   # 1.4.0 becomes 1.4.1-dev.0
@@ -3675,7 +3759,7 @@ Back to DEV returns a release branch to development. Backports carry fixes the o
 Backport of <sha> from main.
 ```
 
-The Linux kernel's stable rules say what may travel that way: "It or an equivalent fix must already exist in Linux mainline (upstream)", "It must be obviously correct and tested", and "It cannot be bigger than 100 lines, with context." Both projects make the origin of every backported line traceable, which is the same respect for the record that the Back to DEV commit shows.
+The Linux kernel's stable rules say what may travel that way: "It or an equivalent fix must already exist in Linux mainline (upstream)", "It must be obviously correct and tested", and "It cannot be bigger than 100 lines, with context." Both projects keep the origin of every backported line traceable. Back to DEV shows the same respect for the record.
 
 ## Mirror sync
 
@@ -3689,7 +3773,7 @@ git fetch drupal --tags
 git push github --tags
 ```
 
-`--ff-only` refuses to merge. If the mirror has a commit the canonical branch does not, something was pushed to the wrong place, and I want to know before I push.
+`--ff-only` refuses to merge. If the mirror has a commit the canonical branch lacks, something went to the wrong place, and I want to know before I push.
 
 ## The CHANGELOG roll-forward
 
@@ -3714,7 +3798,7 @@ Keep a Changelog's rules apply: "The latest version comes first." "The release d
 
 ## The project page
 
-When a release changes what the project does, its project page changes with it. The rule is to read the old page first: "an image or a badge is easy to drop by accident". A project page is edited rarely and read often; a lost badge or screenshot may not be noticed for months.
+When a release changes what the project does, the project page changes with it. Read the old page first: an image or a badge is easy to drop by accident. A project page is edited rarely and read often. A lost badge may go unnoticed for months.
 
 ## The announcement
 
@@ -3724,15 +3808,15 @@ The release page is the record. The announcement is for people. Webship releases
 - **An entry in the home page's "latest releases" list**, which shows the newest webship-js, Workspace and book releases.
 - **A one-clause entry in the Workspace's release index** (`core/docs/releases.md`), for example: "1.0.28 (the core: a help guide for using plugins, Nextcloud in the catalogue, the packages the plugins share kept up to date, a note on a setting a plugin no longer has)".
 
-The website has its own release rules, and the announcement obeys them: a night window, a verified backup first, no cache rebuild after a content deploy, and the cache warmed afterwards. An announcement that takes the site down for its readers is worse than a late one.
+The website has its own deploy rules, and the announcement follows them: a night window, a verified backup first, no cache rebuild after a content deploy, the cache warmed afterwards. An announcement that takes the site down is worse than a late one.
 
-The world's announcements carry the same parts in different words. The Rust blog puts the upgrade command in the first screen (`rustup update stable`) and closes with "Many people came together to create Rust 1.100.1. We couldn't have done it without all of you.", linking a permanent thanks page. Greg Kroah-Hartman's stable kernel mails say who must act in one line: "All users of the 6.12 kernel series must upgrade." Debian's point-release announcement says what the release is not: "Please note that the point release does not constitute a new version of Debian 13 but only updates some of the packages included." Debian's public release checklist keeps the post-release work on the list itself, with items such as "Ensure that updates to the release-notes appear on the website" and "Notify the Mirror team of an upcoming Release". Fedora goes further back: an approved change gets its release-notes ticket at proposal time, so the announcement is not written from memory.
+The world's announcements carry the same parts in different words. The Rust blog puts the upgrade command in the first screen (`rustup update stable`) and closes with "Many people came together to create Rust 1.100.1. We couldn't have done it without all of you.", linking a permanent thanks page. Greg Kroah-Hartman's stable kernel mails say who must act in one line: "All users of the 6.12 kernel series must upgrade." Debian's point-release announcement says what the release is not: "Please note that the point release does not constitute a new version of Debian 13 but only updates some of the packages included." Debian's public release checklist keeps the post-release work on the list itself, with items such as "Ensure that updates to the release-notes appear on the website" and "Notify the Mirror team of an upcoming Release". Fedora starts earlier: an approved change gets its release-notes ticket at proposal time, so the announcement is not written from memory.
 
 ## The record and the cleanup
 
-Every release ends in the worklog: the release order, the versions, and anything deliberately held. "Record the release order and anything deliberately held in the task list ... so a later session inherits the reason." A package left out of a train is a decision; without the note it looks like an accident.
+Every release ends in the worklog: the release order, the versions, and anything held back on purpose, so a later session inherits the reason. A package left out of a train is a decision. Without the note it looks like an accident.
 
-Then the builds go. Test and dev builds of the round are disposable: remove them, keep the reports. A machine full of old test sites slows the next round and hides the one site that matters.
+Then the builds go. Test and dev builds are disposable: remove them, keep the reports. Old test sites slow the next round and hide the one site that matters.
 
 ## The comparison
 
@@ -3802,9 +3886,9 @@ Chapter 31 covers the changelog roll-forward in full, and Appendix D holds the B
 
 ---
 
-Chapters 7 to 9 follow one release from gate to Back to DEV. This chapter steps back and looks at releases in the plural: how a new major climbs from a development snapshot to a stable version, how several maintained lines are released on the same day, in what order a family of packages must go out, and how a fixed rhythm (a train) replaces the question "is it ready?" with the question "is it on this train or the next?".
+Chapters 7 to 9 follow one release from gate to Back to DEV. This chapter looks at releases in the plural: how a new major climbs from a development snapshot to stable, how several maintained lines release on the same day, in what order a family of packages goes out, and how a fixed rhythm (a train) turns "is it ready?" into "this train or the next?".
 
-Three shapes recur in my own work. The **ladder**: a `-dev` release, then alphas, betas and release candidates, then the stable release, each rung with an honest statement of what it promises. The **lines**: up to three maintained versions of one product, released together when a shared dependency moves. The **train**: since 2026-12-07, a weekly release for the two cores, webship-js and the Workspace core, with packs and plugins released when they are ready. The world uses the same three shapes at every scale, from Rust's six weeks to Chrome's two and Kubernetes' three releases a year.
+Three shapes recur in my work. The **ladder**: a `-dev` release, then alphas, betas and release candidates, then stable, each rung saying honestly what it promises. The **lines**: up to three maintained versions of one product, released together when a shared dependency moves. The **train**: since 2026-12-07, a weekly release for the two cores, webship-js and the Workspace core, with packs and plugins released when they are ready. The world uses the same three shapes at every scale, from Rust's six weeks to Chrome's two and Kubernetes' three releases a year.
 
 ---
 
@@ -3818,7 +3902,7 @@ Every new major of the distribution I have released since 2016 climbs the same l
 4. **Release candidates**: nothing changes unless it must.
 5. **`X.Y.0`**, then patch releases on the line.
 
-The dev node comes first so that people can follow the line from its first day: `9.0.x-dev` on 2020-06-04, `10.0.x-dev` on 2022-05-05, `11.0.x-dev` on 2026-01-11. The 11.0 line then took eight months to reach its stable release on 2026-09-08.
+The dev node comes first so people can follow the line from its first day: `9.0.x-dev` on 2020-06-04, `10.0.x-dev` on 2022-05-05, `11.0.x-dev` on 2026-01-11. The 11.0 line then took eight months to reach its stable release on 2026-09-08.
 
 ### Real counts
 
@@ -3836,7 +3920,7 @@ Across all 231 release nodes of the distribution, from 2012 to 2026, the stabili
 
 ### Each rung says what it promises
 
-A pre-release that does not say what it is will be installed in production by someone. The early 10.0 notes said it at the top:
+A pre-release that does not say what it is will end up in production somewhere. The early 10.0 notes said it at the top:
 
 ```markdown
 ### Only for testing!. Do not use in production or live sites yet!.
@@ -3845,13 +3929,26 @@ A pre-release that does not say what it is will be installed in production by so
 when the stable 10.0.0 goes out!.
 ```
 
+The same promise, before and after, for a sample product:
+
+```markdown
+Before:
+## ShopDemo 3.0.0-beta1
+- Many improvements.
+
+After:
+## ShopDemo 3.0.0-beta1
+For testing only. Do not use on production sites.
+No update path from 2.x yet. It comes with 3.0.0-rc1.
+```
+
 On drupal.org the release type of every pre-release is "Bug fixes", and "New features" is used only when a release adds one. The ladder is visible in the type as well as in the name.
 
 Drupal core states the same rungs as policy. For a minor, "alpha, beta and RC each last about two weeks, with alpha1 about six weeks before release"; for a major, beta "lasts two months once all beta blockers are done, and RC lasts one month". WordPress names the rule of each rung: Beta means "No more commits for new enhancements or feature requests", and the Release Candidate brings "a string freeze from this point on". FreeBSD's first build after the freeze is `BETA1`, and its `releng/` branch is created when the first `RC` is ready.
 
 ## Numbering pre-releases so they sort
 
-Ten betas are not unusual. The eleventh exposes a trap: compared as strings, `beta10` sorts before `beta2`. The recipe release agent carries the rule in capitals: "do NOT string-sort, `beta10` < `beta2` lexically."
+Ten betas are not unusual. The tenth exposes a trap: compared as strings, `beta10` sorts before `beta2`. My release rule says it in capitals: do NOT string-sort tags.
 
 ```bash
 $ printf '%s\n' 1.0.0-beta2 1.0.0-beta10 | sort
@@ -3871,18 +3968,18 @@ Tools differ in what they do with the name. Semantic Versioning compares pre-rel
 - In tools that parse the stability word and its number (Composer, drupal.org), `beta10` works, but scripts that sort tags must still use version sort.
 - Never pick "the latest beta" with a plain `sort` or `max()` over strings.
 
-Other projects design the scheme so that it sorts itself. systemd writes release candidates with a tilde (`256~rc1`) so that "RCs sort lower", following the UAPI.10 version format. LLVM never releases `X.0.0`: the release branch bumps the version to `X.1.0git`, and `X.1.0` is the first release of major X. GCC does the same with `N.1`: `N.0.0` is the experimental trunk and `N.0.1` the pre-release.
+Other projects design the scheme so it sorts itself. systemd writes release candidates with a tilde (`256~rc1`) so that "RCs sort lower", following the UAPI.10 version format. LLVM never releases `X.0.0`: the release branch bumps the version to `X.1.0git`, and `X.1.0` is the first release of major X. GCC does the same with `N.1`: `N.0.0` is the experimental trunk and `N.0.1` the pre-release.
 
 ## Several maintained lines, one day
 
-A distribution with sites in production cannot ask every site to move to the newest major the day it ships. So several lines live at once, and when a shared dependency moves (a Drupal core release, a security advisory in a contrib module), every line moves on the same day.
+A distribution with sites in production cannot ask every site to move to the newest major the day it ships. So several lines live at once. When a shared dependency moves (a Drupal core release, a security advisory in a contrib module), every line moves the same day.
 
 Two days from the distribution's history:
 
 - **2018-11-01**: 8.x-4.27 and 8.x-5.3, then 8.x-6.1 the next day. 2018 had 32 release nodes, with three lines maintained at once.
 - **2026-11-27**: 11.0.5, 10.1.5 and 9.2.4, on the same day. Each got its own release commit and its own Back to DEV.
 
-Each line has a stated purpose, and the notes say it. When a line is closed to new work, its notes say where the work goes:
+Each line has a stated purpose, and the notes say it. When a line is closed to new work, the notes say where the work goes:
 
 ```markdown
 No additions in this release, All new features will go into the **10.0.x** branch
@@ -3921,13 +4018,13 @@ Then came 71 releases in 28 days, from v1.0.0-beta2 on 2026-11-09 to v1.0.68 on 
 
 The busiest day was 2026-11-28, with eight. webship-js moved at a similar pace: 2.0.7 to 2.0.20 in 17 days (2026-11-12 to 2026-11-28). Its own 2.0.0 ladder took 17 days in March 2026: 2.0.0-alpha1 on 03-08, beta1 on 03-12, rc1 on 03-23 and 2.0.0 on 03-25.
 
-A ladder in a day and a distribution's eight-month ladder are not in conflict. The rungs exist to protect users from an unfinished product. A new product with few installs, covered by unit and browser suites, can climb quickly and fix forward the same afternoon. A distribution with sites in production gives each rung weeks, because each rung is what those sites test against. The burst also had a purpose of its own: it covered the 1.0.0 ladder and the ten testing rounds of Chapter 11 (Testing Every Part). The index entries of 1.0.16, 1.0.17 and 1.0.18 say so in their own words: "fixes from the first testing rounds of the plugin lifecycle and the pages", "fixes from the rounds on the platform plugins and the AI items", "fixes from the round on tests, lint and CI".
+A ladder in a day and an eight-month ladder do not conflict. The rungs protect users from an unfinished product. A new product with few installs, covered by unit and browser suites, can climb fast and fix forward the same afternoon. A distribution with sites in production gives each rung weeks, because those sites test against each rung. The burst had its own purpose: it covered the 1.0.0 ladder and the ten testing rounds of Chapter 11 (Testing Every Part). The index entries of 1.0.16, 1.0.17 and 1.0.18 say so in their own words: "fixes from the first testing rounds of the plugin lifecycle and the pages", "fixes from the rounds on the platform plugins and the AI items", "fixes from the round on tests, lint and CI".
 
-The burst also showed its cost. The 1.0.0 round pushed every version commit before any package was published and left the regenerated lock files uncommitted, and every plugin's CI stayed red until 1.0.2. Speed is safe only when the order is right.
+The burst also had a cost. The 1.0.0 round pushed every version commit before any package was published and left the regenerated lock files uncommitted. Every plugin's CI stayed red until 1.0.2. Speed is safe only when the order is right.
 
 ## Topological order
 
-A family of packages that depend on each other must be released from the roots up. "Releasing out of order publishes packages that cannot be installed": the dependant's metadata names a version the registry does not have yet.
+A family of packages that depend on each other is released from the roots up. Out of order, you publish packages that cannot be installed: the dependant names a version the registry does not have yet.
 
 The orders I follow:
 
@@ -3965,18 +4062,18 @@ Others write the order into the calendar. The Eclipse Simultaneous Release ships
 
 ## Trains: the date is fixed, the scope is not
 
-A release train leaves on a date. A change that is ready rides it; a change that is not waits for the next one. Nobody argues on release day about whether one more fix should go in, because the next train is close. Rust's book describes the model: "every six weeks, a release 'leaves the station', but still has to take a journey through the beta channel before it arrives as a stable release."
+A release train leaves on a date. A change that is ready rides it. A change that is not waits for the next one. Nobody argues on release day about one more fix, because the next train is close. Rust's book describes the model: "every six weeks, a release 'leaves the station', but still has to take a journey through the beta channel before it arrives as a stable release."
 
 ### The Webship weekly train
 
-Since 2026-12-07 the owner's rule is: "webship-js and the Workspace core release once a week; packs/plugins when ready." The first weekly is due about 2026-12-13. Its drafts were prepared on 2026-12-08 without tagging anything:
+Since 2026-12-07 my rule is: webship-js and the Workspace core release once a week; packs and plugins when ready. The first weekly releases came on 2026-12-11 (Workspace core 1.0.69) and 2026-12-12 (webship-js 2.0.21). Their drafts were prepared on 2026-12-08 without tagging anything:
 
 - **Workspace core 1.0.69**: four pull requests merged into `1.0.x` since v1.0.68.
 - **webship-js 2.0.21**: 29 commits merged into `2.0.x` since 2.0.20, all of them loading another step pack in the pack check.
 
-The drafts carry their own instruction: "Re-check both lists on release day: any PR merged after 2026-12-08 must be added." A train's notes are a snapshot of the branch on the day it leaves, not of the day the notes were written.
+The drafts carry their own instruction: "Re-check both lists on release day: any PR merged after 2026-12-08 must be added." A train's notes show the branch on the day it leaves, not the day the notes were written.
 
-Why weekly for the cores and "when ready" for the rest? The cores are what every pack and plugin builds on. A fixed day lets pack and plugin authors plan, and it keeps each core release small enough to read. A pack or a plugin depends on its platform's own releases (a new version of the CMS, a renamed field) and on its own install proof, so it leaves when that proof is done. Listing pull requests (a new platform added to the catalogue) keep merging during the week and ride the next core train; they do not each get a release of their own.
+The cores are weekly because every pack and plugin builds on them. A fixed day lets pack and plugin authors plan, and keeps each core release small enough to read. A pack or a plugin depends on its platform's releases (a new CMS version, a renamed field) and on its own install proof, so it leaves when that proof is done. Listing pull requests (a new platform in the catalogue) keep merging during the week and ride the next core train. They do not each get a release.
 
 ### The world's trains
 
@@ -4000,7 +4097,7 @@ As of December 2026:
 | Strapi | weekly minors | 5.56 to 5.65, 30 Sep to 2 Dec 2026 |
 | Go | February and August | minors roughly monthly |
 
-A few of these deserve their own words.
+A few need their own words.
 
 **Chrome.** "Starting September 2026, Chrome will move to a two-week release cycle, from the current four-week cycle." The reason given is the train's own argument: "While releases will be more frequent, their smaller scope minimizes disruption and simplifies post-release debugging." A Beta for each version ships three weeks before stable, and "Extended Stable will continue with its existing eight-week cycle" for those who cannot move every two weeks.
 
@@ -4026,7 +4123,7 @@ The rhythm follows the reader, not the team's taste:
 - **Leaves of the tree** (packs, plugins, themes): "when ready", each with its own proof.
 - **Security**: outside the train, always (Chapter 24, Security Releases).
 
-Whatever the choice, publish it. The projects in the tables above publish their rhythm as a policy page, a schedule or a calendar before the work starts.
+Whatever the choice, publish it. Every project in the tables above publishes its rhythm as a policy page, a schedule or a calendar before the work starts.
 
 Chapter 30 gives the release train across runtime and framework versions as a method, step by step.
 
@@ -4077,15 +4174,15 @@ Chapter 30 gives the release train across runtime and framework versions as a me
 
 ---
 
-A release note can only promise what a test has shown. Every other chapter of this part rests on that sentence: the green pipeline of Chapter 8 is green because tests ran, the "Nothing to do" of an upgrade section is true because an update was tried, and the "✅ Released" comment of Chapter 9 closes an issue whose fix was proven before it merged.
+A release note can only promise what a test has shown. The rest of this part rests on that sentence. The pipeline of Chapter 8 is green because tests ran. The "Nothing to do" of an upgrade section is true because an update was tried. The "✅ Released" comment of Chapter 9 closes an issue whose fix was proven before it merged.
 
-This chapter is about how every part of what I release is tested, from a unit test of one function to a browser that installs a whole site from scratch and walks through it as a person would. It is also about the gates around the tests: lint jobs that really block, a 30-minute runner limit that a long suite must fit inside, and a human who opens each pull request in a browser before it is merged. The detail of writing the functional tests themselves belongs to my first book, *Automated Functional Testing Recipes*, which is this book's companion. Here the subject is the release: which tests gate it, how they are run, and how the release itself reports them.
+This chapter covers how every part of what I release is tested, from a unit test of one function to a browser that installs a whole site from scratch and walks through it as a person would. It also covers the gates around the tests: lint jobs that really block, a 30-minute runner limit a long suite must fit inside, and a human who opens each pull request in a browser before merge. How to write the functional tests belongs to my first book, *Automated Functional Testing Recipes*, this book's companion. Here the subject is the release: which tests gate it, how they run, and how the release reports them.
 
 ---
 
 ## Testing is a release item
 
-In the distribution I have released since 2016, tests were never a private matter of the developers. From the first 8.x-4 alphas, a new automated test was listed in the release notes as a change in its own right:
+In the distribution I have released since 2016, tests were never left to the developers alone. From the first 8.x-4 alphas, a new automated test was listed in the release notes as a change of its own:
 
 ```text
 Added the [ Feature: User Management - ... ] automated functional testing feature.
@@ -4100,11 +4197,11 @@ Found and fixed in a testing round that took every one of the 425 built-in steps
 through a feature, in Chromium, Firefox and WebKit, on Node 20, 22 and 24.
 ```
 
-A test that shipped is news for the people who depend on the product: it is a behaviour they can now count on.
+A shipped test is news for the people who depend on the product. It is a behaviour they can now count on.
 
 ### Tests are the exit criteria
 
-AI agents now write much of the code in the projects I release, and that makes tests more important, not less. I wrote it down in November 2025, in "TDD & BDD in the Age of AI":
+AI agents now write much of the code in the projects I release. That makes tests more important. I wrote it down in November 2025, in "TDD & BDD in the Age of AI":
 
 ```text
 TDD provides deterministic exit criteria for AI agents. Instead of relying on
@@ -4112,11 +4209,11 @@ the AI's judgment about when code is 'done,' tests force agents to iterate
 until all requirements pass.
 ```
 
-The order I follow is test first: turn the requirement into acceptance tests in Given-When-Then, let people refine the tests, let the agent work until every test passes, then add unit, functional and visual tests, and end with a human sign-off. The same post names the release reason for all of it: tests that catch regressions at commit time keep "main branches reliably releasable". A branch that is always releasable is what makes a weekly train (Chapter 10) possible.
+I work test first. Turn the requirement into acceptance tests in Given-When-Then. Let people refine the tests. Let the agent work until every test passes. Then add unit, functional and visual tests, and end with a human sign-off. The same post gives the release reason: tests that catch regressions at commit time keep "main branches reliably releasable". A branch that is always releasable makes a weekly train (Chapter 10) possible.
 
 ## The layers
 
-Each layer answers a different question, and none of them answers the others':
+Each layer answers its own question, and none answers another's:
 
 | Layer | The question it answers | Where it runs |
 |---|---|---|
@@ -4130,7 +4227,7 @@ Each layer answers a different question, and none of them answers the others':
 
 ## Unit tests
 
-Unit tests are the fastest layer and the one every ecosystem already has a runner for. The command is part of the project, never part of a person's memory:
+Unit tests are the fastest layer, and every ecosystem has a runner for them. The command lives in the project, not in a person's memory:
 
 ```bash
 node --test core/workspace-app/tests/unit/*.test.js   # Node.js, the Workspace core
@@ -4144,9 +4241,9 @@ ctest --output-on-failure                              # C and C++ with CMake
 
 The Workspace core runs Node's own runner. Its plugin system has its own test file, which drives the plugin script against a temporary tree with `WORKSPACE_PLUGINS_NO_RESTART=1`, "so a test never restarts the dashboard that serves this machine". A test that can damage the machine it runs on is not a unit test.
 
-What a pull request reports about its tests is evidence, so it carries numbers. Workspace pull request #1100 lists them in its Tests section: "`runtime-services.test.js` 14/14 (2 fail without the change); ... `cmd-smoke-test.sh` 308/308". "2 fail without the change" is the important half: a test that passes with and without the fix proves nothing about the fix.
+What a pull request reports about its tests is evidence, so it carries numbers. Workspace pull request #1100 lists them in its Tests section: "`runtime-services.test.js` 14/14 (2 fail without the change); ... `cmd-smoke-test.sh` 308/308". "2 fail without the change" is the important half. A test that passes with and without the fix proves nothing about the fix.
 
-The evidence rule my agents follow for the Checkpoints (Chapter 15) is the same rule in a table. Each box an agent may tick needs named proof:
+My evidence rule for the Checkpoints (Chapter 15) is the same rule in a table. Each box an agent may tick needs named proof:
 
 | Checkpoint | The proof it needs |
 |---|---|
@@ -4160,7 +4257,7 @@ The evidence rule my agents follow for the Checkpoints (Chapter 15) is the same 
 
 ## Lint gates that really gate
 
-A lint job that is allowed to fail is a suggestion. The shared Drupal GitLab CI templates provide phpcs, phpstan, cspell, eslint and stylelint jobs, and some can be set to `allow_failure`. In every project I release they are real gates:
+A lint job that may fail is a suggestion. The shared Drupal GitLab CI templates provide phpcs, phpstan, cspell, eslint and stylelint jobs, and some can be set to `allow_failure`. In every project I release they are real gates:
 
 ```yaml
 include:
@@ -4183,18 +4280,18 @@ stylelint:
   allow_failure: false
 ```
 
-The templates' ref is pinned, so a change upstream cannot change the gate between two releases without a commit of mine. The rule against cheating the gate is written in the agents: "Never mask a failure. No `|| true` ... no `allow_failure: true` to make a red job 'pass'."
+The templates' ref is pinned, so an upstream change cannot alter the gate between two releases without a commit of mine. The rule against cheating the gate is written down: "Never mask a failure. No `|| true` ... no `allow_failure: true` to make a red job 'pass'."
 
-The same rule on GitHub Actions is simply the absence of an escape:
+On GitHub Actions the same rule is the absence of an escape:
 
 ```yaml
 - run: npm run lint            # not: npm run lint || true
 - run: npx cspell "**/*.md"    # not: continue-on-error: true
 ```
 
-The pipeline is run locally before it is run on the server. For drupalcode projects that means `npx gitlab-ci-local@4.73.0` with a slim `.gitlab-ci-local.yml`, and one rule: "Never ask for a merge on a red pipeline."
+The pipeline runs locally before it runs on the server. For drupalcode projects that means `npx gitlab-ci-local@4.73.0` with a slim `.gitlab-ci-local.yml`, and one rule: "Never ask for a merge on a red pipeline."
 
-A lint gate catches small things, and small things are what slip into a release at the last minute. Where a committed `version:` line would trip phpcs (`Drupal.InfoFiles.AutoAddedKeys`), the release-prep merge request adds a `phpcs.xml.dist` override rather than turning the check off.
+A lint gate catches small things, and small things slip into a release at the last minute. Where a committed `version:` line would trip phpcs (`Drupal.InfoFiles.AutoAddedKeys`), the release-prep merge request adds a `phpcs.xml.dist` override rather than turning the check off.
 
 ## Install from scratch, in a real browser
 
@@ -4205,7 +4302,7 @@ ddev drush sql-drop -y
 # then open https://<project>.ddev.site/core/install.php in the browser again
 ```
 
-A fix to the installer is not done after one good install. The `symfony/runtime` fix was recorded as "Validated by 5/5 browser installs". Five rounds catch what one round does not: a cached file, a session that survived, an order that depended on timing.
+A fix to the installer is not done after one good install. The `symfony/runtime` fix was recorded as "Validated by 5/5 browser installs". Five rounds catch what one does not: a cached file, a surviving session, an order that depended on timing.
 
 Every change to a Webship site template is proven twice: on a plain Drupal base and on a Drupal CMS base. A recipe package goes further and gets a CI job of its own that installs Drupal from the recipe and asserts its content (the cucumber_starter `recipe` job).
 
@@ -4228,7 +4325,7 @@ Then we will have the site update with the new 8.4.05 version
 
 **Honesty when there is no path.** Pre-releases state it: "No Update/Upgrade path at this time yet!".
 
-The Workspace and webship-js write the same promise as a section of every release, "Upgrading from \<previous>", which is often "Nothing to do." and sometimes a precise instruction. The Workspace's own `update` command is itself tested: it must keep every settings file and the machine's own values.
+The Workspace and webship-js write the same promise as a section of every release, "Upgrading from \<previous>". It is often "Nothing to do." and sometimes a precise instruction. The Workspace's own `update` command is tested too: it must keep every settings file and the machine's own values.
 
 ## Automated functional acceptance testing: Behat since 2016, webship-js today
 
@@ -4241,13 +4338,13 @@ Issue #2932881: Added the [ Feature: Pre-check important administrator and
 development pages. ] automated functional test ...
 ```
 
-Test users were given the same names as the manual testing users, so a failing scenario and a manual check talk about the same person.
+Test users had the same names as the manual testing users, so a failing scenario and a manual check talk about the same person.
 
 ### webship-js, 2025 to today
 
 In 2025 and 2026 the suite moved to the project template and runs as webship-js: Playwright with Cucumber-js, on GitLab CI. The old Behat suite and its CircleCI configuration were removed from the profile only after "all 44 .feature files ... have been copied verbatim ... so removing them from the profile loses no test coverage". The Webship profile made the same move in its own history: `feat: #3582189 Migrate automated testing from NightwatchJS to Playwright with CucumberJS` (2026-04-01).
 
-webship-js is now a product of its own, with 70 GitHub releases from 1.0.0 (2022-05-21) to 2.0.20 (2026-11-28), and about a hundred platforms with step packs and Workspace plugins, each proved on a real install and tested in CI (Chapter 12, The Platforms We Test).
+webship-js is now a product of its own, with 71 GitHub releases from 1.0.0 (2022-05-21) to 2.0.21 (2026-12-12), and more than a hundred platforms with step packs and Workspace plugins, each proved on a real install and tested in CI (Chapter 12, The Platforms We Test).
 
 A feature reads as the product's promise. A sample in webship-js steps:
 
@@ -4302,7 +4399,7 @@ functional:
       - tests/reports/
 ```
 
-The split, by scenario count rather than by file count, so that one long feature does not make one job slow:
+The split goes by scenario count, not file count, so one long feature does not slow one job:
 
 ```javascript
 // Share the feature files between CI_NODE_TOTAL jobs by scenario count.
@@ -4373,7 +4470,7 @@ Second, through that reusable workflow, which lives once in the core repository.
 # its tests.
 ```
 
-One workflow, called by every plugin, means a change to how plugins are tested is made once and applies everywhere on the next run. The core's own CI does the same for the base: its `browser` job starts the dashboard with node and runs the base features on every pull request. On a developer's machine, `ddev test-dashboard browser` runs the base features and every installed plugin's features against the live dashboard. "A change lands through an issue and a pull request ... and is reviewed once the browser suite passes on a dashboard with the plugins installed from npm."
+With one workflow called by every plugin, a change to how plugins are tested is made once and applies everywhere on the next run. The core's own CI does the same for the base: its `browser` job starts the dashboard with node and runs the base features on every pull request. On a developer's machine, `ddev test-dashboard browser` runs the base features and every installed plugin's features against the live dashboard. "A change lands through an issue and a pull request ... and is reviewed once the browser suite passes on a dashboard with the plugins installed from npm."
 
 ## Step packs, proven from their tarball
 
@@ -4392,11 +4489,11 @@ Testing the tarball, not the folder, catches the classic packaging mistakes: a f
 
 Before Workspace core 1.0.21, ten testing rounds ran between 2026-11-16 and 2026-11-18. Each round's findings became issues, pull requests and releases, and the release index says so in its own words: 1.0.16 brought "fixes from the first testing rounds of the plugin lifecycle and the pages", 1.0.17 "fixes from the rounds on the platform plugins and the AI items", and 1.0.18 "fixes from the round on tests, lint and CI".
 
-A round is not a test suite. It is a person, or an agent under a person's direction, taking one area and trying everything in it on a real install, with the suites running alongside. Rounds find what nobody thought to write a test for; the fix then adds the test.
+A round is not a test suite. It is a person, or an agent under a person's direction, taking one area and trying everything in it on a real install, with the suites running alongside. Rounds find what nobody thought to test. The fix then adds the test.
 
 ## A human in the browser before every merge
 
-Automated tests check what someone thought to check. A person sees the rest: a misaligned button, a confusing message, a page that passes every assertion and is still wrong. The owner's rule since 2026-11-22: "I check each PR in the MCP browser myself before merging." Release nodes and closed issues are shown in the browser too (Chapter 8 and Chapter 9).
+Automated tests check what someone thought to check. A person sees the rest: a misaligned button, a confusing message, a page that passes every assertion and is still wrong. My rule since 2026-11-22: "I check each PR in the MCP browser myself before merging." Release nodes and closed issues are shown in the browser too (Chapter 8 and Chapter 9).
 
 This is also why two Checkpoints lines are never ticked by an agent: "Reviewed by a human" and "Code review by maintainers". An agent can run every suite and attach every count. It cannot be the human.
 
@@ -4414,7 +4511,7 @@ The project templates set `composer-exit-on-patch-failure: true`, so a stale pat
 }
 ```
 
-The fix is never to loosen the flag. It is a new webship/patches tag that drops or re-rolls the patch, then a lock regeneration in the template.
+The fix is never to loosen the flag. It is a new webship/patches tag that drops or re-rolls the patch, then a new lock in the template.
 
 ## How the world tests before release
 
@@ -4444,7 +4541,7 @@ The strongest gates in the world test more than the project's own code.
 
 **GCC** writes the gate into its release criteria: on primary platforms, "All regressions open in Bugzilla have been analyzed", and the DejaGNU testsuite must show "no regressions" against the previous release. FFmpeg's release checklist asks to "Ensure that the FATE regression suite still passes".
 
-The lesson I take is the one the research on these gates states directly: test downstream users' code, not only your own. For webship-js, the equivalent of Crater is running each step pack's feature files against the new core before tagging. The pack check already loads all 65 packs together against each core release; running every pack's features on its platform is the next step, and the reusable plugin workflow above already does it for every Workspace plugin.
+The lesson I take from these gates: test your downstream users' code as well as your own. For webship-js, the equivalent of Crater is running each step pack's feature files against the new core before tagging. The pack check already loads all 65 packs together against each core release; running every pack's features on its platform is the next step, and the reusable plugin workflow above already does it for every Workspace plugin.
 
 ## The testing checklist you can copy
 
@@ -4508,9 +4605,9 @@ The lesson I take is the one the research on these gates states directly: test d
 
 ---
 
-The method of this part was learned on one distribution. It has to work on more than one. Since November 2026 Webship has released a steps pack, a Workspace plugin or both for 103 platforms: content management systems, shops, trackers, help desks, frameworks, UI libraries, self-hosted applications and hosted services. Each of those platforms has its own way of releasing, and each Webship package that tests it has to be released too.
+I learned the method of this part on one distribution. It has to work on more than one. Since November 2026 Webship has released a steps pack, a Workspace plugin or both for more than a hundred platforms: content management systems, shops, trackers, help desks, frameworks, UI libraries, self-hosted applications and hosted services. Each platform has its own way of releasing, and each Webship package that tests it has to be released too.
 
-This chapter closes Part II with that work. It shows how a small team releases 266 packages without losing the rules of the earlier chapters, and what 103 upstream projects taught me about releasing by the way they release themselves. Every number here was read on 2026-12-09 with `gh`, `npm view` and the platforms' own pages, and will move.
+This chapter closes Part II with that work. It shows how a small team releases more than 300 packages and keeps the rules of the earlier chapters, and what more than a hundred upstream projects taught me by the way they release. Every number here was read on 2026-12-09 with `gh`, `npm view` and the platforms' own pages, and will move.
 
 ---
 
@@ -4521,29 +4618,29 @@ Two kinds of package carry the platforms:
 - A **steps pack** is an npm package of webship-js step definitions for one platform: `@webship-js/<platform>-steps`, in the repository `github.com/webship/<platform>-steps`. It lets a test say "the shop" or "the tracker" in plain Gherkin and drive the real screens.
 - A **Workspace plugin** is an npm package that adds the platform to Webship Workspace: `@webship.co/workspace-<platform>`, in `github.com/webship/workspace-<platform>`. It builds a local site of the platform, gives it a menu in the dashboard and runs the pack's features against it.
 
-On 2026-12-09 the webship organisation on GitHub held 103 pack repositories and 163 plugin repositories. The numbers in full:
+On 2026-12-09, when this chapter was first written, the webship organisation on GitHub held 103 pack repositories and 163 plugin repositories, for 103 platforms. By 2026-12-20 the numbers had grown:
 
 | Kind | Repositories | Released | Not released |
 |---|---|---|---|
-| Steps packs | 103 | 93 | 10 |
-| Workspace plugins | 163 | 143 | 20 |
-| Total | 266 | 236 | 30 |
+| Steps packs | 134 | 133 | 1 |
+| Workspace plugins | 193 | 184 | 9 |
+| Total | 327 | 317 | 10 |
 
-Together they carry 887 GitHub releases. The first was `diffy-steps` 2.0.0 on 2026-08-01; most came after 2026-11-09. Of the 103 platforms, 97 have both a pack and a plugin. Five hosted services have a pack only, because there is nothing to install locally: Diffy, Shopify, Squarespace, Webflow and HubSpot CMS. Drupal core has both, but its plugin is called `workspace-drupal`.
+Together they carry 1,674 GitHub releases, up from 887 eleven days earlier. Many first releases came on 2026-12-19 and 2026-12-20: on those two days 21 packs released `2.0.0` and 25 plugins released `1.0.0`. The first was `diffy-steps` 2.0.0 on 2026-08-01; most came after 2026-11-09. Of the 103 platforms, 97 have both a pack and a plugin. Five hosted services have a pack only, because there is nothing to install locally: Diffy, Shopify, Squarespace, Webflow and HubSpot CMS. Drupal core has both, but its plugin is called `workspace-drupal`.
 
-The other 60 or so plugins add no platform. They add a container runtime (Docker, Lando, Docksal, Podman, Kubernetes), a database engine (MariaDB, MySQL, PostgreSQL, SQLite), a hosting provider, a Git forge, a tracker, a workspace folder or a feature such as screens or the IDE. They are released the same way as the platform plugins, so the rest of this chapter treats them together.
+The other 60 or so plugins add no platform. They add a container runtime (Docker, Lando, Docksal, Podman, Kubernetes), a database engine (MariaDB, MySQL, PostgreSQL, SQLite), a hosting provider, a Git forge, a tracker, a workspace folder or a feature such as screens or the IDE. They release the same way as the platform plugins, so this chapter treats them together.
 
-The unreleased repositories are worth a sentence. Five platforms have empty repositories created ahead of the work: CakePHP, Contao, Open Journal Systems, Shopware and Umbraco. Five more were merged on 2026-12-08 and held: DokuWiki, Hugo, Matomo, Statamic and the Rust edition of Laravel. Their queue rows say it in the owner's words:
+The unreleased repositories need a sentence. On 2026-12-09, five platforms had empty repositories created ahead of the work: CakePHP, Contao, Open Journal Systems, Shopware and Umbraco. Five more were merged on 2026-12-08 and held: DokuWiki, Hugo, Matomo, Statamic and the Rust edition of Laravel. Their queue rows said it in my words:
 
 ```text
 merged 2026-12-08, not released (owner: no release for now)
 ```
 
-Merged is not released. A merge says the code is ready; a release says someone decided users should have it now. Chapter 7 made that a gate for one project. With 266 packages it is the only thing that keeps a release from being an accident.
+Merged is not released. A merge says the code is ready. A release says someone decided users should have it now. All ten were released between 2026-12-17 and 2026-12-19, each when I said so. Chapter 7 made that a gate for one project. With more than 300 packages it is the only thing that keeps a release from being an accident.
 
 ## Where every platform sits
 
-The platforms fall into ten families. The list below names each one with its pack, so the reader can find the repository from the name:
+The platforms fall into ten families. The list names each one, so the reader can find the repository from the name:
 
 - **Content management:** Drupal core, Drupal CMS, WordPress, Joomla, Backdrop CMS, TYPO3, Craft CMS, Ghost, django CMS, Wagtail, Strapi, Payload, Statamic, Contao, Umbraco.
 - **Static sites and site frameworks:** Astro, Gatsby, Hugo, Jekyll, Docusaurus.
@@ -4558,29 +4655,29 @@ The platforms fall into ten families. The list below names each one with its pac
 
 Appendix A gives the two repository links for every one of them, and the links to each platform's own release notes and security policy.
 
-The order in which they were built was not a matter of taste. It was written in the queue file before the first one started:
+The build order was not a matter of taste. It was written in the queue file before the first one started:
 
 ```text
 W3Techs share of all websites where it can see the platform,
 otherwise GitHub stars
 ```
 
-A rule written down before the work starts is a promise to the reader of the list. When someone asks why their platform is not there yet, the answer is a number, not an opinion.
+A rule written before the work starts is a promise to the reader of the list. When someone asks why their platform is not there yet, the answer is a number, not an opinion.
 
 ## How Webship releases a pack and a plugin
 
 ### Two version lines, one reason each
 
-Every pack is on a `2.0.x` branch and every plugin on a `1.0.x` branch. Neither number is arbitrary. The first release note of the first pack gives the reason:
+Every pack is on a `2.0.x` branch and every plugin on `1.0.x`. Neither number is arbitrary. The first note of the first pack gives the reason:
 
 ```text
 Version starts at 2.0.0 to track the webship-js 2.0.x line this plugin peers
 against
 ```
 
-A pack peers against webship-js 2.0; a plugin peers against the Workspace core 1.0. The major number tells the reader which product the package belongs with, before they read anything else. When webship-js moves to 3.0, every pack moves with it, and the version says so.
+A pack peers against webship-js 2.0. A plugin peers against the Workspace core 1.0. The major number tells the reader which product the package belongs with, before anything else. When webship-js moves to 3.0, every pack moves with it, and the version says so.
 
-The first packs climbed a ladder. `drupal-core-steps` went from `v2.0.0-beta1` at 01:51 UTC on 2026-11-09 to `v2.0.0-rc1` at 05:03 and `v2.0.0` at 06:16, all in one night, and then to 2.2.7 by 2026-11-24: 17 releases in 15 days. From the framework round on 2026-11-19, a new pack went straight to 2.0.0 and a new plugin to 1.0.0, released the same day as their proof. The ladder of Chapter 10 is for users who might be hurt by a change. A first release that nobody depends on yet has no one to warn.
+The first packs climbed a ladder. `drupal-core-steps` went from `v2.0.0-beta1` at 01:51 UTC on 2026-11-09 to `v2.0.0-rc1` at 05:03 and `v2.0.0` at 06:16, all in one night, and then to 2.2.7 by 2026-11-24: 17 releases in 15 days. From the framework round on 2026-11-19, a new pack went straight to 2.0.0 and a new plugin to 1.0.0, released the same day as their proof. The ladder of Chapter 10 is for users a change might hurt. A first release that nobody depends on has no one to warn.
 
 ### The fleet patch
 
@@ -4591,7 +4688,7 @@ Between 2026-11-24 and 2026-11-28 almost every pack and plugin got one patch rel
   24 or later.
 ```
 
-A fleet release is the moment a short note is right. The reader needs one fact, the new floor, and needs it in the same words in every package so a search finds all of them.
+A fleet release is where a short note is right. The reader needs one fact, the new floor, in the same words in every package, so one search finds them all.
 
 ### npm and GitHub, minutes apart
 
@@ -4599,7 +4696,7 @@ The npm tarball is the artefact. No pack or plugin release attaches a file on Gi
 
 The order of the two changed, and the change is a lesson. In November the GitHub release came first. `drupal-core-steps` 2.0.0 was released on GitHub at 06:16:34 UTC on 2026-11-09 and reached npm at 06:17:29. In December npm came first. `metabase-steps` 2.0.0 reached npm at 20:56:35 UTC on 2026-12-07 and GitHub at 21:00:22, and the plugin followed it to npm at 21:02:05. When npm goes first, the GitHub release never announces a version that cannot be installed yet. For four minutes in November it could.
 
-The order between packages matters as well. A plugin that installs a pack cannot go before it:
+The order between packages matters too. A plugin that installs a pack cannot go before it:
 
 ```text
 Next after merge: publish @webship-js/statamic-steps 2.0.0, then
@@ -4607,13 +4704,13 @@ Next after merge: publish @webship-js/statamic-steps 2.0.0, then
 is on npm)
 ```
 
-One more npm habit came from a surprise. The first publish of a new package name waits for review on npm: it shows as `0.0.0-stage`, and `npm view` answers 404 until npm releases it. The rule I keep is simple: never publish again while it waits.
+One more npm habit came from a surprise. The first publish of a new package name waits for review on npm. It shows as `0.0.0-stage`, and `npm view` answers 404 until npm releases it. My rule: never publish again while it waits.
 
 Two things are missing, and the book should say so. Tags are annotated but not signed, and no package carries npm provenance attestations. Chapter 22 shows what signing and provenance give a reader. For Webship they are open work.
 
 ## The proof before the release
 
-A pack is not released because its code looks right. It is released because a real copy of the platform was installed, opened in a browser by a person, and walked through by the suite. The brief every pack is built from fixes the order:
+A pack is not released because its code looks right. It is released because a real copy of the platform was installed, opened in a browser by a person, and walked through by the suite. The checklist every pack is built from fixes the order:
 
 1. Install the platform locally: one project, the current stable version, the official install path, demo content.
 2. Test each area by hand in a browser, with notes.
@@ -4621,7 +4718,7 @@ A pack is not released because its code looks right. It is released because a re
 4. Run the suite.
 5. On any failure, go back to the browser.
 
-One sentence of that brief carries the rest:
+One sentence of that checklist carries the rest:
 
 ```text
 A step for a screen you did not open in the MCP browser is not allowed.
@@ -4633,7 +4730,7 @@ The release gate is written just as plainly: the full suite green against the re
 Content the suite creates, it removes.
 ```
 
-Running twice is not superstition. A suite that passes once and fails the second time has changed the site it tests, and a user who runs it on their own site would find that out the hard way.
+Running twice is not superstition. A suite that passes once and fails the second time has changed the site it tests. A user who runs it on their own site would find that out the hard way.
 
 ### What CI does for a pack
 
@@ -4663,15 +4760,15 @@ runner. A plugin that ships no webship-js feature fails here: every plugin
 carries its tests.
 ```
 
-The words "packed the way npm would publish it" matter most. A plugin tested from its source folder can pass while the published tarball is missing a file. Testing the tarball tests what the user will install.
+"Packed the way npm would publish it" matters most. A plugin tested from its source folder can pass while the published tarball misses a file. Testing the tarball tests what the user installs.
 
-Plugins that claim several runtimes are proved on each. The Meilisearch plugin's first patch shows a table of four runtimes (DDEV, Docker Compose, Podman and Kubernetes), each with the memory limit read back from the running container. Later packs add the host's limits to the proof as well: a memory cap for the application, the peak it reached, and a check that the kernel killed nothing.
+Plugins that claim several runtimes are proved on each. The Meilisearch plugin's first patch shows a table of four runtimes (DDEV, Docker Compose, Podman and Kubernetes), each with the memory limit read back from the running container. Later packs add the host's limits to the proof: a memory cap for the application, the peak it reached, and a check that the kernel killed nothing.
 
 ## What the notes carry
 
-The release notes of the packs and plugins went through four styles in five weeks. Seeing them side by side is the quickest lesson in this book about who a note is for.
+The notes of the packs and plugins went through four styles in five weeks. Side by side, they are the quickest lesson in this book about who a note is for.
 
-**GitHub's generated notes** came first, from 2026-11-09 to 2026-11-12: "What's Changed", one line per pull request, "New Contributors" and "Full Changelog". They are fast and they are complete, but they are written for the person who merged the pull requests. On a new repository they also list the maintainer himself as a "New Contributor", which tells the reader nothing.
+**GitHub's generated notes** came first, from 2026-11-09 to 2026-11-12: "What's Changed", one line per pull request, "New Contributors" and "Full Changelog". They are fast and complete, but written for the person who merged the pull requests. On a new repository they also list the maintainer as a "New Contributor", which tells the reader nothing.
 
 **Written notes** followed from 2026-11-18. The Drupal core pack 2.2.5 is the model I would keep:
 
@@ -4693,7 +4790,7 @@ No step phrase or result changed.
 Install: `npm install --save-dev @webship-js/drupal-core-steps@2.2.5`
 ```
 
-It says what it follows, why the release exists, what changed in the user's words, what did not change, and how to install it. "No step phrase or result changed" is the most useful line in it: it tells a user they can upgrade without reading their own tests again.
+It says what it follows, why the release exists, what changed in the user's words, what did not change, and how to install it. "No step phrase or result changed" is the most useful line: a user can upgrade without reading their own tests again.
 
 **One bold line per change** is the style of the fleet patches and most plugin patches. It suits a release with one or two changes. The Jira plugin 1.0.17 shows how much a single line can hold when it names the symptom, the cause and the fix:
 
@@ -4725,9 +4822,9 @@ Across all four styles the notes keep three facts: the platform versions proved 
 
 ### The drift: a pull request is not a release note
 
-A few of the newest releases went wrong in a way worth showing, because it is easy to repeat. Their notes were copied from the pull request body. Lines that belong to a review stayed in: `Closes #3`, a proof section with tables of local runs, sentences addressed to the reviewer, and the line `AI-Generated: Yes`. One of them ran to about sixty lines. The SuiteCRM pack 2.0.1, the Paperless-ngx pack 2.0.0 and the Meilisearch plugin 1.0.1 are the three I found.
+A few of the newest releases went wrong in a way that is easy to repeat. Their notes were copied from the pull request body. Lines that belong to a review stayed in: `Closes #3`, a proof section with tables of local runs, sentences addressed to the reviewer, and the line `AI-Generated: Yes`. One of them ran to about sixty lines. The SuiteCRM pack 2.0.1, the Paperless-ngx pack 2.0.0 and the Meilisearch plugin 1.0.1 are the three I found.
 
-Nothing in those notes is false. The proof is good proof. But each line has the wrong reader. `Closes #3` is an instruction to GitHub. A sentence to the reviewer is a message to one person. `AI-Generated: Yes` is a disclosure that belongs in the commit and the pull request, where the review happens, not in the note a user reads before upgrading. The pull request is written for the people who decide whether to merge. The release note is written for the people who decide whether to upgrade. Chapter 6 says it at length; here is the short form for a pack:
+Nothing in those notes is false. The proof is good. But each line has the wrong reader. `Closes #3` is an instruction to GitHub. A sentence to the reviewer is a message to one person. `AI-Generated: Yes` is a disclosure that belongs in the commit and the pull request, where the review happens, not in the note a user reads before upgrading. The pull request is written for the people who decide whether to merge. The release note is written for the people who decide whether to upgrade. Chapter 6 says it at length; here is the short form for a pack:
 
 - Keep one line of proof: the platform versions and the counts, "green twice in a row".
 - Link the pull request for anyone who wants the tables.
@@ -4736,11 +4833,11 @@ Nothing in those notes is false. The proof is good proof. But each line has the 
 
 ## How the platforms release themselves
 
-Testing 103 platforms means reading 103 ways of releasing. The CMS, framework and UI library families are covered in Part IV. This section is about the long tail: the trackers, help desks, self-hosted applications, shops and hosted services that rarely appear in a book about releases. They are where I found most of the habits I would copy.
+Testing more than a hundred platforms means reading as many ways of releasing. Part IV covers the CMS, framework and UI library families. This section is about the long tail: trackers, help desks, self-hosted applications, shops and hosted services, which rarely appear in a book about releases. There I found most of the habits I would copy.
 
 ### Several lines on one day
 
-Moodle released four branches together on 2026-12-07: 5.3.2, 5.2.6, 5.1.10 and 4.5.17. Grafana released six lines on 2026-12-08, from 13.4.0 down to 12.4.17. Redmine released three series on 2026-12-02, Open Journal Systems three on 2026-12-04, Metabase three on 2026-12-08. Roundcube, Mautic, Filament, Shopware and BuddyPress do the same. One fix, every supported line, one day. The distribution I released for thirteen years did this up to three lines at a time, and it is the only honest way to keep a support promise.
+Moodle released four branches together on 2026-12-07: 5.3.2, 5.2.6, 5.1.10 and 4.5.17. Grafana released six lines on 2026-12-08, from 13.4.0 down to 12.4.17. Redmine released three series on 2026-12-02, Open Journal Systems three on 2026-12-04, Metabase three on 2026-12-08. Roundcube, Mautic, Filament, Shopware and BuddyPress do the same. One fix, every supported line, one day. The distribution I released for thirteen years did this for up to three lines at a time. It is the only honest way to keep a support promise.
 
 ### A calendar the user can read
 
@@ -4765,7 +4862,7 @@ Home Assistant 2026.12 is here!
 
 and its blog post tells the story in a fixed shape: features, integrations, other changes, patch releases, "Backward-incompatible changes" and the full list. Grafana pairs a changelog with a "What's new" page for each minor. Flutter publishes an announcement, release notes and a page of breaking changes and migrations. Vikunja and Matomo keep the GitHub release short and point to the post.
 
-Webship's packs and plugins have the record (the GitHub release) and the reference page on webship.co, but not yet a story for each release. For now that is a choice: no blog post per pack or plugin.
+Webship's packs and plugins have the record (the GitHub release) and the reference page on webship.co, but no story per release yet. For now that is a choice: no blog post per pack or plugin.
 
 ### Breaking changes and upgrade paths first
 
@@ -4775,7 +4872,7 @@ Gitea's 28.0.0 notes open with "BREAKING" and "SECURITY" groups, and mark breaki
 Before you upgrade, back up your Metabase application database!
 ```
 
-The reader who is about to upgrade reads the first lines. Put there what can hurt them.
+The reader about to upgrade reads the first lines. Put there what can hurt them.
 
 ### Security in plain words
 
@@ -4787,7 +4884,7 @@ binds, which allowed LDAP users without two-factor authentication to be
 logged in through the API without a password.
 ```
 
-Huginn does the same in prose: who was affected, and with which settings. Vaultwarden lists each advisory with its identifier, severity and score, and says why the details are still private. Roundcube names the reporter of every security fix. MantisBT announces a security release before it ships. Compare the plugin changelog that says only this:
+Huginn does the same in prose: who was affected, and with which settings. Vaultwarden lists each advisory with its identifier, severity and score, and says why the details are still held back. Roundcube names the reporter of every security fix. MantisBT announces a security release before it ships. Compare the plugin changelog that says only this:
 
 ```text
 * Fix: security.
@@ -4804,7 +4901,7 @@ Fixed accepted project invitations not adding the user to the project on
 sign-in.
 ```
 
-Leantime writes its highlights as short human sentences, and Taiga titles its announcements by the gain ("You can now archive projects and issue voting is back"). Set those beside the generated lists of some other projects, where Dependabot bumps and raw pull request titles sit in the same list as the fixes. Both are records. Only one is a note.
+Leantime writes its highlights as short human sentences, and Taiga titles its announcements by the gain ("You can now archive projects and issue voting is back"). Set those beside the generated lists of other projects, where Dependabot bumps and raw pull request titles sit among the fixes. Both are records. Only one is a note.
 
 ### Credit with numbers and names
 
@@ -4814,7 +4911,7 @@ Home Assistant counts "5,111 pull requests by 626 people" on the first line. Mat
 
 FreeScout releases every Saturday. Meilisearch released a minor every Monday through the end of 2026. Home Assistant, Discourse and Uptime Kuma are monthly; Keycloak's minors and Flutter's stables are quarterly; Odoo has one major a year. WeKan often releases several times a day. Jekyll released nothing in the last year.
 
-The version schemes follow the cadence. Home Assistant (`2026.12.0`), Huginn (`v2026.11.30`), Discourse (`v2026.12.0`) and Phorge (`2026.27`, year and week) use calendar versions. Shopware (`6.6.10.33`) and Open Journal Systems (`3.5.0-7`) use four parts. Gitea dropped its leading `1.` and went from v1.27.3 to v28.0.0; Jellyfin went from 10.11 to 12.0. None of these is wrong. What matters is that the scheme is written down and the reader can tell from a version what kind of release it is.
+The version schemes follow the cadence. Home Assistant (`2026.12.0`), Huginn (`v2026.11.30`), Discourse (`v2026.12.0`) and Phorge (`2026.27`, year and week) use calendar versions. Shopware (`6.6.10.33`) and Open Journal Systems (`3.5.0-7`) use four parts. Gitea dropped its leading `1.` and went from v1.27.3 to v28.0.0; Jellyfin went from 10.11 to 12.0. None of these is wrong. What matters is that the scheme is written down, and the reader can tell from a version what kind of release it is.
 
 ### The strictest gate
 
@@ -4829,11 +4926,11 @@ The sources are signed and published on the foundation's distribution server. It
 
 ### Hosted services
 
-Shopify, Webflow, HubSpot, Squarespace and Diffy deploy continuously and have no versions a user installs. They show the other end of the scale. Shopify's changelog gives each entry a date, a title, a type (New, Improvement, Changed, Removed) and an area, and lets the reader filter by area. HubSpot marks each developer change "Announced" or "Live", flags breaking changes, and publishes a monthly roll-up. Webflow labels each card Feature or Update. Diffy publishes no changelog at all, though customers script against its API. A hosted service still releases; it just cannot hide behind a version number when it changes something under a customer's tests.
+Shopify, Webflow, HubSpot, Squarespace and Diffy deploy continuously and have no versions a user installs. They show the other end of the scale. Shopify's changelog gives each entry a date, a title, a type (New, Improvement, Changed, Removed) and an area, and lets the reader filter by area. HubSpot marks each developer change "Announced" or "Live", flags breaking changes, and publishes a monthly roll-up. Webflow labels each card Feature or Update. Diffy publishes no changelog at all, though customers script against its API. A hosted service still releases. It just cannot hide behind a version number when it changes something under a customer's tests.
 
 ## What Webship does that the long tail does not
 
-One habit of the Webship notes is rare in this company. The pack notes state the platform versions proved, the scenario and step counts, "green twice in a row", the assertions that must fail and the memory caps. No upstream project I sampled publishes its own end-to-end proof in the release note. It is the practice I would keep, and it is the one most at risk from the drift above: proof in a release note should be one line and a link, not the pull request pasted whole.
+One habit of the Webship notes is rare among these projects. The pack notes state the platform versions proved, the scenario and step counts, "green twice in a row", the assertions that must fail and the memory caps. No upstream project I sampled publishes its own end-to-end proof in the release note. It is the practice I would keep, and the one most at risk from the drift above. Proof in a release note is one line and a link, not the pull request pasted whole.
 
 The long tail does several things Webship does not yet do. It signs its sources (Apache), publishes a calendar (Moodle, Nextcloud, WooCommerce), tells the story in a second layer (Home Assistant, Grafana), and counts its contributors on the first line (Home Assistant, Material UI). Each of those is on the list for the next releases of the packs and plugins.
 
@@ -4854,9 +4951,9 @@ Chapter 30 gives the release methods behind these packages, and Chapter 31 the c
 
 ## Chapter Summary
 
-- Webship releases 103 pack repositories and 163 plugin repositories for 103 platforms: 236 released, 887 GitHub releases, versions on npm matching GitHub everywhere on 2026-12-09.
+- On 2026-12-20 Webship had 134 pack repositories and 193 plugin repositories: 317 released, 1,674 GitHub releases (887 on 2026-12-09).
 - Packs are on 2.0.x because they peer against webship-js 2.0; plugins are on 1.0.x because they peer against the Workspace core 1.0. The version says which product a package belongs with.
-- Merged is not released: ten packages were merged and held by the owner's word.
+- Merged is not released: ten packages were merged and held until I said so.
 - A pack is released only after the platform was installed, walked by hand in a browser, and run by the suite twice in a row against the real install, with assertions that must fail confirmed to fail.
 - A plugin's CI tests the tarball the way npm would publish it, inside a real Workspace, with the plugin's own webship-js features.
 - npm before GitHub: a release note should never announce a version that cannot be installed yet.
@@ -4899,15 +4996,15 @@ Chapter 30 gives the release methods behind these packages, and Chapter 31 the c
 
 ---
 
-A release begins long before the tag. It begins the moment someone writes down that something is wrong or missing. Part III follows that piece of writing: the issue. This chapter is about the first thing anyone sees of it, the title, and the place where they see it, which is almost never the issue page itself. Chapter 14 covers the body and its templates, Chapter 15 the Checkpoints at the end of the body, Chapter 16 the commit messages that carry the change into history, and Chapter 17 the question of which standard should govern all of it.
+A release begins long before the tag. It begins when someone writes down that something is wrong or missing. Part III follows that piece of writing: the issue. This chapter is about the first thing anyone sees of it, the title, and where they see it, which is almost never the issue page. Chapter 14 covers the body and its templates, Chapter 15 the Checkpoints at the end of the body, Chapter 16 the commit messages that carry the change into history, and Chapter 17 the question of which standard should govern all of it.
 
-The argument of the chapter is short. A maintainer meets an issue in a notification: a mail subject, a line in a list, a few words on a phone screen. The title is the only part of the issue that everyone reads. If the title can stand alone, the issue is triaged in seconds. If it cannot, someone has to open it, read it and decide, and that cost is paid again by every person who follows the queue.
+The argument is short. A maintainer meets an issue in a notification: a mail subject, a line in a list, a few words on a phone. The title is the only part everyone reads. If it stands alone, the issue is triaged in seconds. If not, someone has to open it, read it and decide, and every person who follows the queue pays that cost again.
 
 ---
 
 ## Case study: from issue #1095 to pull request #1100
 
-This is one small change to the Webship Workspace core, walked from the first notification to the release that will carry it. Every time below is UTC, read from the public repository github.com/webship/workspace.
+This is one small change to the Webship Workspace core, from the first notification to the release that will carry it. Every time is UTC, read from github.com/webship/workspace.
 
 **2026-12-07, 20:50: the issue.** I filed issue #1095 with the title:
 
@@ -4917,7 +5014,7 @@ The generic web service has no restart policy on Docker Compose and Podman
 
 The title names the thing, the defect and where it happens. It asks for nothing. The body followed the repository template: Problem/Motivation, three numbered steps, three bullets of Proposed resolution, and the Checkpoints with only `File an issue about this project` ticked.
 
-**22:50: the pull request.** Two hours later I opened pull request #1100 with the title:
+**22:50: the pull request.** Two hours later I opened pull request #1100:
 
 ```text
 Issue #1095: Start the generic web container again when its application
@@ -4928,7 +5025,7 @@ The body opens with `Closes #1095`, says what changes by file and why an earlier
 
 The Checkpoints at the end of the pull request had five lines ticked: the issue, the change, the regression testing, the automated tests, and the developer documentation. Everything else stayed unticked, including `Reviewed by a human` and `Code review by maintainers`. Those two lines belong to people, not to the agent that drafted the change (Chapter 15).
 
-**23:01: the merge.** I merged the pull request at 23:01:03. Four seconds later GitHub closed issue #1095 by itself, because the body said `Closes #1095`. Anyone following the issue received a notification that it was closed, with the same title they had seen two hours earlier.
+**23:01: the merge.** I merged the pull request at 23:01:03. Four seconds later GitHub closed issue #1095 by itself, because the body said `Closes #1095`. Everyone following the issue got a notification that it was closed, with the same title they had seen two hours earlier.
 
 **2026-12-08: the release note.** The weekly release draft for Workspace core 1.0.69 lists the change under Changed:
 
@@ -4938,7 +5035,7 @@ The Checkpoints at the end of the pull request had five lines ticked: the issue,
   project's own services (#959), through the new `rt_web_restart`.
 ```
 
-As of 2026-12-09 that release is drafted and not tagged. Workspace core and webship-js release once a week since 2026-12-07, and the next weekly release is due about 2026-12-13. Until then the last two Checkpoints, `Update Release Notes` and `Release`, stay open (Chapter 9 covers what happens after the tag).
+**2026-12-11: the release.** Workspace core 1.0.69 shipped with the line shortened again, under Changed: "The generic web container starts again when its application stops on its own (#1095, #1100)." The draft named the setting; the release says what the reader sees. On 2026-12-20 the issue still showed its last two Checkpoints, `Update Release Notes` and `Release`, unticked. The release happened; the record did not catch up. Chapter 9 shows the post-release step that closes that gap.
 
 **What the case shows.** One change was described three times, for three readers:
 
@@ -4948,13 +5045,13 @@ As of 2026-12-09 that release is drafted and not tagged. Workspace core and webs
 | Pull request title | Issue #1095: Start the generic web container again when its application stops on its own | The reviewer |
 | Release note | The web container of a generic stack restarts on a failure | The user |
 
-Each wording does its job, but they are three texts. The rule of Chapter 17 makes them one: `fix: #1095 Start the generic web container again when its application stops on its own`, used as the pull request title, the commit subject and the release-note line. Our GitHub repositories still carry the older `Issue #N:` prefix in pull request titles, inherited from the drupal.org commit form of 2016 to 2025. I show it as it is, not as it will be.
+Each wording does its job, but they are three texts. The rule of Chapter 17 makes them one: `fix: #1095 Start the generic web container again when its application stops on its own`, as the pull request title, the commit subject and the release-note line. Our GitHub repositories still use the older `Issue #N:` prefix in pull request titles, from the drupal.org commit form of 2016 to 2025. I show it as it is, not as it will be.
 
-One more honest detail: the Checkpoints on pull request #1100 have fourteen lines, not the template's fifteen; `UX/UI designer responsibilities` was lost in pasting (Chapter 15).
+One more honest detail: the Checkpoints on pull request #1100 have fourteen lines, not the template's fifteen. `UX/UI designer responsibilities` was lost in pasting (Chapter 15).
 
 ## What a maintainer sees first
 
-The issue page is the last place an issue is read. Before anyone opens it, the title has already passed through several other places, each of which shows less than the page does:
+The issue page is the last place an issue is read. Before anyone opens it, the title has passed through several other places, each showing less than the page:
 
 | Where the title appears | What is usually shown | What the reader decides |
 |---|---|---|
@@ -4966,20 +5063,20 @@ The issue page is the last place an issue is read. Before anyone opens it, the t
 | Release note | One line per change | Whether to upgrade |
 | Search results | Title, maybe a snippet | Whether it is the same bug |
 
-In every one of these places the body is absent. Labels, components and versions are often absent too. The title carries the whole message, or the message does not arrive.
+In all of these places the body is absent. Labels, components and versions often are too. The title carries the whole message, or the message does not arrive.
 
 ### Why the title must stand alone
 
-In my own inbox, a GitHub notification mail carries the repository and the issue title in its subject, and the same subject is reused for every comment that follows. A drupal.org issue mail does the same for every follower of the issue. So the title I write on the first day is read on every later day by everyone who follows the queue, often without the context I had when I wrote it. A title that depends on that context ("Fix the bug from yesterday", "Follow-up to the meeting") loses its meaning within a week.
+In my inbox, a GitHub notification mail carries the repository and the issue title in its subject, and the same subject is reused for every later comment. A drupal.org issue mail does the same for every follower. So the title I write on the first day is read every later day by everyone who follows the queue, often without the context I had. A title that depends on that context ("Fix the bug from yesterday", "Follow-up to the meeting") loses its meaning within a week.
 
 A title that stands alone has four properties:
 
 - **It names the thing** in words the reader already knows: the product, the page, the command, the setting.
 - **It states the fact:** what is broken, or what changed.
 - **It gives the consequence** when the fact alone does not explain why it matters.
-- **It fits in one line**, so that it survives being cut in a list or on a phone.
+- **It fits in one line**, so it survives being cut in a list or on a phone.
 
-Write the noun the reader recognises first. A phone screen may show only the first five or six words, and those words decide whether the notification is opened. "The generic web service has no restart policy" survives the cut. "Small problem I noticed while testing the plugin" does not.
+Put the noun the reader recognises first. A phone may show only the first five or six words, and those words decide whether the notification is opened. "The generic web service has no restart policy" survives the cut. "Small problem I noticed while testing the plugin" does not.
 
 ### GitHub, GitLab and drupal.org
 
@@ -4989,29 +5086,29 @@ The three forges I work on every day differ in detail, but each sends the title 
 - **GitLab** (including git.drupalcode.org, where the Webship drupal.org projects keep their work items). The work item title heads each notification and each entry of the To-Do list. The template body is Markdown, and task items in it can be ticked on the page (Chapter 14).
 - **drupal.org node issues.** Following an issue sends a mail for each new comment. Status changes, such as Needs review to Fixed, are recorded on the comments, so the title travels with every step of the status walk described in Chapter 9.
 
-The detail that matters for titles is the same on all three: a title is not written once and read once. It is written once and read on every notification for the life of the issue.
+What matters for titles is the same on all three. A title is not written once and read once. It is written once and read on every notification for the life of the issue.
 
 ### @mentions and mirrors
 
-A mention is a notification aimed at one person. On GitHub, any `@name` in an issue, a pull request or a commit that GitHub renders can notify the account of that name. That is useful when it is meant, and harmful when it is not.
+A mention is a notification aimed at one person. On GitHub, any `@name` in an issue, a pull request or a rendered commit can notify the account of that name. Useful when meant, harmful when not.
 
-Drupal's commit-message page warns about one trap directly. The `By:` trailers in Drupal commits must use drupal.org usernames, and never the `@username` form, because mirrors such as GitHub may misparse it. A drupal.org username written as `@name` in a commit that is mirrored to GitHub becomes a mention of whichever GitHub account has that name, which may be a stranger.
+Drupal's commit-message page warns about one trap. The `By:` trailers in Drupal commits must use drupal.org usernames, and never the `@username` form, because mirrors such as GitHub may misparse it. A drupal.org username written as `@name` in a commit mirrored to GitHub becomes a mention of whichever GitHub account has that name, which may be a stranger.
 
-Webship repositories are mirrored in both directions, so the house rule is strict:
+Webship repositories are mirrored in both directions, so my rule is strict:
 
 - Write a bare `@name` only for a real account you mean to notify.
 - Put roles, placeholders and code in backticks: `` `@reviewer` ``, `` `@types/node` ``.
 - In commit trailers, use the plain username, never `@`.
 
-A title should never contain a mention at all. The title is copied into commit subjects, release notes and mail subjects, and every copy is a chance to notify someone by accident.
+A title never contains a mention. It is copied into commit subjects, release notes and mail subjects, and every copy can notify someone by accident.
 
 ## The title rules
 
-These rules come from my own practice and from the agents that file issues for Webship. Each one carries a short example. Real titles from the large Drupal distribution I have released since 2016 appear with the product name replaced by `<Distribution>`.
+These rules come from my own practice, and the agents that file issues for Webship follow them. Each has a short example. Real titles from the large Drupal distribution I have released since 2016 appear with the product name replaced by `<Distribution>`.
 
 ### State the fact, not the request
 
-The rule, as the Webship issue agents carry it: "Titles and bodies state the fact, not the request." Name what is broken or what changed, in plain engineering terms. Do not paraphrase the sentence in which someone asked for the change.
+The rule: titles and bodies state the fact, not the request. Name what is broken or what changed, in plain engineering terms. Do not paraphrase the sentence in which someone asked for the change.
 
 | Request (avoid) | Fact (use) |
 |---|---|
@@ -5020,7 +5117,7 @@ The rule, as the Webship issue agents carry it: "Titles and bodies state the fac
 | Make the web container better | The generic web service has no restart policy on Docker Compose and Podman |
 | Do what was asked in the meeting | The shipped list of step packs shows old versions when npm is offline |
 
-A request tells the maintainer what someone wants. A fact tells the maintainer what is true, which is what they need to decide priority and to recognise a duplicate.
+A request tells the maintainer what someone wants. A fact tells them what is true, which is what they need to set priority and to spot a duplicate.
 
 ### Cause and effect in one sentence
 
@@ -5033,13 +5130,13 @@ Browser installer lands on // because the profile finish_url has a leading slash
 Use caret constraints with ^11.4 || ^12.0 to allow Drupal 11.5 and Drupal 12
 ```
 
-The first states the effect, then the cause. The second states the effect and the cause in one clause. The third states the action and the reason. Each is a single sentence a maintainer can act on without opening the issue. The Webship issue skill describes the same form: titles "state cause and effect in one sentence", with an example of the shape "templates are not repointed to the theme, so the editor returns HTTP 500".
+The first states the effect, then the cause. The second states the effect and the cause in one clause. The third states the action and the reason. Each is one sentence a maintainer can act on without opening the issue. My own drupal.org titles take the same shape: "templates are not repointed to the theme, so the editor returns HTTP 500".
 
-A good test: could the title, as it stands, be the first line of the release note? If yes, the reader of the release note will understand it too.
+A good test: if the title, as it stands, could be the first line of the release note, the reader of the note will understand it too.
 
 ### Human-readable names, never machine names
 
-Machine names are for code, configuration and paths. Titles are for people. The rule in the Webship agents: "PR/issue titles use human-readable names, never machine names", with the example "Webship Landing Page (Paragraphs)", not `webship_landing`, and "Landing page" content type, not `landing_page`.
+Machine names are for code, configuration and paths. Titles are for people. My rule: pull request and issue titles use human-readable names, never machine names. "Webship Landing Page (Paragraphs)", not `webship_landing`. The "Landing page" content type, not `landing_page`.
 
 | Machine name (avoid) | Human-readable name (use) |
 |---|---|
@@ -5048,7 +5145,7 @@ Machine names are for code, configuration and paths. Titles are for people. The 
 | `rt_compose_generic_web` | The web service of a generic stack |
 | `webconfig` | Web Config |
 
-The machine name still belongs in the body, where a developer needs it to find the code. It does not belong in the line that every subscriber reads. Use the project's official title, never a nickname.
+The machine name belongs in the body, where a developer needs it to find the code, not in the line every subscriber reads. Use the project's official title, never a nickname.
 
 ### Plan titles
 
@@ -5058,7 +5155,7 @@ A release has its own issue, the Plan issue (Chapter 5). Its title has one fixed
 Plan: Release <Project> <version>
 ```
 
-Real examples: `Plan: Release Webship 11.0.0-rc1`, `Plan: Release Webship Project 11.0.0-rc1`, and `Plan: Release <Distribution> 11.0.5`. The prefix `Plan:` sets the issue apart in any list. The project and version make the title unique, so a search for the version finds the plan. The body of the smallest Plan issues is only the release-notes snippet, so the notes are written and reviewed before the tag exists.
+Real examples: `Plan: Release Webship 11.0.0-rc1`, `Plan: Release Webship Project 11.0.0-rc1`, and `Plan: Release <Distribution> 11.0.5`. The prefix `Plan:` sets the issue apart in any list. The project and version make the title unique, so a search for the version finds the plan. The smallest Plan issues hold only the release-notes snippet, so the notes are written and reviewed before the tag exists.
 
 ### Patch pull request titles copy the upstream title
 
@@ -5069,7 +5166,7 @@ Add a patch for the <Module> module for <full upstream issue title> (#<id>),
 for Webship <x.y.x>
 ```
 
-The verb is one of Add, Change or Remove. The upstream title is copied as it is: not paraphrased, not shortened, and with no `fix:` or `task:` word carried over. The reason is search. Anyone who meets the upstream issue on drupal.org can paste its title into the patch repository and find the pull request at once.
+The verb is Add, Change or Remove. The upstream title is copied as it is: not paraphrased, not shortened, with no `fix:` or `task:` word carried over. The reason is search. Anyone who meets the upstream issue on drupal.org can paste its title into the patch repository and find the pull request at once.
 
 ### The type prefix
 
@@ -5091,7 +5188,7 @@ On drupal.org work items, the title carries the commit type: `{type}: <Short sum
 
 ### Length, case and punctuation
 
-The last rules are small, and they make titles look alike across a queue:
+The last rules are small. They make titles look alike across a queue:
 
 - One line. Aim for 72 characters or fewer, so the title survives a mail client and `git log --oneline`.
 - Sentence case: a capital at the start and on proper names only.
@@ -5104,13 +5201,13 @@ The next section turns the verb itself into a rule.
 
 ## The title is an order
 
-A report and a piece of work are two different titles. When someone finds a bug, the first title states the fact, as the section above says: "Login form rejects user@example.com addresses with a plus sign". When the work is agreed, the title becomes an order: "Fix the login form to accept email addresses with a plus sign". From that moment the title is no longer a description of a problem. It is an instruction to whoever picks the issue up.
+A report and a piece of work are two different titles. When someone finds a bug, the first title states the fact: "Login form rejects user@example.com addresses with a plus sign". When the work is agreed, the title becomes an order: "Fix the login form to accept email addresses with a plus sign". From then on the title is not a description of a problem. It is an instruction to whoever picks the issue up.
 
-I write that instruction as if I were ordering a robot. Today the robot is often real: an AI agent reads the issue, makes the change, writes the commit and opens the merge request. A person who picks up the same issue reads it the same way. If the title is an exact order, both do the same thing. If the title is vague, both guess, and they guess differently.
+I write that instruction as if I were ordering a robot. Today the robot is often real: an AI agent reads the issue, makes the change, writes the commit and opens the merge request. A person who picks up the same issue reads it the same way. If the title is an exact order, both do the same thing. If it is vague, both guess, and they guess differently.
 
 The shape is always the same: the verb first, then the object, then the scope.
 
-It was not always so. Two of my own titles from 2024, quoted on my blog, read, with the numbers left out, "Issue #N: Added Schema.org Blueprints module to the distribution core" and "Issue #N: Initialized the AI module with default requirements, and recipes" (product name replaced). They were written in the past tense, as records of what had been done. The order form came with the commit types and the agents. In a 2026 post about agents I put the difference in two sentences, comparing a long request with a short command: "The first is a request. The second invokes a skill that already knows" what to do. A title written as an order is the second kind.
+It was not always so. Two of my own titles from 2024, quoted on my blog, read, with the numbers left out, "Issue #N: Added Schema.org Blueprints module to the distribution core" and "Issue #N: Initialized the AI module with default requirements, and recipes" (product name replaced). They were in the past tense, as records of what had been done. The order form came with the commit types and the agents. In a 2026 post about agents I put the difference in two sentences, comparing a long request with a short command: "The first is a request. The second invokes a skill that already knows" what to do. A title written as an order is the second kind.
 
 ```text
 Fix        the checkout button     after a coupon is removed
@@ -5130,7 +5227,7 @@ Four verbs carry almost all the work. Each has one meaning, one commit type and 
 | Update | A dependency, a version, a patch or a generated file moves to a newer state; the project's own behaviour is not the point | `task` | Updated |
 | Fix | Something that should work does not, and now does | `fix` | Fixed |
 
-The difference between Change and Update is the one people miss. Change is about the project's own behaviour: what a user or a developer will notice. Update is about something the project depends on: a library, a core version, a lock file. "Update the payment library from 3.1.0 to 3.2.1" is an update even if the library's own fixes change behaviour; the release note names them in the same line. "Change the payment step to ask for the billing address first" is a change.
+People miss the difference between Change and Update. Change is about the project's own behaviour: what a user or a developer will notice. Update is about something the project depends on: a library, a core version, a lock file. "Update the payment library from 3.1.0 to 3.2.1" is an update even if the library's own fixes change behaviour; the release note names them in the same line. "Change the payment step to ask for the billing address first" is a change.
 
 The patch packages I keep use the same grammar for their pull requests, with one more core verb for the end of a patch's life:
 
@@ -5143,11 +5240,11 @@ Remove a patch for the Dashboards module on fix: #3542888 PHP 8.4 support
 Remove all patches for the Gin Admin theme after Gin 5.0.12 was released
 ```
 
-Add when a patch is needed, Change when it is re-rolled or replaced, Update when it is refreshed after an upstream release, Remove when upstream has released the fix. Five verbs cover the whole life of a patch, and anyone can read the history of a module's patches from the titles alone.
+Add when a patch is needed, Change when it is re-rolled or replaced, Update when it is refreshed after an upstream release, Remove when upstream has released the fix. These verbs cover the whole life of a patch, and anyone can read a module's patch history from the titles alone.
 
 ### The variants
 
-Each core verb has a few variants. A variant is right when it is more exact than the core verb. It is wrong when it is only a different word for the same thing, because then two titles for the same kind of work look different, and nobody can search for them together.
+Each core verb has a few variants. A variant is right when it is more exact than the core verb. It is wrong when it is only another word for the same thing: two titles for the same kind of work then look different, and nobody can search for them together.
 
 | Core | Variant | Use it when | Avoid |
 |---|---|---|---|
@@ -5183,7 +5280,7 @@ One family stands beside the four, because the release note needs its own sectio
 
 And a few verbs name work that is not a change to the product itself: Document (`docs`), Test (`test`), Release and Plan (the Plan issue of Chapter 5, titled `Plan: Release <Project> <version>`).
 
-Some verbs never start a title. "Look into", "Investigate", "Check", "Handle" on its own, "Improve" on its own, "Work on", "Various", "Misc". They do not say what will be different when the issue is closed, so neither a person nor an agent can tell when the work is done.
+Some verbs never start a title: "Look into", "Investigate", "Check", "Handle" alone, "Improve" alone, "Work on", "Various", "Misc". They do not say what will be different when the issue is closed, so neither a person nor an agent can tell when the work is done.
 
 ### The rules
 
@@ -5193,11 +5290,11 @@ Some verbs never start a title. "Look into", "Investigate", "Check", "Handle" on
 4. **A specific object.** "Fix the login" is not specific; "Fix the login redirect loop after a password reset" is.
 5. **A measurable scope.** When the scope is a number, give the number: the versions, the time, the count. "Update the payment library from 3.1.0 to 3.2.1", not "Update the payment library".
 
-A good test for an order: give the title to someone who has never seen the project and ask what they would do. If they would ask a question first, the title is not finished.
+A test for an order: give the title to someone who has never seen the project and ask what they would do. If they would ask a question first, the title is not finished.
 
 ### Good and bad orders
 
-The same failures appear in every ecosystem. Five examples, each with a better order:
+The same failures appear in every ecosystem. Some examples, each with a better order:
 
 | Ecosystem | Weak title | Order |
 |---|---|---|
@@ -5213,7 +5310,7 @@ The same failures appear in every ecosystem. Five examples, each with a better o
 
 ### The life of one line
 
-Here is why the grammar matters. The words of the order do not stay in the issue. They travel, and at the end of their journey they change tense.
+This is why the grammar matters. The words of the order do not stay in the issue. They travel, and at the end they change tense.
 
 The issue title is the order, in the imperative. The commit subject repeats it with the type and the number. The merge request carries the same title. When the release is cut, the same words move under a past-tense heading of the release note: Added, Changed, Updated, Fixed, Removed. The heading says the work is done; the line says what it was.
 
@@ -5227,7 +5324,7 @@ The issue title is the order, in the imperative. The commit subject repeats it w
 | Deprecate | Deprecated |
 | Document, Test | Documentation, Tests (or left out of a user's note) |
 
-Projects differ in how far the tense moves. On drupal.org, the distribution I release keeps the commit subject word for word under a past-tense heading, "Fixes since 11.0.4", so a reader can search the issue queue with the line. A Keep a Changelog file moves the line itself into the past or into a plain description under "### Fixed". Either way, the reader of the note sees what was done, and the maintainer can trace every line back to the order that started it.
+Projects differ in how far the tense moves. On drupal.org, the distribution I release keeps the commit subject word for word under a past-tense heading, "Fixes since 11.0.4", so a reader can search the issue queue with the line. A Keep a Changelog file moves the line itself into the past, or into a plain description under "### Fixed". Either way the reader sees what was done, and the maintainer can trace every line back to the order that started it.
 
 The same line, followed through three ecosystems.
 
@@ -5264,13 +5361,13 @@ Release notes        Updated
                      - Updated the HTTP client from 0.27 to 0.28. (#91)
 ```
 
-In each case nobody wrote the release-note line from scratch. It was written once, as an order, when the work was defined, and the release only changed its tense or put a past-tense heading over it. That is the saving: the note is as good as the titles were, and the titles were checked when the work began.
+In each case nobody wrote the release-note line from scratch. It was written once, as an order, when the work was defined. The release only changed its tense or put a past-tense heading over it. That is the saving: the note is as good as the titles, and the titles were checked when the work began.
 
 The order tells the robot what to do; the past tense tells the reader what was done.
 
 ## Beside: how others title their work
 
-Many projects have written down how a one-line summary should look. They differ in detail, and they agree on the essentials: name the area, state the change, keep it short.
+Many projects have written down how a one-line summary should look. They differ in detail and agree on the essentials: name the area, state the change, keep it short.
 
 ### Go: the subject completes a sentence
 
@@ -5282,7 +5379,7 @@ Go applies the same discipline to security reports. Its security policy asks rep
 Vulnerability: {package name}: {one-line summary}
 ```
 
-That subject is a title written for a notification. The security team can sort reports by package before opening a single mail. It is the clearest example I know of a project that designed the subject line for the inbox.
+That subject is a title written for a notification. The security team can sort reports by package before opening a mail. It is the clearest case I know of a subject line designed for the inbox.
 
 ### MediaWiki: a good subject and a bad one
 
@@ -5297,11 +5394,11 @@ MediaWiki's commit message guidelines ask for `component: Short subject line`, u
 
 ### Deno: a bad title named in the template
 
-Deno's pull request template asks for titles in `type(scope): message` form, such as `fix(ext/net): fix race condition in TCP listener` or `feat(cli): add --env-file flag to deno run`. It names `fix #7123` as a bad title. A number is not a description: it forces the reader to open another page to learn what the change is.
+Deno's pull request template asks for titles in `type(scope): message` form, such as `fix(ext/net): fix race condition in TCP listener` or `feat(cli): add --env-file flag to deno run`. It names `fix #7123` as a bad title. A number is not a description. It sends the reader to another page to learn what the change is.
 
 ### Symfony, Laravel, Joomla and Django: where the branch goes
 
-Projects that maintain several branches at once must say which branch a change targets. They put it in different places:
+Projects that maintain several branches must say which branch a change targets. They put it in different places:
 
 | Project | Form | Example |
 |---|---|---|
@@ -5318,7 +5415,7 @@ The Webship way is closer to Symfony's: the branch goes in the issue fields and 
 
 Kubernetes commits use `area: summary`. But Kubernetes does not reuse the title as the release note. Every pull request must answer "Does this PR introduce a user-facing change?" with a release-note block, written "in the past tense" and kept "relevant to the end user". The guide's example is "Fixed a bug that prevents dry-run from being honored for the pod/eviction sub-resource." A pull request without the block gets the bot label `do-not-merge/release-note-label-needed`.
 
-Kubernetes therefore keeps two texts on purpose: a title for reviewers and a note for users. The book's rule (Chapter 17) keeps one summary for all three places, and lets the release note add a sentence when users need more. Both approaches avoid the real failure, which is a release note reconstructed from titles that were never written for users.
+So Kubernetes keeps two texts on purpose: a title for reviewers and a note for users. The book's rule (Chapter 17) keeps one summary for all three places, and lets the release note add a sentence when users need more. Both avoid the real failure: a release note rebuilt from titles never written for users.
 
 ### A comparison
 
@@ -5336,7 +5433,7 @@ Kubernetes therefore keeps two texts on purpose: a title for reviewers and a not
 
 ## Good and bad titles
 
-The two tables below collect the rules into examples. They use generic sample names (ShopDemo, editor1) so that the pattern, not the project, is what you copy.
+The two tables collect the rules into examples. They use generic sample names (ShopDemo, editor1), so you copy the pattern, not the project.
 
 ### Issue titles
 
@@ -5362,12 +5459,12 @@ The two tables below collect the rules into examples. They use generic sample na
 | `feat: new things` | `feat: #501 Add a Wishlist page for signed-in customers` |
 | `Merge branch 'main' into fix` | Not a summary; rebase or let the forge write the merge |
 
-Each good title can become the release-note line with no rewriting, which is the test from the rules above.
+Each good title can become the release-note line with no rewriting. That is the test from the rules above.
 
 ## Chapter Summary
 
 - A maintainer meets an issue as a notification: a mail subject, a list line, a phone banner. The title is the only part everyone reads, so it must stand alone.
-- Issue #1095 to pull request #1100 shows a complete path: an issue that states a fact, a pull request that states the action with test counts, a merge that closed the issue in four seconds, and a release note drafted for the weekly release due about 2026-12-13.
+- Issue #1095 to pull request #1100 shows a complete path: an issue that states a fact, a pull request that states the action with test counts, a merge that closed the issue in four seconds, and a release note drafted on 2026-12-08 and shipped in Workspace core 1.0.69 on 2026-12-11.
 - State the fact, not the request. Give cause and effect in one sentence when the fact alone does not explain why it matters.
 - Use human-readable names, never machine names, and never a mention.
 - Once the work is agreed, the title is an order, as if to a robot or an AI agent: verb first, then the object, then the scope. Add, Change, Update and Fix carry almost all of it, with Remove beside them; a variant is right only when it is more exact.
@@ -5404,9 +5501,9 @@ Each good title can become the release-note line with no rewriting, which is the
 
 ---
 
-The title decides whether an issue is opened. The body decides what happens after that. A good body lets a maintainer reproduce the problem, judge the proposed fix, see what work remains and, at the end, lift a line straight into the release note. A poor body starts a conversation of questions that could have been answered on the first day.
+The title decides whether an issue is opened. The body decides what happens next. A good body lets a maintainer reproduce the problem, judge the proposed fix, see what work remains and, at the end, lift a line straight into the release note. A poor body starts a round of questions that could have been answered on the first day.
 
-Templates exist so that nobody has to remember all of that. This chapter walks through the templates I use on three forges: the drupal.org issue summary, the five Webship `.gitlab` work-item templates, and the GitHub issue and pull request bodies of the Webship repositories. Then it sets them beside the templates of other projects (Ubuntu, Fedora, Joomla, Symfony, PrestaShop, Magento and Kubernetes) and ends with templates you can copy, as GitHub issue forms and as GitLab Markdown.
+Templates exist so nobody has to remember all of that. This chapter walks through the templates I use on three forges: the drupal.org issue summary, the five Webship `.gitlab` work-item templates, and the GitHub issue and pull request bodies of the Webship repositories. Then it sets them beside the templates of other projects (Ubuntu, Fedora, Joomla, Symfony, PrestaShop, Magento and Kubernetes) and ends with templates you can copy, as GitHub issue forms and as GitLab Markdown.
 
 ---
 
@@ -5425,9 +5522,9 @@ Drupal has used a fixed issue summary template for many years. Its sections, in 
 9. **Release notes snippet:** "Major and critical issues should have a snippet that can be pulled into the release notes."
 10. **Original report by [username]:** "Use rarely."
 
-The template is written for two readers at once. The first is the reviewer of today, who needs the problem, the steps and the proposal. The second is the reader of the release note months later, who needs the user interface, API and data model changes and the snippet. The snippet is the detail I admire most. It means the release note is drafted while the change is fresh, by the people who made it, and not reconstructed at release time by someone tired.
+The template serves two readers. The first is today's reviewer, who needs the problem, the steps and the proposal. The second is the reader of the release note months later, who needs the user interface, API and data model changes and the snippet. The snippet is the part I admire most. The release note is drafted while the change is fresh, by the people who made it, not rebuilt at release time by someone tired.
 
-Drupal backs the template with issue tags that act as work orders. *Needs release note* means a contributor writes the snippet in the summary and removes the tag. *Needs change record* means a contributor drafts the change record. *Needs tests* points to the "write tests" task. A tag names the missing release artefact, and the artefact is produced in the issue before the commit.
+Drupal backs the template with issue tags that act as work orders. *Needs release note* means a contributor writes the snippet in the summary and removes the tag. *Needs change record* means a contributor drafts the change record. *Needs tests* points to the "write tests" task. A tag names the missing release artefact, and the artefact is made in the issue before the commit.
 
 ### The house version
 
@@ -5444,9 +5541,9 @@ Data model changes
 Release notes snippet
 ```
 
-The Remaining tasks are the fifteen Checkpoints of Chapter 15, each line marked ✅ done, ❌ not done or ➖ not applicable. The issue body is edited over its lifetime: a mark turns from ❌ to ✅ when the work behind it happens, and the Release line ends with a link to the release node. Sections with nothing to say keep `N/A`, so a reader knows the question was asked and answered, not forgotten.
+The Remaining tasks are the fifteen Checkpoints of Chapter 15, each marked ✅ done, ❌ not done or ➖ not applicable. The body is edited over the issue's life: a mark turns from ❌ to ✅ when the work behind it happens, and the Release line ends with a link to the release node. Sections with nothing to say keep `N/A`, so a reader knows the question was asked and answered, not forgotten.
 
-The house style for each section is short:
+Each section is short:
 
 | Section | Length | Content |
 |---|---|---|
@@ -5459,7 +5556,7 @@ The house style for each section is short:
 
 ### A real example: the install bug
 
-Below is a real issue from the large Drupal distribution I have released since 2016, filed on 2026-11-25 when Drupal 11.5 changed how it reads an install profile. The product name is replaced by `<distribution>`. The title:
+This is a real issue from the large Drupal distribution I have released since 2016, filed on 2026-11-25 when Drupal 11.5 changed how it reads an install profile. The product name is replaced by `<distribution>`. The title:
 
 ```text
 <Distribution> cannot install on Drupal 11.5: core reads the profile recipes key
@@ -5526,19 +5623,19 @@ AI-Generated: Yes
 
 What makes it work:
 
-- **The problem is two sentences** and quotes the exact `TypeError` with the file and line that raised it. Anyone who meets the same error can find this issue by searching for it.
-- **The reproduction is one step,** because one step is enough. Nobody is asked to guess the version: the branch and the core release are named.
+- **The problem is two sentences** and quotes the exact `TypeError` with the file and line that raised it. Anyone who meets the same error finds this issue by searching for it.
+- **The reproduction is one step,** because one is enough. Nobody has to guess the version: the branch and the core release are named.
 - **The resolution is two bullets** that name the file and the function. A reviewer can judge it before reading the diff.
 - **Every Remaining task is present.** Only the first is ✅ on the day of filing. The rest wait for the work.
 - **API and data model say `N/A`** in so many words.
 - **The release notes snippet is one line,** written for a site owner, not for a developer.
 - **AI use is disclosed** with `AI-Generated: Yes`. The disclosure belongs in issues, commits and merge requests, never in the release note itself (Chapter 16).
 
-The fix shipped in the distribution's 11.0.5 release, whose note carries the line `fix: #3641667 <Distribution> cannot install on Drupal 11.5: core reads the profile recipes key as a flat list; the browser installer keeps its session token after the account step.` The issue title and the release-note line are the same sentence, which is the rule of Chapter 17.
+The fix shipped in the distribution's 11.0.5 release, whose note carries the line `fix: #3641667 <Distribution> cannot install on Drupal 11.5: core reads the profile recipes key as a flat list; the browser installer keeps its session token after the account step.` The issue title and the release-note line are the same sentence: the rule of Chapter 17.
 
 ## The Webship `.gitlab` templates: five files
 
-The Webship modules and themes on drupal.org keep their issue queue as GitLab work items on git.drupalcode.org, not as drupal.org nodes. Work items render Markdown, not HTML, so the drupal.org template cannot be pasted there. Each Webship project ships five issue templates in `.gitlab/issue_templates/`, one per kind of change:
+The Webship modules and themes on drupal.org keep their issues as GitLab work items on git.drupalcode.org, not as drupal.org nodes. Work items render Markdown, not HTML, so the drupal.org template cannot be pasted there. Each Webship project ships five issue templates in `.gitlab/issue_templates/`, one per kind of change:
 
 | Template | Use it for | Second Checkpoint line | Title type |
 |---|---|---|---|
@@ -5548,7 +5645,7 @@ The Webship modules and themes on drupal.org keep their issue queue as GitLab wo
 | `fix.md` | A bug | Fix bugs in code | `fix` |
 | `documentation.md` | Documentation | Add/Change/Fix Documentation | `docs` |
 
-The kind of change is chosen once, when the template is picked, and the same kind becomes the type in the title, in the merge request and in the commit. A reporter who picks `fix.md` has already written half of `fix: #<id> Summary`.
+The kind of change is chosen once, with the template, and becomes the type in the title, the merge request and the commit. A reporter who picks `fix.md` has already written half of `fix: #<id> Summary`.
 
 ### What the four main templates hold
 
@@ -5601,7 +5698,7 @@ Only `fix.md` carries a Steps to reproduce block, under Problem/Motivation. It i
    Then
 ```
 
-This is not decoration. I have written behaviour-driven tests since 2016, and update instructions in Gherkin since 2017. A bug report written as Given/When/Then is already half of the automated test that will prove the fix. Here is the skeleton filled in for a sample shop:
+This is not decoration. I have written behaviour-driven tests since 2016, and update instructions in Gherkin since 2017. A bug report in Given/When/Then is already half of the automated test that will prove the fix. The skeleton filled in for a sample shop:
 
 ```gherkin
 Given I am logged in as "editor1"
@@ -5616,7 +5713,7 @@ The reporter writes what they did and what they expected. The developer copies t
 
 ## GitHub issue and pull request bodies
 
-On GitHub the Webship repositories use a shorter body. The drupal.org sections for user interface, API, data model and release notes snippet do not appear, and the ✅ / ❌ / ➖ marks become GitHub task-list boxes. This is the issue template that ships in github.com/webship/workspace today:
+On GitHub the Webship repositories use a shorter body. The drupal.org sections for user interface, API, data model and release notes snippet are left out, and the ✅ / ❌ / ➖ marks become task-list boxes. This is the issue template in github.com/webship/workspace today:
 
 ```markdown
 ---
@@ -5657,7 +5754,7 @@ error text or value. -->
 - [ ] Release
 ```
 
-The comments inside the template are instructions to the reporter. They disappear from the rendered issue, so they cost the reader nothing.
+The comments in the template are instructions to the reporter. They do not render, so they cost the reader nothing.
 
 ### The pull request body
 
@@ -5683,15 +5780,15 @@ what was run, and what it gave. -->
 - [ ] Release
 ```
 
-The proof is where most pull requests in the world are weakest. "Tests pass" is a claim. "`runtime-services.test.js` 14/14 (2 fail without the change); all `runtime-*.test.js` and `dashboard-runtime.test.js` 182/182; `cmd-smoke-test.sh` 308/308" is evidence: it names the suites, gives the counts, and shows that the new tests fail without the change, so they test something. That line comes from pull request #1100, the case study of Chapter 13.
+The proof is where most pull requests are weakest. "Tests pass" is a claim. "`runtime-services.test.js` 14/14 (2 fail without the change); all `runtime-*.test.js` and `dashboard-runtime.test.js` 182/182; `cmd-smoke-test.sh` 308/308" is evidence. It names the suites, gives the counts, and shows the new tests fail without the change, so they test something. That line comes from pull request #1100, the case study of Chapter 13.
 
 ### Rules that apply on every forge
 
-The submission guidelines the Webship issue agents follow are the same on drupal.org, GitLab and GitHub:
+My submission guidelines are the same on drupal.org, GitLab and GitHub:
 
 - **Search first,** open and closed issues included. Comment on an existing issue instead of opening a duplicate.
 - **One issue per problem,** each with its own merge request.
-- **Never file a security vulnerability in a public queue.** Use the project's private channel (Chapter 24).
+- **Never file a security vulnerability in a public queue.** Use the project's security contact (Chapter 24).
 - **Reproduce on the latest development branch** before filing; the bug may already be fixed.
 - **Name the environment:** the product version, the language runtime, the database, and the browser when the problem is visual.
 - **Quote the evidence:** the exact error, log line or stack trace in a code block, and a screenshot for anything visual.
@@ -5699,7 +5796,7 @@ The submission guidelines the Webship issue agents follow are the same on drupal
 
 ## Beside: how others shape the body
 
-Other projects have arrived at templates with the same purpose and different emphasis. Four of them are worth studying closely.
+Other projects reached templates with the same purpose and a different emphasis. Some are worth a close look.
 
 ### Ubuntu: the risk paragraph
 
@@ -5710,13 +5807,13 @@ Every Ubuntu Stable Release Update (a fix to an already released version) carrie
 - **[ Where problems could occur ]:** "Think about what the upload changes in the software." The risk must never be written as "None" or "Low".
 - **[ Other Info ].**
 
-The third section is the best risk paragraph I know. It forces the author to imagine how the fix could break something, and it forbids the easy answer. A Webship issue has no such section. When a change touches a stable line that many sites run, I now write the same thought into the Proposed resolution: what else this could affect, and how we would see it.
+The third section is the best risk paragraph I know. It makes the author imagine how the fix could break something, and it forbids the easy answer. A Webship issue has no such section. When a change touches a stable line that many sites run, I now write the same thought into the Proposed resolution: what else this could affect, and how we would see it.
 
 ### Fedora: the contingency plan
 
 Fedora turns large features into change proposals, either Self-Contained or System-Wide. A System-Wide change must state a test plan, a contingency plan and the upgrade impact. The steering committee (FESCo) votes on it, and after approval the Program Manager files trackers, including an issue in the Release Notes repository. The release note starts at proposal time, not at release time.
 
-A contingency plan answers the question every release manager asks too late: if this is not ready on the day, what do we ship instead? Writing it at proposal time is cheap. Discovering the lack of one in the week of the release is expensive.
+A contingency plan answers the question every release manager asks too late: if this is not ready on the day, what ships instead. Writing it at proposal time is cheap. Finding you have none in release week is expensive.
 
 ### Pull request templates: Joomla, Symfony, PrestaShop, Magento
 
@@ -5742,7 +5839,7 @@ Symfony's table, verbatim:
 | License       | MIT
 ```
 
-Each template encodes what its maintainers have learned to ask. Joomla's "Actual result BEFORE" and "Expected result AFTER" make the tester's job explicit. Joomla also asks the author to tick a Generative AI policy checkbox. PrestaShop's opens with a warning to send security problems by mail instead, and carries a "Sponsor company" field so that paid work is credited to the company that paid for it. Magento's "Fixes magento/magento2#\<issue_number>" links the issue in a form the forge understands. Symfony's table can be read in five seconds.
+Each template holds what its maintainers learned to ask. Joomla's "Actual result BEFORE" and "Expected result AFTER" make the tester's job explicit. Joomla also asks the author to tick a Generative AI policy checkbox. PrestaShop's opens with a warning to send security problems by mail instead, and carries a "Sponsor company" field so paid work is credited to the company that paid for it. Magento's "Fixes magento/magento2#\<issue_number>" links the issue in a form the forge understands. Symfony's table can be read in five seconds.
 
 The Webship pull request template is shorter than all four. It relies on the issue for the problem and the steps, and on the Checkpoints for the questions the others ask in their tables: tests, documentation, accessibility, review.
 
@@ -5759,7 +5856,7 @@ The release team then compiles these blocks into the changelog of each version a
 
 ### Issue forms
 
-GitHub can also show a template as a form, written in YAML, with fields that can be marked required. Joomla, for example, ships `bug.yml` and `a11y_issue.yml` beside a Markdown feature request. A form stops a reporter from deleting a section, and it can pre-fill text such as a Gherkin skeleton. The cost is flexibility: a form is harder to edit later, and the Checkpoints in it are ticked once, at filing. I give a form below for the fix template, because the steps matter most there, and keep Markdown for the others.
+GitHub can also show a template as a form, written in YAML, with fields that can be marked required. Joomla, for example, ships `bug.yml` and `a11y_issue.yml` beside a Markdown feature request. A form stops a reporter from deleting a section, and can pre-fill text such as a Gherkin skeleton. The cost is flexibility: a form is harder to edit later, and its Checkpoints are ticked once, at filing. I give a form below for the fix template, where the steps matter most, and keep Markdown for the others.
 
 ### A comparison
 
@@ -5791,7 +5888,7 @@ body:
     attributes:
       value: >
         Search open and closed issues first. Never report a security
-        problem here: use the private channel in SECURITY.md.
+        problem here: use the contact in SECURITY.md.
   - type: textarea
     id: problem
     attributes:
@@ -6026,7 +6123,7 @@ Chapter 28 turns these templates into a step-by-step method, and Appendix D hold
 
 Every issue and every merge request I open ends with the same list. It starts with "File an issue about this project" and ends with "Release". In between are the steps a change has to pass through before a user can rely on it: the change itself, testing, documentation, design, accessibility, review, credit, the product owner, the release note.
 
-The list is called the Checkpoints. On drupal.org it sits under Remaining tasks. It is not a form to fill in once. It is the life of the issue on one page, edited as the work moves, so that anyone who opens the issue can see in ten seconds what is done, what is waiting and what does not apply. This chapter gives the fifteen lines, the marks, the evidence that earns each tick, the two lines no machine may tick, and the Release line that closes the loop. Then it sets the list beside the release checklists of Fedora, Debian, systemd, Google, Kubernetes and the OpenSSF.
+The list is called the Checkpoints. On drupal.org it sits under Remaining tasks. It is not a form to fill in once. It is the life of the issue on one page, edited as the work moves, so anyone who opens the issue sees in ten seconds what is done, what is waiting and what does not apply. This chapter gives the fifteen lines, the marks, the evidence that earns each tick, the two lines no machine may tick, and the Release line that closes the loop. Then it sets the list beside the release checklists of Fedora, Debian, systemd, Google, Kubernetes and the OpenSSF.
 
 ---
 
@@ -6050,7 +6147,7 @@ The book's standard wording, used on drupal.org issues and in the GitHub templat
 14. Update Release Notes
 15. Release
 
-The order is the order of the work. An issue is filed, a change is made, it is tested, it is documented, it is designed and made accessible, people review it, it is tested in full and approved, the people who helped are credited, the product owner agrees, the release note is written, and the release ships. Nothing is dropped and nothing is reordered, even when a line does not apply. A line that does not apply is marked as such, which is itself information.
+The order is the order of the work. An issue is filed, a change is made, tested, documented, designed and made accessible. People review it. It is tested in full and approved. The people who helped are credited, the product owner agrees, the release note is written, and the release ships. Nothing is dropped or reordered, even when a line does not apply. A line that does not apply is marked so, and that is information too.
 
 ## The three marks
 
@@ -6062,7 +6159,7 @@ Each line carries one of three marks:
 | ❌ | Not done yet | The default for every line except the first |
 | ➖ | Not applicable | Once, when the line genuinely does not apply |
 
-On drupal.org the marks are characters at the start of each list item, because a drupal.org issue body is HTML and has no checkboxes. On GitLab and GitHub the list is a Markdown task list, `- [x]` for done and `- [ ]` for not done, and the forge renders real boxes. GitHub has no ➖. A line that does not apply is struck through instead, and stays in the list:
+On drupal.org the marks are characters at the start of each list item, because the issue body is HTML and has no checkboxes. On GitLab and GitHub the list is a Markdown task list, `- [x]` for done and `- [ ]` for not done, and the forge renders real boxes. GitHub has no ➖. A line that does not apply is struck through instead, and stays in the list:
 
 ```markdown
 - [x] File an issue about this project
@@ -6084,7 +6181,7 @@ The fifteen lines fall into four groups: the change, the quality of the change, 
 | 1. File an issue about this project | The issue exists, with a title that states the fact and a body that follows the template |
 | 2. Addition/Change/Update/Fix to this project | The change is written and pushed to a merge request |
 
-Line 1 enforces the rule "issue before work". Line 2 names the four kinds of change on purpose: an addition, a change to existing behaviour, an update of a dependency, a fix. The kind chosen here becomes the type of the commit (Chapter 16).
+Line 1 enforces "issue before work". Line 2 names the four kinds of change on purpose: an addition, a change to existing behaviour, an update of a dependency, a fix. The kind chosen here becomes the type of the commit (Chapter 16).
 
 ### The quality of the change: lines 3 to 8
 
@@ -6097,7 +6194,7 @@ Line 1 enforces the rule "issue before work". Line 2 names the four kinds of cha
 | 7. UX/UI designer responsibilities | The design is right, as judged by a designer |
 | 8. Accessibility and Readability | It works for everyone, and the code reads well |
 
-Line 3 and line 4 are different questions. Line 3 asks whether anything broke. Line 4 asks whether the new behaviour will stay right after the next change. A pull request can pass line 3 with an existing green suite and still fail line 4 because nothing tests the new code.
+Lines 3 and 4 ask different questions. Line 3 asks whether anything broke. Line 4 asks whether the new behaviour will stay right after the next change. A pull request can pass line 3 with an existing green suite and still fail line 4, because nothing tests the new code.
 
 Line 8 joins two words that belong together. Accessibility is for the person using the product. Readability is for the person maintaining it: linters, coding standards, spelling, comments that say why.
 
@@ -6111,7 +6208,7 @@ Line 8 joins two words that belong together. Accessibility is for the person usi
 | 12. Credit contributors | Everyone who helped is credited where the project credits people |
 | 13. Review with the product owner | The person who owns the product agrees it should ship |
 
-These lines are about judgement and responsibility, and they belong to people. Lines 9 and 10 in particular are never ticked by AI, as explained below.
+These lines are about judgement and responsibility, and they belong to people. Lines 9 and 10 are never ticked by AI, as explained below.
 
 Line 12 sends the maintainer to the place where credit is recorded. On drupal.org that is the issue's contribution record, and the commit `By:` lines do not decide it. Chapter 23 covers credit across ecosystems.
 
@@ -6122,11 +6219,11 @@ Line 12 sends the maintainer to the place where credit is recorded. On drupal.or
 | 14. Update Release Notes | The change has its line in the release notes, the changelog or the Plan issue |
 | 15. Release | The change has shipped in a tagged, published release |
 
-Line 15 is the last tick of an issue's life, and it carries a link. That is covered in its own section below.
+Line 15 is the last tick of an issue's life, and it carries a link. It has its own section below.
 
 ## The evidence that earns a tick
 
-A tick is a claim that someone else relies on. A release manager reads the list and decides whether to tag. So a tick must be earned, one line at a time, with evidence another person can check. The rules the Webship agents follow are short:
+A tick is a claim someone else relies on. A release manager reads the list and decides whether to tag. So a tick is earned, one line at a time, with evidence another person can check. My rules for agents are short:
 
 - **"Comment, then tick."** Post the evidence as its own comment: workflow names and results, test and assertion counts, measured numbers, file paths. Then tick that one line.
 - **"Never tick from intent."** If the evidence contradicts the line, leave it unticked and say why. An honest unticked box with a reason beats a tick that has to be walked back.
@@ -6146,11 +6243,17 @@ What counts as evidence, line by line:
 | User Guide Documentation | The user-facing text, in the order the interface asks for it |
 | Update Release Notes | The drafted snippet itself, in the issue |
 
-Two traps are written into the rules because they happened. First, a green suite is not coverage: a suite can stay green through a real defect, and then the coverage line stays unticked. Second, an accessibility tool that only reads the light DOM will pass a control that has no accessible name inside a shadow root.
+Two traps are in the rules because they happened. First, a green suite is not coverage: a suite can stay green through a real defect, and then the coverage line stays unticked. Second, an accessibility tool that reads only the light DOM will pass a control with no accessible name inside a shadow root.
 
 ### What an evidence comment looks like
 
-An evidence comment is short and specific. This one is for a sample shop, before ticking lines 3 and 4:
+An evidence comment is short and specific. Not this:
+
+```markdown
+Tests pass. Ticking lines 3 and 4.
+```
+
+This, for a sample shop, before ticking lines 3 and 4:
 
 ```markdown
 Testing to ensure no regression: workflow "ci" green on 4c1e9a2,
@@ -6162,7 +6265,7 @@ Automated unit/functional testing coverage:
   New scenario: features/cart/logout.feature.
 ```
 
-The same discipline applies in any language. A Python project names its `pytest` counts, a Go project its `go test ./...` packages, a Rust project its `cargo test` totals, a Java project its JUnit report. The tool changes; the rule does not.
+The same discipline applies in any language. A Python project names its `pytest` counts, a Go project its `go test ./...` packages, a Rust project its `cargo test` totals, a Java project its JUnit report. The tool changes. The rule does not.
 
 ### Evidence from a real pull request
 
@@ -6175,7 +6278,7 @@ cmd-smoke-test.sh 308/308. No container was run: the tests use stand-in
 docker, podman and ddev.
 ```
 
-The last sentence matters as much as the counts. It says what the tests did not do, so a reviewer knows what still needs a real run. "Accessibility and Readability" and "User Guide Documentation" stayed unticked on that pull request. The change touched developer documentation only, and no evidence was posted for the other two lines, so they were not ticked.
+The last sentence matters as much as the counts. It says what the tests did not do, so a reviewer knows what still needs a real run. "Accessibility and Readability" and "User Guide Documentation" stayed unticked on that pull request. The change touched developer documentation only, and no evidence was posted for those two lines.
 
 ## The never-tick rule
 
@@ -6184,9 +6287,9 @@ Two lines are never ticked by AI:
 - **9. Reviewed by a human**
 - **10. Code review by maintainers**
 
-The reason is simple. These lines claim that a person has read the change. An AI agent that ticks them is making a claim about a person, and the claim is false at the moment it is made. The Webship rules go one step further: never add a sentence saying a human reviewed the change. In the words of the house rules, "a review claim sitting above an unticked review checkbox is false on its face."
+The reason is simple. These lines claim that a person has read the change. An AI agent that ticks them makes a claim about a person, and the claim is false when it is made. My rules go one step further: never add a sentence saying a human reviewed the change. A review claim above an unticked review box is false on its face.
 
-On GitHub the agents leave a wider set of lines to people, because those lines are judgements too:
+On GitHub the agents leave more lines to people, because those lines are judgements too:
 
 | Line | Ticked by |
 |---|---|
@@ -6198,11 +6301,11 @@ On GitHub the agents leave a wider set of lines to people, because those lines a
 | Review with the product owner | The product owner |
 | Release | The person who released it |
 
-When the agent-owned lines are done, the agent posts one comment that lists the human-owned lines still open, says what is ready for each, and asks the maintainer to follow up. It does not chase. Silence is not approval.
+When its lines are done, the agent posts one comment that lists the human lines still open, says what is ready for each, and asks the maintainer to follow up. It does not chase. Silence is not approval.
 
-At release close, the human lines stay ❌ unless the maintainer says otherwise. A list that shows ❌ beside Reviewed by a human on a released issue is not a failure of process. It is an honest record that the review happened somewhere the list cannot see, or did not happen, and the maintainer can say which.
+At release close, the human lines stay ❌ unless the maintainer says otherwise. ❌ beside Reviewed by a human on a released issue is not a failure of process. It is an honest record that the review happened where the list cannot see, or did not happen, and the maintainer can say which.
 
-This matters more each year. As of December 2026, AI agents draft many of the changes in the Webship repositories, and the people who rely on a release need to know which judgements a person made. The disclosure line `AI-Generated: Yes` in the commit and the merge request says that AI took part (Chapter 16). The unticked review lines say that no machine vouched for a human review.
+This matters more each year. As of December 2026, AI agents draft many of the changes in the Webship repositories, and people who rely on a release need to know which judgements a person made. The disclosure line `AI-Generated: Yes` in the commit and the merge request says that AI took part (Chapter 16). The unticked review lines say that no machine vouched for a human review.
 
 ## The Release line
 
@@ -6226,7 +6329,7 @@ with the version linked to the release node, and the comment reads:
 
 On a GitLab work item the same release adds the labels `webconfig-11.0.2` and `state::fixed`, posts the same comment and closes the item. On a drupal.org node issue the status moves to Fixed through the walk described in Chapter 9.
 
-The link is the point. Anyone who finds the issue later, perhaps through a search for the error it describes, can see which release fixed it and open that release in one click. And anyone who reads the release note can follow the issue number back to the problem, the steps and the evidence. The release note and the issue queue become one record.
+The link is the point. Anyone who finds the issue later, perhaps by searching for its error, sees which release fixed it and opens that release in one click. Anyone who reads the release note can follow the issue number back to the problem, the steps and the evidence. The release note and the issue queue become one record.
 
 ## Where the list came from
 
@@ -6245,31 +6348,31 @@ Checkpoints guide: ✅ Done · ➖ Do when needed for the issue · ❌ Not done 
 By the end of an issue, to make sure that all ❌ are ✅
 ```
 
-Three things in that list have not moved since. The first line is "File an issue" and the last is "Release", so the list is the life of the issue from filing to release. "Credit contributors" and "Update Release Notes" are lines of their own, not afterthoughts for the night of the release. And ➖ is a third state, so a line that does not apply is still answered. For some projects the post gives a finer list, with Performance, Security and a "Release notes snippet" line of their own; that finer list is the ancestor of the longer `.gitlab` lists in the table below. Line 9 of the book's list, "Reviewed by a human", came later, with the AI agents.
+Three things in that list have not moved since. The first line is "File an issue" and the last is "Release", so the list is the life of the issue. "Credit contributors" and "Update Release Notes" are lines of their own, not afterthoughts for release night. And ➖ is a third state, so a line that does not apply is still answered. For some projects the post gives a finer list, with Performance, Security and a "Release notes snippet" line of their own. That finer list is the ancestor of the longer `.gitlab` lists in the table below. Line 9 of the book's list, "Reviewed by a human", came later, with the AI agents.
 
 ## One list, three wordings
 
-The fifteen lines are the standard in this book. In practice, I have to say honestly, the wording still differs by place:
+The fifteen lines are this book's standard. In practice, to be honest, the wording still differs by place:
 
 | Where | Lines | How it differs |
 |---|---|---|
-| drupal.org issues, the Webship skill, the GitHub repository templates | 15 | The standard wording above |
+| drupal.org issues, the GitHub repository templates | 15 | The standard wording above |
 | Webship `.gitlab` issue templates | 18 | Unit and functional split; Readability, Accessibility, Performance and Security separate; one Documentation line; "Reviewed by human" |
-| The GitHub pull request list in the PR agent | 19 | As the `.gitlab` list, with Developer and User Guide Documentation split and "Release notes snippet" |
+| The GitHub pull request list my agents use | 19 | As the `.gitlab` list, with Developer and User Guide Documentation split and "Release notes snippet" |
 
-And one pull request in practice, #1100, used fourteen lines: the UX/UI line was lost when the list was pasted. Lists drift when they are copied by hand, and by agents that were each written at a different time.
+And one pull request, #1100, used fourteen lines: the UX/UI line was lost in pasting. Lists drift when people copy them by hand, and when agents written at different times copy them.
 
-The longer lists are not wrong. Splitting Performance and Security into their own lines asks two questions the fifteen-line list folds into "Testing" and "Full testing and approval". But one list is better than three, for the same reason that one commit format is better than three: people learn it once, tools can check it, and a reader can compare two issues at a glance. So the book standardises on the fifteen lines, for three reasons:
+The longer lists are not wrong. Performance and Security on their own lines ask two questions the fifteen-line list folds into "Testing" and "Full testing and approval". But one list beats three, as one commit format beats three: people learn it once, tools can check it, and a reader compares two issues at a glance. The book standardises on the fifteen lines, for three reasons:
 
 - It is the list that ships in the drupal.org template and in the Webship GitHub repository templates, so it is the one most people see.
 - Each line is a step of the work, not a sub-skill, so it fits every kind of project.
 - The extra questions of the longer lists fit inside the evidence: a performance figure and a security note belong in the evidence comment for lines 3 and 11.
 
-I intend to bring the `.gitlab` templates and the pull request agent to the same fifteen lines. Until that is done, this table is the honest map.
+I intend to bring the `.gitlab` templates and the pull request list to the same fifteen lines. Until then, this table is the honest map.
 
 ## A Checkpoints life
 
-Here is the life of one issue in a sample shop, in four snapshots. On the day of filing:
+The life of one issue in a sample shop, in four snapshots. On the day of filing:
 
 ```markdown
 - [x] File an issue about this project
@@ -6289,7 +6392,7 @@ Here is the life of one issue in a sample shop, in four snapshots. On the day of
 - [ ] Release
 ```
 
-When the pull request is opened, with evidence comments posted for each line, the agent-owned lines are ticked:
+When the pull request is opened, with an evidence comment for each line, the agent's lines are ticked:
 
 ```markdown
 - [x] Addition/Change/Update/Fix to this project
@@ -6299,7 +6402,7 @@ When the pull request is opened, with evidence comments posted for each line, th
 - [x] Accessibility and Readability
 ```
 
-When people have done their part, John Doe reviews, Jane Doe as maintainer reviews the code and records credit, and the product owner agrees:
+Then people do their part. John Doe reviews, Jane Doe as maintainer reviews the code and records credit, and the product owner agrees:
 
 ```markdown
 - [x] Reviewed by a human
@@ -6320,7 +6423,7 @@ Fifteen lines, four moments, one page. Anyone can read where the change stands w
 
 ## Beside: how others check before they ship
 
-The Checkpoints are a per-change list. Most large projects keep their checklist at the level of the whole release instead. Both kinds answer the same question: what must be true before users get this? Chapter 7 covers the release-level gates I use; here the comparison is about the lists themselves.
+The Checkpoints are a per-change list. Most large projects keep their checklist at the level of the whole release. Both kinds answer the same question: what must be true before users get this. Chapter 7 covers the release-level gates I use. Here the comparison is about the lists themselves.
 
 ### Fedora: written release criteria and Go/No-Go
 
@@ -6338,7 +6441,7 @@ systemd keeps its release checklist on systemd.io/RELEASE. It has 27 steps, amon
 
 ### Google: the launch checklist
 
-Google's Site Reliability Engineering book describes Launch Coordination Engineering, which uses a launch checklist so that an engineer can "assess the launch and provide the launching team with action items". Its example questions are concrete: "Do you need a new domain name?", "Are you storing persistent data?". The checklist turns experience into questions that a new team cannot forget to ask.
+Google's Site Reliability Engineering book describes Launch Coordination Engineering, which uses a launch checklist so that an engineer can "assess the launch and provide the launching team with action items". Its example questions are concrete: "Do you need a new domain name?", "Are you storing persistent data?". The checklist turns experience into questions a new team cannot forget to ask.
 
 ### Kubernetes: a role whose job is the signal
 
@@ -6360,7 +6463,7 @@ The OpenSSF Best Practices badge (bestpractices.dev) has Passing, Silver and Gol
 | Kubernetes Release Signal | One release cycle | A named role | CI status |
 | OpenSSF Best Practices | The project | The maintainers, self-assessed | Criteria with links |
 
-The Webship list is the only one in the table that lives on every issue. That is its strength and its cost. Its strength: the state of every change is visible where the change is discussed, and the release checklist (Chapter 7) can be checked by reading the Checkpoints of the issues in the Plan. Its cost: fifteen lines on every issue, kept honest by hand or by an agent that follows the rules above.
+The Webship list is the only one in the table that lives on every issue. That is its strength and its cost. The strength: the state of every change is visible where the change is discussed, and the release checklist (Chapter 7) can be checked by reading the Checkpoints of the issues in the Plan. The cost: fifteen lines on every issue, kept honest by hand or by an agent that follows the rules above.
 
 ## Templates you can copy
 
@@ -6387,7 +6490,7 @@ For a drupal.org issue (HTML), as it is filed:
 </ul>
 ```
 
-The ➖ lines above are the defaults of the Webship skill for a new issue. Change each one to ❌ as soon as the work turns out to need it.
+The ➖ lines above are my defaults for a new issue. Change each to ❌ as soon as the work turns out to need it.
 
 For GitHub and GitLab (Markdown), the list from Chapter 14, ending every issue and every merge request:
 
@@ -6417,7 +6520,7 @@ For GitHub and GitLab (Markdown), the list from Chapter 14, ending every issue a
 - A tick needs evidence: a named green run, test and assertion counts, scenario and step counts, lint results, an axe run, the drafted snippet. "Comment, then tick." "Never tick from intent."
 - "Reviewed by a human" and "Code review by maintainers" are never ticked by AI, and no text may claim a review that the boxes do not show.
 - The Release line is ticked at close and linked to the release node, with a one-line "✅ Released" comment. The issue and the release note become one record.
-- The wording still differs by place (15 lines on drupal.org and in the GitHub templates, 18 in the Webship `.gitlab` templates, 19 in the GitHub pull request agent). The book standardises on 15.
+- The wording still differs by place (15 lines on drupal.org and in the GitHub templates, 18 in the Webship `.gitlab` templates, 19 in the list my agents use for GitHub pull requests). The book standardises on 15.
 - Fedora, Debian, systemd, Google, Kubernetes and the OpenSSF keep their checklists at the release, launch or project level. The Webship list lives on every change, and feeds the release-level gates of Chapter 7.
 
 ## Further reading
@@ -6445,9 +6548,9 @@ For GitHub and GitLab (Markdown), the list from Chapter 14, ending every issue a
 
 ---
 
-A commit message is the only release document that travels with the code. Release notes live on a web page, issues live in a tracker, and both can move, be migrated or disappear. The commit stays in every clone, on every mirror, for as long as the history exists. When someone runs `git blame` on a line five years from now, the commit message is what they will read.
+A commit message is the only release document that travels with the code. Release notes live on a web page, issues in a tracker, and both can move, be migrated or disappear. The commit stays in every clone and on every mirror for as long as the history exists. When someone runs `git blame` on a line five years from now, the commit message is what they read.
 
-This chapter starts with my own commit history: nine years of drupal.org's `Issue #N by A, B: Summary`, the release bookkeeping commits I make on every release, and the switch to typed subjects in November 2025. Then come Conventional Commits, Drupal's adoption of it, git trailers, AI disclosure, thirteen other projects' rules, and tooling you can copy.
+This chapter starts with my own commit history: nine years of drupal.org's `Issue #N by A, B: Summary`, the bookkeeping commits I make on every release, and the switch to typed subjects in November 2025. Then come Conventional Commits, Drupal's adoption of it, git trailers, AI disclosure, thirteen other projects' rules, and tooling you can copy.
 
 ---
 
@@ -6476,7 +6579,7 @@ end year in COPYRIGHT.txt
 Issue #3421371 by Spokje: Security update composer/composer (CVE-2023-43655)
 ```
 
-The pattern is `Issue #[number] by [usernames]: [summary]`. It put the credit in the first line, so `git log --oneline` read like a roll of honour. I used the same form from my first commits on the distribution. 3,253 of its commit subjects follow it. Two of mine:
+The pattern is `Issue #[number] by [usernames]: [summary]`. It put the credit in the first line, so `git log --oneline` read like a roll of honour. I used the same form from my first commits on the distribution, and 3,253 of its subjects follow it. Two of mine:
 
 ```text
 Issue #2932881: Added the [ Feature: Pre-check important administrator and
@@ -6493,7 +6596,7 @@ The form had two weaknesses. It said who and what, but not what kind of change: 
 
 ### The release bookkeeping commits
 
-Every release I make adds two commits that no feature work produces. The release commit pins the sibling packages in `composer.json` from the development constraint (`X.Y.x-dev`) to the released one (`~X.Y.0`). The tag is made on that commit. A few minutes later a "Back to DEV" commit returns the branch to the development constraints. Chapter 8 and Chapter 9 describe the mechanics; here is what the history looks like.
+Every release I make adds two commits that no feature work produces. The release commit pins the sibling packages in `composer.json` from the development constraint (`X.Y.x-dev`) to the released one (`~X.Y.0`). The tag is made on that commit. Minutes later a "Back to DEV" commit returns the branch to the development constraints. Chapters 8 and 9 describe the mechanics. Here is the history.
 
 The first "Back to DEV" commit is from 2017-08-20:
 
@@ -6518,7 +6621,7 @@ b1cfbf6  07:21  task: #3642043 Release <Distribution> 10.1.5
 751aa08  07:27  chore: #3642043 Back to DEV.
 ```
 
-The release commit carries one trailer, `By: rajab natshah`. Each commit changes 22 lines in `composer.json`. The tag keeps the pinned state; the branch returns to development six minutes later. Both commits name the Plan issue (#3642043), so the release and its undo are found by the same search.
+The release commit carries one trailer, `By: rajab natshah`. Each commit changes 22 lines in `composer.json`. The tag keeps the pinned state, and the branch returns to development six minutes later. Both commits name the Plan issue (#3642043), so one search finds the release and its undo.
 
 Older pairs show the form settling: `Issue #3401791: Release <Distribution> 10.0.0-rc1`, then `feat: #3562611 Release <Distribution> 10.1.0` and `#3562611 Back to DEV`, still without a type.
 
@@ -6541,7 +6644,7 @@ AI-Generated: Yes
 
 The merge request title is the same string as the subject. Since the switch, the typed subjects in that history break down as 59 `chore`, 40 `feat`, 37 `task`, 21 `fix`, 2 `docs` and 1 `ci`.
 
-I have to be honest about the first number. Drupal's list of types has no `chore`: its place is taken by `task`. My written rules say `task`, and my practice used `chore` 59 times, mostly for updates and for "Back to DEV". In this book `task` is the standard, and `chore` is the common Conventional Commits alias you will meet in other projects. If your project already uses `chore`, keep it consistent; if you are starting, use `task`.
+I have to be honest about the first number. Drupal's list of types has no `chore`: `task` takes its place. My written rules say `task`, and my practice used `chore` 59 times, mostly for updates and "Back to DEV". In this book `task` is the standard, and `chore` is the common Conventional Commits alias you will meet elsewhere. If your project already uses `chore`, keep it consistent. If you are starting, use `task`.
 
 ### On GitHub: the same summary, with trailers
 
@@ -6563,7 +6666,7 @@ AI-Generated: Yes (written with Claude Code.)
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
 
-The subject still uses the legacy `Issue #N:` form, the body says what changed and what did not, and two trailers record that AI took part. Under the rule of this book the subject would be `fix: #1095 Start the generic web container again when its application stops on its own`. The body and the trailers would stay as they are.
+The subject still uses the legacy `Issue #N:` form. The body says what changed and what did not, and two trailers record that AI took part. Under this book's rule the subject would be `fix: #1095 Start the generic web container again when its application stops on its own`. The body and the trailers would stay as they are.
 
 ## Conventional Commits 1.0.0
 
@@ -6586,7 +6689,7 @@ The rules that matter most:
 
 Other types are recommended, not required: `build`, `chore`, `ci`, `docs`, `style`, `refactor`, `perf`, `test` and others, from the Angular convention through `@commitlint/config-conventional`.
 
-The link to versioning is direct. A `fix` means a PATCH release, a `feat` means a MINOR release, and any breaking change means a MAJOR release under Semantic Versioning. Tools can read the history since the last tag and compute the next version.
+The link to versioning is direct. Under Semantic Versioning a `fix` means a PATCH release, a `feat` a MINOR release, and any breaking change a MAJOR release. Tools can read the history since the last tag and compute the next version.
 
 The specification calls itself "a lightweight convention on top of commit messages", and no standards body stands behind it. It spread from the JavaScript world (Angular, Vue, Vite, ESLint, Svelte, Playwright) to tools such as DDEV and to Drupal core. Chapter 17 explains why the book recommends it.
 
@@ -6651,7 +6754,7 @@ Chapter 29 shows the merge request method step by step, including where the comm
 
 ## Git trailers
 
-A trailer is a `Key: value` line at the end of the message, after a blank line. Git parses them with `git interpret-trailers`, and forges, changelog tools and statistics read them. The common ones:
+A trailer is a `Key: value` line at the end of the message, after a blank line. Git parses trailers with `git interpret-trailers`, and forges, changelog tools and statistics read them. The common ones:
 
 | Trailer | Meaning | Where it comes from |
 |---|---|---|
@@ -6677,19 +6780,19 @@ git interpret-trailers \
   < message.txt > message-with-trailers.txt
 ```
 
-Trailers are the cheapest credit there is: one line, in every clone, and tools turn them into release-note credits (Vitest names co-authors from `Co-authored-by`, AI co-authors included). Chapter 23 covers credit in full.
+Trailers are the cheapest credit there is: one line, in every clone. Tools turn them into release-note credits (Vitest names co-authors from `Co-authored-by`, AI co-authors included). Chapter 23 covers credit in full.
 
 ## Disclosing AI
 
-AI now writes part of many changes. The question is no longer whether to say so, but where and how. My rule has three parts:
+AI now writes part of many changes. The question is where and how to say so. My rule has three parts:
 
 - **In the commit:** one line, `AI-Generated: Yes`, optionally with what the AI did. Where a tool adds a `Co-Authored-By:` trailer for the model, keep it.
 - **In the merge request or pull request description:** the same line.
 - **Never in the release note.** The release note is for users, and the disclosure is for reviewers and maintainers. It belongs where the review happens.
 
-Never add a sentence saying a human reviewed the change. At the moment of committing, nobody has, and the claim would sit above an unticked `Reviewed by a human` box (Chapter 15).
+Never add a sentence saying a human reviewed the change. At commit time nobody has, and the claim would sit above an unticked `Reviewed by a human` box (Chapter 15).
 
-Other projects have reached their own rules, and they differ:
+Other projects reached their own rules, and they differ:
 
 | Project | Rule or practice |
 |---|---|
@@ -6705,7 +6808,7 @@ TYPO3's rule has a reason: `Signed-off-by:` certifies the right to submit the co
 
 ## The world: how others write commit messages
 
-Every mature project has written down its commit format, and they agree on more than they differ.
+Every mature project has written down its commit format, and they agree more than they differ.
 
 ### Linux kernel
 
@@ -6714,6 +6817,21 @@ The kernel asks for the imperative mood ("Describe your changes in imperative mo
 ### Git
 
 Git's SubmittingPatches: "The first line of the commit message should be a short description (50 characters is the soft limit ...), and should skip the full stop. It is also conventional in most cases to prefix the first line with "area: "." The body "explains the problem the change tries to solve", "justifies the way the change solves the problem", and lists "alternate solutions considered but discarded". Those three questions are the best short guide to a commit body I know. `Signed-off-by:` is mandatory: "Without sign-off, we cannot accept your patches."
+
+The same commit for a sample shop, before and after those three questions:
+
+```text
+Before:
+fix: #488 Fix refund bug
+
+After:
+fix: #488 Show the cart total in the store currency after a refund
+
+A refund recalculated the total with the default currency, so a shop
+selling in EUR showed a USD total. Read the currency from the order, not
+from the site settings. Converting at display time was discarded: it hid
+the wrong value in the database.
+```
 
 ### Go
 
@@ -6823,7 +6941,7 @@ The UK Government Digital Service publishes its own rules for commit messages. V
 - "Commit messages should start with a one-line summary no longer than 50 characters... with a leading capital and no full stop."
 - "A link to a ticket in an issue tracker should not be seen as an alternative to writing a commit message."
 
-The last rule is the one most often broken. A ticket can move or become private; the commit message stays with the code.
+The last rule is the one most often broken. A ticket can move or be closed to the public. The commit message stays with the code.
 
 ### A comparison
 
@@ -6915,7 +7033,7 @@ if grep -qE '^(By|Co-authored-by|Reported-by|Reviewed-by|Tested-by): @' \
 fi
 ```
 
-If your project uses `chore`, add it to `types`; if it does not number issues, make the issue-number part of the pattern optional. A message rejected before the commit exists is the cheapest mistake to fix.
+If your project uses `chore`, add it to `types`. If it does not number issues, make the issue-number part optional. A message rejected before the commit exists is the cheapest mistake to fix.
 
 ### Drafting release notes from the history
 
@@ -6965,7 +7083,7 @@ section "Fixed"   '^fix(\(.*\))?!?: '
 section "Removed" '^revert(\(.*\))?!?: '
 ```
 
-The "Updates" section is the one my own notes have kept since 2017 for version bumps of core and dependencies. In a distribution, dependency movement is most of the work, so it earns its own heading. Chapter 17 maps every type to a section.
+My notes have kept an "Updates" section since 2017 for version bumps of core and dependencies. In a distribution, dependency movement is most of the work, so it earns its own heading. Chapter 17 maps every type to a section.
 
 ### Generators, in brief
 
@@ -6977,7 +7095,7 @@ When a project wants the whole step automated, several tools read typed commits 
 - **git-cliff** is another changelog generator in the same family, driven by a template and the commit types.
 - **GitLab changelog trailers** (`Changelog: fixed`, `added`, `security` and others) let GitLab generate the changelog.
 
-I use none of these to publish. I use the one-liner to draft and write the notes myself, because the reader of a release note did not see the commits. Generators suit libraries with many small releases; a written note suits a reader who must decide whether to upgrade a production site.
+I use none of these to publish. I draft with the one-liner and write the notes myself, because the reader of a release note did not see the commits. Generators suit libraries with many small releases. A written note suits a reader who must decide whether to upgrade a production site.
 
 ## Examples in several languages
 
@@ -7059,7 +7177,7 @@ Reported-by: Jane Doe <jane@example.com>
 Reviewed-by: John Doe <john@example.com>
 ```
 
-In a project with its own rules, follow its rules: a patch to the Linux kernel uses `subsystem: summary` and `Signed-off-by:`, a change to Go uses the package prefix, a change to CPython uses `gh-NNNNN:`. The house rule is for your own repositories, where you choose.
+In a project with its own rules, follow its rules: a patch to the Linux kernel uses `subsystem: summary` and `Signed-off-by:`, a change to Go the package prefix, a change to CPython `gh-NNNNN:`. The book's rule is for your own repositories, where you choose.
 
 ## Chapter Summary
 
@@ -7116,9 +7234,9 @@ In a project with its own rules, follow its rules: a patch to the Linux kernel u
 
 ---
 
-When I planned this part of the book, I wanted to point readers to "the UN standard" for issue titles and git commits. The idea was simple: if one international standard says how an issue title and a commit message should look, every team could follow it, and every release note could be built from it.
+When I planned this part of the book, I wanted to point readers to "the UN standard" for issue titles and git commits. If one international standard said how an issue title and a commit message should look, every team could follow it, and every release note could be built from it.
 
-So we looked for it, carefully, in the United Nations' own publications, in ISO, IEC and IEEE standards, in management frameworks and in public-sector rules. This chapter reports what we found, honestly. The short answer is that no such standard exists. The longer answer is more useful: the formal standards ask for records, the public sector asks for clear commit messages and changelogs, and the community has written the formats that fill the gap. The chapter ends with the one rule set this book recommends, a table that maps commit types to changelog sections, and a way to meet the ISO information items with a changelog and a release issue.
+So we looked for it in the United Nations' own publications, in ISO, IEC and IEEE standards, in management frameworks and in public-sector rules. The short answer is that no such standard exists. The longer answer is more useful. The formal standards ask for records. The public sector asks for clear commit messages and changelogs. The community has written the formats that fill the gap. The chapter ends with the one rule set this book recommends, a table that maps commit types to changelog sections, and a way to meet the ISO information items with a changelog and a release issue.
 
 ---
 
@@ -7126,13 +7244,13 @@ So we looked for it, carefully, in the United Nations' own publications, in ISO,
 
 No United Nations body, and no ISO, IEC or IEEE standard, sets the format or wording of issue titles, commit messages or release notes.
 
-The formal standards stop at *recording*. They require that change requests, problem reports, release plans and the status of configuration items be recorded, and in some cases what those records should contain. None of them says how a commit subject or a release-note line should read. Three research passes reached the same finding from different directions, through the UN's open-source publications, through the ISO and IEEE catalogues, and through the public-sector standards of several countries.
+The formal standards stop at *recording*. They require that change requests, problem reports, release plans and the status of configuration items be recorded, and sometimes what those records should contain. None of them says how a commit subject or a release-note line should read. Three research passes reached the same finding: through the UN's open-source publications, through the ISO and IEEE catalogues, and through the public-sector standards of several countries.
 
-That is not a gap to apologise for. It means the formats are set by practice, and practice is something a reader can adopt tomorrow.
+That is not a gap to apologise for. The formats are set by practice, and a reader can adopt a practice tomorrow.
 
 ## What the formal standards do say
 
-The standards below are the ones most often named when people ask about "the standard" for releases. Each covers something real. None covers the format of the record.
+These are the standards people name most often when they ask about "the standard" for releases. Each covers something real. None covers the format of the record.
 
 | Standard | What it covers | Format of commits, titles or notes? |
 |---|---|---|
@@ -7165,7 +7283,7 @@ ISO/IEC/IEEE 15289:2019 "specifies the purpose and content of all identified sys
 
 There is no "release note" item and no "version description" item. Nothing in the standard addresses commit messages or the wording of titles. Presentation format, delivery media and tooling are out of its scope, and for the format of user documentation it points to ISO/IEC/IEEE 26514.
 
-This is the closest any formal standard comes to our subject, and it is worth reading closely: 15289 tells you which records should exist and what they should contain, and leaves the form to you. We read its scope and table of contents from the publisher's free preview. The full text is sold, and I have not quoted its content clauses.
+This is the closest any formal standard comes to our subject. 15289 tells you which records should exist and what they should contain, and leaves the form to you. We read its scope and table of contents from the publisher's free preview. The full text is sold, and I have not quoted its content clauses.
 
 ### IEEE 828: configuration management
 
@@ -7175,7 +7293,7 @@ IEEE 828-2012 "establishes the minimum requirements for processes for Configurat
 
 ISO/IEC 20000-1:2018 is the requirements standard for service management systems. Its clause 8.5.1 covers change management and 8.5.3 release and deployment management, with "shall" requirements for a change policy, change approval, and planned, tested releases with a way back. The exact wording is behind the publisher's paywall, and it sets no format for the records.
 
-ITIL 4, a management framework published by a company rather than a standards body, defines release management by its purpose: "to make new and changed services and features available for use." Deployment management is a separate practice. It is a useful vocabulary, and it says nothing about how a commit should read.
+ITIL 4 is a management framework published by a company, not a standards body. It defines release management by its purpose: "to make new and changed services and features available for use." Deployment management is a separate practice. The vocabulary is useful. It says nothing about how a commit should read.
 
 ### The ISO standards at the edges of releasing
 
@@ -7189,11 +7307,11 @@ Three ISO standards do touch a release, at its edges:
 
 The only binding UN text on software release management that the research found is UN Regulation No. 156, from the UNECE World Forum for Harmonization of Vehicle Regulations (WP.29). In force since 22 January 2021, it requires vehicle manufacturers to run an audited Software Update Management System (SUMS) before type approval. Software relevant to type approval is identified by an RXSWIN, which must change when that software changes.
 
-It is a real release standard, with real identifiers and real audits. It applies to road vehicles, and it says nothing about issue titles or commit messages. Another UN body, UN/CEFACT, is sometimes named in this context; its standards cover trade documents, such as orders and payments, not software change records.
+It is a real release standard, with real identifiers and real audits. It applies to road vehicles, and it says nothing about issue titles or commit messages. Another UN body, UN/CEFACT, is sometimes named here. Its standards cover trade documents, such as orders and payments, not software change records.
 
 ## What the UN does publish about software
 
-The United Nations has published principles and frameworks for open-source software in recent years. They are worth knowing, and they are worth quoting exactly, because they show what the UN asks of software projects.
+In recent years the United Nations has published principles and frameworks for open-source software. I quote them exactly, because they show what the UN asks of software projects.
 
 ### The UN Open Source Principles
 
@@ -7208,7 +7326,7 @@ The UN Open Source Principles were approved by the Digital and Technology Networ
 7. RISE (recognize, incentivize, support, empower)
 8. Sustain and scale
 
-Several of them speak to the practice in this book. "Provide documentation" is what a release note and a changelog are. "RISE (recognize, incentivize, support, empower)" is what credit in commits and release notes does (Chapter 23). "Contribute back" is what an upstream patch with a copied title does (Chapter 13). But the principles stay at the level of principle. They do not say how to write any of it.
+Several of them match the practice in this book. "Provide documentation" is what a release note and a changelog are. "RISE (recognize, incentivize, support, empower)" is what credit in commits and release notes does (Chapter 23). "Contribute back" is what an upstream patch with a copied title does (Chapter 13). The principles stay principles. They do not say how to write any of it.
 
 ### The Open Source United Common Policy Framework
 
@@ -7220,7 +7338,7 @@ The annexes of the Common Policy Framework (a July 2025 PDF) give UN entities st
 - "Manage merge request approvals by designated UN project leads" (CH10)
 - "Enable collaborative tools (discussions, issues, milestones)" (CH12)
 
-These ask for issues, merge requests, approvals and CI. They set no format for the issue title, the commit or the release note. The annexes credit their own contributors by agency, which is a good habit in any document.
+These ask for issues, merge requests, approvals and CI. They set no format for the issue title, the commit or the release note. The annexes credit their own contributors by agency, a good habit in any document.
 
 ### The Digital Public Goods Standard
 
@@ -7228,11 +7346,11 @@ The Digital Public Goods Standard, maintained by the DPG Alliance (UNICEF and UN
 
 ### The finding
 
-The research searched the UN open-source site, the Common Policy Framework annexes, the DPG Standard and UNICEF's innovation pages. None of them contains a rule for commit messages, issue titles or release notes. That is the honest answer to the question this chapter began with.
+The research searched the UN open-source site, the Common Policy Framework annexes, the DPG Standard and UNICEF's innovation pages. None of them has a rule for commit messages, issue titles or release notes. That is the answer to the question this chapter began with.
 
 ## The public-sector texts that come closest
 
-Outside the UN, two public-sector texts do speak to commits and changelogs directly. They are national or independent, not international, and they are the closest normative texts we found.
+Outside the UN, two public-sector texts speak to commits and changelogs directly. They are national or independent, not international. They are the closest normative texts we found.
 
 ### The Standard for Public Code
 
@@ -7259,7 +7377,7 @@ The UK Government Digital Service publishes the GDS Way, its engineering standar
 - "Commit messages should start with a one-line summary no longer than 50 characters... with a leading capital and no full stop. The Git convention is to write these in the imperative mood."
 - "A link to a ticket in an issue tracker should not be seen as an alternative to writing a commit message."
 
-The GDS Way's 50-character summary is shorter than the 72 characters this book allows, because the type and the issue number take space. Its other rules match: a capital, no full stop, the imperative, and the "why" in the body. Its last rule is one every team should print: the ticket link is not the message.
+The GDS Way's 50-character summary is shorter than the 72 characters this book allows, because the type and the issue number take space. Its other rules match: a capital, no full stop, the imperative, and the "why" in the body. Every team should print its last rule: the ticket link is not the message.
 
 ### publiccode.yml
 
@@ -7272,7 +7390,7 @@ releaseDate: "2026-12-09"
 developmentStatus: stable
 ```
 
-It is not a release-note format, but it is a place where the version and the date are recorded in a machine-readable way, in ISO 8601, which a release checklist should update.
+It is not a release-note format. It records the version and the date in a machine-readable way, in ISO 8601, and a release checklist should update it.
 
 ## The community standards that fill the gap
 
@@ -7287,11 +7405,11 @@ Where the formal standards stop, the community standards begin. None has a stand
 | Git trailers | Credit and references in commits | Linux kernel, Git, Drupal |
 | GNU Coding Standards, Change Logs | The GNU change log form | GNU projects |
 
-Conventional Commits calls itself "a lightweight convention on top of commit messages", and that is its strength. A team can adopt it in an afternoon, check it with a hook (Chapter 16), and generate a draft of its release notes from it. When Drupal core adopted it in November 2025, it showed that a large community with fifteen years of its own format can move to it, and its page explains every choice it made.
+Conventional Commits calls itself "a lightweight convention on top of commit messages", and that is its strength. A team can adopt it in an afternoon, check it with a hook (Chapter 16), and draft its release notes from it. Drupal core adopted it in November 2025. A large community with fifteen years of its own format moved to it, and its page explains every choice it made.
 
 ## The recommendation: one rule set
 
-So, instead of a UN standard, the book recommends one rule set, built from the community standards above and from the practice of the earlier chapters. It has seven rules.
+Instead of a UN standard, the book recommends one rule set, built from the community standards above and the practice of the earlier chapters. It has seven rules.
 
 **1. One summary in three places.** The same summary serves as the issue title, the commit subject and the release-note line. In the tracker the title is `type: Summary`, and the tracker adds the number. In the merge request title and the commit subject it is `type: #issue Summary`. In the release note it is the same line, with the issue linked.
 
@@ -7309,7 +7427,13 @@ So, instead of a UN standard, the book recommends one rule set, built from the c
 
 ### One change, all the way through
 
-A sample change, written once and used everywhere. The issue title, in the tracker:
+A sample change, written once and used everywhere. First, the commit a hurried developer might write:
+
+```text
+fixed checkout bug
+```
+
+It names no type, no issue and no behaviour. Nobody can build a release note from it. The issue title, in the tracker:
 
 ```text
 fix: Checkout button stays disabled after a coupon is removed
@@ -7349,7 +7473,7 @@ The line in the short post for people:
 disabled.
 ```
 
-Four places, one summary. A reader of the post can follow the changelog to the issue, and a developer reading `git blame` five years later reads the same words.
+Four places, one summary. A reader of the post can follow the changelog to the issue. A developer reading `git blame` five years later reads the same words.
 
 ### Mapping types to changelog sections
 
@@ -7368,7 +7492,7 @@ The type of a commit decides where its line goes. The table below maps each type
 | `ci`, `test` | Hidden | Added (for new tests) | None |
 | Any type with `!` | Changed or Removed, flagged at the top | Highlighted | MAJOR |
 
-Three cases need a word more:
+Three cases need more:
 
 - **Security fixes** are `fix` commits whose line goes in the Security section, with the advisory ID, and at the top of the note. My own notes name the advisory inside Highlighted, with its link (Chapter 24).
 - **Deprecations** have no type of their own. Write them as `feat` or `refactor` with a "Deprecate" summary, and list them under Deprecated. Keep a Changelog: "If you do nothing else, list deprecations, removals, and any breaking changes in your changelog."
@@ -7376,7 +7500,7 @@ Three cases need a word more:
 
 ## Meeting ISO/IEC/IEEE 15289 with a changelog and a release issue
 
-An organisation that must show conformance to a life-cycle standard may ask whether this practice is enough. From the scope and contents of 15289, the information items that touch releasing can each be met by records this book already keeps:
+An organisation that must show conformance to a life-cycle standard may ask whether this practice is enough. Going by the scope and contents of 15289, each information item that touches releasing is met by a record this book already keeps:
 
 | 15289 item | What it records | What meets it in this practice |
 |---|---|---|
@@ -7389,11 +7513,11 @@ Two more items are met by the release itself. 10.68 User notification is the rel
 
 The Release line of the Checkpoints ties the four items together. When it is ticked and linked to the release node, the change request (the issue), the problem report (its steps), the release plan (the Plan issue that lists it) and the configuration status (the changelog entry and the tag) point at one another. An auditor can start anywhere and reach everything else in a click.
 
-One caution. We read the scope and the table of contents of 15289, not its full content clauses, which are sold separately. An organisation that must certify conformance should check each item's required content against the full text. The mapping above shows where the records live; it does not replace that check.
+One caution. We read the scope and the table of contents of 15289, not its full content clauses, which are sold separately. An organisation that must certify conformance should check each item's required content against the full text. The mapping shows where the records live. It does not replace that check.
 
 ## Why not wait for a standard
 
-A formal standard for commit messages may come one day. Waiting for it costs every release until then. The community formats are already what most projects use, they are free to read, they change through public discussion, and tools check them. The Standard for Public Code, the GDS Way and the UN Open Source Principles ask for what those formats deliver: decisions in commits, links to issues, tagged releases, a changelog, documentation and credit.
+A formal standard for commit messages may come one day. Waiting for it costs every release until then. Most projects already use the community formats. They are free to read, they change through public discussion, and tools check them. The Standard for Public Code, the GDS Way and the UN Open Source Principles ask for what those formats deliver: decisions in commits, links to issues, tagged releases, a changelog, documentation and credit.
 
 So the answer to "which standard should we follow?" is: the one you can follow today, consistently, everywhere. Conventional Commits with Drupal's nine types for the summary, git trailers for the people, Keep a Changelog for the record, SemVer or CalVer for the number, and a short post for the reader.
 
@@ -7454,13 +7578,13 @@ So the answer to "which standard should we follow?" is: the one you can follow t
 
 Part IV leaves my own practice and looks at how the rest of the world releases. It is a survey of patterns, not an encyclopedia. For each ecosystem I ask the same five questions: how it releases (cadence, version scheme, pre-releases, support, freezes, who signs off), where its release notes live and which headings they keep, how it credits people, how its commits and issues are written, and where its security fixes are announced.
 
-Languages and runtimes come first because they carry the heaviest promises. A language release reaches every program written in it. The projects in this chapter have had decades to learn what that weight demands, and most of what I do on a smaller scale has a clearer, older form somewhere among them. All facts were read from the projects' own pages on 2026-12-09; anything tied to a 2026 date is marked as such, because it may have changed by the time you read it.
+Languages and runtimes come first because they carry the heaviest promises. A language release reaches every program written in it. These projects have had decades to learn what that demands. Most of what I do on a smaller scale has an older, clearer form somewhere among them. All facts were read from the projects' own pages on 2026-12-09. Anything tied to a 2026 date is marked, because it may have changed by the time you read it.
 
 ---
 
 ## Case study: a weekly train beside a six-week train
 
-The same parts appear in every release, whatever its size. To show that, here is one webship-js release set beside one Rust release, step by step. Since 2026-12-07 webship-js and the Workspace core release once a week; 2.0.20 came just before that rule, and its shape is the shape the weekly train keeps.
+Every release has the same parts, whatever its size. Here is one webship-js release beside one Rust release, step by step. Since 2026-12-07 webship-js and the Workspace core release once a week. 2.0.20 came just before that rule, and the weekly train keeps its shape.
 
 | Step | webship-js 2.0.20 | Rust 1.100.0 |
 |---|---|---|
@@ -7473,15 +7597,15 @@ The same parts appear in every release, whatever its size. To show that, here is
 | Publish | GitHub release 00:57 UTC, then npm | Thursday, 75 to 90 minutes |
 | Credit | Issue and PR numbers in each line | Thanks page, 447 names |
 
-I opened issue #667 because a step failed on a real page: a form kept closed dialogs in its markup, each with a copy of the same field under the same label, and `I fill in "Friendly Name" with "Shop"` refused to act. The pull request, #668, was titled `Issue #667: Fill the one visible field when a label names several, as on a page with hidden dialogs`. Its body stated the rule in three cases (one visible, two or more visible, none visible), listed every step it touched and every step it left alone.
+I opened issue #667 because a step failed on a real page: a form kept closed dialogs in its markup, each with a copy of the same field under the same label, and `I fill in "Friendly Name" with "Shop"` refused to act. The pull request, #668, was titled `Issue #667: Fill the one visible field when a label names several, as on a page with hidden dialogs`. Its body stated the rule in three cases (one visible, two or more visible, none visible) and listed every step it touched and every step it left alone.
 
 Then came the plan issue, #669. Its Problem/Motivation said what had merged since 2.0.19 and not been released. Its "Steps to reproduce" was one line: `npm view webship-js version` answers 2.0.19. The release pull request, #670, changed `package.json` and nothing else. Its body ended with the fifteen Checkpoints; the two review lines stayed unticked, because they belong to a human (see Chapter 15, Checkpoints). The `AI-Generated: Yes` line sat in the pull request, not in the release note.
 
 The GitHub release went out 79 minutes after the first issue was opened. Its body has the four parts every Workspace and webship-js note keeps: "What changed since 2.0.19" in bold one-sentence outcomes, "Upgrading from 2.0.19" (here: "Nothing to do."), then "Changed" and "Added" with `(#667, #668)` pairs on each line.
 
-Rust 1.100.0 shipped on 2026-11-12. Its notes were drafted over weeks in auto-filed tracking issues, one per labelled pull request, then generated into `RELEASES.md` and reviewed. On release day, the release itself takes the release team 75 to 90 minutes, and only authorised members can run it. The blog post closes with a link to a page that names all 447 contributors.
+Rust 1.100.0 shipped on 2026-11-12. Its notes were drafted over weeks in auto-filed tracking issues, one per labelled pull request, then generated into `RELEASES.md` and reviewed. On release day the release takes the release team 75 to 90 minutes, and only authorised members can run it. The blog post closes with a link to a page that names all 447 contributors.
 
-The scale differs by orders of magnitude. The parts do not: a change tied to an issue, a plan, a version bump that does nothing else, a gate, notes with a fixed shape, a publish step, and credit. By 2026-12-08, 28 more pull requests had merged into `2.0.x` since 2.0.20, each loading one more step pack into the pack check; they wait for the first weekly train, as Rust's stabilisations wait for theirs.
+The scale differs by orders of magnitude. The parts do not: a change tied to an issue, a plan, a version bump that does nothing else, a gate, notes with a fixed shape, a publish step, and credit. By 2026-12-08, 28 more pull requests had merged into `2.0.x` since 2.0.20, each loading one more step pack into the pack check. They wait for the first weekly train, as Rust's stabilisations wait for theirs.
 
 ## What to look for in each ecosystem
 
@@ -7537,7 +7661,7 @@ The changelog is assembled from one file per change in `Misc/NEWS.d/next/<sectio
 
 **Commits.** Pull request titles carry `gh-NNNNN:`. The repository accepts only squashes, so the commit is the title plus the PR number: `gh-163101: Reject NaN deadlines in asyncio.timeout (#163113)`.
 
-**Security.** Private reports to the Python Security Response Team; advisories to the security-announce list and an OSV advisory database. Security fixes have their own `Security/` section in `NEWS`.
+**Security.** Confidential reports to the Python Security Response Team; advisories to the security-announce list and an OSV advisory database. Security fixes have their own `Security/` section in `NEWS`.
 
 ## Java and OpenJDK
 
@@ -7563,7 +7687,7 @@ Backouts reuse the form: `8280996: [BACKOUT] Make the JDK mine`. Roles are publi
 
 **Method.** "Rust development operates on a train schedule." Nightly builds come from the main branch; every six weeks the beta branch forks; "Six weeks after the first beta was created, it's time for a stable release!" Features ride only when stabilised. Release day is a Thursday. Breaking changes are opt-in through editions. Major features go through an RFC with a final comment period of "ten calendar days, so that it is open for at least 5 business days". There is no LTS.
 
-**Notes.** The release-note process is the clearest I know of notes written with the change. Triagebot labels pull requests `relnotes`; each gets a tracking issue, "Tracking issue for release notes of #xxxx", where the text is drafted; a tool generates `RELEASES.md`; and "The source of truth is the issue, not the local output of the tool." The headings are fixed: Compatibility Notes, Library, Stabilized APIs, Const Stabilized APIs, Rustdoc, Language, Compiler, Platform Support, Internal Changes, Other. **Compatibility Notes** is the breaking-change section, and it never changes its name.
+**Notes.** This is the clearest process I know for writing the note with the change. Triagebot labels pull requests `relnotes`; each gets a tracking issue, "Tracking issue for release notes of #xxxx", where the text is drafted; a tool generates `RELEASES.md`; and "The source of truth is the issue, not the local output of the tool." The headings are fixed: Compatibility Notes, Library, Stabilized APIs, Const Stabilized APIs, Rustdoc, Language, Compiler, Platform Support, Internal Changes, Other. **Compatibility Notes** is the breaking-change section, and it never changes its name.
 
 ```markdown
 Version 1.100.0 (2026-11-12)
@@ -7598,7 +7722,7 @@ Go publishes no GitHub releases.
 
 **Commits.** The subject is prefixed by the package and completes the sentence "This change modifies Go to ___": `math: improve Sin, Cos and Tan precision for very large arguments`. `Fixes #12345` closes an issue; `Updates #12345` links it.
 
-**Security.** Every issue gets a CVE, but Go assigns no severity labels and no CVSS scores: "we fundamentally disagree with the applicability of the scoring system to Go". Private fixes ship in the next minor release, with a pre-announcement on golang-announce three to seven days ahead.
+**Security.** Every issue gets a CVE, but Go assigns no severity labels and no CVSS scores: "we fundamentally disagree with the applicability of the scoring system to Go". Fixes made under embargo ship in the next minor release, with a pre-announcement on golang-announce three to seven days ahead.
 
 ## Node.js
 
@@ -7627,7 +7751,7 @@ Go publishes no GitHub releases.
 
 **Credit.** Paper author lists. ISO itself credits only the committee.
 
-The lesson is twofold. The papers system is a model for "every change is a numbered, versioned, public document". And the DIS ballot shows that a release can stall after the engineers are done, on governance rather than technical grounds.
+Two lessons. The papers system is a model for "every change is a numbered, versioned, public document". The DIS ballot shows that a release can stall after the engineers are done, on governance and not on technical grounds.
 
 ## GCC and LLVM
 
@@ -7681,7 +7805,7 @@ This release fixes seven vulnerabilities.
 
 **Commits.** A short subject, with `Fixes [Bug #1234]` or `Implements [Feature #3456]`.
 
-**Security.** HackerOne or a private list; advisories on ruby-lang.org and as GHSA entries.
+**Security.** HackerOne or a closed security list; advisories on ruby-lang.org and as GHSA entries.
 
 ## .NET
 
@@ -7696,7 +7820,7 @@ This release fixes seven vulnerabilities.
 
 **Credit.** Preview notes end with "Community contributors", "Thank you contributors!", with linked handles. The GA blog gives an aggregate: ".NET 11 is the work of over 7,000 contributors."
 
-**Security.** Private reports to MSRC; advisories as issues in dotnet/announcements and a `cve.md` per GA.
+**Security.** Confidential reports to MSRC; advisories as issues in dotnet/announcements and a `cve.md` per GA.
 
 ## Kotlin
 
@@ -7750,9 +7874,9 @@ TypeScript is **not SemVer**, and says so. In issue #14116: "TypeScript never cl
 - BREAKING(check): error on `export =` when targeting ES modules (#35868)
 ```
 
-Minor releases get a long blog post with an "Acknowledgments" section naming community contributors. The pull request template asks for `type(scope): message` titles and warns: "PRs will be rejected if there is suspicion of undisclosed AI usage." Security reports go through GitHub private advisories.
+Minor releases get a long blog post with an "Acknowledgments" section naming community contributors. The pull request template asks for `type(scope): message` titles and warns: "PRs will be rejected if there is suspicion of undisclosed AI usage." Security reports go through GitHub security advisories.
 
-**Bun.** No published cadence and no LTS; canary builds come from every commit to main (`bun upgrade --canary`). Every release ends with "Thanks to N contributors!". The blog post for 1.4.5 is factual: "This is a security release. It updates lsquic, c-ares, SQLite, llhttp and BoringSSL." It also shows a small risk of two channels: the GitHub release says 3 contributors, the blog says 4. Commits have no enforced format. Reports go to a security address, acknowledged within five days.
+**Bun.** No published cadence and no LTS. Canary builds come from every commit to main (`bun upgrade --canary`). Every release ends with "Thanks to N contributors!". The blog post for 1.4.5 is plain: "This is a security release. It updates lsquic, c-ares, SQLite, llhttp and BoringSSL." It also shows a small risk of two channels: the GitHub release says 3 contributors, the blog says 4. Commits have no enforced format. Reports go to a security address, acknowledged within five days.
 
 ## Comparison: process
 
@@ -7790,7 +7914,7 @@ Where Webship sits among the languages, by method. The Webship row is my own pra
 | Swift | Blog post | Not fixed | Git only, by policy |
 | Webship cores | GitHub release + webship.co page | "Upgrading from ..." | Issue and PR numbers |
 
-My GitHub notes credit by issue and pull request number, not by name. The drupal.org notes of the distribution I have released since 2016 carry 619 contributor-credit links; on GitHub I have not yet carried that habit over, and the table shows it. Chapter 23, Credit Where It Is Due, returns to this.
+My GitHub notes credit by issue and pull request number, not by name. The drupal.org notes of the distribution I have released since 2016 carry 619 contributor-credit links. I have not yet carried that habit over to GitHub, and the table shows it. Chapter 23, Credit Where It Is Due, returns to this.
 
 ## Comparison: commits and security
 
@@ -7802,14 +7926,14 @@ My GitHub notes credit by issue and pull request number, not by name. The drupal
 | Go | `pkg: lowercase change` | Pre-announcement, CVE, no CVSS |
 | Node.js | `subsystem: message` + `Signed-off-by:` | "Security Releases" blog posts |
 | Swift | `[tag] Summary (#PR)` | GitHub Security Advisories |
-| Deno | `type(scope): message` | GitHub private advisories |
+| Deno | `type(scope): message` | GitHub security advisories |
 | Webship (my practice) | `type: #issue Summary` | Advisory links in routine releases |
 
 The Webship format is the one this book recommends: Conventional Commits 1.0.0 with the issue number, as Drupal core adopted it in November 2025, and the same summary as the issue title and the release-note line (see Chapter 16, Commit Messages).
 
 ## Patterns worth copying
 
-1. **Publish the calendar before the work starts.** PHP's first Tuesday of July, Python's October, Go's February and August, Rust's six-week Thursday, Ruby's 25 December, .NET's November. A fixed date turns each release from news into an expected event.
+1. **Publish the calendar before the work starts.** PHP's first Tuesday of July, Python's October, Go's February and August, Rust's six-week Thursday, Ruby's 25 December, .NET's November. A fixed date makes each release an expected event, not news.
 2. **Let the train leave without the late feature.** Reinhold's rule, Rust's nightly and beta, Go's three-month freeze and GCC's stages all fix the date and let the scope move.
 3. **Write the note with the change, by its author.** OpenJDK's release-note sub-task "before the fix is reviewed", Rust's tracking issues, Python's `blurb` fragments, LLVM's in-tree notes, CMake and Meson fragments. Nobody reconstructs intent at release time.
 4. **Give breaking changes a heading that never moves.** Rust's Compatibility Notes, GCC's Caveats, Python's "Porting to", .NET's "Breaking changes and migration".
@@ -7817,7 +7941,7 @@ The Webship format is the one this book recommends: Conventional Commits 1.0.0 w
 6. **Say what the minor release fixed in one sentence.** Go's Release History line separates security fixes from bug fixes and names the packages.
 7. **Credit on the line, and in one place per release.** PHP and Node.js name the author on every line; Rust names everyone on one page; Python keeps `Misc/ACKS`.
 8. **Name the people who ship.** PHP elects its release managers; Python's schedule PEP names one; Node.js puts the releaser in the title; Swift names its release managers in the process post.
-9. **Be honest about the version scheme.** TypeScript says it is not SemVer and tells users what to pin. That is better than a SemVer claim that is not kept.
+9. **Be honest about the version scheme.** TypeScript says it is not SemVer and tells users what to pin. That beats a SemVer claim that is not kept.
 10. **State the AI policy where contributors see it.** Deno's template, the typescript-go guide, and the `Assisted-by:` trailer on Node.js commits. In my own practice the disclosure is `AI-Generated: Yes` in commits and pull requests, never in a release note.
 
 ## Chapter Summary
@@ -7931,9 +8055,9 @@ The Webship format is the one this book recommends: Conventional Commits 1.0.0 w
 
 ---
 
-A content management system (CMS) and a web framework release to two audiences at once. Site owners need to know whether to update today; developers need to know what will break in their code. The projects in this chapter answer both, each in its own way, and the variety is wide: a release node with a Composer command, a dated field guide, a plain-text file in the repository, an emoji-headed GitHub release, a seasonal blog post.
+A content management system (CMS) and a web framework release to two audiences at once. Site owners need to know whether to update today. Developers need to know what will break in their code. The projects in this chapter answer both, each in its own way: a release node with a Composer command, a dated field guide, a plain-text file in the repository, an emoji-headed GitHub release, a seasonal blog post.
 
-Drupal gets the most space here, because it is where I learned to release and because its standards (the calendar windows, the release node, the issue summary snippet, the credit system, the commit format) are the closest relatives of the method in Part II. It is not the only good way. WordPress, TYPO3, MediaWiki, Wagtail, Django, Symfony, Rails and the others solve the same problems with different tools, and several solve some of them better. Each project gets the same five questions as in Chapter 18: method, notes, credit, commits and issues, security. Facts were read on 2026-12-09; 2026 dates are marked.
+Drupal gets the most space, because it is where I learned to release. Its standards (the calendar windows, the release node, the issue summary snippet, the credit system, the commit format) are the closest relatives of the method in Part II. It is not the only good way. WordPress, TYPO3, MediaWiki, Wagtail, Django, Symfony, Rails and the others solve the same problems with different tools, and several solve some of them better. Each project gets the same five questions as in Chapter 18: method, notes, credit, commits and issues, security. Facts were read on 2026-12-09; 2026 dates are marked.
 
 ---
 
@@ -7955,7 +8079,7 @@ revert: #3605262 Database write optimizations result in inconsistent
 
 A security release is short and urgent ("Sites are urged to update immediately"), and the 11.4.14 node names what it does not include: "Symfony has issued a security update today that is not included in this release."
 
-**Who writes the notes.** The handbook page on core release notes asks each snippet to "explain what changed, who is affected, and what (if anything) the affected users need to do as a result." The snippet is born in the issue: the issue summary template has a "Release notes snippet" section, and "Major and critical issues should have a snippet that can be pulled into the release notes." A *Needs release note* tag is a work order for it. Notes link a **change record**, one page per API or behaviour change, not the issue thread. Minors also get a blog post. Drupal core therefore runs three layers: the blog post for everyone, the release node for site owners, the change records for developers.
+**Who writes the notes.** The handbook page on core release notes asks each snippet to "explain what changed, who is affected, and what (if anything) the affected users need to do as a result." The snippet starts in the issue: the issue summary template has a "Release notes snippet" section, and "Major and critical issues should have a snippet that can be pulled into the release notes." A *Needs release note* tag is a work order for it. Notes link a **change record**, one page per API or behaviour change, not the issue thread. Minors also get a blog post. So Drupal core runs three layers: the blog post for everyone, the release node for site owners, the change records for developers.
 
 **Contrib notes.** Maintainers write their own release node. The common tool is drupal-mrn, which "Extracts contributor information from Drupal.org's commit format for recognition" and groups issues by type. Its output puts a one-line summary first, then "Contributors (N)" with every name linked, then the changes:
 
@@ -7967,9 +8091,9 @@ A security release is short and urgent ("Sites are urged to update immediately")
 <ul><li>#3445829 by Berdir, ankitv18, deepakkm: Drupal 11 compatibility</li></ul>
 ```
 
-The contributor list comes before any change. My own Webship module notes are shorter still, one bullet per shipped work item: `chore: #3591752 Update Web Config to support Drupal ~11.4.0` (webconfig 11.0.2). Today I write `task` there; `chore` is the common Conventional Commits alias that my older notes still show.
+The contributor list comes before any change. My own Webship module notes are shorter, one bullet per shipped work item: `chore: #3591752 Update Web Config to support Drupal ~11.4.0` (webconfig 11.0.2). Today I write `task` there. `chore` is the common Conventional Commits alias, and my older notes still show it.
 
-**The commit format change.** For about fifteen years a core commit read `Issue #3412422 by dww, catch, longwave: Use 'present' for end year in COPYRIGHT.txt`. Credit sat in the subject. "As of November 2025, the Drupal Core project adopted Git commit messages formatted to comply with the Conventional Commits specification":
+**The commit format change.** For about fifteen years a core commit read `Issue #3412422 by dww, catch, longwave: Use 'present' for end year in COPYRIGHT.txt`. Credit sat in the subject, and the summary came last. "As of November 2025, the Drupal Core project adopted Git commit messages formatted to comply with the Conventional Commits specification":
 
 ```text
 feat: #3582769 Add clickLink() to HttpKernelUiHelperTrait
@@ -7986,7 +8110,7 @@ The types are `fix feat ci docs perf refactor test task revert`, from convention
 
 **Security.** Advisories are `SA-CORE-YYYY-NNN`, `SA-CONTRIB-YYYY-NNN`, and `PSA-YYYY-MM-DD` for advance notice. Risk is scored on a 25-point scale from six factors (access complexity, authentication, confidentiality, integrity, exploit, target distribution). Every advisory has Description, Solution, and three credit sections: **Reported By**, **Fixed By**, **Coordinated By**. Coverage applies to stable releases of projects that opted in; alpha, beta and RC releases are not covered.
 
-I owe these standards a great deal. The five-section notes I have written since 2017 grew from them; Chapter 23, Credit Where It Is Due, says so properly.
+I owe these standards a lot. The five-section notes I have written since 2017 grew from them. Chapter 23, Credit Where It Is Due, says so in full.
 
 ## WordPress
 
@@ -8150,7 +8274,7 @@ A short news article announces each release, and the core changelog has one page
 
 **Commits.** "Short summary (ideally 50 characters or less)", body at 72. `[ci skip]` for documentation changes.
 
-**Security.** GitHub private reporting or HackerOne, a named coordinator, no advance notice: "We regret that we cannot make exceptions."
+**Security.** GitHub vulnerability reporting or HackerOne, a named coordinator, no advance notice: "We regret that we cannot make exceptions."
 
 ## Spring Boot
 
@@ -8238,13 +8362,13 @@ The Webship row is my practice (see Part II).
 
 ## What to avoid (observed)
 
-These are real, recent, and small. Each is easy to make.
+These are real, recent and small. Anyone can make them.
 
 - **A release that only points elsewhere.** DokuWiki's GitHub release says only "Please see https://www.dokuwiki.org/changes for what's new." Readers on GitHub learn nothing, and the link refused automated readers on the research date.
-- **Template carry-over.** The CakePHP 5.4.5 release text says "changes in 5.4.4" and "Contributors to 5.4.4". The Drupal 11.3.0 and 11.4.0 nodes both read "a a feature minor release". Copying last release's note is the right start; reading it before saving is the step that catches this. I read every release node back after saving it for the same reason.
+- **Template carry-over.** The CakePHP 5.4.5 release text says "changes in 5.4.4" and "Contributors to 5.4.4". The Drupal 11.3.0 and 11.4.0 nodes both read "a a feature minor release". Copying the last release's note is the right start. Reading it before saving catches this. I read every release node back after saving it for the same reason.
 - **Removing first-time-contributor credit from generated notes.** Laravel's release workflow deletes GitHub's "New Contributors" block. The rest of each line still credits by handle, but the welcome for first-timers is gone.
 - **Long notes with no people in them.** Magento's 2.4.9 notes fix 580 issues and link hundreds of contributions, yet carry no named contributor table; Craft cites numbers only. The work is visible, the workers are not.
-- **No pre-release channel for a weekly train.** Laravel ships minors weekly with no public beta or RC. That can work for small, safe changes, but it leaves no place to try a risky one first. My own weekly train keeps the alpha, beta and rc ladder for anything larger than a patch (see Chapter 10, Ladders, Lines and Weekly Trains).
+- **No pre-release channel for a weekly train.** Laravel ships minors weekly with no public beta or RC. That works for small, safe changes. It leaves no place to try a risky one first. My own weekly train keeps the alpha, beta and rc ladder for anything larger than a patch (see Chapter 10, Ladders, Lines and Weekly Trains).
 
 ## Patterns worth copying
 
@@ -8373,9 +8497,9 @@ These are real, recent, and small. Each is easy to make.
 
 ---
 
-Languages and CMSs release slowly and formally. The tools in this chapter release fast: a CSS library ships four patches in five weeks, a browser ships a milestone every two weeks, an app store update goes out with 500 characters of text. Speed changes the writing. Some projects answer it with a generator that turns commit subjects into notes; some with a hand-kept changelog; some with a blog post for people and nothing else.
+Languages and CMSs release slowly and formally. The tools in this chapter release fast: a CSS library ships four patches in five weeks, a browser ships a milestone every two weeks, an app store update goes out with 500 characters of text. Speed changes the writing. Some projects answer with a generator that turns commit subjects into notes, some with a hand-kept changelog, some with a blog post for people and nothing else.
 
-This chapter walks through UI libraries, JavaScript frameworks, build and test tools, platform tools, editors and forges, and end-user applications, then the app-store rules, then the generators with a short configuration for each. My own work sits close to several of them: webship-js is built on Playwright and Cucumber-js, and Webship Workspace runs projects on DDEV by default and on Docker Compose, Lando, Docksal, Podman and Kubernetes through its plugins. Facts were read on 2026-12-09; 2026 dates are marked.
+This chapter covers UI libraries, JavaScript frameworks, build and test tools, platform tools, editors and forges, and end-user applications, then the app-store rules, then the generators with a short configuration for each. My own work sits close to several of them: webship-js is built on Playwright and Cucumber-js, and Webship Workspace runs projects on DDEV by default and on Docker Compose, Lando, Docksal, Podman and Kubernetes through its plugins. Facts were read on 2026-12-09; 2026 dates are marked.
 
 ---
 
@@ -8387,7 +8511,7 @@ Every release note in this chapter belongs to one of three families:
 2. **Generated notes**, built from commit types or pull request labels: Angular, Vite, ESLint, Svelte, webpack, Vitest and npm from Conventional Commits or changesets; Bootstrap, Selenium and Docker Compose from GitHub's generated notes and `.github/release.yml`.
 3. **Editorial posts** for people, not parsers: the Bootstrap and jQuery blogs, the DDEV blog, VS Code "Updates", Playwright's release-notes page, and the release pages of Firefox, Chrome, Slack, Figma, Notion and Discord.
 
-The healthiest projects run two of them at once: a curated or generated changelog for the record and a written post for the highlights. React, Vue, Angular, Vite, ESLint, DDEV, jQuery, Prettier and Bootstrap do this. My own practice has the same two layers: the GitHub release (or the drupal.org release node) for the record, and a page on webship.co for people (see Chapter 6, Writing the Release Notes).
+The best projects run two of them at once: a curated or generated changelog for the record and a written post for the highlights. React, Vue, Angular, Vite, ESLint, DDEV, jQuery, Prettier and Bootstrap do this. My own practice has the same two layers: the GitHub release (or the drupal.org release node) for the record, and a page on webship.co for people (see Chapter 6, Writing the Release Notes).
 
 ## UI libraries
 
@@ -8402,13 +8526,13 @@ The healthiest projects run two of them at once: a curated or generated changelo
   component leaving a gap if the cover size rounded below the element size
 ```
 
-Commits are Conventional (`chore(release): v3.25.32`), and each release goes through a release branch and pull request. The notes name no contributors and link no issues, and the repository has no `SECURITY.md`. Clean for users, but nothing ties an entry back to its source.
+Commits are Conventional (`chore(release): v3.25.32`), and each release goes through a release branch and pull request. The notes name no contributors and link no issues, and the repository has no `SECURITY.md`. Clean for users. Nothing ties an entry back to its source.
 
 **Bootstrap.** Two layers. GitHub releases are generated from labelled pull requests through `.github/release.yml`, with categories such as Breaking Changes, Highlights, Features, Bug fixes and CSS, and a `skip-changelog` label to drop noise. A blog post accompanies each release. The Bootstrap 6 Alpha 2 post (2026-11-23) ends with "Community appreciation": "A big welcome to the 26 people who made their first contribution to Bootstrap in Alpha 2," followed by all 26 handles. Commits read `Area: Summary (#PR)`.
 
 **Tailwind CSS.** Keep a Changelog and SemVer, declared at the top of `CHANGELOG.md`, with an Unreleased section. Entries describe the symptom and give an example in parentheses ("e.g. with `NAPI_RS_FORCE_WASI=error` or in WebContainers"). Credit is by pull request link only.
 
-**Foundation.** Long editorial notes by the maintainer, in a personal tone, with requirements and migration notes. The 6.9 note explains why work was deferred to the next major. An honest scope note is a pattern worth keeping.
+**Foundation.** Long editorial notes by the maintainer, in a personal tone, with requirements and migration notes. The 6.9 note explains why work was deferred to the next major. An honest scope note is worth keeping.
 
 **Bulma.** `CHANGELOG.md` with New Features and Bug Fixes, each line `#issue: summary`. No names.
 
@@ -8446,7 +8570,7 @@ The post is a hard gate of the release. The 4.1.0 and 3.8.0 post (2026-11-17) en
 
 **webpack.** Changesets with a custom generator; lines end "(by @author in #PR)", grouped Major, Minor and Patch Changes.
 
-**Storybook.** The most grateful line format in this survey, and the most concrete:
+**Storybook.** The most grateful line format in this survey, and the most concrete one:
 
 ```text
 - Core: Cut the dev server's freeze after a file edit from 39 s to 2.2 s
@@ -8463,7 +8587,7 @@ The line names the area, quantifies the benefit, links the pull request and than
 
 **Cypress.** The GitHub release is one line pointing to the docs changelog, which is dated ("Released Dec 8, 2026") and grouped (Performance, Bugfixes, Misc, Dependency Updates, Features), each entry ending "Fixes #issue."
 
-**Jest.** A curated `CHANGELOG.md` with `## main` as the Unreleased section, each line prefixed by the package in brackets, plus GitHub's generated "New Contributors" block appended to the release. A good hybrid.
+**Jest.** A curated `CHANGELOG.md` with `## main` as the Unreleased section, each line prefixed by the package in brackets. GitHub's generated "New Contributors" block is added to the release. A good hybrid.
 
 **Vitest.** Generated by changelogithub, with every line naming its authors, including co-authors read from `Co-authored-by` trailers. One 5.1.2 line reads "by @jszumski and **Claude Opus 5.5**": an AI co-author credited in a release note because the tool reads trailers. Release commits must be `chore: release v$VERSION`, or the publish job does not run.
 
@@ -8529,17 +8653,17 @@ Reward, bug ID, severity, CVE, class of bug, reporter, date. "Access to bug deta
 
 **Firefox.** One page per version with New, Fixed, Changed, Enterprise, Developer, Web Platform and **Community Contributions**, which for 162.0 (2026-12-08) names the 21 people who made their first code change ("brand new volunteers!"). Entries are written in user words: "Right-clicking on text on macOS now selects the word or link under the pointer, matching other macOS apps." Security fixes go to separate advisories.
 
-**Slack.** Desktop notes per version, mostly whimsical: "We tuned up the engine and gave the interiors a thorough clean." Security releases switch to plain words: "This release includes security improvements. Updating is recommended." The playful line tells users nothing; the plain security line is the part worth copying.
+**Slack.** Desktop notes per version, mostly playful: "We tuned up the engine and gave the interiors a thorough clean." Security releases switch to plain words: "This release includes security improvements. Updating is recommended." The playful line tells users nothing. Copy the plain security line.
 
 **Figma.** A filterable feed: date, headline, product tags, a type label, one benefit-first sentence with concrete limits ("You can now attach MP4 videos up to 50 MB to chats in the Figma agent."), RSS.
 
 **Notion.** A "What's New" page with date, sometimes a version, a headline, media and bullets.
 
-**Zoom.** One long support article per app, a block per release date with build numbers per platform, features and resolved issues. The 30 November 2026 block records a retraction: two new policies were pulled and "will return in an upcoming release". Saying what was withdrawn is honest and rare.
+**Zoom.** One long support article per app, a block per release date with build numbers per platform, features and resolved issues. The 30 November 2026 block records a retraction: two new policies were pulled and "will return in an upcoming release". Few projects say what was withdrawn. Zoom does.
 
 **Discord.** "Patch Notes" posts about monthly, grouped by area (Chat, Server Administration, Audio/Video, Accessibility). Bug reporters are invited to a megathread but not credited by name.
 
-**Spotify.** The counter-example. A support reply on the community forum: "we really don't post or share release notes anymore since features are rolled out and changed/improved often." A user answered: "Surely as paying customers we have a right to know what software is being installed on our devices." Feature flags and staged rollouts make per-version notes harder. That is a reason to describe rollouts, not to say nothing.
+**Spotify.** The counter-example. A support reply on the community forum: "we really don't post or share release notes anymore since features are rolled out and changed/improved often." A user answered: "Surely as paying customers we have a right to know what software is being installed on our devices." Feature flags and staged rollouts make per-version notes harder. That is a reason to describe the rollouts, not to say nothing.
 
 ## App-store What's New norms
 
@@ -8548,7 +8672,15 @@ Mobile and desktop stores set the length and the tone:
 - **Apple** asks for "What's New in This Version", "Limited to 4000 characters", required for every version after the first and localisable. Its guidance: "If you added a feature or fixed a bug based on feedback, use What's New to let users know that you've listened to them. List new features, content, or functionality in order of importance."
 - **Google Play** allows "up to 500 Unicode characters per language", between language tags such as `<en-US>...</en-US>`, and forbids promotion: "Do not use release notes for promotional purposes or to solicit user actions."
 
-The common failure has its own site. Michael Tsai's post on "Bad Release Notes", tagline "Bug fixes and performance improvements", collects years of complaints: "Over 45 updates today and none of them indicate what changes were made." The sentence is true of every release, so it says nothing; it hides security fixes users should hurry to install; and it wastes the one place users read. The cure is in this chapter: name the thing fixed in user words (Firefox, Figma), quantify performance (Storybook), and say security plainly (Slack's security line, Chrome's CVE lines). Within 500 characters:
+The common failure has its own site. Michael Tsai's post on "Bad Release Notes", tagline "Bug fixes and performance improvements", collects years of complaints: "Over 45 updates today and none of them indicate what changes were made." The sentence is true of every release, so it says nothing. It hides security fixes users should hurry to install. It wastes the one place users read. The cure is in this chapter: name the thing fixed in user words (Firefox, Figma), give numbers for performance (Storybook), and say security plainly (Slack's security line, Chrome's CVE lines). A generic before and after. Before:
+
+```text
+<en-US>
+Bug fixes and performance improvements.
+</en-US>
+```
+
+After, within 500 characters:
 
 ```text
 <en-US>
@@ -8562,7 +8694,7 @@ Chapter 21, Operating Systems, Mobile and Browsers, follows the platform side of
 
 ## The generators, with a short configuration each
 
-A generator turns commit subjects, pull request labels or fragment files into notes. It is only as good as its input and its configuration. Each example below uses generic names and the commit types this book recommends (`fix feat ci docs perf refactor test task revert`; see Chapter 16, Commit Messages).
+A generator turns commit subjects, pull request labels or fragment files into notes. It is as good as its input and its configuration, no better. Each example below uses generic names and the commit types this book recommends (`fix feat ci docs perf refactor test task revert`; see Chapter 16, Commit Messages).
 
 **Drupal's one-liner.** The simplest generator is git itself. Drupal's commit-format page gives it as "the most basic option", grouping commits by type and ordering them by issue:
 
@@ -8585,7 +8717,7 @@ git log --pretty=format:%s 1.4.0..1.5.0 | sort
 }
 ```
 
-It suits a library where every merge may be released. It removes the human from the release decision, which is why I do not use it for the Webship cores: each release there waits for my explicit go.
+It suits a library where every merge may be released. It removes the human from the release decision. That is why I do not use it for the Webship cores: each release there waits for my explicit go.
 
 **release-please.** Keeps a standing **Release PR** "kept up-to-date as additional work is merged"; merging it updates the changelog and manifest, tags and creates the GitHub release. It "assumes you are using Conventional Commit messages", and `chore` and `build` are "not a releasable unit". A `release-please-config.json` that also knows the `task` type:
 
@@ -8665,7 +8797,7 @@ categories:
   security: Security
 ```
 
-**Which to choose.** The generators differ in where the human writes: in the commit subject (semantic-release, release-please, the Drupal one-liner), in the pull request label (GitHub), in a trailer (GitLab), or in a fragment file (Changesets, Prettier, Terraform, Kubernetes). When the commit subject is written as a release-note line in the first place (the same summary as the issue title, with a type and the issue number), every one of them works well. When it is not, none of them can repair it.
+**Which to choose.** The generators differ in where the human writes: in the commit subject (semantic-release, release-please, the Drupal one-liner), in the pull request label (GitHub), in a trailer (GitLab), or in a fragment file (Changesets, Prettier, Terraform, Kubernetes). When the commit subject is written as a release-note line from the start (the same summary as the issue title, with a type and the issue number), every one of them works. When it is not, none of them can repair it.
 
 ## Comparison
 
@@ -8696,7 +8828,7 @@ Where Webship sits among the tools in this chapter.
 | Spotify | None | None | None |
 | Webship cores | Hand-written | Upgrading, Added/Changed/Fixed | Issue and PR numbers |
 
-My notes are curated, two-layered and upgrade-first; Kubernetes, Storybook and Firefox credit people more fully than I do on GitHub today.
+My notes are curated, two-layered and upgrade-first. Kubernetes, Storybook and Firefox credit people more fully than I do on GitHub today.
 
 ## Patterns worth copying
 
@@ -8810,9 +8942,9 @@ My notes are curated, two-layered and upgrade-first; Kubernetes, Storybook and F
 
 ---
 
-Operating systems, phones and browsers run on more machines than any other software. Their release teams cannot ask every user to read a changelog, cannot test every device, and cannot take back an update once it is installed. So they have built the most explicit release rules in the industry: merge windows, staged freezes, fixed patch days, risk paragraphs, known-issue blocks, staged rollouts and permanent credit pages.
+Operating systems, phones and browsers run on more machines than any other software. Their release teams cannot ask every user to read a changelog, cannot test every device, and cannot take back an installed update. So they have the most explicit release rules in the industry: merge windows, staged freezes, fixed patch days, risk paragraphs, known-issue blocks, staged rollouts and permanent credit pages.
 
-This chapter reads those rules from the projects' own pages, as they stood on 2026-12-09. Several of them changed during 2026, and the text marks those facts. At the end, a comparison table places the way I release, and the way the Webship team releases, among them. The point is not that a distribution or a test framework is an operating system. The point is that the same questions come up at every scale: when does the train leave, what may still board, who says go, what do we tell the reader, and who gets the credit.
+This chapter reads those rules from the projects' own pages, as they stood on 2026-12-09. Several changed during 2026, and the text marks those facts. At the end, a comparison table places the way I and the Webship team release among them. A distribution or a test framework is not an operating system. The same questions still come up at every scale: when does the train leave, what may still board, who says go, what do we tell the reader, and who gets the credit.
 
 ---
 
@@ -8822,13 +8954,13 @@ The kernel is the reference for a release process that runs on a calendar, not o
 
 ### Merge window and release candidates
 
-The process document says it plainly: "The merge window lasts for approximately two weeks." After it closes, "Over the next six to ten weeks, only patches which fix problems should be submitted to the mainline." Linus Torvalds tags a release candidate (`-rc1`, `-rc2`, and so on) about once a week, and the final release usually follows rc6 to rc9. A mainline release comes every 9 to 10 weeks.
+The process document: "The merge window lasts for approximately two weeks." After it closes, "Over the next six to ten weeks, only patches which fix problems should be submitted to the mainline." Linus Torvalds tags a release candidate (`-rc1`, `-rc2`, and so on) about once a week, and the final release usually follows rc6 to rc9. A mainline release comes every 9 to 10 weeks.
 
-Features do not set the date. A feature that misses the merge window waits for the next one, about ten weeks later.
+Features do not set the date. A feature that misses the merge window waits about ten weeks for the next one.
 
 ### Stable rules
 
-Fixes for released kernels go through the stable team, and its rules fit on one screen. Verbatim:
+Fixes for released kernels go through the stable team. Its rules fit on one screen. Verbatim:
 
 - "It or an equivalent fix must already exist in Linux mainline (upstream)."
 - "It must be obviously correct and tested."
@@ -8848,7 +8980,7 @@ Achim Gratz (1):
       iio: pressure: bmp280: correct meas_time_us calculation
 ```
 
-The stable maintainers write even shorter mails. Greg Kroah-Hartman's 6.12.12 announcement says who must act before anything else: "All users of the 6.12 kernel series must upgrade."
+The stable maintainers write shorter mails. Greg Kroah-Hartman's 6.12.12 announcement says first who must act: "All users of the 6.12 kernel series must upgrade."
 
 ### Trailers
 
@@ -8878,7 +9010,7 @@ Long-term support is not promised in advance. A kernel becomes "long term" when 
 
 ## Debian
 
-Debian shows how to close the door slowly, and how to leave a written way through it.
+Debian closes the door slowly and leaves a written way through it.
 
 ### Freezes in stages
 
@@ -8894,11 +9026,11 @@ An exception is a bug with a diff. The maintainer prepares a source debdiff betw
 reportbug release.debian.org
 ```
 
-The record of why a package moved during a freeze is therefore public, searchable and permanent.
+So the record of why a package moved during a freeze is public, searchable and permanent.
 
 ### The release notes as a book
 
-The Debian 13 (trixie) release notes have eight chapters: Introduction; What's new; Installation System; Upgrades from Debian 12; Issues to be aware of for trixie; More information; Managing your bookworm system before the upgrade; Contributors to the Release Notes. The introduction asks readers to file errors as bugs against the `release-notes` package. The notes are a maintained document, with their own tracker and their own credits ("Many thanks to all the translators!").
+The Debian 13 (trixie) release notes have eight chapters: Introduction; What's new; Installation System; Upgrades from Debian 12; Issues to be aware of for trixie; More information; Managing your bookworm system before the upgrade; Contributors to the Release Notes. The introduction asks readers to file errors as bugs against the `release-notes` package. The notes are a maintained document with their own tracker and credits ("Many thanks to all the translators!").
 
 The release team also keeps a public checklist. It opens "The following things need to be done for a release:" and lists items such as "Ensure that updates to the release-notes appear on the website" and "Notify the Mirror team of an upcoming Release".
 
@@ -8912,7 +9044,7 @@ A Debian Security Advisory is a signed mail. DSA-6693-1 for glibc (8 December 20
 
 ### Cadence and support
 
-"Ubuntu releases a new version every six months." "LTS are released every two years and receive 5 years of standard security maintenance." Ubuntu Pro's Expanded Security Maintenance extends the Main repository to ten years, and a Legacy add-on covers five more. Interim releases get "only 9 months of updates". April and October, every year, are dates a company can plan around.
+"Ubuntu releases a new version every six months." "LTS are released every two years and receive 5 years of standard security maintenance." Ubuntu Pro's Expanded Security Maintenance extends the Main repository to ten years, and a Legacy add-on covers five more. Interim releases get "only 9 months of updates". A company can plan around April and October.
 
 Point releases follow hardware enablement. 24.04.3 moved the HWE kernel from 6.11 to 6.14, and its notes begin: "This is a brief summary of bugs fixed between Ubuntu 24.04.2 and 24.04.3." Tables by area follow, with Launchpad bug numbers.
 
@@ -8935,7 +9067,21 @@ What the upload changes, and what could break because of it.
 Anything else the reviewer should know.
 ```
 
-The third heading is the one to copy. The template says "Think about what the upload changes in the software", and the risk must never be written as "None" or "Low". An author who has to name where problems could occur has to think about it.
+Copy the third heading. The template says "Think about what the upload changes in the software", and the risk must never be written as "None" or "Low". An author who must name where problems could occur has to think about it. A generic before and after, for a sample package. Before:
+
+```markdown
+[ Where problems could occur ]
+None, it is a small fix.
+```
+
+After:
+
+```markdown
+[ Where problems could occur ]
+The fix changes how shopdemo parses dates in imported orders. An
+import with a date in another format could now be rejected instead
+of saved. Watch the import log for "invalid date" after the update.
+```
 
 Ubuntu Security Notices close the same loop for security. USN-8095-2 (16 March 2026) names the finder where known ("Qualys discovered that several vulnerabilities existed in the AppArmor…"), says "After a standard system update you need to reboot your computer to make all the necessary changes", and warns that "due to an unavoidable ABI change" third-party modules must be rebuilt.
 
@@ -8955,7 +9101,7 @@ Arch has no versions. It rolls. The rule for users is short: "Avoid doing partia
 pacman -Syu
 ```
 
-Release notes become news items, issued only when needed: "An appropriate news post will be made when updates require out-of-the-ordinary user intervention." Tools can block an upgrade until the user has read the news. In a rolling model, the note is written by exception and says only what the user must do by hand.
+Release notes become news items, issued only when needed: "An appropriate news post will be made when updates require out-of-the-ordinary user intervention." Tools can block an upgrade until the user has read the news. In a rolling model the note is written by exception and says only what the user must do by hand.
 
 ## FreeBSD
 
@@ -8988,7 +9134,7 @@ Windows publishes its rhythm as a table:
 - Out-of-band updates "as needed".
 - An annual feature update in the second half of the year, which starts 24 months of support for Home and Pro, or 36 months for Enterprise and Education.
 
-The fixed day and hour are themselves a feature. An administrator can staff for them. The D-week preview turns willing customers into an acceptance-test ring two weeks before the real release.
+The fixed day and hour are a feature in themselves. An administrator can staff for them. The D-week preview turns willing customers into an acceptance-test ring two weeks before the real release.
 
 ### Insider channels
 
@@ -9012,17 +9158,17 @@ the order list holds more than 10,000 rows.
 when it is available.
 ```
 
-Publishing what is still broken costs a little pride and buys a lot of trust. The release health hub gathers known and resolved issues per Windows version on one public page.
+Publishing what is still broken costs a little pride and earns a lot of trust. The release health hub gathers known and resolved issues per Windows version on one public page.
 
 ### Known Issue Rollback
 
-"A KIR rolls back a specific change that was applied as part of a nonsecurity Windows Update release. All other changes that were made as a part of that release remain intact." Consumers get it automatically; enterprises apply it through Group Policy. This only works because the change was shipped behind a switch. Rolling back one change instead of the release is a design decision taken long before the bad day.
+"A KIR rolls back a specific change that was applied as part of a nonsecurity Windows Update release. All other changes that were made as a part of that release remain intact." Consumers get it automatically; enterprises apply it through Group Policy. This works only because the change shipped behind a switch. Rolling back one change instead of the release is a design decision made long before the bad day.
 
 Credit sits elsewhere. KB articles name no one; security researchers are credited by CVE on the Security Update Guide's Acknowledgements page.
 
 ## macOS
 
-Apple writes two documents for two readers. The user-facing update notes are short: "macOS Sonoma 14 updates improve the stability, performance, or compatibility of your Mac", with a heading and one sentence or a short list per version. Developers get full release notes, with Known Issues and Workaround lines, in the same system as iOS. Security content pages and betas also follow the iOS process described below.
+Apple writes two documents for two readers. The update notes for users are short: "macOS Sonoma 14 updates improve the stability, performance, or compatibility of your Mac", with a heading and one sentence or a short list per version. Developers get full release notes, with Known Issues and Workaround lines, in the same system as iOS. Security content pages and betas also follow the iOS process described below.
 
 ## Android
 
@@ -9030,7 +9176,7 @@ Apple writes two documents for two readers. The user-facing update notes are sho
 
 Android builds are tied to quarterly platform releases (QPR). The build-numbers table maps each version to an API level and a quarter, for example "Android17 | 17 | API level 37 | 17 | 26Q2".
 
-In 2026 the source cadence slowed. From 2026, the Android Open Source Project publishes source only in Q2 and Q4, in line with its trunk-stable development model. Security patches continue on a security-only branch. Development stays continuous; the public source drop became twice a year.
+In 2026 the source cadence slowed. From 2026, the Android Open Source Project publishes source only in Q2 and Q4, in line with its trunk-stable development model. Security patches continue on a security-only branch. Development is continuous. The public source drop is now twice a year.
 
 ### Platform release notes
 
@@ -9068,7 +9214,7 @@ Map()
     .simultaneousGesture(TapGesture().onEnded { handleTap() })
 ```
 
-The Workaround line turns a release note into a support document. The reader does not need to open a ticket to keep working.
+The Workaround line turns a release note into a support document. The reader can keep working without a ticket.
 
 Betas run through a published process. "Apple beta software, also referred to as a preview, seed, or release candidate, is for developers". Feedback goes through Feedback Assistant ("submit feedback right away to increase the likelihood that the issue will be addressed by the public release"), and TestFlight takes "up to 10,000 testers". Apple's version numbers became year-based in 2025 (iOS 26, then iOS 27), and on 2026-12-07 Apple posted iOS 27.3 RC and Xcode 27.3 RC.
 
@@ -9081,7 +9227,7 @@ Each release has its own security content page, listed on an index that begins: 
 - Description: "This issue was addressed through improved state management."
 - Credit: the CVE and the researcher's name.
 
-Impact says what an attacker could do, in the user's terms. Description says how it was fixed, in one sentence, with no exploit detail. It is the most reusable advisory pattern in this chapter. A sample in that shape:
+Impact says what an attacker could do, in the user's terms. Description says how it was fixed, in one sentence, with no exploit detail. It is the advisory pattern I reuse most from this chapter. A sample in that shape:
 
 ```markdown
 **ShopDemo checkout**
@@ -9098,11 +9244,11 @@ CVE-2026-00000: Jane Doe
 
 ### Additional recognition
 
-After the CVE entries, the page has a section headed "Additional recognition": "We would like to acknowledge … for their assistance." Help that did not produce a CVE is still named. Chapter 23 places this beside other credit styles.
+After the CVE entries comes "Additional recognition": "We would like to acknowledge … for their assistance." Help that produced no CVE is still named. Chapter 23 places this beside other credit styles.
 
 ## App-store text
 
-Store notes are a different genre. Apple: "When you update your app, you can use What's New to communicate changes to users. This text appears on your product page and on the Updates tab." And: "If you added a feature or fixed a bug based on feedback, use What's New to let users know that you've listened to them. List new features, content, or functionality in order of importance". Promotional text, 170 characters, can change without a new version. The 4,000-character limit for What's New is reported by third parties and by Mozilla's Firefox for iOS release script; Apple's own help page was not read for this book.
+Store notes are a different kind of text. Apple: "When you update your app, you can use What's New to communicate changes to users. This text appears on your product page and on the Updates tab." And: "If you added a feature or fixed a bug based on feedback, use What's New to let users know that you've listened to them. List new features, content, or functionality in order of importance". Promotional text, 170 characters, can change without a new version. The 4,000-character limit for What's New is reported by third parties and by Mozilla's Firefox for iOS release script; Apple's own help page was not read for this book.
 
 Google Play is stricter: "You can enter release notes using up to 500 Unicode characters per language." Release notes should not be used for promotions or to ask users to take action. Each language goes between its own tags, on separate lines:
 
@@ -9132,7 +9278,7 @@ The lesson is the same in all three. Staging is a pause button, not an undo butt
 
 Martin Fowler's definition: "Feature Toggles (often also refered to as Feature Flags) are a powerful technique, allowing teams to modify system behavior" without changing code. He names four kinds (release, experiment, ops and permissioning toggles) and warns that "Savvy teams view their Feature Toggles as inventory which comes with a carrying cost." Google's SRE book describes flag frameworks that "roll out many changes in parallel, each to a few servers, users, entities, or datacenters" and can "independently revert each such change immediately".
 
-The operating systems in this chapter all use the idea. Windows has CFR and a Feature flags page for Insiders, and KIR for rollback. Rust gates unstable features behind flags that only work on nightly. A minimal release toggle in TypeScript, with a date for its removal written next to it:
+The platforms in this chapter all use the idea. Windows has CFR and a Feature flags page for Insiders, and KIR for rollback. Rust gates unstable features behind flags that only work on nightly. A minimal release toggle in TypeScript, with a date for its removal written next to it:
 
 ```typescript
 // Release toggle: new checkout for ShopDemo.
@@ -9154,7 +9300,7 @@ The process document: "Chrome ships a new milestone (major version) to the stabl
 
 ### Extended Stable
 
-Not everyone can move every two weeks. "Extended Stable will continue with its existing eight-week cycle." "Chrome Browser also maintains every fourth milestone branch for six additional weeks". A fast train with a slow lane beside it serves both the user who wants the newest build and the enterprise that must test before it moves.
+Not everyone can move every two weeks. "Extended Stable will continue with its existing eight-week cycle." "Chrome Browser also maintains every fourth milestone branch for six additional weeks". A fast train with a slow lane beside it serves the user who wants the newest build and the enterprise that must test before it moves.
 
 ### Security lines with bounty
 
@@ -9165,17 +9311,17 @@ Chrome's release posts give each external security fix one line with the bounty 
 Writing Assistance. Reported by Team Allied (...) on 2026-10-06
 ```
 
-The post adds a standing sentence: "Note: Access to bug details and links may be kept restricted until a majority of users are updated with a fix." And a general thanks to "all security researchers that worked with us during the development cycle to prevent security bugs from ever reaching the stable channel." Internal finds are credited as "Reported by Google". The money, the date and the name on one line make the recognition verifiable.
+The post adds a standing sentence: "Note: Access to bug details and links may be kept restricted until a majority of users are updated with a fix." And a general thanks to "all security researchers that worked with us during the development cycle to prevent security bugs from ever reaching the stable channel." Internal finds are credited as "Reported by Google". The money, the date and the name on one line make the credit checkable.
 
 ## Firefox
 
 ### The calendar
 
-Firefox runs Nightly, Beta, Release and ESR. On 9 December 2026 they stood at Release 162, Beta 163, Nightly 164 and ESR 153 and 115, with the next merge day on 7 January. The published calendar shows release days 14 days apart: 163 on 12 January 2027, 164 on 26 January, 165 on 9 February, 166 on 23 February. The page does not state the cadence in words; the spacing is read from the dates. A public page, whattrainisitnow.com, answers the question every user asks.
+Firefox runs Nightly, Beta, Release and ESR. On 9 December 2026 they stood at Release 162, Beta 163, Nightly 164 and ESR 153 and 115, with the next merge day on 7 January. The published calendar shows release days 14 days apart: 163 on 12 January 2027, 164 on 26 January, 165 on 9 February, 166 on 23 February. The page does not state the cadence in words. The spacing is read from the dates. A public page, whattrainisitnow.com, answers the question every user asks.
 
 ### Community Contributions
 
-The release notes have fixed sections: New, Fixed, Changed, Enterprise, Developer, Web Platform, and Community Contributions. The last one names every person whose first code change shipped in that release, "brand new volunteers!", each with a Bugzilla link. Firefox 162 named 21 of them. Thanking first-time contributors in the release note itself costs one section and tells every newcomer that their work was seen.
+The release notes have fixed sections: New, Fixed, Changed, Enterprise, Developer, Web Platform, and Community Contributions. The last one names every person whose first code change shipped in that release, "brand new volunteers!", each with a Bugzilla link. Firefox 162 named 21 of them. Thanking first-time contributors in the release note costs one section. It tells every newcomer that their work was seen.
 
 ### MFSA
 
@@ -9197,7 +9343,7 @@ and closes with credit: "Many people came together to create Rust 1.100.1. We co
 
 ## Where Webship sits among them
 
-The projects above ship to billions of devices. A distribution and a test framework ship to far fewer people, but the same parts appear in both. The tables below set my practice, and the Webship team's, beside them. The Webship rows come from our own records (Chapter 4, Thirteen Years of Release Notes, and Chapter 10, Ladders, Lines and Weekly Trains).
+The projects above ship to billions of devices. A distribution and a test framework ship to far fewer people. The parts are the same. The tables below set my practice, and the Webship team's, beside them. The Webship rows come from our own records (Chapter 4, Thirteen Years of Release Notes, and Chapter 10, Ladders, Lines and Weekly Trains).
 
 Cadence and gate:
 
@@ -9229,9 +9375,9 @@ Notes and credit:
 | The distribution | five sections, install first | "Stability of" section | `By:` links; issue credit |
 | Webship cores | What changed; Upgrading from | "Behaviour change for" | Credit contributors checkpoint |
 
-Three honest observations come from the tables.
+Three observations come from the tables.
 
-First, my release notes already carry several of these patterns. The distribution's notes have opened with install instructions since 2018, like Rust's upgrade command. The 11.0.0 note had a section on its own stability that named four upstream packages without a stable release, which is a Known issues block under another name. The Workspace and webship-js notes have an "Upgrading from" section that often says "Nothing to do", the short form of the kernel's "who must upgrade" line.
+First, my release notes already carry several of these patterns. The distribution's notes have opened with install instructions since 2018, like Rust's upgrade command. The 11.0.0 note had a section on its own stability that named four upstream packages without a stable release: a Known issues block under another name. The Workspace and webship-js notes have an "Upgrading from" section that often says "Nothing to do", the short form of the kernel's "who must upgrade" line.
 
 Second, the release identity is a version, not a date. Android's patch level and Debian's point release show that a date can be easier for a reader to check. For weekly trains, the date is part of the plan: webship-js and the Workspace core release once a week, and packs and plugins when they are ready.
 
@@ -9351,9 +9497,9 @@ Third, I do not stage rollouts by percentage. A Composer or npm release is avail
 
 ---
 
-Large companies release thousands of changes a day, foundations release on behalf of communities that span competitors, and governments release software paid for by the public. Each has had to write down how it releases, because none of them can rely on one person remembering.
+Large companies release thousands of changes a day. Foundations release for communities that include competitors. Governments release software the public paid for. Each has had to write down how it releases, because none can rely on one person remembering.
 
-This chapter reads those written rules: patch days and dated API versions from companies, voting and graduation rules from foundations, and service standards from the public sector. The facts were read from each organisation's own pages on 2026-12-09, and those that changed in 2026 are marked. The chapter ends with the question the owner of this book asked at the start: is there a United Nations standard for issue titles, commit messages and release notes? The answer is no, and the chapter says what exists instead. Chapter 17, The Standards Question, turns that finding into a recommendation.
+This chapter reads those written rules: patch days and dated API versions from companies, voting and graduation rules from foundations, and service standards from the public sector. The facts were read from each organisation's own pages on 2026-12-09, and those that changed in 2026 are marked. The chapter ends with the question I asked at the start of this part: is there a United Nations standard for issue titles, commit messages and release notes? The answer is no, and the chapter says what exists instead. Chapter 17, The Standards Question, turns that finding into a recommendation.
 
 ---
 
@@ -9363,7 +9509,7 @@ This chapter reads those written rules: patch days and dated API versions from c
 
 Microsoft's security updates for Windows, Office, .NET and other products ship on the second Tuesday of every month, Patch Tuesday. In December 2026 that was 8 December. The Security Update Guide is the system of record. Each CVE row carries a severity (Critical, Important, Moderate or Low), an impact, an "Exploitation More Likely" or "Less Likely" index, FAQs and Acknowledgements that name the external finders. The data is machine-readable through the CVRF and CSAF API. Out-of-band releases are possible for bugs that are being exploited.
 
-Windows adds a public release health dashboard: known issues, the safeguard holds that block an update on affected devices, and servicing milestones. It sets a standard for public status after a release.
+Windows adds a public release health dashboard: known issues, the safeguard holds that block an update on affected devices, and servicing milestones. It sets the bar for public status after a release.
 
 .NET ships a major version every November. Even versions are long-term support and odd versions are standard-term support. Per its own table, .NET 11 shipped on 2026-11-10, and .NET 8 and 9 reached end of support the same day. Patches come monthly on Patch Tuesday. The release notes are published in Markdown and in JSON (`releases.json`, with a schema), so tools can read them without scraping a web page.
 
@@ -9385,7 +9531,7 @@ For its own open source, Google requires an internal approval before every new r
 
 Apple announces its annual platforms at WWDC in June, runs developer and public betas, and releases in September. Version numbers became year-based in 2025 (iOS 26, then iOS 27). Point releases go through beta and release candidate; on 2026-12-07 Apple posted Xcode 27.3 RC and iOS 27.3 RC. Apple publishes no internal release process.
 
-What Apple does publish is a consistent document set. Developer release notes use fixed headings (New Features, Resolved Issues, Known Issues, Deprecations), each item with a Feedback ID. Security content pages list, per component, Available for, Impact and Description, the CVE, the finder, and an "Additional recognition" section. Chapter 21 shows both in detail. Swift, Apple's open-source language, keeps Swift Evolution proposals and a `CHANGELOG.md` per release.
+What Apple publishes is a consistent set of documents. Developer release notes use fixed headings (New Features, Resolved Issues, Known Issues, Deprecations), each item with a Feedback ID. Security content pages list, per component, Available for, Impact and Description, the CVE, the finder, and an "Additional recognition" section. Chapter 21 shows both in detail. Swift, Apple's open-source language, keeps Swift Evolution proposals and a `CHANGELOG.md` per release.
 
 ### Meta
 
@@ -9563,13 +9709,13 @@ And the sentence that explains why:
 
 > "Release expectations are a social contract between the project and its end users"
 
-The template also asks for a "History of regular, quality releases" and the OpenSSF Best Practices passing badge, with silver or gold suggested. A project cannot graduate on code alone; it must show it releases predictably and says how.
+The template also asks for a "History of regular, quality releases" and the OpenSSF Best Practices passing badge, with silver or gold suggested. A project cannot graduate on code alone. It must show that it releases predictably and say how.
 
 ### Kubernetes
 
 Kubernetes ships three minor releases a year. "The Kubernetes project maintains release branches for the most recent three minor releases", each with about a year of patch support. As of December 2026 those are 1.37, 1.36 and 1.35, and the latest patch was 1.37.3 (2026-11-25). A volunteer Release Team per cycle, under SIG Release, has a lead and roles for enhancements, CI signal, bug triage, docs, release notes and communications, each with shadows learning the role. Features go through KEPs (enhancement proposals) and an enhancements freeze, then code freeze, then docs freeze.
 
-The release-note rule is the one to copy: "release notes are required for any pull request with user-visible changes". The pull-request template has a `release-note` block. A bot adds the label `do-not-merge/release-note-label-needed` until the author fills it in or writes `NONE`. A note says whether the change was Added, Changed, Fixed, Removed or Deprecated, whether there is "action required", and which API, field or flag it touches. "Write your release notes in the past tense." The text an author puts in the block reads like this:
+Copy the release-note rule: "release notes are required for any pull request with user-visible changes". The pull-request template has a `release-note` block. A bot adds the label `do-not-merge/release-note-label-needed` until the author fills it in or writes `NONE`. A note says whether the change was Added, Changed, Fixed, Removed or Deprecated, whether there is "action required", and which API, field or flag it touches. "Write your release notes in the past tense." The text an author puts in the block reads like this:
 
 ```text
 Added a `--dry-run` flag to the export command. ShopDemo
@@ -9603,7 +9749,7 @@ Envoy releases quarterly, with a named Release Manager and a named Fix Lead for 
 
 ### OpenJS, PSF, PHP Foundation and Rust Foundation
 
-The language foundations mostly fund and host; the release work is done by each project's team, covered in Chapter 18, Languages and Runtimes. Their roles in brief:
+The language foundations mostly fund and host. Each project's team does the release work, covered in Chapter 18, Languages and Runtimes. Their roles in brief:
 
 - **OpenJS Foundation:** hosts Node.js, whose Release working group runs the LTS schedule, plus jQuery, Electron, webpack and others. Its Cross Project Council sets common policy, and it is a CVE Numbering Authority for its projects.
 - **Python Software Foundation:** PEP 101 is the release manager's runbook, and PEP 602 sets annual releases in October. GPG signing was dropped for Python 3.14 and later in favour of Sigstore (PEP 761). The PSF is a CNA and funds a Security Developer-in-Residence.
@@ -9628,7 +9774,7 @@ The Open Source Security Foundation publishes the nearest thing to a cross-indus
 
 The GOV.UK Service Standard has 14 points. Three touch releasing: point 12, "Make new source code open"; point 13, "Use and contribute to open standards, common components and patterns"; and point 14, "Operate a reliable service". The Service Manual page "Deploying software regularly" argues for small, frequent, automated releases. The Technology Code of Practice adds "Be open and use open source" and "Make things secure".
 
-The GDS Way is unusual among public bodies: it writes down a commit-message standard. Verbatim:
+The GDS Way is rare among public bodies: it writes down a commit-message standard. Verbatim:
 
 > A good commit message briefly summarises the "what" for scanning purposes, but also includes the "why".
 >
@@ -9652,11 +9798,22 @@ The GOV.UK Frontend `CHANGELOG.md` is written for the people who use the compone
 > #### Add a footer row to Table components
 > You can now add a footer row to Table components to provide a summary of the table's columns, such as the total or average of numerical data.
 
-The reader is the subject of the sentence. The change is described by what the reader can now do, not by what the code does.
+The reader is the subject of the sentence. The change is described by what the reader can now do, not by what the code does. A generic before and after for a sample component. Before:
+
+```markdown
+- Refactored the table macro to support tfoot (#123)
+```
+
+After:
+
+```markdown
+- You can now add a footer row to the orders table, for example to
+  show a total. We made this change in pull request #123.
+```
 
 ### The Standard for Public Code and publiccode.yml
 
-The Standard for Public Code, published by the Foundation for Public Code, is the most precise public-sector text on commits and versions found for this book. Its criterion "Maintain version control" says: "All decisions MUST be documented in commit messages." "Every commit message MUST link to discussions and issues wherever possible." "Maintainers SHOULD mark released versions of the codebase, for example using revision tags." Its criterion "Document codebase maturity" says: "The codebase MUST be versioned." "The codebase SHOULD contain a log of changes from version to version, for example in the CHANGELOG." "The method for assigning version identifiers SHOULD be documented." "It is OPTIONAL to use semantic versioning."
+The Standard for Public Code, published by the Foundation for Public Code, is the most precise public-sector text on commits and versions I found for this book. Its criterion "Maintain version control" says: "All decisions MUST be documented in commit messages." "Every commit message MUST link to discussions and issues wherever possible." "Maintainers SHOULD mark released versions of the codebase, for example using revision tags." Its criterion "Document codebase maturity" says: "The codebase MUST be versioned." "The codebase SHOULD contain a log of changes from version to version, for example in the CHANGELOG." "The method for assigning version identifiers SHOULD be documented." "It is OPTIONAL to use semantic versioning."
 
 publiccode.yml is a metadata file for public software, started by Italy and now maintained by the Foundation for Public Code. Among its fields are `softwareVersion`, `releaseDate` and `developmentStatus`. A fragment with those three:
 
@@ -9672,7 +9829,7 @@ The U.S. Web Design System publishes its releases on GitHub. CISA's Known Exploi
 
 ### The European Union
 
-The Cyber Resilience Act brings legal duties for products with digital elements: vulnerability handling, security updates for the support period, and reporting exploited vulnerabilities to ENISA, with the reporting duties applying from 2026. For a vendor in its scope, security releases and support periods stop being only good practice. The EU also hosts code.europa.eu; Germany has opencode.de and France has code.gouv.fr.
+The Cyber Resilience Act brings legal duties for products with digital elements: vulnerability handling, security updates for the support period, and reporting exploited vulnerabilities to ENISA, with the reporting duties applying from 2026. For a vendor in its scope, security releases and support periods are now law, not only good practice. The EU also hosts code.europa.eu; Germany has opencode.de and France has code.gouv.fr.
 
 ### The UN and its agencies
 
@@ -9699,7 +9856,7 @@ No UN body publishes a standard for issue titles, commit messages or release not
 - The Common Policy Framework names CI, security scans, CLAs, merge-request approvals and issue tools, but no message format.
 - The DPG Standard requires documentation and best practices without a changelog or release-note format.
 
-The closest normative texts in the public sector are national or non-UN: the Standard for Public Code ("All decisions MUST be documented in commit messages"; a CHANGELOG) and the GDS Way (a 50-character imperative summary plus the "why"). ISO/IEC/IEEE 15289 lists a change request, a problem report and a release plan among its information items, and has no release-note item. The formats people actually use come from communities: Conventional Commits, Keep a Changelog, SemVer and CalVer. Chapter 17, The Standards Question, takes this gap and recommends one practical rule set: the same summary as issue title, commit subject and release-note line, in the `type: #issue Summary` form that Drupal core adopted in November 2025.
+The closest normative texts in the public sector are national or non-UN: the Standard for Public Code ("All decisions MUST be documented in commit messages"; a CHANGELOG) and the GDS Way (a 50-character imperative summary plus the "why"). ISO/IEC/IEEE 15289 lists a change request, a problem report and a release plan among its information items, and has no release-note item. The formats people use come from communities: Conventional Commits, Keep a Changelog, SemVer and CalVer. Chapter 17, The Standards Question, takes this gap and recommends one practical rule set: the same summary as issue title, commit subject and release-note line, in the `type: #issue Summary` form that Drupal core adopted in November 2025.
 
 ## Where Webship sits among them
 
@@ -9746,15 +9903,15 @@ Notes and machine-readable data:
 | The distribution | five sections, install first | CHANGELOG.md |
 | Webship cores | What changed; Upgrading from | CHANGELOG.md, `releases.md` |
 
-Four honest observations come from the tables.
+Four observations come from the tables.
 
-First, the Plan issue does the job of Kubernetes' release-note block and Fedora's release-notes ticket. In a Plan issue such as `Plan: Release <Distribution> 11.0.5`, the body is the release-notes snippet itself, so the note is written and reviewed before the tag exists. The difference is scale: Kubernetes asks every pull request for its own note, and a bot enforces it. I write the note once per release, from the issue titles, which works because the issue title, the commit subject and the release-note line are the same sentence.
+First, the Plan issue does the job of Kubernetes' release-note block and Fedora's release-notes ticket. In a Plan issue such as `Plan: Release <Distribution> 11.0.5`, the body is the release-notes snippet itself, so the note is written and reviewed before the tag exists. The difference is scale. Kubernetes asks every pull request for its own note, and a bot enforces it. I write the note once per release, from the issue titles. That works because the issue title, the commit subject and the release-note line are the same sentence.
 
-Second, our gate is closer to the ASF's than to a badge. The ASF asks each voter to build and test the source on their own hardware. Our rule is that the pipeline is green on the exact commit to be tagged, read job by job, never from the overall badge: "an overall-green pipeline is not a green build". And no release goes out without the owner's explicit go. What we do not have is the ASF's signed source packages and `KEYS` file; our tags are annotated, not signed. That is a gap worth closing; OpenSSF's Scorecard has a Signed-Releases check for exactly this.
+Second, our gate is closer to the ASF's than to a badge. The ASF asks each voter to build and test the source on their own hardware. Our rule is that the pipeline is green on the exact commit to be tagged, read job by job, never from the overall badge: "an overall-green pipeline is not a green build". And no release goes out without the owner's explicit go. We do not have the ASF's signed source packages and `KEYS` file. Our tags are annotated, not signed. That is a gap to close, and OpenSSF's Scorecard has a Signed-Releases check for it.
 
 Third, the release procedure is written down and versioned, like Debian's checklist, PEP 101 and systemd's 27 steps. In our case the procedure lives in the release agents and in `AGENTS.md`, and each rule carries the incident that produced it.
 
-Fourth, the CNCF's sentence applies to us as much as to a graduated project: "Release expectations are a social contract between the project and its end users." The weekly release of webship-js and the Workspace core, announced on 2026-12-07, is such a contract. Keeping it is the test.
+Fourth, the CNCF's sentence applies to us as much as to a graduated project: "Release expectations are a social contract between the project and its end users." The weekly release of webship-js and the Workspace core, announced on 2026-12-07, is such a contract. The test is keeping it.
 
 ## Patterns worth copying
 
@@ -9914,9 +10071,9 @@ Fourth, the CNCF's sentence applies to us as much as to a graduated project: "Re
 
 ---
 
-A release is the work of more people than the one who tags it. Someone reported the bug. Someone reproduced it on a clean install. Someone wrote the fix, someone reviewed it, someone tested it in a browser, someone fixed the wording of the issue so the next reader understood it. When the release note names only the release, all of that work disappears.
+A release is the work of more people than the one who tags it. Someone reported the bug. Someone reproduced it on a clean install. Someone wrote the fix, someone reviewed it, someone tested it in a browser, someone fixed the wording of the issue so the next reader understood it. When the release note names only the release, all that work disappears.
 
-This chapter opens Part V, Credit and Community. It follows credit through one of my releases, from the first comment to the last, then looks at how the Drupal community built the most complete credit system in open source, and how WordPress, Rust, curl, PostgreSQL, the Linux kernel, Python, Django, Firefox, Bootstrap, VS Code, GitLab, Joomla, TYPO3, Chrome and Apple each say thank you. It ends with the courtesy rules I follow, and with a new question every project now faces: how to disclose the help of AI without letting it take credit that belongs to people.
+This chapter opens Part V, Credit and Community. It follows credit through one of my releases, from the first comment to the last. Then it looks at how the Drupal community built the most complete credit system in open source, and how WordPress, Rust, curl, PostgreSQL, the Linux kernel, Python, Django, Firefox, Bootstrap, VS Code, GitLab, Joomla, TYPO3, Chrome and Apple each say thank you. It ends with the courtesy rules I follow, and a new question for every project: how to disclose AI help without letting it take credit that belongs to people.
 
 ---
 
@@ -9926,7 +10083,7 @@ On 2026-11-27 I released three lines of the distribution on the same day: 11.0.5
 
 **1. The issue.** Jane reports that the distribution cannot install on a new Drupal minor. She writes the issue in the drupal.org template: Problem/Motivation, Steps to reproduce, Proposed resolution, Remaining tasks. The Remaining tasks hold the fifteen Checkpoints. Line 12, "Credit contributors", starts as ❌. On drupal.org, "Whenever you comment on an issue, your contribution will automatically be credited to you as an individual." Jane's report is already on the record.
 
-**2. The work.** John Doe reproduces the bug, a maintainer opens a merge request from the issue fork, and editor1 tests the fix with a fresh install in the browser. Each of them comments with what they did. Comments that move the issue forward are the raw material of credit.
+**2. The work.** John Doe reproduces the bug, a maintainer opens a merge request from the issue fork, and editor1 tests the fix with a fresh install in the browser. Each of them comments with what they did. Comments that move the issue forward are what credit is made from.
 
 **3. The Contribution Record.** Before the merge, each person opens the issue's Contribution Record and says whom the work was for: an organisation, a customer, or "I'm volunteering my own time". A maintainer reviews the suggested credit and saves it. This step is human. My agents follow one rule: "Issue credit lives on www.drupal.org … If crediting there is not possible, report it; do not work around it." Then line 12 becomes ✅.
 
@@ -9957,13 +10114,25 @@ My own release commit that day reads `task: #3642043 Release <Distribution> 10.1
 
 Jane gets a notification that her report shipped, with a link she can show to anyone.
 
-**The count.** Across the distribution's 231 release notes there are 619 contributor-credit links. My own name carries 48 of them. The other 571 name some fifty other people, most of them colleagues who did the work the notes describe. That ratio is the point of this chapter.
+**The count.** The distribution's 231 release notes carry 619 contributor-credit links. My own name carries 48 of them. The other 571 name some fifty other people, most of them colleagues who did the work the notes describe. That ratio is the point of this chapter.
 
 ## Why credit belongs in the release
 
 Credit is not decoration. It does three jobs.
 
-It tells the truth about who did the work. A release note that lists changes without people suggests that the release manager did everything.
+It tells the truth about who did the work. A release note that lists changes without people suggests that the release manager did everything. A generic before and after. Before:
+
+```markdown
+- Fixed the coupon bug.
+```
+
+After:
+
+```markdown
+- fix: #482 Checkout button stays disabled after a coupon is removed
+  By: [jane-doe](https://example.com/u/jane-doe),
+  [john-doe](https://example.com/u/john-doe)
+```
 
 It brings people back. Firefox, Bootstrap and Git name first-time contributors in the release itself. A newcomer who sees their name in a release note is more likely to send a second patch.
 
@@ -9980,7 +10149,7 @@ approach than others, we will let them know early, document our work and
 inform others regularly of our progress.
 ```
 
-Working in the open, upstream and early is what gives the credit record something to record.
+Work done in the open, upstream and early gives the credit record something to record.
 
 ## The Drupal credit system
 
@@ -10023,7 +10192,7 @@ Usually not credited:
 - reposted patches and unhelpful screenshots;
 - "AI-generated comments or code that does not state the AI used and that has not been reviewed and/or tested locally."
 
-The last item matters now. AI help is not banned. Undisclosed and untested AI output earns no credit.
+The last item matters now. AI help is not banned. Undisclosed, untested AI output earns no credit.
 
 ### Abuse rules
 
@@ -10031,7 +10200,7 @@ Credit that ranks companies invites gaming, so Drupal wrote an abuse policy. It 
 
 ### The Novice tag and mentoring
 
-Credit is also an on-ramp. "Issues tagged with the 'Novice' special issue tag have been identified by experienced contributors" as having "some aspect that should be easy for a new contributor to do". At mentored contribution events, "mentors will have located issues ahead of time that include tasks suitable for new contributors". Mentoring itself earns credit. Other tags name the missing release artefacts: *Needs tests*, *Needs change record*, *Needs release note*. Each is a work order that a newcomer can pick up and be credited for.
+Credit is also a way in for newcomers. "Issues tagged with the 'Novice' special issue tag have been identified by experienced contributors" as having "some aspect that should be easy for a new contributor to do". At mentored contribution events, "mentors will have located issues ahead of time that include tasks suitable for new contributors". Mentoring itself earns credit. Other tags name the missing release artefacts: *Needs tests*, *Needs change record*, *Needs release note*. Each is a work order that a newcomer can pick up and be credited for.
 
 ### Security advisories: three named roles
 
@@ -10039,7 +10208,7 @@ Every Drupal security advisory ends with three credit sections: **Reported By**,
 
 ### Thank you, Drupal community
 
-I have released software on drupal.org since 2013, more than five thousand release nodes. Much of what this book recommends I learned there first.
+I have released software on drupal.org since 2013, more than five thousand release nodes. I learned much of what this book recommends there first.
 
 Thank you for the issue summary template, whose "Release notes snippet" section asks for the note while the change is fresh, by the people who made it. Thank you for the credit system, which records a reviewer, a tester and a mentor as carefully as the person who wrote the patch, and which says plainly what does not count. Thank you for fifteen years of "Issue #NNN by …:" commit lines that made `git log` a roll of honour, and for the move in November 2025 to typed subjects with `By:` trailers, which this book adopts as its standard. Thank you for the Novice tag and the mentors who sit beside newcomers at contribution days. Thank you for advisories that name the reporter, the fixer and the coordinator. Every release note I write carries that inheritance.
 
@@ -10122,7 +10291,7 @@ Security reporters are thanked per CVE in the security-release post.
 
 ## Firefox: first-time contributors
 
-Firefox release notes have a section called Community Contributions. It names the people whose first code change shipped in that release, "brand new volunteers!", each with a Bugzilla link. Firefox 162 (December 2026) named 21 of them. It is the best first-contributor practice among applications. Wagtail does the same in its repository: a first-time contributor is added to `CONTRIBUTORS.md` under their preferred name, and "If in doubt … ask them how they want to be named."
+Firefox release notes have a section called Community Contributions. It names the people whose first code change shipped in that release, "brand new volunteers!", each with a Bugzilla link. Firefox 162 (December 2026) named 21 of them. Among applications, it is the best first-contributor practice I found. Wagtail does the same in its repository: a first-time contributor is added to `CONTRIBUTORS.md` under their preferred name, and "If in doubt … ask them how they want to be named."
 
 ## Bootstrap: Community appreciation
 
@@ -10157,7 +10326,7 @@ TYPO3 also has an AI rule for trailers: `Signed-off-by:` is recommended as a sig
 
 ## Chrome: the bounty line
 
-Chrome credits each external security fix in one line: bounty, bug ID, severity, CVE, title, reporter and date (Chapter 21 quotes one). Internal finds are "Reported by Google". Putting the amount paid next to the name makes recognition concrete and checkable.
+Chrome credits each external security fix in one line: bounty, bug ID, severity, CVE, title, reporter and date (Chapter 21 quotes one). Internal finds are "Reported by Google". The amount paid next to the name makes the credit concrete and checkable.
 
 ## Apple: Additional recognition
 
@@ -10229,7 +10398,7 @@ Credit can be taken as well as given. The rules I and my agents follow are writt
 - **Do not re-credit a closed Plan issue.** Credit was settled when it closed.
 - **Never claim a human reviewed something.** The two review lines of the Checkpoints, "Reviewed by a human" and "Code review by maintainers", are never ticked by AI. "A review claim sitting above an unticked review checkbox is false on its face."
 
-These rules match Drupal's abuse policy from the other side. The policy says what a project will not reward; the rules say what a contributor will not do.
+These rules match Drupal's abuse policy from the other side. The policy says what a project will not reward. The rules say what a contributor will not do.
 
 ## AI disclosure trailers
 
@@ -10243,7 +10412,7 @@ AI assistance now shows up in commit history, and projects have started to write
 
 Tools carry these trailers into release notes. Vitest generates its notes from Conventional Commits, and every line names its authors, including co-authors from `Co-authored-by:` trailers. Its 5.1.2 release has a line credited "by @jszumski and Claude Opus 5.5". The tool read the trailer and did what it was built to do.
 
-My rule is different, and it is deliberate. `AI-Generated: Yes` belongs in the commit and in the merge request or pull request. It never appears in a release note. A commit in my form:
+My rule is different, on purpose. `AI-Generated: Yes` belongs in the commit and in the merge request or pull request. It never appears in a release note. A commit in my form:
 
 ```text
 fix: #NNNNNNN Keep the session token after the account step
@@ -10252,7 +10421,7 @@ By: jane-doe
 AI-Generated: Yes
 ```
 
-The commit and the merge request are the audit trail, and they say honestly how the change was made. The release note is for the reader who installs it, and its credit lines name people. If a project uses a generator that reads `Co-authored-by:` trailers, as Vitest does, it should decide on purpose whether tools appear in the notes, and configure the generator to match.
+The commit and the merge request are the audit trail. They say how the change was made. The release note is for the reader who installs it, and its credit lines name people. If a project uses a generator that reads `Co-authored-by:` trailers, as Vitest does, it should decide on purpose whether tools appear in the notes, and configure the generator to match.
 
 ## Credit styles compared
 
@@ -10286,11 +10455,11 @@ Who is credited besides authors:
 | Apple | (not covered) | (not covered) | (not covered) | CVE name; Additional recognition |
 | curl | helpers | helpers | (not covered) | reporter and fixer |
 
-Two honest observations follow.
+Two observations follow.
 
 On drupal.org, the distribution's credit chain is complete: the record, the trailer, the linked name on the release line and the closing comment. Its 619 links are the evidence.
 
-On GitHub, the Webship cores are behind the best practice in these tables. The Workspace and webship-js notes link every issue and pull request, and every pull request carries the "Credit contributors" checkpoint, but the notes do not yet name people or welcome first-time contributors the way Firefox and Bootstrap do. GitHub's generated "New Contributors" block, or a short thank-you section in the weekly release, would close that gap.
+On GitHub, the Webship cores are behind the best practice in these tables. The Workspace and webship-js notes link every issue and pull request, and every pull request carries the "Credit contributors" checkpoint. The notes do not yet name people or welcome first-time contributors the way Firefox and Bootstrap do. GitHub's generated "New Contributors" block, or a short thank-you section in the weekly release, would close that gap.
 
 ## Chapter Summary
 
@@ -10377,19 +10546,19 @@ On GitHub, the Webship cores are behind the best practice in these tables. The W
 
 ---
 
-A security release is an ordinary release with a deadline attached. The tag, the notes, the gates and the close cycle are the same as on any other day; what changes is the order of the steps, who may know what and when, and how loudly the release asks to be installed. This chapter opens Part VI with a release that followed an upstream change within minutes, then sets out the rule I keep for dependency advisories, and then places that rule beside the way operating systems, languages, browsers and foundations handle disclosure, advisories and fixed security days.
+A security release is an ordinary release with a deadline. The tag, the notes, the gates and the close cycle are the same as on any other day. What changes is the order of the steps, who may know what and when, and how loudly the release asks to be installed. This chapter opens Part VI with a release that followed an upstream change within minutes. Then it sets out the rule I keep for dependency advisories, and places that rule beside the way operating systems, languages, browsers and foundations handle disclosure, advisories and fixed security days.
 
 ---
 
 ## Case study: webship/patches 12.0.17 follows its upstreams
 
-webship/patches is a Composer plugin package that carries the curated contrib patches for Webship. Its `12.0.x` branch serves the Webship 12.0.x line and the `website` project template. A patch package lives downstream of everything it patches: when a module upstream ships a release that already contains the fix, the patch no longer applies, `composer-exit-on-patch-failure: true` stops the build, and every new project fails on its first command. That is the same shape as a dependency advisory. Something moved upstream, and the only correct answer is a fast, routine patch release.
+webship/patches is a Composer plugin package that carries the curated contrib patches for Webship. Its `12.0.x` branch serves the Webship 12.0.x line and the `website` project template. A patch package lives downstream of everything it patches: when a module upstream ships a release that already contains the fix, the patch no longer applies, `composer-exit-on-patch-failure: true` stops the build, and every new project fails on its first command. That is the shape of a dependency advisory. Something moved upstream, and the right answer is a fast, routine patch release.
 
 On 2026-11-22 the walk looked like this (all times UTC):
 
 1. **The upstream change.** AI Validations 1.4.1 shipped the `RequirementSeverity` change in its own install file. `composer create-project drupal/webship_project:12.0.x-dev` stopped with `No available patcher was able to apply patch ...`.
 2. **The issue, in the pull request.** Issues are disabled on webship/patches, so PR #84 (opened 10:20:27) carries the issue itself: Problem/Motivation with the exact error, Steps to reproduce (two lines), Proposed resolution. The title copies the upstream facts and the target line: "Remove the patch for the AI Validations module on Drupal 12 compatibility ... for Webship 12.0.x".
-3. **The gate finds the next failure.** The `Test patches` workflow has two jobs, "Patch files exist" and "Patches apply (composer-patches ~2.0)". On #84 the second job failed again, at the next stale file. Rather than fix one failure per run, I installed the CI test project with Composer plugins off and applied each package's patches in order against what Composer resolved that day. Of 149 entries, 9 failed, on three packages: ai_content_suggestions 1.5.3 (3), display_builder_ai 1.0.0-alpha4 (1) and entity_embed 1.8.0 (5).
+3. **The gate finds the next failure.** The `Test patches` workflow has two jobs, "Patch files exist" and "Patches apply (composer-patches ~2.0)". On #84 the second job failed again, at the next stale file. Instead of fixing one failure per run, I installed the CI test project with Composer plugins off and applied each package's patches in order against what Composer resolved that day. Of 149 entries, 9 failed, on three packages: ai_content_suggestions 1.5.3 (3), display_builder_ai 1.0.0-alpha4 (1) and entity_embed 1.8.0 (5).
 4. **Stacked fixes, one green run.** #85 added the two Entity Embed feature patches re-rolled for Entity Embed 1.8.0 to the `patches` file branch. #86 and #87 removed the patches the new upstream releases already carry. #88, stacked on the others, changed the Entity Embed entries; its run tested all four changes together and both jobs passed. The four PRs merged between 10:28:26 and 10:28:28.
 5. **The changelog.** PR #90, `docs: Add the 12.0.17 changelog entry`, moved the lines from `[Unreleased]` into `[12.0.17] - 2026-11-22` and merged at 10:30:39.
 6. **Green on the exact commit, then the tag.** The push run on `12.0.x` for commit `f4f253d4` finished green at 10:31:15. The annotated tag `12.0.17` points at that commit. The GitHub release, titled with the tag only, was published at 10:31:46: thirty-one seconds after the gate, eleven minutes after the first PR opened.
@@ -10397,7 +10566,7 @@ On 2026-11-22 the walk looked like this (all times UTC):
 8. **The other line.** At 10:32:34 the matching Entity Embed change merged for `11.0.x` (#89), which goes out with that line's next tag.
 9. **Downstream.** Packagist picks the tag up through the GitHub webhook. A project on `12.0.x-dev` runs `composer update webship/patches`, which regenerates `composer.lock` and `patches.lock.json`. Project templates keep their locks on their own tags (Back to DEV removes them from the branch), so the next template tag carries the regenerated locks.
 
-The story did not end there, and the book should not pretend it did. The scheduled `Test patches` runs on `12.0.x` were red again on 2026-11-30 and 2026-12-07: upstream had moved again. The answer will be the same: a new tag, never a moved one.
+The story did not end there. The scheduled `Test patches` runs on `12.0.x` were red again on 2026-11-30 and 2026-12-07: upstream had moved again. The answer will be the same: a new tag, never a moved one.
 
 Two of the note's four lines, with the links shortened to their numbers:
 
@@ -10414,7 +10583,7 @@ Two of the note's four lines, with the links shortened to their numbers:
 
 I have released a large Drupal distribution since 2016. In all of its 231 release nodes, none is typed "Security update". When a dependency publishes an advisory, the fix reaches users through the next routine patch release of the distribution, and the advisory is linked in the body. My release agents carry the rule in plain words: "NEVER tick 'Security update' ... list the SA-* advisory links in the release-notes body". The release type is "Bug fixes" for a pre-release and "New features" only when the release adds one.
 
-The reasoning is simple. A "Security update" release type tells every site that the project's own code had a vulnerability, that a security team coordinated it, and that an advisory for this project exists. A dependency's advisory is none of those things. Calling it a security release would send readers looking for an advisory that does not exist, and it would teach them to ignore the label when one does. An agent never chooses that type; if the project's own code is ever affected, the security team's process decides, and a human publishes.
+The reason is simple. A "Security update" release type tells every site that the project's own code had a vulnerability, that a security team coordinated it, and that an advisory for this project exists. A dependency's advisory is none of those things. Calling it a security release would send readers looking for an advisory that does not exist, and it would teach them to ignore the label when one does. An agent never chooses that type. If the project's own code is ever affected, the security team's process decides, and a human publishes.
 
 What the note must do is make the advisory impossible to miss. Since 8.x-4.12 (2017-11-09), every such line sits inside "Highlighted important changes", with the advisory named and linked; 21 release notes of the distribution carry SA-CORE, SA-CONTRIB or PSA lines. The line from 8.x-4.12, verbatim:
 
@@ -10432,13 +10601,13 @@ Today I write the same line in the commit-type form of Chapter 16, Commit Messag
   (Moderately critical, Access bypass). Update right away.
 ```
 
-Drupal core itself shows the honest complement. The 11.4.14 security release names what it does not include: "Symfony has issued a security update today that is not included in this release", "Sites are responsible for managing third-party dependency updates." and "It is recommended that you update Symfony along with this release." A release note that says what it leaves to the reader is a security tool.
+Drupal core shows the other half. The 11.4.14 security release names what it does not include: "Symfony has issued a security update today that is not included in this release", "Sites are responsible for managing third-party dependency updates." and "It is recommended that you update Symfony along with this release." A release note that says what it leaves to the reader is a security tool.
 
 Chapter 28 gives the maintainer's side of a security issue as a method, step by step.
 
 ## Coordinated disclosure and embargo ceilings
 
-Coordinated disclosure means the person who found the problem tells the maintainer privately, the maintainer prepares a fix, and the details go public with the fix, on a date both sides know. The embargo is the time in between. Every mature process publishes a ceiling for it, so nobody has to negotiate the length under pressure.
+Coordinated disclosure means the person who found the problem tells the maintainer in confidence, the maintainer prepares a fix, and the details go public with the fix, on a date both sides know. The embargo is the time in between. Every mature process publishes a ceiling for it, so nobody has to argue about the length under pressure.
 
 | Policy | Ceiling or notice | Detail |
 |---|---|---|
@@ -10453,13 +10622,13 @@ Coordinated disclosure means the person who found the problem tells the maintain
 | Craft CMS | 30 days after the fix | then the GHSA and CVE go public |
 | Rails | no advance notice | "We regret that we cannot make exceptions." |
 
-The Project Zero dates are 2026 facts about the future: as of December 2026 the deadline is 90 days, and it falls to 60 in February 2027. The kernel team adds a rule worth copying: "The security team does not assign CVEs"; requests go to the kernel CVE team, so the people fixing the bug are not also the people classifying it.
+The Project Zero dates are 2026 facts about the future: as of December 2026 the deadline is 90 days, and it falls to 60 in February 2027. The kernel team adds a rule to copy: "The security team does not assign CVEs". Requests go to the kernel CVE team, so the people fixing the bug are not the people classifying it.
 
-Two lessons stand out. A ceiling published in advance removes the argument. And the notice to downstream users (Go's pre-announcement, OpenSSL's openssl-announce mail, Drupal's PSA on a Monday before a highly critical Wednesday release) is a separate step from disclosure. It tells operators to be ready without telling attackers what to look for.
+Two lessons. A ceiling published in advance removes the argument. The notice to downstream users (Go's pre-announcement, OpenSSL's openssl-announce mail, Drupal's PSA on a Monday before a highly critical Wednesday release) is a separate step from disclosure. It tells operators to be ready without telling attackers what to look for.
 
 ## Advisory formats compared
 
-An advisory is the security counterpart of a release note: a short, structured document that says what is affected, how bad it is, what to install, and who found and fixed it. The formats differ, and each has one idea worth taking.
+An advisory is the security counterpart of a release note: a short, structured document that says what is affected, how bad it is, what to install, and who found and fixed it. The formats differ, and each has one idea to take.
 
 | Advisory | Severity | Structure | Credit |
 |---|---|---|---|
@@ -10476,7 +10645,7 @@ An advisory is the security counterpart of a release note: a short, structured d
 | Microsoft guide | Critical to Low | per CVE row with exploitability index | Acknowledgements per CVE |
 | OpenSSL | Critical to Low | severity decides the disclosure path | reporter per advisory |
 | Redis | "Update urgency" line | urgency first, then Security fixes | handles |
-| Go | none, no CVSS | PUBLIC, PRIVATE or URGENT track | attribution added to the CVE |
+| Go | none, no CVSS | public, embargoed or urgent track | attribution added to the CVE |
 | Django | high, moderate, low | one heading per CVE in the release notes | "Thanks to X for the report." |
 
 ### Drupal: a score you can recompute
@@ -10497,17 +10666,17 @@ Each Chrome security line carries the reward, the bug ID, the severity, the CVE,
 
 ### OpenSSL: severity decides disclosure
 
-OpenSSL ties each severity to a disclosure path. Critical and High are kept private and "trigger a new release of all supported versions". Moderate is "kept private until the next scheduled patch release". Low is "developed and fixed in public ... noted in the changelog and commit message". It also says plainly: "we do not use the CVSS scoring system to determine the severity".
+OpenSSL ties each severity to a disclosure path. Critical and High stay confidential until the fix and "trigger a new release of all supported versions". Moderate stays confidential until the next scheduled patch release. Low is "developed and fixed in public ... noted in the changelog and commit message". It also says plainly: "we do not use the CVSS scoring system to determine the severity".
 
 ### Redis, Go and Django
 
-Redis opens every release note with one line an operator can triage on: "Update urgency: `SECURITY`: There are security fixes in the release." Go refuses severity labels and CVSS scores altogether ("we fundamentally disagree with the applicability of the scoring system to Go") and sorts each issue onto a PUBLIC, PRIVATE or URGENT track. Django's patch notes open with a count by label: "Django 6.1.4 fixes two security issues with severity "high", one security issue with severity "moderate", four security issues with severity "low", and several bugs in 6.1.3."
+Redis opens every release note with one line an operator can triage on: "Update urgency: `SECURITY`: There are security fixes in the release." Go refuses severity labels and CVSS scores altogether ("we fundamentally disagree with the applicability of the scoring system to Go") and sorts each issue onto a public, an embargoed or an urgent track. Django's patch notes open with a count by label: "Django 6.1.4 fixes two security issues with severity "high", one security issue with severity "moderate", four security issues with severity "low", and several bugs in 6.1.3."
 
 The pattern behind all of them, in the order I copy it: impact, then description, then fix, then credit, with a severity, an identifier and a fixed version, published on a known day.
 
 ## Fixed security days
 
-A fixed day is a feature for the people who apply updates. They can staff for it, schedule maintenance windows, and stop refreshing advisory pages.
+A fixed day helps the people who apply updates. They can staff for it, plan maintenance windows, and stop refreshing advisory pages.
 
 | Who | Security day | Note |
 |---|---|---|
@@ -10521,34 +10690,34 @@ A fixed day is a feature for the people who apply updates. They can staff for it
 
 Drupal's page adds a sentence every project with a fixed day should borrow: "Not all core security windows will include a core security release," so sites should be ready whenever one is announced. Drupal also gives early warning: a PSA "on a Monday before a Wednesday security release" for highly critical issues.
 
-My own rhythm since 2026-12-07 is a weekly release of webship-js and the Workspace core. A dependency advisory does not wait for that train: it gets its own patch release the day it lands, the same way the 12.0.17 case did, and the weekly release that follows simply includes it.
+My own rhythm since 2026-12-07 is a weekly release of webship-js and the Workspace core. A dependency advisory does not wait for that train. It gets its own patch release the day it lands, as in the 12.0.17 case, and the next weekly release includes it.
 
 ## SECURITY.md, GHSA, CVE, CNA, OSV, CSAF and VEX
 
-The vocabulary is short once it is laid out:
+The vocabulary is short:
 
-- **SECURITY.md** is a file in the repository that says which versions are supported and how to report a vulnerability privately. GitHub shows it on the Security tab. OpenSSF Scorecard's Security-Policy check scores it: contact details (6/10), free text (3/10), disclosure terms and time windows (1/10).
-- **GHSA** is a GitHub Security Advisory. Repository security advisories let maintainers "privately discuss and fix a security vulnerability", then publish; each gets a `GHSA-xxxx-xxxx-xxxx` ID, and "You can give credit to individuals who contributed to a security advisory." PHP, Wagtail, Laravel and Swift publish this way.
+- **SECURITY.md** is a file in the repository that says which versions are supported and how to report a vulnerability in confidence. GitHub shows it on the Security tab. OpenSSF Scorecard's Security-Policy check scores it: contact details (6/10), free text (3/10), disclosure terms and time windows (1/10).
+- **GHSA** is a GitHub Security Advisory. Repository security advisories let maintainers discuss and fix a vulnerability out of public view, then publish; each gets a `GHSA-xxxx-xxxx-xxxx` ID, and "You can give credit to individuals who contributed to a security advisory." PHP, Wagtail, Laravel and Swift publish this way.
 - **CVE** is the public identifier for one vulnerability, issued from cve.org.
 - **CNA** is a CVE Numbering Authority, an organisation allowed to assign CVE IDs. GitHub is one ("authorized to assign CVE identification numbers"), and so are the PSF, Symfony, the ASF, the Eclipse Foundation and the OpenJS Foundation. Symfony publishes the CVE record "no later than one day after the blog" post.
 - **OSV** is the Open Source Vulnerability schema, a machine-readable format with a database at osv.dev. The PSF publishes Python's advisory database in it, curl offers an OSV feed, and the GitHub Advisory Database is OSV-compatible.
 - **CSAF** is the OASIS Common Security Advisory Framework, a machine-readable advisory document. Microsoft exposes Patch Tuesday data through its CVRF/CSAF API, and Red Hat publishes its security data as **CSAF/VEX**. VEX documents state whether a product is actually affected by a known vulnerability, so a scanner can stop flagging a CVE that does not apply.
 
-For a small project the practical minimum is SECURITY.md plus private reporting and GHSA. Machine-readable feeds come next, when downstream tools start asking for them.
+For a small project the practical minimum is SECURITY.md plus confidential reporting and GHSA. Machine-readable feeds come next, when downstream tools start asking for them.
 
-An honest note on my own repositories: as of 2026-12-09 none of the four Webship repositories I checked (workspace, webship-js, patches, drupal-patches) carries a SECURITY.md of its own. The template below is written to close that gap.
+A note on my own repositories: as of 2026-12-09 none of the four Webship repositories I checked (workspace, webship-js, patches, drupal-patches) carries a SECURITY.md of its own. The template below is written to close that gap.
 
 ## The standards and the law
 
 Two ISO standards cover this ground. ISO/IEC 29147:2018 covers receiving vulnerability reports and publishing remediation information; ISO/IEC 30111:2019 covers the internal handling process in between. Both were reconfirmed as current (2024 and 2025). Neither prescribes the layout of an advisory. As Chapter 17, The Standards Question, sets out, standards ask that the process exists and leave the format to practice.
 
-The law is arriving faster than the standards. The EU Cyber Resilience Act brings legal obligations for products with digital elements: vulnerability handling, security updates for the support period, and reporting exploited vulnerabilities to ENISA, with the reporting duties applying from 2026. For a maintainer this turns three habits into evidence: a published support period (Chapter 25, Long-Term Support and Release Trains), a private intake (SECURITY.md), and a record of when each fix shipped (the release notes and the tag).
+The law is moving faster than the standards. The EU Cyber Resilience Act brings legal obligations for products with digital elements: vulnerability handling, security updates for the support period, and reporting exploited vulnerabilities to ENISA, with the reporting duties applying from 2026. For a maintainer this turns three habits into evidence: a published support period (Chapter 25, Long-Term Support and Release Trains), a confidential intake (SECURITY.md), and a record of when each fix shipped (the release notes and the tag).
 
 In the United States, CISA's Known Exploited Vulnerabilities catalog drives federal patch deadlines, and NIST SP 800-218 (the SSDF) is the secure-development framework federal suppliers attest to.
 
 ## Credit in security work
 
-Security credit has its own etiquette. Drupal names reporter, fixer and coordinator. WordPress names each reporter in the release post ("reported by Trail of Bits in collaboration with OpenAI", "reported by Anthropic"). Wagtail credits reporters and fixers on the bullet: "Security fix: Stored XSS attack via TableBlock (Miguel Segovia Gil, Matt Westcott)". Apache httpd adds a "Credits:" line per CVE. curl's 2026 lists credit AI-assisted reporters too. Go asks reporters to "include your preferred attribution as part of the report".
+Security credit has its own manners. Drupal names reporter, fixer and coordinator. WordPress names each reporter in the release post ("reported by Trail of Bits in collaboration with OpenAI", "reported by Anthropic"). Wagtail credits reporters and fixers on the bullet: "Security fix: Stored XSS attack via TableBlock (Miguel Segovia Gil, Matt Westcott)". Apache httpd adds a "Credits:" line per CVE. curl's 2026 lists credit AI-assisted reporters too. Go asks reporters to "include your preferred attribution as part of the report".
 
 The newer question is AI-generated reports. Go asks reporters not to send LLM-generated reports without proper curation; Statamic says "Do not submit reports generated by automated tools, AI/LLM assistants ... without independent verification"; Grav rejects "LLM-generated code readings". My own rule for AI disclosure applies here as everywhere: `AI-Generated: Yes` belongs in the commit and the pull request that fix the issue, never in the release note or the advisory text.
 
@@ -10571,7 +10740,7 @@ Pre-releases (alpha, beta, rc) are not supported once their stable release is ou
 
 ## Reporting a vulnerability
 
-Report privately, never in a public issue:
+Report in confidence, never in a public issue:
 
 - GitHub: the Security tab of this repository, "Report a vulnerability".
 - Email: security@example.com
@@ -10642,7 +10811,7 @@ server until you can.
 
 ## Timeline
 
-- 2026-11-30: reported privately
+- 2026-11-30: reported in confidence
 - 2026-12-02: confirmed; disclosure date agreed
 - 2026-12-16: fixed releases and this advisory published
 ```
@@ -10727,7 +10896,7 @@ server until you can.
 
 ---
 
-Two promises sit behind every release calendar. The first is about time: a train leaves on a fixed date, whatever is on board. The second is about care: a line, once released, will keep receiving fixes until a published date. Users plan around both. This chapter compares how long the world's projects promise to look after a line, how their trains run, how I keep several lines of the same product alive and release them on the same day, how an end of life is announced, and what rules decide which fix travels back to an older line. It ends with a support table you can copy.
+Every release calendar makes two promises. The first is about time: a train leaves on a fixed date, whatever is on board. The second is about care: a released line gets fixes until a published date. Users plan around both. This chapter compares how long projects look after a line and how their trains run. It shows how I keep several lines of one product alive and release them on the same day, how an end of life is announced, and which fixes travel back to an older line. It ends with a support table you can copy.
 
 ---
 
@@ -10740,11 +10909,11 @@ Two promises sit behind every release calendar. The first is about time: a train
 - **Long-term support (LTS)** is a line chosen to receive a longer window than its neighbours.
 - **A release train** is a schedule where the release date is fixed and the scope is whatever is ready.
 
-The names differ from project to project. The structure is almost always the same: a period of full care, a period of security care, then an end that is printed in advance.
+The names differ. The shape is almost always the same: full care, then security care, then an end printed in advance.
 
 ## LTS models compared
 
-Every project below publishes its windows. The numbers are copied from each project's own page as it stood on 2026-12-09; several will move, so treat every date here as "as of December 2026".
+Every project below publishes its windows. The numbers come from each project's own page on 2026-12-09. Several will move, so read every date here as "as of December 2026".
 
 ### Languages and runtimes
 
@@ -10783,11 +10952,11 @@ Every project below publishes its windows. The numbers are copied from each proj
 | SQLite | when ready | one line | "through the year 2050" |
 | Qt | April and October | patch releases as needed | selected minors (6.2, 6.5, 6.8) |
 
-Reading the three tables together, four models appear.
+The three tables show four models.
 
 ### Every line is a long-term line
 
-PHP, Python, PostgreSQL and Angular give every line the same window. The newest moves in this direction are both 2026 announcements. Node.js, from Node 27, cuts one line a year: Alpha from October, the first semver-major release in April, then LTS in October with 30 months of Active LTS and no Maintenance phase, 36 months in all. Django, from January 2028, makes one feature release a year, numbered by the year (Django 2028, Django 2029), and every one gets "the LTS-level three years of support". Node.js gave its reason in one line that every maintainer of a short-lived line should read: "Odd-numbered releases see minimal adoption." Its second reason is about people: "Managing security releases across four or five active release lines has become difficult to sustain."
+PHP, Python, PostgreSQL and Angular give every line the same window. Two 2026 announcements move further this way. Node.js, from Node 27, cuts one line a year: Alpha from October, the first semver-major release in April, then LTS in October with 30 months of Active LTS and no Maintenance phase, 36 months in all. Django, from January 2028, makes one feature release a year, numbered by the year (Django 2028, Django 2029), and every one gets "the LTS-level three years of support". Node.js gave its reason in one line: "Odd-numbered releases see minimal adoption." Its second reason is about people: "Managing security releases across four or five active release lines has become difficult to sustain."
 
 ### LTS by schedule
 
@@ -10795,7 +10964,7 @@ Symfony makes the fifth minor of each major (X.4) its LTS, with 3 years of bug f
 
 ### LTS by choice
 
-The Linux kernel does not promise LTS in advance. A kernel is designated "long term" when a maintainer has both the need and the time. As of December 2026 the longterm kernels are 6.18 and 6.12 (projected EOL December 2028) and 6.6 and 6.1 (December 2027), all maintained by Greg Kroah-Hartman and Sasha Levin. This is the most honest model for a small team: you name an LTS when you know you can carry it, not before.
+The Linux kernel does not promise LTS in advance. A kernel is designated "long term" when a maintainer has both the need and the time. As of December 2026 the longterm kernels are 6.18 and 6.12 (projected EOL December 2028) and 6.6 and 6.1 (December 2027), all maintained by Greg Kroah-Hartman and Sasha Levin. For a small team this is the most honest model: name an LTS when you know you can carry it, not before.
 
 ### LTS sold separately
 
@@ -10808,9 +10977,9 @@ Several projects split a free window from a paid one. Oracle's Java SE roadmap l
 | 4.1.x | 2026-06-30 | 2027-07-31 | 2028-07-31 |
 | 4.2.x | 2026-11-30 | 2027-12-31 | 2028-12-31 |
 
-OpenSSL's extended support for 3.0, 1.1.1 and 1.0.2 is paid, and Qt gives commercial customers extended LTS. There is nothing wrong with this, as long as both columns are public.
+OpenSSL's extended support for 3.0, 1.1.1 and 1.0.2 is paid, and Qt gives commercial customers extended LTS. That is fine, as long as both columns are public.
 
-At the far end sits SQLite: "The intent of the developers is to support SQLite through the year 2050." The promise is credible because the test gate behind it is extreme (100% branch coverage and 100% MC/DC), as Chapter 11, Testing Every Part, discusses.
+At the far end sits SQLite: "The intent of the developers is to support SQLite through the year 2050." The promise is credible because the test gate behind it is extreme: 100% branch coverage and 100% MC/DC (Chapter 11, Testing Every Part).
 
 ## Release trains: the date is fixed, the scope is not
 
@@ -10837,23 +11006,23 @@ The rule that makes it work came in the same post: "Any particular feature, larg
 
 ### Chrome: faster, with a slow lane
 
-Chrome moved from a four-week to a two-week stable cycle with Chrome 153 on 8 September 2026, a 2026 fact worth dating. Google's reason: "While releases will be more frequent, their smaller scope minimizes disruption and simplifies post-release debugging." A Beta for each version ships three weeks before stable. The slow lane stays: "Extended Stable will continue with its existing eight-week cycle", built by maintaining "every fourth milestone branch for six additional weeks". A fast train needs a slow lane for the people who cannot move every two weeks.
+Chrome moved from a four-week to a two-week stable cycle with Chrome 153 on 8 September 2026. Google's reason: "While releases will be more frequent, their smaller scope minimizes disruption and simplifies post-release debugging." A Beta for each version ships three weeks before stable. The slow lane stays: "Extended Stable will continue with its existing eight-week cycle", built by maintaining "every fourth milestone branch for six additional weeks". A fast train needs a slow lane for the people who cannot move every two weeks.
 
 ### Firefox ESR
 
-Firefox runs four channels: Nightly, Beta, Release and ESR. On 9 December 2026 they stood at Release 162, Beta 163, Nightly 164 and ESR 153/115. Its published calendar shows releases fourteen days apart in early 2027 (163 on 12 January, 164 on 26 January). The page states no cadence in words; the spacing is read from the dates. Mozilla also answers the question every user asks with a public page, "what train is it now".
+Firefox runs four channels: Nightly, Beta, Release and ESR. On 9 December 2026 they stood at Release 162, Beta 163, Nightly 164 and ESR 153/115. Its published calendar shows releases fourteen days apart in early 2027 (163 on 12 January, 164 on 26 January). The page states no cadence in words; the spacing comes from the dates. Mozilla also keeps a public page for the question every user asks: "what train is it now".
 
 ### Why trains build trust
 
-A train turns a release from news into an expected event. Readers who know that something ships every second Tuesday, every six weeks or every Thursday stop asking "when?" and start asking "what?". Chapter 3, Trust: Calendars, Support Windows and Honest Stability, makes the general case; Chapter 10, Ladders, Lines and Weekly Trains, describes my weekly train for webship-js and the Workspace core, which started on 2026-12-07: the cores release once a week, packs and plugins when ready.
+A train turns a release from news into an expected event. When readers know that something ships every six weeks or every Thursday, they stop asking "when" and ask "what". Chapter 3, Trust: Calendars, Support Windows and Honest Stability, makes the general case. Chapter 10, Ladders, Lines and Weekly Trains, describes my weekly train for webship-js and the Workspace core, started on 2026-12-07: the cores release once a week, packs and plugins when ready.
 
 ## Maintained lines in my practice
 
-The distribution I have released since 2016 follows the Drupal majors, and for most of its life more than one line has been alive at once. The peaks in its release count show it: 32 releases in 2018, when three lines (8.x-4, 8.x-5 and 8.x-6) were maintained together, and 26 in 2026, the 11.0 ladder plus three maintained lines (9.2, 10.1 and 11.0).
+The distribution I have released since 2016 follows the Drupal majors. For most of its life more than one line was alive at once. Its release count shows it: 32 releases in 2018, when three lines (8.x-4, 8.x-5 and 8.x-6) were maintained together, and 26 in 2026, the 11.0 ladder plus three maintained lines (9.2, 10.1 and 11.0).
 
 ### Three lines on one day
 
-When Drupal core or a security fix moves, every maintained line moves together. Two days from the record:
+When Drupal core or a security fix moves, every maintained line moves with it. Two days from the record:
 
 | Date | Lines released |
 |---|---|
@@ -10869,11 +11038,11 @@ chore: #NNNNNNN Back to DEV.
 
 In the standard this book recommends (Chapter 16, Commit Messages), the second line is `task:` as well; `chore` is the common Conventional Commits alias for the same thing.
 
-Other projects do the same, and the record of 2026 is full of it: TYPO3 14.3.13 LTS and 13.4.41 LTS on 8 December; Umbraco 17.8.3 LTS and 18.3.3 on 8 December; Laravel v12.76.0 and v13.46.0 on 8 December; Ruby 4.0.10 and 3.4.13 on 18 November; PrestaShop 9.2.1 and 8.2.9 on 9 November; Spring Boot 4.2.0 with 4.1.3 and 4.0.10 on 19 November.
+Other projects do the same. From 2026: TYPO3 14.3.13 LTS and 13.4.41 LTS on 8 December; Umbraco 17.8.3 LTS and 18.3.3 on 8 December; Laravel v12.76.0 and v13.46.0 on 8 December; Ruby 4.0.10 and 3.4.13 on 18 November; PrestaShop 9.2.1 and 8.2.9 on 9 November; Spring Boot 4.2.0 with 4.1.3 and 4.0.10 on 19 November.
 
 ### A line with one job
 
-In 2026 I opened a line whose only purpose is an upgrade path. Its notes begin with a section I now use whenever the audience is narrow, "Who is this release for?". The 9.2.0 text, with the product name replaced:
+In 2026 I opened a line whose only job is an upgrade path. Its notes begin with a section I now use whenever the audience is narrow: "Who is this release for?". The 9.2.0 text, with the product name replaced:
 
 ```text
 The distribution 9.2.0 is for upgrading existing 9.1.x (Drupal ~10.6) sites to
@@ -10881,11 +11050,11 @@ Drupal ~11.4. It is not for starting new projects: start a new project on the
 latest ~11.0.0.
 ```
 
-Its "At a glance" section tells the reader what the upgrade costs them: "Plan an upgrade and QA window, and regression-test the existing flows: sign-in, content authoring, media, Layout Builder, blog, webforms, SEO." A line with one job says so on the first screen, so nobody installs it by mistake.
+Its "At a glance" section says what the upgrade costs: "Plan an upgrade and QA window, and regression-test the existing flows: sign-in, content authoring, media, Layout Builder, blog, webforms, SEO." A line with one job says so on the first screen, so nobody installs it by mistake.
 
 ### Line policy, written in the note
 
-An older line must not grow features, and the note should say where they went. The 9.0.10 and 9.0.15 notes, with the product name replaced:
+An older line does not grow features, and its note says where they went. The 9.0.10 and 9.0.15 notes, with the product name replaced:
 
 ```text
 No additions in this release, All new features will go into the <Distribution>
@@ -10916,7 +11085,7 @@ Webship's package repositories make the line explicit in the branch and the tag:
 
 ## Communicating end of life
 
-An end of life is a release event too, and it deserves the same care as a release note. The best practice is to print the end on every release of the line, then announce it again as it approaches, then say what to do.
+An end of life is a release event too, and it gets the same care as a release note. Print the end on every release of the line, announce it again as it comes close, and say what to do.
 
 ### Print the date on the release
 
@@ -10932,7 +11101,7 @@ Drush 11 is end of life
 What to do about Drupal 9's and Drush 11's end of life?
 ```
 
-Endings in 2026 show the range of forms. Drupal 10, released 15 December 2022, reaches end of life on 9 December 2026, with 10.6.x as its final minor. PostgreSQL 14 reached end of life on 2026-11-12. Nuxt 3 "reached end of life on 31 July 2026." Strapi's SECURITY.md settles pre-releases in one sentence: "Non-stable releases (RC, Beta, Alpha) are considered End Of Life once the corresponding GA/Stable version is released." Python defines each status on its versions page, ending with "Five years after a release, support ends."
+The endings of 2026 show the range of forms. Drupal 10, released 15 December 2022, reaches end of life on 9 December 2026, with 10.6.x as its final minor. PostgreSQL 14 reached end of life on 2026-11-12. Nuxt 3 "reached end of life on 31 July 2026." Strapi's SECURITY.md settles pre-releases in one sentence: "Non-stable releases (RC, Beta, Alpha) are considered End Of Life once the corresponding GA/Stable version is released." Python defines each status on its versions page, ending with "Five years after a release, support ends."
 
 ### Notice before you change the schedule
 
@@ -10952,7 +11121,7 @@ Node.js sets LTS transition dates on the first of the month and changes them "wi
 
 ## Backport rules
 
-A backport copies a fix from the newest line to an older one. Every project that maintains lines needs a short written rule for which fixes travel, who moves them, and how the history records it. The best rules fit on a card.
+A backport copies a fix from the newest line to an older one. A project with several lines needs a short written rule: which fixes travel, who moves them, and how the history records it. The best rules fit on a card.
 
 ### The Linux kernel's stable rules
 
@@ -10972,7 +11141,7 @@ A script, `scripts/backport.sh`, automates it.
 
 ### Ubuntu's Stable Release Updates
 
-Every SRU bug fills a template before a fix reaches a stable release. **[ Impact ]** explains the effect on users and justifies the backport. **[ Test Plan ]** gives "detailed instructions how to reproduce the bug", with automated tests preferred. **[ Where problems could occur ]** asks the author to "Think about what the upload changes in the software", and the risk must never be written as "None" or "Low". **[ Other Info ]** closes it. This is the best risk paragraph in the industry.
+Every SRU bug fills a template before a fix reaches a stable release. **[ Impact ]** explains the effect on users and justifies the backport. **[ Test Plan ]** gives "detailed instructions how to reproduce the bug", with automated tests preferred. **[ Where problems could occur ]** asks the author to "Think about what the upload changes in the software", and the risk must never be written as "None" or "Low". **[ Other Info ]** closes it. I know no better risk paragraph.
 
 ### Mesa and TYPO3: the request travels in the commit
 
@@ -10998,7 +11167,7 @@ By: Jane Doe
 
 ## Template: support table
 
-Use this table on the project page, in the README and in SECURITY.md, and link to it from every release note. Change it on the day a line's status changes, not later.
+Put this table on the project page, in the README and in SECURITY.md, and link to it from every release note. Change it on the day a line's status changes.
 
 ```markdown
 ## Supported versions
@@ -11018,7 +11187,7 @@ Pre-releases are not supported once their stable release is out.
 Upgrading from an end-of-life line: see UPGRADE.md.
 ```
 
-For tools that read it, publish the same data as JSON next to the table. Symfony (`releases.json`) and .NET (`releases.json` with a schema) do:
+For tools, publish the same data as JSON next to the table, as Symfony (`releases.json`) and .NET (`releases.json` with a schema) do:
 
 ```json
 {
@@ -11035,7 +11204,7 @@ For tools that read it, publish the same data as JSON next to the table. Symfony
 }
 ```
 
-Chapter 30 shows how a train across PHP and Drupal versions is run in practice, with its order and its gates.
+Chapter 30 shows a train across PHP and Drupal versions in practice, with its order and its gates.
 
 ## Chapter Summary
 
@@ -11116,13 +11285,13 @@ Chapter 30 shows how a train across PHP and Drupal versions is run in practice, 
 
 ---
 
-Every release plan needs a second page: what happens when the release is wrong. A library cannot be unpublished from every machine that installed it, an app cannot be pulled back from every phone, and a tag, once pushed, belongs to everyone who fetched it. So recovery is mostly a matter of design done before the release: small changes, staged exposure, a switch that turns one change off, a known-issues block written in plain words, and a review afterwards that produces a rule. This chapter covers those parts and ends with the five numbers that tell you whether your release system is getting better, computed from nothing more than git tags and CI.
+Every release plan needs a second page: what happens when the release is wrong. A library cannot be removed from every machine that installed it. An app cannot be pulled back from every phone. A pushed tag belongs to everyone who fetched it. So recovery is mostly design done before the release: small changes, staged exposure, a switch that turns one change off, a plain known-issues block, and a review that produces a rule. This chapter covers those parts. It ends with five numbers, computed from git tags and CI, that tell you whether your releases are getting better.
 
 ---
 
 ## A tag cannot be taken back
 
-My release agents carry one sentence on this, and it has never needed an exception: "Re-release = a NEW tag, never `git tag -f`". The reason is practical as much as principled: "Packagist rejects moved tags". A moved tag also breaks every lock file that recorded the old commit, every mirror that already fetched it, and every reader who compared what they installed with what the note said.
+My release agents carry one sentence on this, and it has never needed an exception: "Re-release = a NEW tag, never `git tag -f`". The reason is practical: "Packagist rejects moved tags". A moved tag also breaks every lock file that recorded the old commit, every mirror that fetched it, and every reader who compared what they installed with the note.
 
 The rule reaches further than tags. When webship/patches re-rolled two Entity Embed patches for Entity Embed 1.8.0 (PR #85, 2026-11-22), the new files went in under new names, and the old ones stayed: "The 2026-07-26 files stay as they are, because 12.0.16 and earlier point at them." Anything a released version points to is part of that release.
 
@@ -11132,11 +11301,11 @@ The standards agree. Semantic Versioning says that if you ship a breaking change
 ## [0.0.5] - 2014-12-13 [YANKED]
 ```
 
-Recovery is therefore always a new release. The questions are only which release, and how fast.
+So recovery is always a new release. The only questions are which release, and how fast.
 
 ## Fix forward or roll back
 
-There are two directions out of a bad release. Rolling back returns users to the previous good state. Fixing forward ships a new release that repairs the bad one. Which one is available depends on where the software runs.
+There are two ways out of a bad release. Rolling back returns users to the last good state. Fixing forward ships a new release that repairs the bad one. Where the software runs decides which one you have.
 
 | Where it runs | Roll back | Fix forward | Usual choice |
 |---|---|---|---|
@@ -11146,23 +11315,23 @@ There are two directions out of a bad release. Rolling back returns users to the
 | Libraries and packages | users pin the previous version | new patch release | fix forward, say how to pin |
 | Distributions and templates | users stay on the previous tag | new patch release, same day | fix forward |
 
-Microsoft's Known Issue Rollback is the most precise rollback in the industry: "A KIR rolls back a specific change that was applied as part of a nonsecurity Windows Update release. All other changes that were made as a part of that release remain intact." It is applied automatically for consumers and through Group Policy in enterprises. It works only because the change shipped behind a switch.
+Microsoft's Known Issue Rollback is the most precise rollback I know: "A KIR rolls back a specific change that was applied as part of a nonsecurity Windows Update release. All other changes that were made as a part of that release remain intact." It is applied automatically for consumers and through Group Policy in enterprises. It works only because the change shipped behind a switch.
 
-On mobile there is no rollback at all. Google's Play Console is explicit: when you halt a staged rollout, "no additional users will receive the app version in your existing staged rollout", but nobody who already updated goes back. Google advises watching crashes and feedback and fixing a bad bundle by shipping a new release. Staging is a pause button, not an undo button.
+On mobile there is no rollback. Google's Play Console says so: when you halt a staged rollout, "no additional users will receive the app version in your existing staged rollout", but nobody who already updated goes back. Google advises watching crashes and feedback and fixing a bad bundle by shipping a new release. Staging is a pause button, not an undo button.
 
-For what I release (distributions, recipes, modules, Composer packages, npm packages and a book), fixing forward is the only honest option, and the note says how to hold back until the fix lands: pin the previous version, or wait for the next tag.
+For what I release (distributions, recipes, modules, Composer packages, npm packages and a book), fixing forward is the only honest option. The note says how to hold back until the fix lands: pin the previous version, or wait for the next tag.
 
 ## Blue/green and canary releases
 
-These two techniques belong to services, but every release manager should know them, because they shape what "small" means.
+These two techniques belong to services. A release manager should still know them, because they shape what "small" means.
 
-**Blue/green.** Martin Fowler describes "two production environments, as identical as possible." One serves traffic while the other receives the new release; then the router switches. "Blue-green deployment also gives you a rapid way to rollback - if anything goes wrong you switch the router back to your blue environment."
+**Blue/green.** Martin Fowler describes "two production environments, as identical as possible." One serves traffic while the other receives the new release; then the router switches. "Blue-green deployment also gives you a rapid way to rollback": if anything goes wrong, you switch the router back to the blue environment.
 
 **Canary.** Fowler: "Canary release is a technique to reduce the risk of introducing a new software version in production by slowly rolling out the change to a small subset of users". The name comes from miners' canaries. Google's SRE workbook defines it more tightly: "We define canarying as a partial and time-limited deployment of a change in a service and its evaluation." It adds a rule that is easy to break under pressure: "We strongly advise running only one canary deployment at a time." The canary and a control group are compared on a few user-facing metrics, such as error rate and latency.
 
-**Automated canary analysis.** Netflix's Kayenta compares canary and baseline clusters statistically before promotion, so the decision to widen a rollout is made by a test, not by someone watching a dashboard.
+**Automated canary analysis.** Netflix's Kayenta compares canary and baseline clusters statistically before promotion, so a test decides whether to widen a rollout, not someone watching a dashboard.
 
-The release-note lesson from all three is the same as the lesson from trains in Chapter 25, Long-Term Support and Release Trains: the smaller the change, the cheaper the recovery. Chrome gave exactly that reason when it moved to two-week releases in September 2026: "their smaller scope minimizes disruption and simplifies post-release debugging."
+All three teach what trains teach in Chapter 25, Long-Term Support and Release Trains: the smaller the change, the cheaper the recovery. Chrome gave that reason when it moved to two-week releases in September 2026: "their smaller scope minimizes disruption and simplifies post-release debugging."
 
 ## Staged rollouts
 
@@ -11178,17 +11347,17 @@ A staged rollout exposes a release to a growing share of users and stops when so
 | Windows Insider | Controlled Feature Rollout to a subset | feature off; safeguard holds for devices |
 | Meta | employees, a small percentage, everyone | feature flags (Gatekeeper) |
 
-Three details from the sources are worth reading twice. Apple warns that "apps and app updates in phased release can be manually downloaded from the App Store by anyone at any time", so a phased release limits exposure, not access. Google's percentage "won't increase automatically", and users are "chosen at random for each new release rollout". AWS describes gamma as "as production-like as possible, including the same deployment configuration, the same monitoring and alarms", and its change reviews ask questions such as "Can this change be deployed to Prod without triggering any alarms?"
+Three details from the sources matter. Apple warns that "apps and app updates in phased release can be manually downloaded from the App Store by anyone at any time", so a phased release limits exposure, not access. Google's percentage "won't increase automatically", and users are "chosen at random for each new release rollout". AWS describes gamma as "as production-like as possible, including the same deployment configuration, the same monitoring and alarms", and its change reviews ask questions such as "Can this change be deployed to Prod without triggering any alarms?"
 
-Bake time is the part people skip. It is the waiting period after each stage, long enough for slow problems (a memory leak, a nightly job, a weekly report) to show before the next stage begins.
+Bake time is the part people skip. It is the wait after each stage, long enough for slow problems (a memory leak, a nightly job, a weekly report) to show before the next stage.
 
 ### The staged rollout of a library
 
-A package maintainer has no percentage dial, but the same idea applies in three forms:
+A package maintainer has no percentage dial. The same idea applies in three forms:
 
 1. **The pre-release ladder is a rollout by audience.** `-dev`, alpha, beta, rc, stable: each step reaches readers who chose more risk. The distribution has kept this ladder for every major: 13 alphas, 17 betas and 1 rc for 8.x-4; 3 alphas, 2 betas and 1 rc for 11.0, then 11.0.0 stable on 2026-09-08. Windows does the same for its monthly patch with the optional "D week" preview.
 2. **Release one package at a time, and let the registry serve it before a dependant goes out.** For npm I wait until `npm view <pkg>@<ver> version` answers; for Packagist I read the p2 metadata, not the CDN.
-3. **Test the downstream before tagging.** Rust's Crater builds every crate on crates.io for each new beta; Debian's autopkgtest runs reverse dependencies. For webship-js the equivalent is loading every step pack against the new core before the tag, which is exactly what the 29 pull requests queued for webship-js 2.0.21 add to its pack check.
+3. **Test the downstream before tagging.** Rust's Crater builds every crate on crates.io for each new beta; Debian's autopkgtest runs reverse dependencies. For webship-js, the same check loads every step pack against the new core before the tag. The 29 pull requests queued for webship-js 2.0.21 add this to its pack check.
 
 ## Feature flags and their carrying cost
 
@@ -11196,9 +11365,9 @@ A feature flag separates deploying code from releasing a behaviour. ITIL 4 keeps
 
 Fowler lists four kinds of toggle: release, experiment, ops and permissioning. Google's SRE book describes flag frameworks that "roll out many changes in parallel, each to a few servers, users, entities, or datacenters" and can "independently revert each such change immediately". Windows uses Controlled Feature Rollout for Insiders and gives the Experimental channel a Feature flags page. Rust uses compile-time feature flags as the gate between nightly and stable.
 
-Flags are not free. Fowler's sentence is the one to keep: "Savvy teams view their Feature Toggles as inventory which comes with a carrying cost." Every flag is a branch in the code, a test matrix, and a question in a bug report ("which flags were on?"). Remove release toggles once the feature is out; give every flag an owner and a removal issue on the day it is added.
+Flags are not free. Fowler's sentence: "Savvy teams view their Feature Toggles as inventory which comes with a carrying cost." Every flag is a branch in the code, a test matrix, and a question in a bug report ("which flags were on?"). Remove release toggles once the feature is out. Give every flag an owner and a removal issue on the day it is added.
 
-Flags also do not excuse silence. Spotify told a user that "we really don't post or share release notes anymore since features are rolled out and changed/improved often." Users answered: "Surely as paying customers we have a right to know what software is being installed on our devices." A rollout is a reason to describe the rollout, not a reason to say nothing.
+Flags also do not excuse silence. Spotify told a user that "we really don't post or share release notes anymore since features are rolled out and changed/improved often." Users answered: "Surely as paying customers we have a right to know what software is being installed on our devices." A rollout is a reason to describe the rollout, not to say nothing.
 
 ## Known issues, said plainly
 
@@ -11206,7 +11375,7 @@ The cheapest recovery tool is a sentence that admits what is broken. Windows put
 
 Honesty also covers what a release is not. Debian's point releases say: "Please note that the point release does not constitute a new version of Debian 13 but only updates some of the packages included." Fedora treats a delay as a normal, announced outcome: "due to outstanding blocker bugs F44 Final was declared NO-GO in today's Go/No-GO meeting", with a new target of 28 April 2026.
 
-And it covers taking something back. Zoom's release notes for the Workplace app record, in the November 30, 2026 block (iOS 7.2.6), that two new FIPS policies were pulled and "will return in an upcoming release". A retraction in the release note, in the same place as the announcement, is how trust survives a mistake.
+And it covers taking something back. Zoom's release notes for the Workplace app record, in the November 30, 2026 block (iOS 7.2.6), that two new FIPS policies were pulled and "will return in an upcoming release". A retraction in the release note, where the announcement was, is how trust survives a mistake.
 
 The block I add when a release has one:
 
@@ -11221,13 +11390,13 @@ The block I add when a release has one:
 
 ## Honest notes when a release is held
 
-A release that does not happen also needs a note, written where the next person will look.
+A release that does not happen also needs a note, where the next person will look.
 
-The weekly releases due on 2026-12-13 were prepared as drafts on 2026-12-08, and the folder opens with the rule in bold: "**Nothing is tagged, published, released or moved in Jira.** The owner decides when. Re-check both lists on release day: any PR merged after 2026-12-08 must be added." The drafts list every merged pull request since the last tag, with the `git log` range that produced the list, so a later session can check it rather than trust it.
+The weekly releases due on 2026-12-13 were prepared as drafts on 2026-12-08, and the folder opens with the rule in bold: "**Nothing is tagged, published, released or moved in Jira.** The owner decides when. Re-check both lists on release day: any PR merged after 2026-12-08 must be added." The drafts list every merged pull request since the last tag, with the `git log` range behind the list, so a later session can check it instead of trusting it.
 
 My release agents carry the same instinct as a written rule: "Record the release order and anything deliberately held in the task list ... so a later session inherits the reason."
 
-When a release goes out with a limitation, the note names it. The distribution's 11.0.0 stable release has a section on its own stability that explains why the stable release still needs `minimum-stability: dev`: four upstream packages had no stable release. It names each package, its newest release, and the upstream issue that asks for a stable. Its pre-releases were just as direct, with the product name replaced:
+When a release goes out with a limitation, the note names it. The distribution's 11.0.0 stable release has a section that explains why it still needs `minimum-stability: dev`: four upstream packages had no stable release. It names each package, its newest release, and the upstream issue that asks for a stable. Its pre-releases were just as direct, with the product name replaced:
 
 ```text
 ### Only for testing!. Do not use in production or live sites yet!.
@@ -11235,11 +11404,11 @@ When a release goes out with a limitation, the note names it. The distribution's
 the stable <Distribution> 10.0.0 goes out!.
 ```
 
-The punctuation is of its time; the honesty is the point. A reader who knows the limits can plan around them. A reader who finds them alone stops trusting the next note.
+The punctuation is of its time; the honesty is the point. A reader who knows the limits plans around them. A reader who finds them alone stops trusting the next note.
 
 ## Rules carry their origin
 
-Most of my release rules began as an incident. I keep the incident next to the rule, because a rule without its reason is the first one to be dropped when time is short. Some of them, with the incident each one remembers:
+Most of my release rules began as an incident. I keep the incident next to the rule, because a rule without its reason is the first to be dropped when time is short. Some of them:
 
 | Rule | Its origin |
 |---|---|
@@ -11254,7 +11423,7 @@ Most of my release rules began as an incident. I keep the incident next to the r
 
 Webship Workspace 1.0.0 shipped on 2026-11-09 together with its plugins, all versioned together. The round left the plugins' lock files uncommitted and published some packages before the registry served the ones they depended on. Every plugin's CI went red from its 1.0.0 commit.
 
-1.0.1 followed the same day and made the core's CI green again (#113, #115, #117). 1.0.2 followed the next morning (2026-11-10, 09:45 UTC), and its note is the postmortem, written for the reader:
+1.0.1 followed the same day and made the core's CI green again (#113, #115, #117). 1.0.2 came the next morning (2026-11-10, 09:45 UTC). Its note is the postmortem, written for the reader:
 
 ```text
 Every plugin package is at 1.0.2 as well, released one at a time the way
@@ -11268,11 +11437,11 @@ The same note records the testing round that preceded it: 1137 unit tests passin
 
 ## Post-release reviews and blameless postmortems
 
-Google's SRE book defines a postmortem as "a written record of an incident, its impact, the actions taken to mitigate or resolve it, the root cause(s), and the follow-up actions to prevent the incident from recurring." It must be blameless: "A blamelessly written postmortem assumes that everyone involved in an incident had good intentions". Its triggers include "On-call engineer intervention (release rollback, rerouting of traffic, etc.)". A rollback, in other words, always earns a review.
+Google's SRE book defines a postmortem as "a written record of an incident, its impact, the actions taken to mitigate or resolve it, the root cause(s), and the follow-up actions to prevent the incident from recurring." It must be blameless: "A blamelessly written postmortem assumes that everyone involved in an incident had good intentions". Its triggers include "On-call engineer intervention (release rollback, rerouting of traffic, etc.)". So a rollback always earns a review.
 
 Public retrospectives exist too. LWN's development statistics for each kernel release work as one: for 6.18 they counted 13,710 commits from a record 2,134 developers, 333 of them first-time contributors.
 
-For releases I keep the review short and end it with the rule, so the review produces something the next release will use:
+I keep a release review short and end it with the rule, so the next release can use it:
 
 ```markdown
 # Release review: ShopDemo 2.0.6
@@ -11319,12 +11488,12 @@ DORA defines five software delivery performance metrics in two groups. In its ow
 
 ### Translating them for a project that releases
 
-DORA speaks of deployments. A library, a distribution or a book has releases instead, so the translation is:
+DORA speaks of deployments. A library, a distribution or a book has releases, so:
 
 - **A deployment** is a release tag.
 - **Lead time** runs from each commit's date to the date of the tag that first contains it.
 - **A failed release** is one followed quickly by a repair release.
-- **A repair release** is a tag whose commits are all `fix:` or `revert:` and that comes within a short window (two days here) of the tag before it. The one-standard commit format of Chapter 16, Commit Messages, is what makes this detectable by a script.
+- **A repair release** is a tag whose commits are all `fix:` or `revert:` and that comes within a short window (two days here) of the tag before it. The one commit format of Chapter 16, Commit Messages, lets a script detect it.
 - **Recovery time** is the gap between a failed release and its repair.
 - **Rework rate** is the share of releases that are repair releases.
 
@@ -11409,11 +11578,11 @@ if __name__ == "__main__":
     main()
 ```
 
-The script is deliberately simple, and its limits should be stated with its numbers: it cannot see a failure that was fixed inside a larger release, and a release that was held (and therefore never tagged) does not appear at all. The holding note of the previous section is where those live.
+The script is simple on purpose. State its limits with its numbers: it cannot see a failure fixed inside a larger release, and a held release (never tagged) does not appear at all. Those live in the holding note described earlier.
 
 ### Adding CI to the picture
 
-The tag pipeline tells you how often a release candidate failed its gate before it reached users, which is the cheapest failure there is. With the GitHub CLI:
+The tag pipeline shows how often a release candidate failed its gate before it reached users. That is the cheapest failure there is. With the GitHub CLI:
 
 ```bash
 gh run list --repo acme/shopdemo --event push --limit 200 \
@@ -11426,9 +11595,9 @@ Branch pipelines that turn red between releases, as the `12.0.x` runs of webship
 
 ### What the numbers say, and what they do not
 
-Throughput is easy to show. Webship Workspace made 71 releases in 28 days (v1.0.0-beta2 on 2026-11-09 to v1.0.68 on 2026-12-06), the 1.0.0 ladder and the ten testing rounds; webship-js went from 2.0.7 to 2.0.20 in 17 days. Since 2026-12-07 both cores release once a week, which lowers deployment frequency on purpose: a weekly train gives readers a rhythm, and a fixed day makes the instability metrics meaningful, because a repair release outside the train stands out.
+Throughput is easy to show. Webship Workspace made 71 releases in 28 days (v1.0.0-beta2 on 2026-11-09 to v1.0.68 on 2026-12-06), the 1.0.0 ladder and the ten testing rounds; webship-js went from 2.0.7 to 2.0.20 in 17 days. Since 2026-12-07 both cores release once a week. That lowers deployment frequency on purpose: a weekly train gives readers a rhythm, and on a fixed day a repair release outside the train stands out.
 
-Numbers like these are only worth publishing beside the instability metrics and the reviews that explain them. A high release count with a high rework rate is not mastery; it is noise. Measure both groups, read them together, and let each review add a rule.
+Publish numbers like these only beside the instability metrics and the reviews that explain them. A high release count with a high rework rate is noise. Measure both groups, read them together, and let each review add a rule.
 
 ## Chapter Summary
 
@@ -11494,13 +11663,13 @@ Numbers like these are only worth publishing beside the instability metrics and 
 
 ---
 
-This chapter opens Part VII and is meant to be used, not read through. It starts with one small release walked from its first commit to its published assets, and then gives every template the book has described, each short and complete, each introduced by one sentence that says when to use it. Copy them, replace the sample names (ShopDemo, acme/shopdemo, Jane Doe, John Doe, editor1, example.com), and keep what fits your project. The reasoning behind each one lives in the chapter named next to it.
+This chapter opens Part VII. It is for use, not for reading through. It walks one small release from its first commit to its published assets, then gives every template the book describes, each short and complete, each with one sentence on when to use it. Copy them, replace the sample names (ShopDemo, acme/shopdemo, Jane Doe, John Doe, editor1, example.com), and keep what fits. The reasons for each one are in the chapter named next to it.
 
 ---
 
 ## Case study: Automated Functional Testing Recipes 1.1.2
 
-*Automated Functional Testing Recipes* is my book on webship-js, written in Markdown and published as PDF and EPUB from github.com/webship/automated-functional-testing-recipes. Four releases came out on 2026-12-08: 1.0.86 at 19:32 UTC, 1.1.0 at 19:55, 1.1.1 at 20:12 and 1.1.2 at 20:19. A book release is a useful case because every gate is visible: the text, the build, the page layout, the EPUB validator, and the release with its two assets.
+*Automated Functional Testing Recipes* is my book on webship-js, written in Markdown and published as PDF and EPUB from github.com/webship/automated-functional-testing-recipes. Four releases came out on 2026-12-08: 1.0.86 at 19:32 UTC, 1.1.0 at 19:55, 1.1.1 at 20:12 and 1.1.2 at 20:19. A book release makes a good case because every gate is visible: the text, the build, the page layout, the EPUB validator, and the release with its two assets.
 
 ### From commits to the release
 
@@ -11508,22 +11677,22 @@ The compare view from 1.1.1 to 1.1.2 shows four commits:
 
 1. **The work.** "Proofread the chapters and check the steps against webship-js 2.0.x": 55 files, 907 lines added and 935 removed. The body lists what changed, and the trailers disclose the tool: `AI-Generated: Yes (written with Claude Code.)` and a `Co-Authored-By:` line.
 2. **The merge** of the proofread into the `1.1.x` branch.
-3. **A follow-up fix.** "Fix two stale API facts after the proofread", two files. The proofread itself found the last two errors, and they were fixed before the tag, not after.
-4. **The release commit.** "Release 1.1.2: proofread and step checks", with the body "Release 1.1.2 of the book: Markdown, PDF and EPUB." The complete Markdown file is committed with it, so the tag holds the text that the assets were built from.
+3. **A follow-up fix.** "Fix two stale API facts after the proofread", two files. The proofread found the last two errors, and they were fixed before the tag.
+4. **The release commit.** "Release 1.1.2: proofread and step checks", with the body "Release 1.1.2 of the book: Markdown, PDF and EPUB." The complete Markdown file is committed with it, so the tag holds the text the assets were built from.
 
-An honest note: these subjects carry no type prefix. In the standard of Chapter 16, Commit Messages, they would read `docs: Proofread the chapters ...`, `fix: Correct two stale API facts ...` and `task: Release 1.1.2 ...`. The book repository has no issue queue, so there is no `#issue` either. I record the gap here rather than hide it; the next book round uses the prefixes.
+These subjects carry no type prefix. In the standard of Chapter 16, Commit Messages, they would read `docs: Proofread the chapters ...`, `fix: Correct two stale API facts ...` and `task: Release 1.1.2 ...`. The book repository has no issue queue, so there is no `#issue` either. I record the gap here; the next book round uses the prefixes.
 
 ### The build checks
 
 The book has three gates before a tag, run in order:
 
-1. **The text against the code.** Every webship-js step quoted in the book was checked against the webship-js 2.0.x step definitions; steps that do not exist were replaced, and custom steps were marked as custom.
+1. **The text against the code.** Every webship-js step in the book was checked against the webship-js 2.0.x step definitions. Steps that do not exist were replaced; custom steps were marked as custom.
 2. **The page layout.** The PDF is built, and every page start and end is checked twice: a geometric scan for widows and orphans, then by eye. 1.1.1 fixed 39 widows; 1.1.2 checked the pages "again after the text changes".
 3. **The EPUB validator.** epubcheck must report no errors and no warnings.
 
 ### The release
 
-The release is an annotated tag on `1.1.x` and a GitHub release with two assets uploaded at 20:18 UTC: the PDF (42,207,035 bytes) and the EPUB (12,536,338 bytes). The note opens with one summary sentence, lists what changed, and ends with the two numbers a reader of a book release needs:
+The release is an annotated tag on `1.1.x` and a GitHub release with two assets uploaded at 20:18 UTC: the PDF (42,207,035 bytes) and the EPUB (12,536,338 bytes). The note opens with one summary sentence, lists what changed, and ends with the two numbers a book reader needs:
 
 ```markdown
 A full proofread, with every webship-js step in the book checked against the
@@ -11538,7 +11707,7 @@ webship-js 2.0.x step definitions.
 The EPUB passes epubcheck with no errors or warnings.
 ```
 
-Three things carry over to any release. The note states the evidence (page count, validator result), not adjectives. The line policy is written down: 1.1.0's note says "The 1.0.x branch keeps 1.0.86 as it was." And four releases in one evening were fine, because each one had its own complete gate.
+Three things carry over to any release. The note states evidence (page count, validator result), not adjectives. The line policy is written down: 1.1.0's note says "The 1.0.x branch keeps 1.0.86 as it was." And four releases in one evening were fine, because each had its own complete gate.
 
 ## Release notes in five shapes
 
@@ -11649,7 +11818,7 @@ composer create-project acme/shopdemo-project:~3.0.0 PROJECT_DIR_NAME
 
 ## The Plan issue
 
-Use this to open a release, as Chapter 5, The Plan Issue, describes; it collects the snippet, the order and the Checkpoints in one place.
+Use this to open a release, as Chapter 5, The Plan Issue, describes. It holds the snippet, the order and the Checkpoints in one place.
 
 ### On GitHub
 
@@ -11678,7 +11847,7 @@ Title: Plan: Release ShopDemo 2.0.7
 
 ### On GitLab
 
-The same body works in a GitLab issue; add the quick actions at the end so the issue is labelled and scheduled when it is created:
+The same body works in a GitLab issue. Add the quick actions at the end, so the issue is labelled and scheduled on creation:
 
 ```markdown
 /label ~"type::release" ~"state::planned"
@@ -11753,7 +11922,7 @@ The comment on each issue, one line with the link:
 
 ## The Back to DEV commit
 
-Use this after each release of a branch that pins exact versions on its tag, so the branch returns to development constraints.
+Use this after each release of a branch that pins exact versions on its tag, to return the branch to development constraints.
 
 ```text
 task: #1234600 Back to DEV.
@@ -11819,7 +11988,7 @@ Use this as the last section of a GitHub issue or PR body.
 
 ## Issue forms and templates
 
-Use these so that every issue arrives with the same shape, as Chapter 14, The Issue Body and Its Templates, describes.
+Use these so every issue arrives in the same shape, as Chapter 14, The Issue Body and Its Templates, describes.
 
 ### GitHub issue form
 
@@ -11893,7 +12062,7 @@ Appendix D holds these, and the rest of the templates, as repository files.
 
 ## Commit messages by ecosystem
 
-Use these as models for the one standard of Chapter 16, Commit Messages, `type: #issue Summary`, in the language you work in. Each repository's own convention (the PHP `GH-` prefix, the Python `gh-` prefix, Go's package prefix, the kernel's subsystem prefix) still applies where a project requires it.
+Use these as models for the one standard of Chapter 16, Commit Messages, `type: #issue Summary`, in your language. Where a project requires its own convention (the PHP `GH-` prefix, the Python `gh-` prefix, Go's package prefix, the kernel's subsystem prefix), that convention applies.
 
 ### PHP and Composer
 
@@ -11967,7 +12136,7 @@ AI-Generated: Yes
 
 ## CHANGELOG.md
 
-Use this as the record of every release, in the Keep a Changelog format; Chapter 6 explains why the record and the post for people are two different things.
+Use this as the record of every release, in the Keep a Changelog format. Chapter 6 explains why the record and the post for people are two different things.
 
 ```markdown
 # Changelog
@@ -12004,7 +12173,7 @@ The format follows Keep a Changelog 1.1.0, and the project uses Semantic Version
 
 ## SECURITY.md
 
-Use this in every repository that ships releases; the full version with the advisory template is in Chapter 24, Security Releases.
+Use this in every repository that ships releases. The full version, with the advisory template, is in Chapter 24, Security Releases.
 
 ```markdown
 # Security Policy
@@ -12059,7 +12228,7 @@ Use this to publish your release process, in the shape the CNCF asks graduating 
 
 ## A GitHub Actions release workflow
 
-Use this to make the tag itself unable to produce a release unless the tests pass on the tagged commit.
+Use this so a tag produces a release only when the tests pass on the tagged commit.
 
 ```yaml
 name: Release
@@ -12129,7 +12298,7 @@ release:
 
 ## .github/release.yml
 
-Use this when GitHub generates the first draft of the notes, so the draft is already grouped and the noise is already removed.
+Use this when GitHub drafts the notes, so the draft comes grouped and without the noise.
 
 ```yaml
 changelog:
@@ -12175,9 +12344,9 @@ export default {
 };
 ```
 
-To accept the alias in a repository whose history uses it, add `"chore"` to the list; the release-note tooling then treats it as `task`.
+In a repository whose history uses the alias, add `"chore"` to the list; the release-note tooling treats it as `task`.
 
-Chapters 28 to 31 set out the methods behind these templates, and Appendix D holds them, and the release templates, as files.
+Chapters 28 to 31 set out the methods behind these templates. Appendix D holds them, with the release templates, as files.
 
 ## Chapter Summary
 
@@ -12230,29 +12399,29 @@ Chapters 28 to 31 set out the methods behind these templates, and Appendix D hol
 
 ---
 
-Part III explained what an issue is made of: the title (Chapter 13), the body and its templates (Chapter 14), and the Checkpoints (Chapter 15). This chapter turns those parts into methods: numbered steps a reader can follow on any forge, from the moment a problem is noticed to the moment the issue is closed. There are four. The issue method works on GitHub, GitLab and the drupal.org node queue. The work-item method is its GitLab form, driven through the API. The security method is the one where the first rule is to file nothing in public. The ticket method is how I work from a tracker with an AI agent at my side.
+Part III explained what an issue is made of: the title (Chapter 13), the body and its templates (Chapter 14), and the Checkpoints (Chapter 15). This chapter turns those parts into methods: numbered steps you can follow on any forge, from the moment a problem is noticed to the moment the issue is closed. There are four. The issue method works on GitHub, GitLab and the drupal.org node queue. The work-item method is its GitLab form, driven through the API. In the security method, the first rule is to file nothing in public. The ticket method is how I work from a tracker with an AI agent.
 
-Each method is also written down a second time, as an AI agent, in the public repository github.com/webship/ai-agents. That is deliberate. A person and a robot follow the same steps, read the same templates and stop at the same lines. The issue title is written as an order, "Add", "Change", "Update" or "Fix", because today the first reader of that order is often an agent that will act on it.
+Each method is also written a second time, as an AI agent, in the public repository github.com/webship/ai-agents. A person and a robot follow the same steps, read the same templates and stop at the same lines. The issue title is an order, "Add", "Change", "Update" or "Fix", because its first reader is often an agent that will act on it.
 
 ---
 
 ## The methods at a glance
 
-Four methods, each with a place where it runs, an agent that runs it the same way, and a clear end:
+Each method has a place where it runs, an agent that runs it the same way, and a clear end:
 
 | Method | Where | Agent in webship/ai-agents | Ends with |
 |---|---|---|---|
 | Issue | drupal.org node queue | `drupal-issue-manager` | Issue URL, marks still open |
 | Issue | github.com | `github-pr-manager` | Issue URL, Checkpoints still open |
 | Work item | GitLab, git.drupalcode.org | `drupalcode-workitem-manager` | Work-item URL, verified by API |
-| Security | A private channel | (kept out of public repos) | A scheduled release |
+| Security | A confidential channel | (none) | A scheduled release |
 | Ticket | A tracker such as Jira | (a tracker plugin of the Workspace) | A comment, a worklog, a branch |
 
-The templates live in one place, the `webship-issue-templates` skill in the same repository. An agent loads it when it files and never carries its own copy, because copies drift.
+The templates live in one place: the `webship-issue-templates` skill in the same repository. An agent loads it when it files and never carries its own copy, because copies drift.
 
 ## One method, two readers
 
-When I write a method down for an agent, I learn where my own steps were vague. "Check for duplicates" becomes "search by symptom, by error text, by the class in the trace, closed issues included". The agent needs that precision. So does a new contributor.
+Writing a method down for an agent shows me where my own steps were vague. "Check for duplicates" becomes "search by symptom, by error text, by the class in the trace, closed issues included". The agent needs that precision. So does a new contributor.
 
 Three boundaries hold for the person and the agent alike:
 
@@ -12262,7 +12431,7 @@ Three boundaries hold for the person and the agent alike:
 
 ### The title is an order
 
-Chapter 13 gives the rules of a title. In the methods below, one more rule decides the first word: the title is an order, written in the imperative, as if to a robot that will do exactly one thing. The verb comes first, then the object, then the scope.
+Chapter 13 gives the rules of a title. Here one more rule decides the first word: the title is an order, in the imperative, as if to a robot that will do exactly one thing. The verb comes first, then the object, then the scope.
 
 | Order | Variants | Commit type | Release-note heading |
 |---|---|---|---|
@@ -12275,7 +12444,7 @@ Chapter 13 gives the rules of a title. In the methods below, one more rule decid
 
 The order tells the robot what to do. When the change ships, the same words move to the past tense under the matching heading, and the reader learns what was done. "Fix the login redirect loop after a password reset" becomes "Fixed: the login redirect loop after a password reset". One line, three places, no rewriting (Chapter 17).
 
-An order is not a request. Chapter 13 asks titles to state the fact, not the request, and the two rules agree. "Please look at the login" is a request: it says what someone wants. "Fix the login redirect loop after a password reset" is an order whose object is the fact. The agents carry the same contrast: "Fix the null pointer in X" over "Do what the user asked for X".
+An order is not a request. Chapter 13 asks titles to state the fact, not the request; the two rules agree. "Please look at the login" is a request: it says what someone wants. "Fix the login redirect loop after a password reset" is an order whose object is the fact. The agents carry the same contrast: "Fix the null pointer in X" over "Do what the user asked for X".
 
 ## The issue method
 
@@ -12283,7 +12452,7 @@ Nine steps, in order. The worked examples after them show the same steps on GitH
 
 ### Step 1: know which queue you are in
 
-The same project can have a canonical repository on one forge, a mirror on another, and its issues on a third. The issue lives in one queue only. File it there, and never file the same issue twice to cover two hosts.
+One project can have its canonical repository on one forge, a mirror on another, and its issues on a third. The issue lives in one queue only. File it there, and never file it twice to cover two hosts.
 
 Open the project's issue list and look at a real issue URL before writing a word:
 
@@ -12297,7 +12466,7 @@ The format decides everything after this step. The drupal.org HTML template past
 
 ### Step 2: search before you file
 
-Somebody else has often found the problem first. A duplicate costs a volunteer maintainer time and splits the discussion. Search the queue:
+Often somebody found the problem first. A duplicate costs a volunteer maintainer time and splits the discussion. Search the queue:
 
 - by the symptom, in the words a user would use;
 - by the exact error text;
@@ -12314,7 +12483,7 @@ Then act on what you find:
 | An open issue with a fix for another branch | Test whether that fix applies to your branch first |
 | Nothing | Go on to step 3 |
 
-The third row has a test, because "it is for another branch" is not on its own a reason to open a second fix. Fetch the existing change as a diff and try it against a clean copy of the exact release you target:
+The third row needs a test: "it is for another branch" is not, alone, a reason for a second fix. Fetch the existing change as a diff and try it on a clean copy of the exact release you target:
 
 ```bash
 curl -sL "https://git.example.com/acme/shopdemo/-/merge_requests/12.diff" \
@@ -12324,7 +12493,7 @@ git -C shopdemo-2.4.1 apply --check ../mr-12.diff && echo "applies as it is"
 
 If it applies, there is nothing to port. Use that change, credit it, and let the maintainers decide on a backport. Only when it does not apply is a port justified, and its description says so: a port of which change, why the original does not apply, and what changed.
 
-Run the duplicate search once more just before you create the issue. Other people, and other agents, work the same queue at the same time.
+Run the duplicate search again just before you create the issue. Other people, and other agents, work the same queue at the same time.
 
 ### Step 3: reproduce on the latest development branch
 
@@ -12370,7 +12539,7 @@ Keep the template whole. Content from a chat or a mail goes into its sections; i
 
 ### Step 6: fill the body, short
 
-A reviewer should understand the problem in seconds. The house rules, which I also follow when I write by hand:
+A reviewer should understand the problem in seconds. The house rules, which I follow by hand too:
 
 - **Problem/Motivation:** two to four sentences, with the exact error text or the exact wrong value in a code block.
 - **Steps to reproduce:** two or three numbered steps, from a clean install, that someone else can follow.
@@ -12380,7 +12549,7 @@ A reviewer should understand the problem in seconds. The house rules, which I al
 - **Literal characters.** Write `&&`, `<` and `>` as they are. drupal.org escapes on save, so a typed `&amp;` reaches the reader as `&amp;amp;`, and a shell line in a code block can no longer be copied and run.
 - **Draft it, then cut it by half** before posting.
 
-Some things never go into an issue at all: tokens, keys, passwords, session cookies and connection strings; generated install passwords; design-file identifiers; internal identifiers such as a forge's numeric project ids; customer names and internal host names. Assume every queue is public, because most are, and mirrors copy the rest.
+Some things never go into an issue at all: tokens, keys, passwords, session cookies and connection strings; generated install passwords; design-file identifiers; internal identifiers such as a forge's numeric project ids; customer names and internal host names. Assume every queue is public: most are, and mirrors copy the rest.
 
 Disclose AI where it wrote a real part of the text or code. Drupal's credit page lists, among contributions usually not credited, "AI-generated comments or code that does not state the AI used and that has not been reviewed and/or tested locally."
 
@@ -12390,7 +12559,7 @@ A new issue has one thing done: it exists. Tick `File an issue about this projec
 
 ### Step 8: propose, then create
 
-Before anything is created, the proposal is shown: the queue, the title, the template, the sections, the version. Creation follows a yes. For an agent this is a hard rule; for a person it is a habit that catches the wrong project and the machine name in the title.
+Before anything is created, show the proposal: the queue, the title, the template, the sections, the version. Create after a yes. For an agent this is a hard rule. For a person it is a habit that catches the wrong project and the machine name in the title.
 
 After creating, read the issue back from the forge, not from your own copy, and confirm the number, the title and the marks. Report the full URL. A bare `#482` means nothing outside the queue it belongs to.
 
@@ -12408,7 +12577,7 @@ On drupal.org, "Reviewed & tested by the community" (RTBC) means the issue is "c
 
 My own walk on the drupal.org node queue, at release time, is three saves: Needs review and assigned to a first reviewer, reassigned to a second reviewer, then Fixed and unassigned with the Release line ticked and linked. Who reviews is the maintainer's choice for each project; an agent never names a reviewer from memory. Chapter 9 shows the closing comments on each forge.
 
-Three rules apply on every forge while the issue walks:
+Two rules apply on every forge while the issue walks:
 
 - **Never rewrite someone else's issue.** Only issues you opened may have their title or body edited. On anyone else's, add a comment.
 - **Verify the save.** On drupal.org a refused edit still answers HTTP 200; a saved one redirects to the issue page, a refused one stays on `/edit`, often for an empty Version field. Read the page, never a cached API copy.
@@ -12417,7 +12586,7 @@ Three rules apply on every forge while the issue walks:
 
 This is a real Webship Workspace issue, filed on 2026-12-07. Every time is UTC, read from github.com/webship/workspace.
 
-**20:27:38, the issue.** The title is an order with an Update variant: "Refresh the shipped list's step pack versions". The body follows the repository template. Problem/Motivation gives the fact with numbers: "53 of the 91 packs have had a release since", with two examples (`@webship-js/drupal-core-steps` 2.2.6 against 2.2.7 on npm, `@webship-js/prestashop-steps` 2.0.3 against 2.0.5). It also says when nothing is wrong: with npm reachable, all 91 packs show the npm version. Steps to reproduce are two commands. Proposed resolution is two bullets, the second of which states what does not change. Only the first Checkpoint is ticked.
+**20:27:38, the issue.** The title is an order, an Update variant: "Refresh the shipped list's step pack versions". The body follows the repository template. Problem/Motivation gives the fact with numbers: "53 of the 91 packs have had a release since", with two examples (`@webship-js/drupal-core-steps` 2.2.6 against 2.2.7 on npm, `@webship-js/prestashop-steps` 2.0.3 against 2.0.5). It also says when nothing is wrong: with npm reachable, all 91 packs show the npm version. Steps to reproduce are two commands. Proposed resolution is two bullets, the second of which states what does not change. Only the first Checkpoint is ticked.
 
 **20:28:00, the pull request.** Twenty-two seconds later, pull request #1094 opened with `Closes #1093`. The issue and the pull request were prepared together and filed in order: issue first, then the change that refers to it (Chapter 29 follows that half).
 
@@ -12433,11 +12602,11 @@ gh issue create --repo webship/workspace \
 gh issue view 1093 --repo webship/workspace --json title,state,url
 ```
 
-One honest detail: the Checkpoints in #1093 have fourteen lines, not fifteen. `UX/UI designer responsibilities` is missing, the same drift Chapter 15 records for #1100. A list typed by hand, or by an agent with an old copy, loses lines. Appendix D carries the file to paste instead.
+One detail: the Checkpoints in #1093 have fourteen lines, not fifteen. `UX/UI designer responsibilities` is missing, the same drift Chapter 15 records for #1100. A list typed by hand, or by an agent with an old copy, loses lines. Appendix D carries the file to paste instead.
 
 ### Worked example on drupal.org: a node-queue issue
 
-drupal.org has no write API for issues, so every step is done in the browser, by a person or by an agent driving one, with a few seconds between page loads and saves.
+drupal.org has no write API for issues, so every step happens in the browser, by a person or an agent driving one, with a few seconds between page loads and saves.
 
 The steps, for an illustrative module ShopDemo Coupons:
 
@@ -12490,7 +12659,7 @@ The create call:
 ```bash
 TOKEN="$(tr -d '\r\n' < ~/.config/gitlab/token)"   # never echo it
 API="https://git.drupalcode.org/api/v4"
-curl -s --request POST --header "PRIVATE-TOKEN: $TOKEN" \
+curl -s --request POST --header "Authorization: Bearer $TOKEN" \
   --data-urlencode "title=fix: Keep alt text when a product is duplicated" \
   --data-urlencode "description@body.md" \
   "$API/projects/project%2Fshopdemo/issues" | jq '{iid, web_url}'
@@ -12500,7 +12669,7 @@ On any other GitLab instance, `glab issue list --search`, `glab issue create` an
 
 ### Where the API stops
 
-On git.drupalcode.org three things still need the browser, and it is better to know them before a run than to discover them in one:
+On git.drupalcode.org three things still need the browser. Know them before a run:
 
 - The endpoint that creates or recolours labels is blocked. A new label added with `add_labels` appears with a default colour; fixing the colour is a browser step.
 - Creating an issue fork is a button on the issue page, an AJAX submit (Chapter 29).
@@ -12508,30 +12677,30 @@ On git.drupalcode.org three things still need the browser, and it is better to k
 
 ### The close cycle
 
-A work item closes with a label pair, one comment and the close, all over the API. Chapter 9 gives the commands. I then open the closed item in the browser and look at it: the Closed state, the two labels and the `✅ Released` comment. An API answer says the call worked; the page says the reader will see it.
+A work item closes with a label pair, one comment and the close, all over the API. Chapter 9 gives the commands. Then I open the closed item in the browser and look: the Closed state, the two labels and the `✅ Released` comment. An API answer says the call worked; the page shows what the reader will see.
 
 ## The security issue method
 
-A security problem is the one issue that must not be filed in public. Chapter 24 explains coordinated disclosure, embargo ceilings and advisory formats. This section is the step-by-step method, from both sides.
+A security problem is the one issue never filed in public. Chapter 24 explains coordinated disclosure, embargo ceilings and advisory formats. This section gives the steps, from both sides.
 
 ### When you find it
 
-Do not open a public issue. Find the project's private channel (its `SECURITY.md`, GitHub's private vulnerability reporting, or a security team such as Drupal's), and write the report like an issue: a title that names the package and the effect, then the version, the steps and the impact. Go asks for the subject `Vulnerability: {package name}: {one-line summary}`. Then wait for the maintainer: no hint in a public issue, no "a fix is coming" comment.
+Do not open a public issue. Find the project's confidential channel (its `SECURITY.md`, GitHub's vulnerability reporting, or a security team such as Drupal's), and write the report like an issue: a title that names the package and the effect, then the version, the steps and the impact. Go asks for the subject `Vulnerability: {package name}: {one-line summary}`. Then wait for the maintainer: no hint in a public issue, no "a fix is coming" comment.
 
 ### When you maintain the project
 
 The maintainer's side, as I work it:
 
-1. **Read the whole private issue** first: the report, every note, the labels and the supported branches the security team lists.
-2. **Validate.** Reproduce on the latest release of each supported branch, on a clean site, and read the code path yourself. Look one step further than the report: the same flaw often has a second entry, another parameter or another route. Rate it honestly; no data exposure and no code execution bound the severity.
-3. **Open an internal tracker item with no details.** Its title is the project and the words "security issue", its body says the details stay in the private tracker, and it links there. No description of the flaw, no route, no type, no score.
-4. **Fix in the private fork,** one merge request per supported branch, from a branch such as `2.4.x-security`. Keep the patch to the fix and its test: no refactor, no CI change, nothing else riding along. The private pipeline must be green.
+1. **Read the whole confidential issue** first: the report, every note, the labels and the supported branches the security team lists.
+2. **Validate.** Reproduce on the latest release of each supported branch, on a clean site, and read the code path yourself. Look one step further than the report: the same flaw often has a second entry, another parameter or another route. Rate it honestly: no data exposure and no code execution limit the severity.
+3. **Open an internal tracker item with no details.** Its title is the project and the words "security issue". Its body says the details stay in the security team's tracker, and links there. No description of the flaw, no route, no type, no score.
+4. **Fix in the security fork,** one merge request per supported branch, from a branch such as `2.4.x-security`. Keep the patch to the fix and its test: no refactor, no CI change, nothing else. The security fork's pipeline must be green.
 5. **Test before and after** on a site per supported line: reproduce on the released version, switch to the fix, repeat, then prove that normal use still works and that data saved before the fix is still handled.
 6. **Draft the advisory** in the form the security team provides: what the project does, what it does not do sufficiently, the mitigating factors, one "upgrade to" line per supported branch naming the next patch version, and the credit.
-7. **Release only in the scheduled window.** Start from each branch's latest released tag, apply the private fix as a plain diff, commit with a neutral message, push, wait for the public pipeline, tag the next patch version, and create the release marked as a security update. Ordinary releases never carry that mark.
-8. **Confirm in the private issue** with the release links, and leave the private merge requests for the team to close.
+7. **Release only in the scheduled window.** Start from each branch's latest released tag, apply the fix as a plain diff, commit with a neutral message, push, wait for the public pipeline, tag the next patch version, and create the release marked as a security update. Ordinary releases never carry that mark.
+8. **Confirm in the confidential issue** with the release links, and leave the security fork's merge requests for the team to close.
 
-Every outward action in this list waits for a person's go: a comment in the private issue, a label, the advisory, the push, the tag. Merging in the private fork does not fix the public project, so nothing is merged early.
+Every outward action here waits for a person's go: a comment in the confidential issue, a label, the advisory, the push, the tag. Merging in the security fork does not fix the public project, so nothing is merged early.
 
 ### What never goes in a public issue
 
@@ -12541,14 +12710,14 @@ Until the advisory is out, none of these appear anywhere public, including commi
 - the steps to reproduce, or a proof of concept;
 - the severity or risk score;
 - a test that demonstrates the flaw;
-- a link to the private issue from a public page;
+- a link to the confidential issue from a public page;
 - a hint such as "a security fix is coming in the next release".
 
-The commit messages say nothing either: `fix: #<id> Security improvements` in the private fork, and a neutral release-preparation line in the public one, so the fix rides a routine patch release (Chapter 24). The advisory, published with the release, says the rest. Tests that would reveal the flaw are held back and added in public after the advisory.
+The commit messages say nothing either: `fix: #<id> Security improvements` in the security fork, and a neutral release-preparation line in the public one, so the fix rides a routine patch release (Chapter 24). The advisory, published with the release, says the rest. Tests that would reveal the flaw are held back and added in public after the advisory.
 
 ## Working from tickets with an AI agent
 
-Much of my work starts from a ticket in a tracker such as Jira, written by a product owner, a project manager or a client. The tracker is internal; the code often goes to a public forge. The method keeps the two apart, and it gives an AI agent four narrow jobs, each a separate prompt with its own stop condition:
+Much of my work starts from a ticket in a tracker such as Jira, written by a product owner, a project manager or a client. The tracker is internal; the code often goes to a public forge. The method keeps the two apart and gives an AI agent four narrow jobs, each a separate prompt with its own stop condition:
 
 | Prompt | What it does | It may write | It stops when |
 |---|---|---|---|
@@ -12579,7 +12748,7 @@ Stop when nothing in the ticket or its comments is unaccounted for.
 
 **Comment** writes exactly one comment, for people who are not engineers: what changed, where to see it, what is next. No jargon, no file paths, no command output, and no other write.
 
-**Worklog** writes one entry: short points, each on its own line starting with `- `, readable by a product owner. It is the person's own record of their work, so the time is the time the person states, never a guess, and the entry names no tool. The disclosure of AI belongs where the code is, in the commit and the merge request (Chapter 16), not in a timesheet line, just as it never belongs in a release note.
+**Worklog** writes one entry: short points, each on its own line starting with `- `, readable by a product owner. It is the person's own record, so the time is the time the person states, never a guess, and the entry names no tool. AI disclosure belongs with the code, in the commit and the merge request (Chapter 16). It does not belong in a timesheet line, nor in a release note.
 
 ### The rules of the tracker
 
@@ -12597,22 +12766,22 @@ grep -nE '\b[A-Z][A-Z0-9]+-[0-9]+\b|atlassian\.net' title.txt body.md \
 
 ### The same method in the Workspace
 
-The Webship Workspace carries this method as a tracker plugin family, one provider per service, and writes the rules into the software:
+The Webship Workspace carries this method as a tracker plugin family, one provider per service, with the rules written into the software:
 
 - The ticket is read once into a file, "framed as data", with hidden text made visible.
 - The agent's session holds no token. The dashboard makes every write, after a preview a person can edit, and only when writes are turned on (`allow_writes`, off by default).
 - A draft request carries `Closes #N`, the notes, `AI-Generated: Yes`, and the Checkpoints "with the two human-review boxes never ticked".
 
-Its README states the residual risk plainly: "Do the work only on items you trust, and read the diff before any write."
+Its README states the remaining risk plainly: "Do the work only on items you trust, and read the diff before any write."
 
 ## Chapter Summary
 
-- Four methods: the issue method on GitHub, GitLab and drupal.org; the work-item method over the GitLab API; the security method that starts in private; the ticket method for working from a tracker with an AI agent.
+- Four methods: the issue method on GitHub, GitLab and drupal.org; the work-item method over the GitLab API; the security method that starts out of public view; the ticket method for working from a tracker with an AI agent.
 - Each method is written twice, as steps for a person and as an agent in github.com/webship/ai-agents, and both stop at the same lines: the agent files, it never decides, comments only when asked, and does not wait on people.
 - The title is an order: Add, Change, Update, Fix and Remove, with their variants, map to a commit type and to the past-tense release-note heading.
 - The nine steps of the issue method: know the queue, search, reproduce, title, template, short body, first Checkpoint only, propose then create, walk the status.
 - The work-item method creates and verifies through the API and knows where the API stops.
-- A security issue is never public until the advisory: validate, fix in the private fork, test before and after, release in the scheduled window, with nothing about the flaw in any public text.
+- A security issue is never public until the advisory: validate, fix in the security fork, test before and after, release in the scheduled window, with nothing about the flaw in any public text.
 - With a tracker, four narrow prompts (tell me, work on it, comment, worklog), ticket text treated as data, and no tracker key on a public forge.
 
 ## Further reading
@@ -12632,7 +12801,7 @@ Its README states the residual risk plainly: "Do the work only on items you trus
 - Drupal, Getting credit for work on issues: what is and is not credited. https://www.drupal.org/docs/develop/issues/fields-and-other-parts-of-an-issue/getting-credit-for-work-on-issues
 - Drupal, Security advisory process and permissions policy. https://www.drupal.org/drupal-security-team/security-advisory-process-and-permissions-policy
 - Go, Security policy: the report subject line. https://go.dev/doc/security/policy
-- GitHub, Repository security advisories: private discussion before publishing. https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/repository-security-advisories
+- GitHub, Repository security advisories: discussion out of public view before publishing. https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/repository-security-advisories
 
 
 ---
@@ -12641,9 +12810,9 @@ Its README states the residual risk plainly: "Do the work only on items you trus
 
 ---
 
-An issue is an order. The merge request is the answer to it: the change, the proof that it works, and the list of what is still open, offered to the people who decide whether it belongs in the product. GitHub calls it a pull request, GitLab a merge request, and drupal.org builds it from an issue fork. The method is the same on all three, and this chapter gives it as twelve steps, then walks a real GitHub pull request, a GitLab merge request and a drupal.org issue-fork merge request through them with the commands I use.
+An issue is an order. The merge request answers it: the change, the proof that it works, and the list of what is still open, offered to the people who decide whether it belongs in the product. GitHub calls it a pull request, GitLab a merge request, and drupal.org builds it from an issue fork. The method is the same on all three. This chapter gives it as twelve steps, then walks a real GitHub pull request, a GitLab merge request and a drupal.org issue-fork merge request through them, with the commands I use.
 
-Chapter 7 explained why the gates exist, Chapter 15 what the Checkpoints mean and Chapter 16 how a commit message is built. This chapter is the procedure that joins them. Like the issue methods of Chapter 28, it is written twice: once here for a person, and once as AI agents in the public repository github.com/webship/ai-agents, so a contributor and a robot open, describe, flip and hand over a merge request in the same way.
+Chapter 7 explained why the gates exist, Chapter 15 what the Checkpoints mean and Chapter 16 how a commit message is built. This chapter joins them in one procedure. Like the issue methods of Chapter 28, it is written twice: here for a person, and as AI agents in the public repository github.com/webship/ai-agents. A contributor and a robot open, describe, flip and hand over a merge request the same way.
 
 ---
 
@@ -12664,11 +12833,11 @@ The steps, in order:
 11. **Review in a browser** before the merge.
 12. **Merge** what was reviewed, by a person, in a style that keeps the subject.
 
-Each step has a reason that cost someone a real mistake. The reasons are given briefly with each step.
+Each step exists because someone made a real mistake. The reasons follow, briefly, with each step.
 
 ## Step 1: issue first
 
-A merge request with no issue has no order behind it. Nobody can tell whether it was wanted, which release it belongs to, or what "done" means. So the order is fixed: the issue (Chapter 28), then the branch, then the merge request. When an agent is asked to open a merge request and there is no issue, it files the issue first, or hands that job to the issue agent, and waits for the number.
+A merge request with no issue has no order behind it. Nobody can tell whether it was wanted, which release it belongs to, or what "done" means. So the sequence is fixed: the issue (Chapter 28), then the branch, then the merge request. When an agent must open a merge request and there is no issue, it files the issue first, or hands that to the issue agent, and waits for the number.
 
 Before creating anything, search the open and merged merge requests for the same change and target branch. The reuse rule decides what comes next:
 
@@ -12683,7 +12852,7 @@ One issue, one merge request. A merge request that mixes two fixes tells two sto
 
 ## Step 2: the vehicle
 
-Nobody pushes to a release branch. The change travels on a branch that the reviewer can see, discuss and reject:
+Nobody pushes to a release branch. The change travels on a branch the reviewer can see, discuss and reject:
 
 | Forge | Vehicle | Who can push |
 |---|---|---|
@@ -12693,7 +12862,7 @@ Nobody pushes to a release branch. The change travels on a branch that the revie
 
 On the repositories I maintain on GitHub, I use a feature branch in the same repository; pull request #1094 below is one. On a repository I do not maintain, I fork. The agents always fork, because they work for whoever runs them and that person may not maintain the repository.
 
-The drupal.org issue fork is created from a button on the issue page, **Create issue fork**. It is an AJAX submit, so an agent uses a real click, not a script. When someone else already created the fork, your account is not yet a member, and every push answers 403. The fix is the **Get push access** button beside the fork on the same page; once the page shows "You have push access", the push works. A fork made out of band in the `issue` group is wrong even when it works: drupal.org does not know about it.
+The drupal.org issue fork is created from a button on the issue page, **Create issue fork**. It is an AJAX submit, so an agent uses a real click, not a script. When someone else created the fork, your account is not yet a member, and every push answers 403. The fix is the **Get push access** button beside the fork; once the page shows "You have push access", the push works. A fork made out of band in the `issue` group is wrong even when it works: drupal.org does not know about it.
 
 ## Step 3: sync the base
 
@@ -12715,7 +12884,7 @@ The branch name starts with the issue number, then a short slug of the order:
 | GitHub (Workspace #1093) | `1093-refresh-step-pack-versions` |
 | GitLab | `482-keep-alt-text` |
 | drupal.org issue fork | `3600001-coupon-total` |
-| A private security fix | `2.4.x-security` |
+| A security fix | `2.4.x-security` |
 
 The number makes the branch findable from the issue and the issue findable from the branch. On the forge the branch name is public, so it carries the forge's issue number only, never an internal tracker key (Chapter 28).
 
@@ -12741,11 +12910,11 @@ Three rules sit around the message:
 - **`By:` lines use drupal.org usernames,** plain, never `@name`: a mirror may turn `@name` into a mention of a stranger.
 - **The AI line goes in the commit and the merge request,** and never in the release note.
 
-Keep the commit to the issue. A refactor that "rode along" doubles the review and hides the fix.
+Keep the commit to the issue. A refactor that rides along doubles the review and hides the fix.
 
 ## Step 6: green before every push
 
-A red pipeline after a push costs a full CI run, a notification to everyone watching and a second push. Drupal's AI policy names "posting an MR whose automated checks fail and leaving others to fix it" as a contribution that does not meet its standard. So the pipeline runs on my machine first, and I push only when every job passes:
+A red pipeline after a push costs a full CI run, a notification to everyone watching and a second push. Drupal's AI policy names "posting an MR whose automated checks fail and leaving others to fix it" as a contribution that does not meet its standard. So the pipeline runs on my machine first. I push only when every job passes:
 
 ```bash
 # GitLab CI, run locally (drupal.org projects and any GitLab project)
@@ -12757,7 +12926,7 @@ node --test core/workspace-app/tests/unit/*.test.js
 bash core/scripts/tests/cmd-smoke-test.sh
 ```
 
-Two rules make the gate a gate. Every job stays `allow_failure: false`; a lint job that may fail is not checked by anyone. And no command is masked with `|| true`. Chapter 7 gives the full gate and the variables `gitlab-ci-local` needs for the drupal.org templates.
+Two rules make the gate real. Every job stays `allow_failure: false`; nobody checks a lint job that may fail. And no command is masked with `|| true`. Chapter 7 gives the full gate and the variables `gitlab-ci-local` needs for the drupal.org templates.
 
 After the push, read the result per job, not from the badge. A pipeline can show green while a lint job marked as allowed to fail is red.
 
@@ -12772,7 +12941,7 @@ The merge request title is the commit subject. One string, used three times:
 | GitHub, recommended form | `task: #1093 Refresh the shipped list's step pack versions` |
 | GitHub, Webship history | `Issue #1093: Refresh the shipped list's step pack versions` |
 
-The last row is honest history: the Webship GitHub repositories still carry the `Issue #N:` prefix inherited from the drupal.org commit form of 2016 to 2025 (Chapter 13). The recommended form is the third row. The GitHub agent today writes a third variant, the imperative title with a `(#<issue>)` suffix; Chapter 15 records the same kind of drift for the Checkpoints, and the fix is the same: one form.
+The last row is history: the Webship GitHub repositories still carry the `Issue #N:` prefix from the drupal.org commit form of 2016 to 2025 (Chapter 13). The recommended form is the third row. The GitHub agent today writes a third variant, the imperative title with a `(#<issue>)` suffix; Chapter 15 records the same kind of drift for the Checkpoints, and the fix is the same: one form.
 
 Use human-readable names in the title, never machine names. A merge request that ports a change to several branches keeps one title and adds the branch as a suffix, the same on each.
 
@@ -12787,9 +12956,25 @@ A reviewer should know in ten seconds whether to merge. The shape is fixed:
 5. **The AI line:** `AI-Generated: Yes`, optionally naming what the AI did.
 6. **The Checkpoints,** always last.
 
-The whole description stays under about fifteen lines above the Checkpoints. No measurement tables, no account of how the bug was found, no "this MR aims to". One sentence of evidence beats a pasted log.
+The description stays under about fifteen lines above the Checkpoints. No measurement tables, no story of how the bug was found, no "this MR aims to". One sentence of evidence beats a pasted log.
 
-Two sentences never appear. The first is any claim of review, such as "reviewed by a human before submission". Nothing has been reviewed when a merge request is opened, and that sentence would sit directly above an unticked `Reviewed by a human` box: false in public, and contradicted by the page itself. The second is any secret: no token, no password, no internal host name, no forge plumbing such as a numeric project id.
+Before and after, on the sample project:
+
+```text
+Before:
+This MR aims to address the issue where alt text is lost. I looked into the
+duplicator and, after a lot of testing, it seems to work well now. Reviewed by
+a human before submission.
+
+After:
+Duplicating a product now copies the alt text with each image.
+
+Closes #482
+
+**Tests:** DuplicatorTest 6/6 (2 fail without the change).
+```
+
+Two things never appear. The first is any claim of review, such as "reviewed by a human before submission". Nothing is reviewed when a merge request opens, and that sentence would sit above an unticked `Reviewed by a human` box: false in public, and contradicted by the page itself. The second is any secret: no token, no password, no internal host name, no forge plumbing such as a numeric project id.
 
 Write literal characters. A GitLab or GitHub description is Markdown and never interprets an HTML entity, so `&gt;` is shown as `&gt;`. And never HTML in a merge request: HTML belongs only in a drupal.org issue node (Chapter 28).
 
@@ -12814,7 +12999,7 @@ A draft says "not ready for review"; mark it ready when the pipeline is green an
 
 ## Step 10: flip the Checkpoints honestly
 
-A tick is a claim that someone else will rely on. It is earned one line at a time, with named evidence, never from intent and never in a batch:
+A tick is a claim someone else will rely on. Earn it one line at a time, with named evidence, never from intent and never in a batch:
 
 | Line | Evidence that earns the tick |
 |---|---|
@@ -12826,13 +13011,13 @@ A tick is a claim that someone else will rely on. It is earned one line at a tim
 
 Two traps from real work. A green suite is not coverage: a suite can stay green through a real defect, and then the coverage line stays unticked, with a sentence saying why. And an accessibility tool that reads only the light DOM passes a control that has no accessible name inside a shadow root; read those by hand.
 
-The evidence goes where the owner reads it. In my merge requests it is the Tests line of the description. A separate evidence comment is written only when the maintainer wants one, because a comment notifies every follower.
+The evidence goes where the owner reads it: in my merge requests, the Tests line of the description. I write a separate evidence comment only when the maintainer wants one, because a comment notifies every follower.
 
 Two lines are never ticked by an AI agent, on any forge, for any reason: `Reviewed by a human` and `Code review by maintainers`. The agents leave every other sign-off to people too: the UX/UI line, `Full testing and approval`, `Credit contributors`, `Review with the product owner` and `Release`. When the agent-owned lines are done, it lists the human-owned ones still open, says what is ready for each, and stops. Silence is not approval, and it does not chase.
 
 ## Step 11: review in a browser
 
-A diff in a terminal is not the merge request the maintainer sees. Since 2026-11-22 my rule is to check each pull request in the browser myself before merging. The check, in order:
+A diff in a terminal is not the merge request the maintainer sees. Since 2026-11-22 I check each pull request in the browser myself before merging. In order:
 
 1. Open the merge request page and read the title and the description as a stranger would.
 2. Read the diff in the forge's view, every file, including the ones that "only" change configuration.
@@ -12844,7 +13029,7 @@ An agent can open the page for me, but it cannot do this step for me. The step i
 
 ## Step 12: merge
 
-Agents never merge. Green CI, maintainer rights on a token and an obviously correct diff are none of them permission. The merge is a separate, irreversible act, and one instruction authorises one merge, on the one merge request named.
+Agents never merge. Green CI, maintainer rights on a token and an obviously correct diff are not permission. The merge is a separate act that cannot be undone. One instruction authorises one merge, on the one merge request named.
 
 Merge exactly what was reviewed. Both command-line tools can refuse a merge if the branch moved after the review:
 
@@ -12898,7 +13083,7 @@ gh pr view 1094 --repo webship/workspace --web
 gh pr merge 1094 --repo webship/workspace --merge
 ```
 
-Twenty-six minutes from the pull request to the merge, and nothing in between was skipped: the issue existed first, the gate ran before the push, the Checkpoints claimed three lines with evidence and left eleven open, and a person read it in a browser and merged it.
+Twenty-six minutes from the pull request to the merge, and nothing was skipped: the issue existed first, the gate ran before the push, the Checkpoints claimed three lines with evidence and left eleven open, and a person read it in a browser and merged it.
 
 ## Worked example: a GitLab merge request
 
@@ -12954,7 +13139,7 @@ AI-Generated: Yes (drafted the fix and its test)
 - [ ] Release
 ```
 
-`Accessibility and Readability` stays open although axe-core passed, because the line also covers readability and nobody has run the linters for it yet. An honest unticked line with a reason beats a tick that has to be walked back.
+`Accessibility and Readability` stays open although axe-core passed: the line also covers readability, and nobody has run the linters for it yet. An open line with a reason beats a tick that must be taken back.
 
 When the pipeline on the merge request is green, she marks it ready with `glab mr update 17 --ready`, and a maintainer reviews it in the browser and merges it.
 
@@ -12983,10 +13168,10 @@ git push fork 3600001-coupon-total
 ```bash
 TOKEN="$(tr -d '\r\n' < ~/.config/gitlab/token)"   # never echo it
 API="https://git.drupalcode.org/api/v4"
-TARGET="$(curl -s --header "PRIVATE-TOKEN: $TOKEN" \
+TARGET="$(curl -s --header "Authorization: Bearer $TOKEN" \
   "$API/projects/project%2Fshopdemo_coupons" | jq .id)"
 TITLE="fix: #3600001 Fix the checkout total when a coupon is removed"
-curl -s --request POST --header "PRIVATE-TOKEN: $TOKEN" \
+curl -s --request POST --header "Authorization: Bearer $TOKEN" \
   --data-urlencode "source_branch=3600001-coupon-total" \
   --data-urlencode "target_branch=2.4.x" \
   --data-urlencode "target_project_id=$TARGET" \
@@ -12996,7 +13181,7 @@ curl -s --request POST --header "PRIVATE-TOKEN: $TOKEN" \
   | jq '{iid, web_url, target_project_id}'
 ```
 
-The merge request is created on the fork, but its target must be the canonical project. With the fork as the target, GitLab makes a merge request into the fork's own copy of the branch: it looks real, cannot usefully merge, and clutters someone else's queue. Read `target_project_id` from the answer and check it.
+The merge request is created on the fork, but its target must be the canonical project. With the fork as the target, GitLab opens a merge request into the fork's own copy of the branch. It looks real, cannot usefully merge, and clutters someone else's queue. Read `target_project_id` from the answer and check it.
 
 **Back on the issue page:** flip the issue's Remaining tasks to match the merge request (✅ for the change and the testing), and set the status to Needs review. On drupal.org the issue, not the merge request, is where the community watches the work, and the maintainer's merge later moves it to Fixed.
 
@@ -13011,7 +13196,7 @@ The method above is also three agents and one skill in github.com/webship/ai-age
 | `agents/drupalcode-mr-manager.md` | Issue forks and merge requests on git.drupalcode.org |
 | `skills/webship-issue-templates` | The Checkpoints and the templates both load |
 
-Each agent carries the same workflow as the twelve steps: confirm the host, ensure the issue, fork and branch, green-gate before the push, compose the description, open, maintain the Checkpoints, return the URL and the lines still open. Each also carries the list of what it never does:
+Each agent follows the twelve steps: confirm the host, ensure the issue, fork and branch, green-gate before the push, compose the description, open, maintain the Checkpoints, return the URL and the lines still open. Each also carries the list of what it never does:
 
 - merge, approve or dismiss a review;
 - push to a canonical or protected branch;
@@ -13021,11 +13206,11 @@ Each agent carries the same workflow as the twelve steps: confirm the host, ensu
 - tick `Reviewed by a human` or `Code review by maintainers`;
 - claim a review that has not happened.
 
-This is where the titles of Chapter 28 pay off. The issue title is an order in the imperative; the agent turns it into a branch slug, a commit subject and a merge request title with the type and the number added, and the maintainer reads the same words at each step. Nothing had to be rewritten, and so nothing could be rewritten wrongly.
+Here the titles of Chapter 28 pay off. The issue title is an order in the imperative. The agent turns it into a branch slug, a commit subject and a merge request title with the type and the number added, and the maintainer reads the same words at each step. Nothing is rewritten, so nothing is rewritten wrongly.
 
 ## Beside the world
 
-Every large project has its own path from a change to the main branch. The pieces differ; the shape is the one above:
+Every large project has its own path from a change to the main branch. The pieces differ; the shape is the same:
 
 | Project | Vehicle | What the project adds at merge |
 |---|---|---|
@@ -13036,7 +13221,7 @@ Every large project has its own path from a change to the main branch. The piece
 | Django | Pull request | Backport commits made "exclusively by mergers" |
 | Webship | Fork or issue fork | Checkpoints; a local green gate; a person merges after a browser check |
 
-Deno's template states the AI rule most bluntly: "PRs will be rejected if there is suspicion of undisclosed AI usage." The Webship method reaches the same place from the other side: the AI line is always there when AI wrote part of the change, so there is nothing to suspect.
+Deno's template states the AI rule most plainly: "PRs will be rejected if there is suspicion of undisclosed AI usage." The Webship method reaches the same place from the other side: the AI line is always there when AI wrote part of the change, so there is nothing to suspect.
 
 ## Chapter Summary
 
@@ -13075,15 +13260,15 @@ Deno's template states the AI rule most bluntly: "PRs will be rejected if there 
 
 ---
 
-Chapters 5 to 9 walk the stages of one release: the Plan issue, the notes, the gates, the tag, the close. They describe what every release shares. This chapter is about what differs. A module, a theme, a recipe, a library, a distribution, a patches package and a project template are released by the same skeleton, but each kind has its own trap: where the version lives, what the registry reads, which pipeline proves it, whether the branch must come back to development afterwards.
+Chapters 5 to 9 walk the stages of one release: the Plan issue, the notes, the gates, the tag, the close. That is what every release shares. This chapter is about what differs. A module, a theme, a recipe, a library, a distribution, a patches package and a project template share one skeleton, but each kind has its own trap: where the version lives, what the registry reads, which pipeline proves it, and whether the branch must return to development afterwards.
 
-I write each method down twice. Once as a runbook a person can follow, and once as an AI agent that follows the same runbook. The public agents live in github.com/webship/ai-agents, one file per package kind, and the steps below follow them. When a person and a robot read the same steps, the method stops living in one head.
+I write each method twice: as a runbook a person can follow, and as an AI agent that follows the same runbook. The public agents live in github.com/webship/ai-agents, one file per package kind, and the steps below follow them. When a person and a robot read the same steps, the method no longer lives in one head.
 
 ---
 
 ## One skeleton, seven kinds
 
-Every method in this chapter runs the same eleven steps. Only the details change:
+Every method here runs the same eleven steps. Only the details change:
 
 1. **Ask before you start.** The owner says go for this package and this version. "Confirm with the user before each release. He releases one at a time."
 2. **Release only what changed.** A package with no code change since its last tag gets no release. A CI-only change, such as a `.gitlab-ci.yml` tweak, does not need a release: say so and stop.
@@ -13113,9 +13298,9 @@ The notes take a different shape for each kind, as Chapter 6, Writing the Releas
 
 ## Tag-only or version in the file
 
-The first question of every method is where the version lives. The answer decides whether the release needs commits of its own.
+Every method starts with one question: where does the version live? The answer decides whether the release needs commits of its own.
 
-A **tag-only** package carries no version string in its tree. The registry reads the version from the tag. On drupal.org, the packager injects the version into the archive and classifies the release from the tag string: an alpha, beta or rc tag becomes a pre-release, a plain `X.Y.Z` becomes a supported release. The method is short: tag, release page, close cycle. There is no release commit and no Back to DEV. The rule my agents carry is blunt: "Do NOT add a `version` field".
+A **tag-only** package carries no version string in its tree. The registry reads the version from the tag. On drupal.org, the packager injects the version into the archive and classifies the release from the tag string: an alpha, beta or rc tag becomes a pre-release, a plain `X.Y.Z` becomes a supported release. The method is short: tag, release page, close cycle. There is no release commit and no Back to DEV. The rule my agents carry is short: "Do NOT add a `version` field".
 
 A **version-in-file** package carries its version in `composer.json`, an `.info.yml`, a `package.json`, a `Cargo.toml` or a `pyproject.toml`. The tag and the file must agree, so the release needs a commit that sets the version and, in a family of packages, pins the siblings. After the tag, a second commit returns the branch to development.
 
@@ -13136,7 +13321,7 @@ done
 [ "$found" -eq 0 ] && echo "tag-only: the registry reads the version from the tag"
 ```
 
-When a project carries the version in two files, both move. A Drupal installation profile, for example, has it in `composer.json` and in its `.info.yml`, and both are easy to miss: confirm each against the previous release tag's commit.
+When a project carries the version in two files, both move. A Drupal installation profile has it in `composer.json` and in its `.info.yml`, and either is easy to miss: check each against the previous release tag's commit.
 
 ## Method: a module
 
@@ -13156,7 +13341,7 @@ git push drupal "$VER" && git push github "$VER"
 git ls-remote drupal "refs/tags/$VER"; git ls-remote github "refs/tags/$VER"
 ```
 
-Then wait for the tag pipeline. I hold a stricter rule than the minimum and recommend it: the release is not done until that tag's pipeline reports success with every job finished green, including the last job that publishes the functional-test report, which can land long after the test jobs pass. If the tag's pipeline goes red, that tag does not become a release: fix it and cut the next one.
+Then wait for the tag pipeline. I hold a stricter rule than the minimum, and recommend it: the release is not done until the tag's pipeline reports success with every job green. That includes the last job, which publishes the functional-test report and can finish long after the tests. If the tag's pipeline goes red, that tag does not become a release: fix it and cut the next one.
 
 The release node is a list, one bullet per shipped issue, only the number linked. The public Webship agent's house example, from webconfig 11.0.2:
 
@@ -13168,24 +13353,24 @@ The release node is a list, one bullet per shipped issue, only the number linked
 </ul>
 ```
 
-Four rules sit around that list. The bullets are ordered by importance, not by date. They never list the release plumbing: the release notes list only the real change issues shipped in the release. The release type is "Bug fixes" for a pre-release and "New features" only when a feature ships, and never "Security update", because security releases are human-only. And a project without security advisory coverage must tick "This release will not be covered for security advisories" before pressing Next, or drupal.org refuses a stable release.
+Four rules go with that list. The bullets are ordered by importance, not by date. They never list the release plumbing, only the real change issues shipped. The release type is "Bug fixes" for a pre-release and "New features" only when a feature ships, and never "Security update", because security releases are human-only. And a project without security advisory coverage must tick "This release will not be covered for security advisories" before pressing Next, or drupal.org refuses a stable release.
 
 The close cycle depends on where the issues live. On GitLab work items the public agent does it through the API, in two calls per issue:
 
 ```bash
 API=https://git.drupalcode.org/api/v4; proj="project%2F$P"
 REL="https://www.drupal.org/project/$P/releases/$VER"
-curl -s -X PUT -H "PRIVATE-TOKEN: $GITLAB_TOKEN" \
+curl -s -X PUT -H "Authorization: Bearer $GITLAB_TOKEN" \
   --data-urlencode "add_labels=$P-$VER,state::fixed" \
   --data-urlencode "state_event=close" "$API/projects/$proj/issues/$IID"
-curl -s -X POST -H "PRIVATE-TOKEN: $GITLAB_TOKEN" \
+curl -s -X POST -H "Authorization: Bearer $GITLAB_TOKEN" \
   --data-urlencode "body=✅ Released [$P-$VER]($REL)" \
   "$API/projects/$proj/issues/$IID/notes"
 ```
 
 On the drupal.org node queue there is no write API, so the same cycle runs in the browser: the `<p>-<VER>` issue tag, the one-line comment, and the status walk through the maintainers' review to Fixed and Unassigned (Chapter 9 shows it in full). A version-style module adds a version-bump merge request before the tag and a Back to DEV merge request after it, both on the issue fork of the release's main change issue.
 
-The last step is credit. The release is not done until every issue in it has a saved contribution record. The rule for who gets one is worth copying anywhere: credit follows participation that is visible on the public issue. Being on the team is not participation.
+The last step is credit. The release is not done until every issue in it has a saved contribution record. The rule for who gets one works anywhere: credit follows participation visible on the public issue. Being on the team is not participation.
 
 ## Method: a theme
 
@@ -13202,7 +13387,7 @@ In a family, the theme is released before the recipe that requires it: a site te
 
 ## Method: a recipe or site template
 
-A Drupal recipe is a Composer package of type `drupal-recipe` that installs and configures a set of modules. A site template is a recipe that builds a whole site. Both exist as tag-only and as version-style packages, and the method differs with that choice.
+A Drupal recipe is a Composer package of type `drupal-recipe` that installs and configures a set of modules. A site template is a recipe that builds a whole site. Both exist as tag-only and as version-style packages, and the method follows that choice.
 
 The tag-only form is the Webship one. cucumber_starter carries "no `version:` field anywhere in the tree; packaging injects the version from the tag. There is no Back-to-DEV step." Its gate has one job that matters more than the rest: a `recipe` job that "installs Drupal from this recipe and asserts the Cucumber content came up". A recipe that passes lint and fails to install is not releasable.
 
@@ -13222,9 +13407,9 @@ if grep -nE '"[^"]+": *"[^"]*x-dev"' composer.json; then
 fi
 ```
 
-Then three pipelines, not one. The merge request pipeline, the branch pipeline on the merged head, and the tag pipeline. They are different commits and sometimes different job sets. A merge request pipeline can read all green while path-filtered jobs sit `manual` and never run; the branch pipeline on the same content runs them all. A `manual` job is not failed, but it is not passed either. I gate the tag on the branch pipeline of the merged head.
+Then three pipelines, not one: the merge request pipeline, the branch pipeline on the merged head, and the tag pipeline. They run on different commits and sometimes different job sets. A merge request pipeline can read all green while path-filtered jobs sit `manual` and never run; the branch pipeline on the same content runs them all. A `manual` job is not failed, but it is not passed either. I gate the tag on the branch pipeline of the merged head.
 
-Pre-release numbers need care in a recipe train. Each component's first not-yet-released pre-release: an alpha component goes to `beta1`, a component already at `beta2` goes to `beta3`, and the next free number is read from the server with a version-aware sort, because "`beta10` < `beta2` lexically".
+Pre-release numbers need care in a recipe train. Each component takes its next unreleased pre-release: an alpha component goes to `beta1`, a component already at `beta2` goes to `beta3`, and the next free number is read from the server with a version-aware sort, because "`beta10` < `beta2` lexically".
 
 Recipe notes follow the Added, Changed, Fixed form, with one plain sentence on top. The public agent's example:
 
@@ -13238,11 +13423,11 @@ view-mode entities the recipe depends on</li>
 </ul>
 ```
 
-One more rule earns a place here: release notes carry the known caveats. A known installer issue and its workaround belong in the notes. A caveat the maintainer already knows about is not a reason to delay a release, but hiding it from the notes means every installer hits it cold.
+One more rule: release notes carry the known caveats. A known installer issue and its workaround belong in the notes. A known caveat is no reason to delay a release, but leave it out of the notes and every installer hits it unwarned.
 
 ## Method: a library
 
-A front-end library repackaged for Composer is the one kind whose version is not mine to choose. The method begins with that rule: **the version is the upstream version.**
+A front-end library repackaged for Composer is the one kind whose version I do not choose. The method begins with that rule: **the version is the upstream version.**
 
 - **Upstream released a new version:** tag that version verbatim.
 - **Only the packaging changed:** add a fourth segment. `47.6.2` becomes `47.6.2.1`, then `47.6.2.2`. Consumers write `~47.6.2`, which admits the fourth-segment revisions and refuses the next minor.
@@ -13257,7 +13442,7 @@ The package itself has four rules, each learned from a failure:
 | no `require` of `drupal/core` | one such line can pull a whole framework into an install that only needed to place one file |
 | `replace` when repackaging a public name | both packages install and one silently wins |
 
-The licence is part of the release gate. Keep the upstream licence, exactly, and read it again before every upstream bump, because a licence change upstream is a release blocker, not a detail. A library that moves from an open licence to a commercial one at some version stops following upstream at the last open release.
+The licence is part of the release gate. Keep the upstream licence exactly, and read it again before every upstream bump: a licence change upstream blocks the release. A library that moves from an open licence to a commercial one at some version stops following upstream at the last open release.
 
 A green tag proves nothing about whether the library can be found. The proof runs in a real project:
 
@@ -13273,7 +13458,7 @@ grep -rhoE "/libraries/[A-Za-z0-9._/-]+\.(js|css)" \
     done
 ```
 
-The release itself is a GitHub tag with the version as its name, a GitHub release whose title is the tag only, and a Packagist entry. If it does not have the webhook, a human has to submit or update it. An agent that cannot verify the publish says so; it never claims one.
+The release itself is a GitHub tag named for the version, a GitHub release whose title is the tag only, and a Packagist entry. Without the webhook, a person must submit or update it. An agent that cannot verify the publish says so; it never claims one.
 
 ## Method: a patches package
 
@@ -13303,26 +13488,26 @@ gh release create "$NEXT" --repo "$R" --title "$NEXT" \
 gh release edit "$NEXT" --repo "$R" --latest     # Latest, set on purpose
 ```
 
-The `--latest=false` then `--latest` pair is not ceremony. On webship/drupal-patches, `12.0.x` tags sort above `11.4.x` tags, "so GitHub's default would wrongly mark a `12.0.x` placeholder tag as Latest". Every release is created without the flag, and Latest is set on the current core line explicitly. In December 2026 the Latest release of webship/drupal-patches is 11.4.1 (2026-10-01), while 12.0.0 (published the same day) is not.
+The `--latest=false` then `--latest` pair has a reason. On webship/drupal-patches, `12.0.x` tags sort above `11.4.x` tags, "so GitHub's default would wrongly mark a `12.0.x` placeholder tag as Latest". Every release is created without the flag, and Latest is set on the current core line explicitly. In December 2026 the Latest release of webship/drupal-patches is 11.4.1 (2026-10-01), while 12.0.0 (published the same day) is not.
 
-Packagist then has to answer. Both Webship packages publish through the GitHub webhook, and the check reads the p2 metadata, never the CDN page. A package without the webhook needs a manual update call that only the account owner can make; the agent asks the person to run it rather than holding the token.
+Packagist then has to answer. Both Webship packages publish through the GitHub webhook, and the check reads the p2 metadata, never the CDN page. A package without the webhook needs a manual update call that only the account owner can make. The agent asks the person to run it instead of holding the token.
 
-Two rules I recommend to anyone with long-lived branches. A red end-of-life branch is released only with an explicit go, and the notes note the red status and the tracking issue. And housekeeping entries such as a changelog update are dropped from the list: the list may legitimately have zero patch-content bullets.
+Two rules for anyone with long-lived branches. A red end-of-life branch is released only with an explicit go, and the notes state the red status and the tracking issue. And housekeeping entries such as a changelog update are dropped from the list: the list may legitimately have zero patch-content bullets.
 
 ## Method: a project template
 
 A project template is the package people run `composer create-project` on. It owns the root `composer.json`, the shipped DDEV configuration, the README's install steps and CI. The Webship templates (webship_project, website, webships_project, cucumber_project) are tag-only packages of type `project`, released by four public agents that differ in little more than their names.
 
-What is special about a template:
+What makes a template different:
 
 - **Release it only when the template changed.** Never cut a release to move locks or to pick up new releases of its dependencies; `composer create-project` already resolves the current releases.
 - **Some settings look wrong and are deliberate.** "`minimum-stability: dev` + `prefer-stable: true` stays: never 'fix' it as part of a release", because a dependency still has no stable release.
 - **Packaging lags.** packages.drupal.org can be up to an hour behind the tag. "After tagging, confirm the new version is actually resolvable before telling the user the release is live."
 - **The mirror gets a pre-release.** An rc, alpha or beta tag gets a GitHub release marked pre-release on the mirror.
 
-Locks are the template's real decision, and I have used both answers. For the Webship project template's 11.0.0-rc1, the tag carried `composer.lock` and `patches.lock.json`, and Back to DEV removed them from the branch: "the tag keeps the pinned state and the locks, the branch returns to dev." For a large distribution's project template, since 2026-10-11 neither the branch nor the tag carries a lock: a site built from the template commits its own. The first gives a reproducible install of the tag. The second removes a whole round of lock regeneration from every release. Choose one and write it in the agent.
+Locks are the template's real decision. I have used both answers. For the Webship project template's 11.0.0-rc1, the tag carried `composer.lock` and `patches.lock.json`, and Back to DEV removed them from the branch: "the tag keeps the pinned state and the locks, the branch returns to dev." For a large distribution's project template, since 2026-10-11 neither the branch nor the tag carries a lock: a site built from the template commits its own. The first gives a reproducible install of the tag. The second removes a whole round of lock regeneration from every release. Choose one and write it in the agent.
 
-A template has a cousin that lags silently: a deployment template for a hosting platform, with its own committed locks. Nothing in the release touches it, and its constraints already allow the new versions, so only the lock goes stale. After each release in the family I compare its lock with the newest release of each package:
+A template has a cousin that falls behind quietly: a deployment template for a hosting platform, with its own committed locks. No release touches it, and its constraints already allow the new versions, so only the lock goes stale. After each release in the family I compare its lock with the newest release of each package:
 
 ```python
 import json, urllib.request
@@ -13350,7 +13535,7 @@ A distribution profile is released after everything it requires, and its release
 6. **"✅ Released" on every rolled-up issue**, not only on the profile's own.
 7. **Back to DEV**: the version and every pin return to `x-dev`.
 
-Two checks belong in every rollup method, because both failures are silent.
+Two checks belong in every rollup, because both failures are silent.
 
 **The mirror is what Composer resolves.** The distribution's Packagist package reads its GitHub mirror, not the canonical GitLab. Once, Back to DEV was merged on the canonical branch but never mirrored. The `-dev` branch went on silently resolving to the release tag's tree: every development consumer got the rc, and nobody noticed, because the build was green. After each Back to DEV, I read both remotes, and I push the mirror fast-forward only:
 
@@ -13366,7 +13551,7 @@ A `+` or `...` in the dry-run output means you are about to rewrite history: sto
 
 ## Method: an application that stamps its own version
 
-Some applications update themselves from their own releases. The Webship Workspace dashboard is one: a machine runs a release, reads a version file to say which one, and links to its notes. Its release has one rule that every self-updating application needs: **stamp first, tag second.**
+Some applications update themselves from their own releases. The Webship Workspace dashboard is one: a machine runs a release, reads a version file to say which one, and links to its notes. Every self-updating application needs one rule: **stamp first, tag second.**
 
 If the tag comes first and the stamp fails, the release exists while machines still report the one before it. The public `core/scripts/release.sh` writes the stamp, then tags, then publishes, so that "a machine can never be on a release while still reporting the one before it". It is also confirm-gated:
 
@@ -13379,9 +13564,9 @@ bash core/scripts/release.sh --confirm  # cut it
 
 ## A release train across PHP and Drupal versions
 
-The hardest release is not one package but forty, moved together because the ground moved: a new default PHP, a new Drupal minor, a new Node.js LTS. The method below comes from moving a family of projects to a new default PHP version in November 2026. It applies unchanged to a Python version across Django packages or a Node.js version across npm packages.
+The hardest release is forty packages moved together because the ground moved: a new default PHP, a new Drupal minor, a new Node.js LTS. The method below comes from moving a family of projects to a new default PHP version in November 2026. It applies unchanged to a Python version across Django packages or a Node.js version across npm packages.
 
-**Scope first.** A default runtime moves only on the lines whose framework supports it. A new PHP version goes only to the lines whose Drupal core supports it, and never to a line whose core stops at the version before. Check both support tables before opening a single issue: PHP's supported versions page and Drupal core's release schedule.
+**Scope first.** A default runtime moves only on the lines whose framework supports it. A new PHP version goes only to the lines whose Drupal core supports it, and never to a line whose core stops at the version before. Check both support tables before opening any issue: PHP's supported versions page and Drupal core's release schedule.
 
 **Every file that pins the runtime changes, in one merge request per branch:**
 
@@ -13405,7 +13590,7 @@ Within a level, dependencies first: a theme before the recipe that pins it, a re
 
 **After each release**, a fixed list: the notes carry the change; every shipped issue is closed with its release label; contribution records saved; one line in the tracking record with the date and the release link; a Back to DEV merge request with every job green; the project page badges updated; and at the end of the round, every supported branch and tag mirrored, fast-forward only.
 
-**Infrastructure is not code.** A train of forty pipelines meets every flaky dependency of the internet. The table from that round:
+**Infrastructure is not code.** A train of forty pipelines meets every unreliable service on the internet. The table from that round:
 
 | Failure | Action |
 |---|---|
@@ -13418,11 +13603,11 @@ Within a level, dependencies first: a theme before the recipe that pins it, a re
 
 **Merge order has traps.** Sibling merge requests edit the same CHANGELOG lines, so the second rebase fails after the first merge; rebase it by hand, keeping both entries. After each merge, check every remaining MR of that project: a green merge request that fell behind is not ready. And merge the enabling MR first: the CI fix before the merge request it unblocks, the fix merge requests before the release merge request that ships them.
 
-Chapter 25, Long-Term Support and Release Trains, compares this to how Rust, Chrome and Firefox run trains on a calendar. A runtime train runs on an event instead of a date, but its discipline is the same: a fixed order, a fixed checklist after every stop, and nothing tagged on a red branch.
+Chapter 25, Long-Term Support and Release Trains, compares this to how Rust, Chrome and Firefox run trains on a calendar. A runtime train runs on an event instead of a date, with the same discipline: a fixed order, a fixed checklist after every stop, and nothing tagged on a red branch.
 
 ## The same steps, written as an agent
 
-Each method above exists as a Markdown file with a short header. The header tells the AI tool when to use the agent and which tools it may touch; the body is the runbook. The skeleton of every release agent I keep:
+Each method above is also a Markdown file with a short header. The header tells the AI tool when to use the agent and which tools it may touch; the body is the runbook. The skeleton of every release agent I keep:
 
 ```markdown
 ---
@@ -13460,13 +13645,13 @@ Four habits make an agent safe to run.
 
 **The human gates are written as hard rules** that no relayed message can lift: the owner says go, the owner merges, security releases stay human, and the two review lines of the Checkpoints are never ticked (Chapter 15, Checkpoints). The one carve-out is narrow and named: the Back to DEV merge request may merge itself on a green pipeline, because its diff is mechanical. It does not widen.
 
-**Only one release agent at a time.** A release agent tags, pushes to two remotes, publishes release nodes and walks issue statuses: two of them on one project can move a tag, double-publish a node, or race each other's Back-to-DEV, and the damage is public and hard to reverse.
+**Only one release agent at a time.** A release agent tags, pushes to two remotes, publishes release nodes and walks issue statuses. Two on one project can move a tag, publish a node twice, or race each other's Back-to-DEV, and the damage is public and hard to reverse.
 
 **Rules carry their origin.** The public API-line agent does not say "check per-job status"; it says why: "Several drupalci jobs are `allow_failure: true` ... so a pipeline reports success while those jobs are red." The next person, or the next model, keeps a rule whose reason they can read.
 
 **Evidence before "done".** "A redirect is not a saved node." "A mirror script's own summary is not proof." "Verify before claiming done (API pipeline status, tag in both remotes, release node renders, work item closed with labels + comment)." The agent's report gives the tag and its commit, the push confirmations, the release URL and the closed issues, each as a full link.
 
-Other projects encode their release method in tools rather than prose. release-please keeps a standing Release PR "kept up-to-date as additional work is merged"; merging it tags and releases. semantic-release reads the commits since the last tag, computes the bump and publishes. Changesets lets each pull request declare its own bump in a small file. Each is a release method written for a machine. An agent file is the same idea for the steps that no tool covers: the browser-only release form, the status walk, the judgement about a red end-of-life branch, and the question to the owner.
+Other projects write their release method into tools instead of prose. release-please keeps a standing Release PR "kept up-to-date as additional work is merged"; merging it tags and releases. semantic-release reads the commits since the last tag, computes the bump and publishes. Changesets lets each pull request declare its own bump in a small file. Each is a release method written for a machine. An agent file is the same idea for the steps that no tool covers: the browser-only release form, the status walk, the judgement about a red end-of-life branch, and the question to the owner.
 
 ## Chapter Summary
 
@@ -13507,15 +13692,15 @@ Other projects encode their release method in tools rather than prose. release-p
 
 ---
 
-A release note is read once, on the day. A changelog is read for years, by someone who needs to know when a thing changed and why: a developer bisecting a regression, a site owner planning an upgrade across five versions, a maintainer asked whether a fix ever reached an older line. The release note answers "what is new". The changelog answers "what happened, in order".
+A release note is read once, on the day. A changelog is read for years, by someone who needs to know when something changed and why: a developer bisecting a regression, a site owner planning an upgrade across five versions, a maintainer asked whether a fix reached an older line. The release note answers "what is new". The changelog answers "what happened, in order".
 
-Chapter 6, Writing the Release Notes, covers the note. Chapter 9, Post-Release and Back to DEV, shows the roll-forward commit. This chapter is about the file itself: who reads it, why every branch keeps its own, how the `[Unreleased]` section moves forward, how to draft it from git history without letting git history write it, and what the real CHANGELOG.md files of a large distribution show after years of use. It ends with a checklist.
+Chapter 6, Writing the Release Notes, covers the note. Chapter 9, Post-Release and Back to DEV, shows the roll-forward commit. This chapter is about the file itself: who reads it, why every branch keeps its own, how the `[Unreleased]` section moves forward, how to draft it from git history without letting git history write it, and what the CHANGELOG.md files of a large distribution show after years of use. It ends with a checklist.
 
 ---
 
 ## Two readers, two documents
 
-The changelog and the release note look alike and serve different people. Keep a Changelog 1.1.0 defines the file plainly: "a curated, chronologically ordered list of notable changes for each version of a project".
+The changelog and the release note look alike but serve different people. Keep a Changelog 1.1.0 defines the file plainly: "a curated, chronologically ordered list of notable changes for each version of a project".
 
 | | Release note | Changelog |
 |---|---|---|
@@ -13525,13 +13710,13 @@ The changelog and the release note look alike and serve different people. Keep a
 | Lives | release page (drupal.org node, GitHub release, blog) | a file in the repository, per branch |
 | Tone | short, outcome first, install line | complete, one line per change, linked |
 
-Big projects keep both, and say so. Kubernetes compiles `CHANGELOG/CHANGELOG-1.37.md`, and its GitHub release only links to it: "See the CHANGELOG for more details." PHP publishes an announcement page per minor version, with before-and-after code, and a separate ChangeLog generated from the `NEWS` file, one line per change, each ending with its author. Ruby on Rails keeps a CHANGELOG per gem and builds each GitHub release by concatenating them. Laravel mirrors its weekly GitHub releases in a `CHANGELOG.md` that carries an "[Unreleased]" compare link at the top.
+Big projects keep both. Kubernetes compiles `CHANGELOG/CHANGELOG-1.37.md`, and its GitHub release only links to it: "See the CHANGELOG for more details." PHP publishes an announcement page per minor version, with before-and-after code, and a separate ChangeLog generated from the `NEWS` file, one line per change, each ending with its author. Ruby on Rails keeps a CHANGELOG per gem and builds each GitHub release by concatenating them. Laravel mirrors its weekly GitHub releases in a `CHANGELOG.md` that carries an "[Unreleased]" compare link at the top.
 
 My own practice has the same two layers. The release node or GitHub release is the note. CHANGELOG.md in the repository is the record, and every note of the distribution I have released since 2016 links to it under "Updated Change log file" (128 notes carry that line, Chapter 4, Thirteen Years of Release Notes). The patches packages make the split strict: the GitHub release is a bare list, and "that narrative belongs in the CHANGELOG and in the issue itself".
 
 ## One file per branch
 
-A project with several maintained lines keeps one CHANGELOG.md on each release branch, and each file describes only its own branch. The rule fits in one line: one CHANGELOG.md per branch, and a file on branch X reflects only branch X.
+A project with several maintained lines keeps one CHANGELOG.md per release branch, and a file on branch X describes only branch X.
 
 The reason is practical. A fix released as 10.1.5 and 11.0.5 on the same day (Chapter 10, Ladders, Lines and Weekly Trains) is one change with two version numbers. A single file across branches has to interleave `11.0.5`, `10.1.5`, `11.0.4` and `10.1.4` by date, and a reader on 10.1.x must skip every other heading. A file per branch reads straight down. Symfony does the same at another scale, with one `CHANGELOG-X.Y.md` per minor version in the repository root.
 
@@ -13557,25 +13742,25 @@ uses Semantic Versioning.
 [11.4.1]: https://example.com/acme/shopdemo-patches/compare/11.4.0...11.4.1
 ```
 
-The header is also where a branch file goes wrong first. When a new branch is cut from an old one, its CHANGELOG.md comes along with the old branch's name. As of December 2026, the `12.0.x` branch of webship/patches lists `12.0.17` down to its first 12.0 tags under a header that still reads "Changelog: webship/patches (`11.0.x`)". The entries are right; the title is a copy. When I cut a branch, the header changes in the same commit.
+The header is also where a branch file first goes wrong. A new branch cut from an old one brings the old branch's CHANGELOG.md, name and all. As of December 2026, the `12.0.x` branch of webship/patches lists `12.0.17` down to its first 12.0 tags under a header that still reads "Changelog: webship/patches (`11.0.x`)". The entries are right; the title is a copy. When I cut a branch, the header changes in the same commit.
 
 ## `[Unreleased]` on top, and the roll-forward
 
-Keep a Changelog asks to "Keep an `Unreleased` section at the top". It is the one section that changes every week, and its life has three steps.
+Keep a Changelog asks you to "Keep an `Unreleased` section at the top". It is the one section that changes every week. Its life has three steps.
 
 **Every change adds its line.** The merge request that makes a change adds its entry under `[Unreleased]`, in the same commit. The `AGENTS.md` file I ship in version-style packages tells every AI agent in the repository the same thing: read CHANGELOG.md first, "add an `## [Unreleased]` entry on every change", keep the commit format, never bump or tag without approval. A person reads the same file. The entry is written while the author still remembers why.
 
 **The release moves it.** In the release-prep merge request (Chapter 7, Pre-Release: The Gates Before the Tag), the `[Unreleased]` items move under `## [X.Y.Z] - YYYY-MM-DD`, an empty `[Unreleased]` stays on top, and the compare links at the bottom move with them. For a package whose release has no prep commit (a tag-only patches package on GitHub), the move is a small pull request after the tag, for example `docs: Add the 11.0.4 changelog entry` (webship/patches #91, merged 2026-11-22).
 
-**What shipped is never changed.** A released section records what a version contained. Its wording may be made clearer, but a change is never moved into or out of a version after the tag, the way Semantic Versioning treats a broken release: never modify the released version.
+**What shipped is never changed.** A released section records what a version contained. Its wording may become clearer, but no change moves into or out of a version after the tag. Semantic Versioning says the same of a broken release: never modify the released version.
 
-The step that gets skipped is the second one, and only for packages that move it after the tag. As of December 2026 the `11.4.x` branch of webship/drupal-patches still holds, under `[Unreleased]`, the one change that shipped as 11.4.1 on 2026-10-01, and it has no `[11.4.1]` or `[11.4.0]` heading at all. The GitHub release exists; the record does not say so. A roll-forward that is "optional, via PR", as the release agents put it, is the first step to be forgotten. My rule since: the roll-forward pull request is opened in the same hour as the release, and the release is not reported done until it exists.
+The step that gets skipped is the second, and only for packages that move it after the tag. As of December 2026 the `11.4.x` branch of webship/drupal-patches still holds, under `[Unreleased]`, the one change that shipped as 11.4.1 on 2026-10-01, and it has no `[11.4.1]` or `[11.4.0]` heading at all. The GitHub release exists; the record does not say so. A roll-forward that is "optional, via PR", as the release agents put it, is the first step forgotten. My rule since: the roll-forward pull request opens within the hour of the release, and the release is not done until it exists.
 
 ## Generating a draft from git history
 
-Keep a Changelog is blunt about the shortcut: "Using commit log diffs as changelogs is a bad idea: they're full of noise." That is true of a log full of `wip` and `fix typo`. It is less true of a log where every subject is an issue title in the form `type: #issue Summary` (Chapter 16, Commit Messages), squashed one per merge request. Such a log is already a list of changes. It needs grouping, filtering and an editor, not a rewrite.
+Keep a Changelog is plain about the shortcut: "Using commit log diffs as changelogs is a bad idea: they're full of noise." That is true of a log full of `wip` and `fix typo`. It is less true of a log where every subject is an issue title in the form `type: #issue Summary` (Chapter 16, Commit Messages), squashed one per merge request. Such a log is already a list of changes. It needs grouping, filtering and an editor, not a rewrite.
 
-So I generate a **draft** and edit it. The method, which I also keep as an AI agent so a person and a robot run the same steps:
+So I generate a **draft** and edit it. I also keep the method as an AI agent, so a person and a robot run the same steps:
 
 1. **Work in a fresh clone** with every tag fetched, never in someone's working copy.
 2. **Find the release branches**, named `MAJOR.MINOR.x`.
@@ -13585,9 +13770,9 @@ So I generate a **draft** and edit it. The method, which I also keep as an AI ag
 6. **One pull request per branch**, titled like `docs: #<issue> Add CHANGELOG.md for the <branch> branch`, with the Checkpoints at the end.
 7. **On a release, regenerate on the release branch** as part of the release change, so the new tag lands under its own heading.
 
-I add two steps to the generation, because a draft is not a changelog. **Drop the release plumbing**: "Back to DEV", the release commit itself and changelog housekeeping are not changes (Chapter 6). And **group by kind**, so the draft arrives in Keep a Changelog sections instead of date order.
+I add two steps, because a draft is not a changelog. **Drop the release plumbing**: "Back to DEV", the release commit itself and changelog housekeeping are not changes (Chapter 6). And **group by kind**, so the draft arrives in Keep a Changelog sections instead of date order.
 
-The script below does all of that. It needs only bash and git. Run it in a clone with every tag fetched:
+The script below does all of that with bash and git. Run it in a clone with every tag fetched:
 
 ```bash
 #!/usr/bin/env bash
@@ -13698,15 +13883,15 @@ bash changelog-draft.sh 11.4.x https://github.com/webship/drupal-patches
 [11.4.0]: https://github.com/webship/drupal-patches/releases/tag/11.4.0
 ```
 
-Compare it with the line the maintainer actually wrote for that change in the branch's file: "Remove the Drupal Core patch for #3465033 from Drupal 11.4.9 on: core #3507570, committed to 11.4.x after 11.4.8, rewrites `AddItemToToolbar` and handles the divider; the patch no longer applies. This release requires `drupal/core >=11.4.9 <11.5`, so sites on 11.4.8 and older keep 11.4.0 with the patch." The draft has the right version, date, section and subject. Only a person could add the second sentence, and the second sentence is the one a site owner on 11.4.8 needs. That is the division of labour: the script finds every change and puts it in the right place; the editor adds the consequence.
+Compare it with the line the maintainer actually wrote for that change in the branch's file: "Remove the Drupal Core patch for #3465033 from Drupal 11.4.9 on: core #3507570, committed to 11.4.x after 11.4.8, rewrites `AddItemToToolbar` and handles the divider; the patch no longer applies. This release requires `drupal/core >=11.4.9 <11.5`, so sites on 11.4.8 and older keep 11.4.0 with the patch." The draft has the right version, date, section and subject. Only a person could add the second sentence, and it is the one a site owner on 11.4.8 needs. That is the split: the script finds every change and puts it in place; the editor adds the consequence.
 
-Three limits of a generated draft, so nobody trusts it too far:
+Three limits of a generated draft:
 
 - **The draft is only as good as the subjects.** A subject that says `Update composer.json` produces an entry that says nothing. The fix is upstream, in the issue title (Chapter 13, Notifications and the Issue Title).
 - **Merge-commit repositories differ.** The script lists non-merge commits, which is right for squash merges. A project that merges with merge commits and keeps every work-in-progress commit needs `--first-parent` and the merge subjects instead.
 - **Links need full URLs in a file.** GitHub turns `#14` into a link in an issue, a pull request or a release body, but not inside a Markdown file in the repository. So a bare `#N` belongs only where GitHub links it, never in a file such as `CHANGELOG.md`. The webship/patches file links every number in full: `[#3070343](https://www.drupal.org/i/3070343)`.
 
-Other ecosystems solved the same problem with tools, and each makes a different choice about who writes the line:
+Other ecosystems solved the same problem with tools. Each makes a different choice about who writes the line:
 
 | Tool or practice | Who writes the line | When | Used by |
 |---|---|---|---|
@@ -13719,11 +13904,11 @@ Other ecosystems solved the same problem with tools, and each makes a different 
 | drupal-mrn | the commit subject and its credits | at release | Drupal contrib |
 | `[Unreleased]` in the same MR | the MR author, in CHANGELOG.md | at merge | Laravel, Tailwind CSS, my packages |
 
-The survey of tools and libraries behind Chapter 20 reached a conclusion that fits my experience: "Let contributors write their own release note at PR time." CPython's devguide gives the rule for that line: "Start with a verb in the imperative mood that says what kind of change it is", and "A good `NEWS` entry is one or two sentences long." A generator is the safety net that finds the change nobody wrote down.
+The survey of tools and libraries behind Chapter 20 reached a conclusion that matches mine: "Let contributors write their own release note at PR time." CPython's devguide gives the rule for that line: "Start with a verb in the imperative mood that says what kind of change it is", and "A good `NEWS` entry is one or two sentences long." A generator is the safety net that finds the change nobody wrote down.
 
 ## What a large distribution's changelogs show
 
-Advice about changelogs is cheap. On 2026-12-09 I read every CHANGELOG file of the large Drupal distribution I have released since 2016: its profile, its project template, its modules, recipes, site templates and themes, and its two patches packages. That is 136 repositories and 683 branches, of which 388 are release branches. Every file was read on every release branch, measured by script, and checked against its git history. A spot check of ten files on the canonical GitLab matched the GitHub mirrors.
+Advice about changelogs is cheap, so I measured. On 2026-12-09 I read every CHANGELOG file of the large Drupal distribution I have released since 2016: its profile, its project template, its modules, recipes, site templates and themes, and its two patches packages. That is 136 repositories and 683 branches, of which 388 are release branches. Every file was read on every release branch, measured by script, and checked against its git history. A spot check of ten files on the canonical GitLab matched the GitHub mirrors.
 
 ### Who keeps one
 
@@ -13737,7 +13922,7 @@ Advice about changelogs is cheap. On 2026-12-09 I read every CHANGELOG file of t
 | The project template | on 3 of 11 branches, two formats | 2026-07-12 |
 | The classic modules and every theme | never, on any branch | none |
 
-For the classic modules and the themes, the drupal.org release node is the only record. A one-bullet note ("task: #3641969 Use caret constraints with ^11.4 || ^12.0 to allow Drupal 11.5 and Drupal 12") is all the history a reader gets. For a one-line change that is enough. For the reader who needs the reason, it is not.
+For the classic modules and the themes, the drupal.org release node is the only record. A one-bullet note ("task: #3641969 Use caret constraints with ^11.4 || ^12.0 to allow Drupal 11.5 and Drupal 12") is all the history a reader gets. For a one-line change that is enough. For a reader who needs the reason, it is not.
 
 ### Four formats in one family
 
@@ -13751,11 +13936,11 @@ The same product family writes four kinds of heading:
 ## [9.2.5] - 2026-11-23                   the same template, on another branch
 ```
 
-The profile's own format is older than Keep a Changelog 1.0 (2017-06). It uses the five sections of my release notes ("Highlighted important changes since", "Added since", "Changed since", "Updates since", "Fixes since"), and in nine years it has never carried a date in a heading or an `[Unreleased]` section: the file was written in the release-prep commit, not as work landed. The recipes use Keep a Changelog 1.1.0 with ISO dates, `[Unreleased]` on top and complete compare links at the bottom. Nothing is wrong with any single format. Four of them mean a reader learns the file again for each package.
+The profile's own format is older than Keep a Changelog 1.0 (2017-06). It uses the five sections of my release notes ("Highlighted important changes since", "Added since", "Changed since", "Updates since", "Fixes since"), and in nine years it has never carried a date in a heading or an `[Unreleased]` section: the file was written in the release-prep commit, not as work landed. The recipes use Keep a Changelog 1.1.0 with ISO dates, `[Unreleased]` on top and complete compare links at the bottom. No single format is wrong. With four, a reader learns the file again for each package.
 
 ### What the files are good at
 
-**The changelog is the fuller record.** Compared version by version with the release nodes, the recipe changelogs say more. One admin recipe's 1.0.7 release node has one bullet: stop granting the authenticated role admin permissions. Its changelog names the five permissions, why the editorial roles keep them, and the step an existing site must take: "Recipes cannot revoke permissions, so existing sites keep them until an admin runs `drush role:perm:remove authenticated '…'`." That sentence is the one a site owner needs, and it is only in the file.
+**The changelog is the fuller record.** Compared version by version with the release nodes, the recipe changelogs say more. One admin recipe's 1.0.7 release node has one bullet: stop granting the authenticated role admin permissions. Its changelog names the five permissions, why the editorial roles keep them, and the step an existing site must take: "Recipes cannot revoke permissions, so existing sites keep them until an admin runs `drush role:perm:remove authenticated '…'`." A site owner needs that sentence, and it is only in the file.
 
 **The project template's changelog is a bill of materials.** Each version opens with one sentence of what the tag locks: "Ships [the distribution] 11.0.4 on Drupal core 11.4.13, with the starter site template at 1.0.13." The component note is the atom, the distribution note rolls the atoms up, and the template's changelog says which atoms a tag ships.
 
@@ -13763,7 +13948,7 @@ The profile's own format is older than Keep a Changelog 1.0 (2017-06). It uses t
 
 ### Where they drift
 
-The same reading found the gaps. I list them because every one of them is a rule in this chapter now.
+The same reading found the gaps. Each one is now a rule in this chapter.
 
 - **The busy day skips the file.** On 2026-11-27 the distribution released 11.0.5, 10.1.5 and 9.2.4 on the same day, and its project template released three versions with them. None of the six has a changelog section. The 11.0.5 tag's own CHANGELOG.md ends at 11.0.4. The release notes are complete; the record stops a version short on every line.
 - **A stale `[Unreleased]`.** An AI module's file stops at 2.0.15 while 2.0.16 and 2.0.17 are tagged, under an empty `[Unreleased]`. Another module's `[Unreleased]` still lists work that shipped in two later releases. The core patches package's files were generated once, on 2026-07-06, and never rolled forward: on all nine branches the newest tag has no section, and its commits sit under `[Unreleased]`.
@@ -13774,13 +13959,13 @@ The same reading found the gaps. I list them because every one of them is a rule
 
 ### Generated, then written
 
-The two patches packages tell the most useful story. Both files were generated from git history on 2026-07-02, one per branch, under a rule never to hand-edit a released section but to regenerate it. The modules patches package then broke the rule. Its maintainers rewrote each generated line into a paragraph: what broke, which patch, what a site on an older version should do. The file became far more useful, and a roll-forward commit after every release keeps it current (`docs: Roll CHANGELOG.md into the 11.0.65 and 11.0.66 releases`). Its header still says "Generated from git history", which is no longer true. The core patches package kept the rule and went stale.
+The two patches packages teach the most. Both files were generated from git history on 2026-07-02, one per branch, under a rule never to hand-edit a released section but to regenerate it. The modules patches package then broke the rule. Its maintainers rewrote each generated line into a paragraph: what broke, which patch, what a site on an older version should do. The file became much more useful, and a roll-forward commit after every release keeps it current (`docs: Roll CHANGELOG.md into the 11.0.65 and 11.0.66 releases`). Its header still says "Generated from git history", which is no longer true. The core patches package kept the rule and went stale.
 
-The lesson I took is the method of the previous section: generate the draft, so nothing is missed, and let a person write the consequence before the release. After the release, the shipped facts stay; the wording may be improved, and the header must say how the file is made.
+My lesson is the method of the previous section: generate the draft so nothing is missed, and let a person write the consequence before the release. After the release the shipped facts stay, the wording may improve, and the header says how the file is made.
 
 ### The components' release notes
 
-The changelogs are half of the record. The other half is the release notes of the components themselves, and there are many more of them. Between 2016 and 2026 I wrote 3,792 release nodes for 87 components of the distribution, about eighteen for every release of the distribution itself, and 1,075 of them in 2026 alone. Most are one bullet: between 63 and 80 per cent in every year.
+The changelogs are half of the record. The other half is the components' own release notes, and there are many more of them. Between 2016 and 2026 I wrote 3,792 release nodes for 87 components of the distribution, about eighteen for every release of the distribution itself, and 1,075 of them in 2026 alone. Most are one bullet: between 63 and 80 per cent in every year.
 
 Their history follows the distribution's notes with a lag of a few months. They began as commit lines with "from A to B" (2016), grew launch pages with screenshots for new components (2018), settled into a one-line update ledger with short issue links (2020 to 2024), gained a frame of badges, a documentation box and a local setup block (2025), and in 2026 became the house bullet, `type: #issue Summary` in the imperative, with the pipeline and the test report of the tagged commit. The change text stayed short; the frame around it grew.
 
@@ -13819,7 +14004,7 @@ The release note is the announcement and the proof of one release: the install c
 
 ## The entry itself
 
-One line per change, in the same words as the issue title and the commit subject. The settled rule of this book (Chapter 16) is that one summary serves as the issue title, the commit subject and the release-note line; the changelog entry is the fourth use of it. In my files:
+One line per change, in the words of the issue title and the commit subject. The rule of this book (Chapter 16) is that one summary serves as the issue title, the commit subject and the release-note line; the changelog entry is its fourth use. In my files:
 
 - **The form is `type: #issue Summary`**, imperative, no trailing period in the subject part. Kubernetes asks for the past tense; Webship writes the imperative because the entry is the commit subject. Choose one per project.
 - **The section comes from the kind of change**: `feat` to Added, `fix` to Fixed, a removal to Removed, a version bump or a behaviour change to Changed. A distribution that moves many dependencies may keep a separate Updates section, as my release notes have since 2017 (Chapter 6).
@@ -14857,7 +15042,7 @@ Each category opens with a short table of release methods, then one block per pr
 
 - Release notes: https://support.microsoft.com/help/5135566 ; https://learn.microsoft.com/en-us/windows/release-health/ ; https://learn.microsoft.com/en-us/windows/release-health/release-information
 - Process and support: https://learn.microsoft.com/en-us/windows/deployment/update/release-cycle ; https://learn.microsoft.com/en-us/windows-insider/flighting ; https://learn.microsoft.com/troubleshoot/windows-server/installing-updates-features-roles/known-issue-rollback (browser only)
-- Security: https://msrc.microsoft.com/update-guide/acknowledgement (browser only) ; https://www.microsoft.com/en-us/msrc/cvd (browser only) ; https://www.microsoft.com/en-us/msrc/faqs-security-update-guide (browser only) ; https://www.microsoft.com/security/blog/2025/03/13/how-msrc-coordinates-vulnerability-research-and-disclosure-while-building-community/ (browser only)
+- Security: https://msrc.microsoft.com/update-guide/acknowledgement (browser only) ; https://www.microsoft.com/en-us/msrc/cvd (browser only) ; https://www.microsoft.com/en-us/msrc/faqs-security-update-guide (browser only)
 
 ### macOS
 
@@ -15303,7 +15488,7 @@ Rust's six-week train is listed under Languages and runtimes, and Kubernetes' re
 
 ### ISO/IEC 20000-1 and 20000-2
 
-- Process and support: https://www.iso.org/standard/70636.html (browser only) ; https://standards.iteh.ai/catalog/standards/iso/903ab242-c4e0-41ca-b2fb-a5cbac49ea20/iso-iec-20000-1-2018 (browser only) ; https://www.bsigroup.com/globalassets/localfiles/en-ca/Resources%20ca/IT%20service/iso-iec-20000-1-mapping-guide-standard-3yr.pdf (browser only) ; https://iteh.es/catalog/standards/iso/6f20b9c3-c68b-48c9-bcad-af2f5e27ec6a/iso-iec-20000-2-2019 (browser only)
+- Process and support: https://www.iso.org/standard/70636.html (browser only) ; https://standards.iteh.ai/catalog/standards/iso/903ab242-c4e0-41ca-b2fb-a5cbac49ea20/iso-iec-20000-1-2018 (browser only) ; https://www.bsigroup.com/globalassets/localfiles/en-ca/Resources%20ca/IT%20service/iso-iec-20000-1-mapping-guide-standard-3yr.pdf (browser only) ; https://en.wikipedia.org/wiki/ISO/IEC_20000
 
 ### ITIL 4
 
@@ -15841,7 +16026,7 @@ Every platform below has a webship-js steps pack, a Webship Workspace plugin, or
 
 ---
 
-The terms below are used across the book. Each entry gives the meaning in which the book uses the word; where projects differ, the entry says so. Chapter numbers point to the fuller treatment.
+These terms are used across the book. Each entry gives the meaning the book uses; where projects differ, the entry says so. Chapter numbers point to the fuller treatment.
 
 ## A
 
@@ -15851,11 +16036,11 @@ The terms below are used across the book. Each entry gives the meaning in which 
 
 **AI-Generated.** A one-line trailer, `AI-Generated: Yes`, that discloses AI help in a commit or a merge or pull request. It belongs there, never in a release note.
 
-**Alpha.** The first pre-release rung. Features are still arriving and anything may change; it is for early testers only.
+**Alpha.** The first pre-release rung. Features are still arriving and anything may change. It is for early testers only.
 
 **Annotated tag.** A git tag stored as its own object, with a message, the tagger's name and a date. Releases should use annotated tags, not lightweight ones.
 
-**Artefact.** A file that a release delivers for people to install: a tarball, a package in a registry, a binary, a PDF. Good artefacts come with checksums and, where possible, signatures.
+**Artefact.** A file a release delivers for people to install: a tarball, a package in a registry, a binary, a PDF. Good artefacts come with checksums and, where possible, signatures.
 
 ## B
 
@@ -15899,7 +16084,7 @@ The terms below are used across the book. Each entry gives the meaning in which 
 
 **Conventional Commits.** A specification for commit subjects of the form `type(scope): description`, with `!` or a `BREAKING CHANGE:` footer for breaking changes. Version 1.0.0 is the base of the commit standard this book recommends.
 
-**Coordinated disclosure.** Fixing a vulnerability in private and publishing the fix and the advisory together, on an agreed date. The waiting period is the embargo.
+**Coordinated disclosure.** Fixing a vulnerability out of public view and publishing the fix and the advisory together, on an agreed date. The waiting period is the embargo.
 
 **Critical Patch Update.** Oracle's quarterly security release, on the third Tuesday of January, April, July and October.
 
@@ -15923,7 +16108,7 @@ The terms below are used across the book. Each entry gives the meaning in which 
 
 ## E
 
-**Embargo.** The period during which a vulnerability is known to a few people and kept private while a fix is prepared. Published ceilings range from 7 days (Linux kernel, extendable to 14) to 90 days (Project Zero).
+**Embargo.** The period in which a vulnerability is known to a few people and kept confidential while a fix is prepared. Published ceilings range from 7 days (Linux kernel, extendable to 14) to 90 days (Project Zero).
 
 **End of life.** The date after which a line receives no more fixes, not even for security. Also written EOL.
 
@@ -16039,7 +16224,7 @@ The terms below are used across the book. Each entry gives the meaning in which 
 
 **SRU.** Stable Release Update: Ubuntu's process for changing a released version. Its template requires Impact, Test Plan and "Where problems could occur", and never accepts "None" as the risk.
 
-**Stability statement.** A section of a note that says honestly how far a release can be relied on: "Only for testing!", or which upstream packages a stable release still depends on (Chapter 3).
+**Stability statement.** A section of a note that says how far a release can be relied on: "Only for testing!", or which upstream packages a stable release still depends on (Chapter 3).
 
 **Staged rollout.** Increasing the share of users who get an update in steps, watching for problems between them. Google Play's version can be halted but not reversed.
 
@@ -16078,18 +16263,18 @@ The terms below are used across the book. Each entry gives the meaning in which 
 
 ---
 
-These are the texts behind the book, grouped by subject. Each one is worth reading in full. All links were checked on 2026-12-09; when one moves, start from the publisher's home page.
+These are the texts behind the book, grouped by subject. Each is worth reading in full. All links were checked on 2026-12-09; if one moves, start from the publisher's home page.
 
 ## Release engineering and delivery
 
-- **Site Reliability Engineering, "Release Engineering"**: how Google treats releasing as its own engineering discipline, with hermetic builds and repeatable release processes. https://sre.google/sre-book/release-engineering/
+- **Site Reliability Engineering, "Release Engineering"**: how Google treats releasing as its own discipline, with hermetic builds and repeatable release processes. https://sre.google/sre-book/release-engineering/
 - **Site Reliability Engineering, "Reliable Product Launches at Scale"**: launch checklists and the questions to answer before anything goes out. https://sre.google/sre-book/reliable-product-launches/
 - **The Site Reliability Workbook, "Canarying Releases"**: how to expose a change to a small share of traffic first and judge it before promotion. https://sre.google/workbook/canarying-releases/
 - **Site Reliability Engineering, "Postmortem Culture"**: the blameless review after a release goes wrong. https://sre.google/sre-book/postmortem-culture/
 - **Martin Fowler, "CanaryRelease"**: the short definition of a canary release and when to use it. https://martinfowler.com/bliki/CanaryRelease.html
 - **Martin Fowler, "BlueGreenDeployment"**: two identical environments and a switch, for a release and a rollback in one step. https://martinfowler.com/bliki/BlueGreenDeployment.html
 - **"Feature Toggles" (martinfowler.com)**: the kinds of toggles, how to manage them, and the carrying cost of leaving them in. https://martinfowler.com/articles/feature-toggles.html
-- **DORA metrics guide**: the measures of a release system, so that improvement is visible rather than claimed. https://dora.dev/guides/dora-metrics/
+- **DORA metrics guide**: the measures of a release system, so improvement is shown, not claimed. https://dora.dev/guides/dora-metrics/
 
 ## Versioning and changelogs
 
@@ -16151,9 +16336,9 @@ These are the texts behind the book, grouped by subject. Each one is worth readi
 
 ---
 
-This appendix holds the files that Chapters 28 to 30 refer to, ready to copy into a repository, a project's settings or a tracker. Each section is headed by the path where the file lives. The sample names are generic (ShopDemo, acme/shopdemo, Jane Doe); replace them with your own. Every file ends with, or follows, the same fifteen Checkpoints of Chapter 15, so an issue opened from a form, a merge request opened by hand and one opened by an AI agent read the same.
+This appendix holds the files Chapters 28 to 30 refer to, ready to copy into a repository, a project's settings or a tracker. Each section is headed by the file's path. The sample names are generic (ShopDemo, acme/shopdemo, Jane Doe); replace them with your own. Every file ends with, or follows, the fifteen Checkpoints of Chapter 15, so an issue from a form, a merge request opened by hand and one opened by an AI agent read the same.
 
-The public originals, from which these were adapted, are in the `webship-issue-templates` skill of github.com/webship/ai-agents. Copy the files rather than retyping them: a list typed by hand loses lines, as Chapter 15 shows.
+The public originals are in the `webship-issue-templates` skill of github.com/webship/ai-agents. Copy the files instead of retyping them: a list typed by hand loses lines, as Chapter 15 shows.
 
 ---
 
@@ -16164,7 +16349,7 @@ The public originals, from which these were adapted, are in the `webship-issue-t
 | `docs/checkpoints.md` | Any | The fifteen lines in three forms |
 | `.github/ISSUE_TEMPLATE/fix.md` | GitHub | A bug report with steps |
 | `.github/ISSUE_TEMPLATE/addition.md` | GitHub | Add, Change, Update and Remove orders |
-| `.github/ISSUE_TEMPLATE/config.yml` | GitHub | Turns off blank issues, sends security reports to private reporting |
+| `.github/ISSUE_TEMPLATE/config.yml` | GitHub | Turns off blank issues, sends security reports to vulnerability reporting |
 | `.github/pull_request_template.md` | GitHub | The pull request body |
 | `.gitlab/issue_templates/Fix.md` | GitLab | A bug report with Gherkin steps |
 | `.gitlab/issue_templates/Addition.md` | GitLab | The other orders |
@@ -16235,7 +16420,7 @@ A line that does not apply, on a forge whose checkboxes have no third state:
 
 ## `.github/ISSUE_TEMPLATE/fix.md`
 
-The title is pre-filled with the order's verb, so the reporter starts with "Fix" and adds the object.
+The title starts with the order's verb, so the reporter begins with "Fix" and adds the object.
 
 ```markdown
 ---
@@ -16329,19 +16514,19 @@ assignees: ''
 
 ## `.github/ISSUE_TEMPLATE/config.yml`
 
-No blank issues, and a link that sends security reports to the repository's private vulnerability reporting instead of the public queue (Chapter 28).
+No blank issues, and a link that sends security reports to the repository's vulnerability reporting instead of the public queue (Chapter 28).
 
 ```yaml
 blank_issues_enabled: false
 contact_links:
   - name: Report a security vulnerability
     url: https://github.com/acme/shopdemo/security/advisories/new
-    about: Never in a public issue. Report it privately here.
+    about: Never in a public issue. Report it in confidence here.
 ```
 
 ## `.github/pull_request_template.md`
 
-The description shape of Chapter 29: summary, issue link, notes, tests, AI line, Checkpoints last. The first two Checkpoints are ticked, because a pull request exists only after its issue and its change.
+The description shape of Chapter 29: summary, issue link, notes, tests, AI line, Checkpoints last. The first two Checkpoints are ticked: a pull request exists only after its issue and its change.
 
 ```markdown
 <!-- One paragraph: what changes and why. -->
@@ -16376,7 +16561,7 @@ AI-Generated: Yes
 
 ## `.gitlab/issue_templates/Fix.md`
 
-GitLab renders the task items as real checkboxes. The steps to reproduce are a Gherkin skeleton, so they can become the automated test of the fix.
+GitLab shows the task items as real checkboxes. The steps to reproduce are a Gherkin skeleton, so they can become the fix's automated test.
 
 ~~~markdown
 ### Problem/Motivation
@@ -16499,7 +16684,7 @@ AI-Generated: Yes
 
 ## `issue-summary-template.html`
 
-For a project on the drupal.org node queue: paste it into the project's edit form, Issue settings, **Custom issue summary template**. It is HTML because a drupal.org issue node is HTML. The marks start with only the first line done.
+For a project on the drupal.org node queue: paste it into the project's edit form, Issue settings, **Custom issue summary template**. It is HTML because a drupal.org issue node is HTML. Only the first mark starts done.
 
 ```html
 <h3 id="summary-problem-motivation">Problem/Motivation</h3>
@@ -16581,7 +16766,7 @@ For the same edit form, **Submission guidelines**, shown above the issue form. K
 
 ## `.gitmessage`
 
-A commit template that puts the format in front of the person writing. Install it once per clone with `git config commit.template .gitmessage`. Git drops the lines that start with `#`.
+A commit template that shows the format to the person writing. Install it once per clone with `git config commit.template .gitmessage`. Git drops the lines that start with `#`.
 
 ```text
 type: #id Summary in the imperative, under 72 characters
@@ -16641,7 +16826,7 @@ A ticket body for a tracker such as Jira. The body is the request; findings, ver
 * N/A
 ```
 
-Some trackers turn Markdown checkboxes into plain bullets that read `[x] Foo`. Convert them to the tracker's own task list after creating the ticket, and never send the body as Markdown again afterwards, or the ticked states are lost.
+Some trackers turn Markdown checkboxes into plain bullets that read `[x] Foo`. Convert them to the tracker's own task list after creating the ticket, and never send the body as Markdown again, or the ticked states are lost.
 
 ## `tracker/comment.md`
 
@@ -16739,7 +16924,7 @@ The fourth ticket prompt, "Tell me", is read-only and is printed in full in Chap
 
 ## Release templates
 
-The files below are the release side of the same method: the Plan issue, the release note for each kind of package, the release page fields, the closing comment and the Back to DEV merge request. Chapters 5, 6, 8, 9 and 30 explain them; here they are as files. Replace ShopDemo, the versions and the issue numbers with your own.
+The files below are the release side of the same method: the Plan issue, the release note for each kind of package, the release page fields, the closing comment and the Back to DEV merge request. Chapters 5, 6, 8, 9 and 30 explain them. Replace ShopDemo, the versions and the issue numbers with your own.
 
 ## `release/plan-issue.md`
 
@@ -16912,7 +17097,7 @@ No behaviour changes. The pipeline must be green before merge.
 - Webship AI agents: the agents that use them. https://github.com/webship/ai-agents
 - Drupal, The format of the Git commit message: the commit types. https://www.drupal.org/node/3586390
 - Conventional Commits 1.0.0. https://www.conventionalcommits.org/en/v1.0.0/
-- GitHub, Repository security advisories: private reporting. https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/repository-security-advisories
+- GitHub, Repository security advisories: reporting out of public view. https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/repository-security-advisories
 
 
 ---
@@ -16921,7 +17106,7 @@ No behaviour changes. The pipeline must be green before merge.
 
 ---
 
-Rajab Natshah writes and releases open-source software, and has done Drupal release work since 2013. Since his first drupal.org release node on 2013-10-02, he has authored about 5,262 release nodes there, across modules, themes, distributions, recipes and site templates.
+Rajab Natshah writes and releases open-source software, and has done Drupal release work since 2013. Since his first drupal.org release node on 2013-10-02, he has written about 5,262 release nodes there, across modules, themes, distributions, recipes and site templates.
 
 Since 2016 he has released a large Drupal distribution. Every one of its releases from 8.x-4.0-alpha2 (2016-06-26) on is his: 204 of its 231 release nodes. Its notes have kept the same five-section structure since July 2017, and 127 of them link the automated functional tests and Gherkin features that ran before the release.
 
