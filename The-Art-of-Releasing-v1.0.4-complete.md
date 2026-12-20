@@ -8940,6 +8940,58 @@ My notes are curated, two-layered and upgrade-first. Kubernetes, Storybook and F
 9. **Configure the generator; do not accept its defaults.** Bootstrap's and Selenium's `release.yml`, npm's changelog sections.
 10. **Say what was withdrawn.** Zoom's retraction line.
 
+## Four more families: game engines, databases, cloud CLIs and stores
+
+The families above are the ones most web developers meet. Four more release software to millions of people, and each adds one habit worth taking.
+
+### Game engines
+
+Godot, Unreal Engine, Bevy and O3DE ship about two feature releases a year, or three to four for Bevy. Only Unity offers an LTS: "Released once a year" and "Supported for two years". Godot says the opposite plainly, "we do not provide long-term support (LTS) releases", and prints a support table with one level per row, such as "Receives fixes for security and platform support issues only."
+
+Three notes are worth copying. Godot opens each GitHub release with the kind of release in one sentence: "**Godot 4.7.2** is a maintenance release addressing stability and usability issues, and fixing all sorts of bugs." Unity puts "Known Issues" above the changes, so the reader who decides whether to upgrade reads the risks first. Bevy writes the note inside the pull request: each fragment in `_release-content/` carries `authors:` and `pull_requests:`, so credit is exact before release day, and the post opens with it: "Thanks to 227 contributors, 817 pull requests, community reviewers, and our generous donors".
+
+O3DE shows the cost of a calendar name. Its releases are named `YY.MM`, and "26.10.0" was "released on Nov 20, 2026". A name that carries a date is a promise about the date; when it slips, the note should say so.
+
+### Databases
+
+Database users plan upgrades years ahead, so the support statement is the note's first job.
+
+| Project | Long support | First line of a patch note |
+|---|---|---|
+| MySQL | LTS: 5 years premier, 3 extended | the track, LTS or Innovation, in words |
+| MariaDB | a yearly LTS, binaries for 3 years | Preview, RC or Stable |
+| DuckDB | every other version is LTS, one year | the kind of release |
+| Redis | per line | "Update urgency: `SECURITY`: There are security fixes in the release." |
+| Valkey | per line | "Upgrade urgency SECURITY: This release includes security fixes we recommend you apply as soon as possible." |
+| SQL Server | 5 years mainstream | a separate security-only (GDR) lane |
+
+Two of them changed a promise in 2026 and show how to do it. MySQL moved to calendar versions after 9.7, and "A calendar version does not determine whether a release is an Innovation or LTS release." So every note must name the track. MariaDB shortened community binaries from 5 to 3 years and printed it as a dated footnote: "For releases up to MariaDB 11.4, the binaries are released for 5 years". DuckDB publishes its dates ahead, marks them tentative, and prints each extension as an exception: "the support for DuckDB 1.4 was extended until November 17, 2026".
+
+### Cloud CLIs
+
+Cloud CLIs release often, from about weekly (gcloud, the GitHub CLI) to nearly daily (AWS CLI v2). At that pace the reader cannot read every note, so the note has to sort itself:
+
+- AWS CLI types every line: `api-change`, `bugfix`, `enhancement`.
+- Azure CLI says which months can break users: "Breaking change releases occur during the second and fourth quarters of each year." Every other month is a safe upgrade.
+- gcloud puts "Breaking Changes" first, every time.
+- OpenTofu opens each branch changelog with its end date: "The v1.13.x release series is supported until **August 1 2027**." Security fixes go to every supported line on the same day.
+- The GitHub CLI puts a short section a person wrote above the generated list: "Users are advised to update `gh` to version `v2.108.0` as soon as possible."
+
+### Stores and channels
+
+The store norms earlier in this chapter set limits on length. Their review rules matter as much. Apple's guideline 2.3.12: "Simple bug fixes, security updates, and performance improvements may rely on a generic description, but more significant changes must be listed in the notes." Google Play warns that some reviews take "up to 7 days or longer in exceptional cases". Flathub keeps the note in the package itself, `<release version="1.0.1" date="2024-01-18">`. Its rule is plain: "Release dates must not be in the future and versions must be properly ordered." Snapcraft names its ladder in the channel, `<track>/<risk>/<branch>`, with "four risk-levels: stable, candidate, beta and edge". F-Droid rebuilds the app from source and publishes the developer's signed APK only after "a proper match".
+
+### What the four families add
+
+1. Put the end-of-support date in the Plan issue and in the first line of the branch changelog (OpenTofu, DuckDB).
+2. Open the note with the kind of release and how fast to act (Godot, Redis, Valkey). Known issues next (Unity), breaking changes before the list (gcloud).
+3. Write the note and the credit inside the change (Bevy).
+4. Pass the green gate on every rung of the ladder: Preview, RC, Stable (MariaDB); edge, beta, candidate, stable (Snapcraft).
+5. Give every rebuild a new number. MySQL's fourth "Update" digit (`9.7.4.1`) and Unity's `f1` suffix exist so a build is never delivered twice under one name.
+6. Keep security fixes in their own lane, on every supported line, on the same day (SQL Server, OpenTofu, Valkey).
+7. When a promise changes, say it in the note, with the date (MariaDB, MySQL).
+8. Add a line per store to the release checklist: the "What's New" rule, the review time, the channel to promote.
+
 ## Chapter Summary
 
 - Three families of release writing exist side by side: curated changelogs, generated notes, editorial posts. The best projects run two layers.
@@ -8948,6 +9000,7 @@ My notes are curated, two-layered and upgrade-first. Kubernetes, Storybook and F
 - Kubernetes requires a release note on every user-visible pull request; Git defines the credit trailers the rest of the world reuses.
 - Applications run from Firefox's first-contributor list and Chrome's bounty lines to Spotify's silence; app stores allow 4,000 (Apple) or 500 (Google Play) characters, and "bug fixes and performance improvements" wastes them.
 - semantic-release, release-please, Changesets, GitHub's `release.yml` and GitLab's `Changelog:` trailers all work when the commit subject is already a release-note line.
+- Game engines, databases, cloud CLIs and stores add eight habits: the end date in line 1, the kind of release and its urgency first, notes written in the change, a gate on every rung, a new number for every rebuild, a security-only lane, changed promises stated with a date, and a checklist line per store.
 
 ## Further reading
 
@@ -9031,6 +9084,25 @@ My notes are curated, two-layered and upgrade-first. Kubernetes, Storybook and F
 - GitHub automatically generated release notes. https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes
 - GitLab changelogs. https://docs.gitlab.com/user/project/changelogs/
 - Co-authored-by on GitHub. https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors
+- Godot release policy. https://docs.godotengine.org/en/stable/about/release_policy.html
+- Godot releases on GitHub. https://github.com/godotengine/godot/releases
+- Unity 6 support. https://unity.com/releases/unity-6/support
+- Bevy release content fragments. https://github.com/bevyengine/bevy/tree/main/_release-content
+- O3DE release notes. https://docs.o3de.org/docs/release-notes/
+- MariaDB maintenance policy. https://mariadb.org/about/#maintenance-policy
+- DuckDB release calendar. https://duckdb.org/release_calendar
+- Valkey releases. https://github.com/valkey-io/valkey/releases
+- SQL Server servicing models. https://learn.microsoft.com/en-us/troubleshoot/sql/releases/servicing-models-sql-server
+- AWS CLI v2 changelog. https://github.com/aws/aws-cli/blob/v2/CHANGELOG.rst
+- Azure CLI support lifecycle. https://learn.microsoft.com/en-us/cli/azure/azure-cli-support-lifecycle
+- OpenTofu 1.13 changelog. https://github.com/opentofu/opentofu/blob/v1.13/CHANGELOG.md
+- GitHub CLI releases. https://github.com/cli/cli/releases
+- Apple App Review Guidelines. https://developer.apple.com/app-store/review/guidelines/
+- Flathub MetaInfo guidelines. https://docs.flathub.org/docs/for-app-authors/metainfo-guidelines
+- Snapcraft channels and tracks. https://snapcraft.io/docs/explanation/how-snaps-work/channels-and-tracks/
+- F-Droid reproducible builds. https://f-droid.org/docs/Reproducible_Builds/
+- MySQL: release model, calendar versions. https://dev.mysql.com/doc/refman/26.10/en/mysql-releases.html
+- Google Play: review times. https://support.google.com/googleplay/android-developer/answer/9859751
 
 
 ---

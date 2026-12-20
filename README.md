@@ -10,14 +10,14 @@ Beside that method stands the rest of the software world: how languages (PHP, Py
 
 ## Status
 
-**1.0.3 is the current release.** Each edition is a tagged release with its notes, a PDF and an EPUB. Please report errors and suggestions as issues.
+**1.0.4 is the current release.** Each edition is a tagged release with its notes, a PDF and an EPUB. Please report errors and suggestions as issues.
 
 ## Read the book
 
-- PDF: [The-Art-of-Releasing-v1.0.3.pdf](https://github.com/webship/the-art-of-releasing/releases/download/1.0.3/The-Art-of-Releasing-v1.0.3.pdf)
-- EPUB: [The-Art-of-Releasing-v1.0.3.epub](https://github.com/webship/the-art-of-releasing/releases/download/1.0.3/The-Art-of-Releasing-v1.0.3.epub)
-- Markdown: the chapters are in [`chapters/`](chapters/), and the whole book is in one file, `The-Art-of-Releasing-v1.0.3-complete.md`.
-- Release: [1.0.3](https://github.com/webship/the-art-of-releasing/releases/tag/1.0.3)
+- PDF: [The-Art-of-Releasing-v1.0.4.pdf](https://github.com/webship/the-art-of-releasing/releases/download/1.0.4/The-Art-of-Releasing-v1.0.4.pdf)
+- EPUB: [The-Art-of-Releasing-v1.0.4.epub](https://github.com/webship/the-art-of-releasing/releases/download/1.0.4/The-Art-of-Releasing-v1.0.4.epub)
+- Markdown: the chapters are in [`chapters/`](chapters/), and the whole book is in one file, `The-Art-of-Releasing-v1.0.4-complete.md`.
+- Release: [1.0.4](https://github.com/webship/the-art-of-releasing/releases/tag/1.0.4)
 
 ## Contents
 
