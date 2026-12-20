@@ -436,6 +436,45 @@ SLSA names the levels: Build L1, "Package has provenance showing how it was buil
 
 OpenSSF Scorecard turns all of this into a score. Its Signed-Releases check looks among the release assets for `*.asc`, `*.sig`, `*.minisig`, `*.sigstore`, `*.sigstore.json` and SLSA provenance `*.intoto.jsonl`. A signature on every checked release scores 8 of 10; provenance on every release scores 10 of 10. GitHub's automatic source archives are ignored, and the check does not verify the signatures, only that they exist.
 
+### What changed in 2025 and 2026
+
+The pieces above moved fast in the last two years. Most of the change points one way: no long-lived publish tokens, and a forge that refuses to move what was released.
+
+**Trusted publishing became the normal path.** The CI job proves who it is with a short-lived OIDC token, and the registry gives it a publish token that lasts minutes, not months. Every big registry has it now, or plans it:
+
+| Registry | Trusted publishing | Attestation or signing | SBOM |
+|---|---|---|---|
+| npm | GA on 2025-07-31 (GitHub Actions, GitLab CI/CD; CircleCI) | provenance by default under trusted publishing | none required |
+| PyPI | since 2023; GitLab, Google Cloud and more | PEP 740 attestations, automatic with the PyPA publish action | PEP 770, files in `.dist-info/sboms/` |
+| crates.io | July 2025 (GitHub); GitLab.com and "trusted publishing only" by January 2026 | none at the registry | in tools (cargo-cyclonedx) |
+| RubyGems | GitHub Actions, with pending publishers | not stated | not stated |
+| NuGet | GitHub Actions and GitLab CI/CD; the key is "valid for 1 hour" | package signing | not stated |
+| Maven Central | not found | PGP still required | not required |
+| Packagist | planned | transparency log since November 2025 | not required |
+| Go modules | no uploads | the sum.golang.org checksum database | none |
+
+With npm trusted publishing the job needs no `NPM_TOKEN` at all, and the `--provenance` flag in the workflow above becomes redundant: "When using trusted publishing, npm CLI publishes provenance attestations by default." It needs npm 11.5.1 or later.
+
+**The token era ended on npm.** On 2025-12-09 npm "permanently revoked all existing npm classic tokens". `npm login` now gives a two-hour session. Granular tokens that bypass 2FA lost the right to manage the account in 2026, and are due to lose direct publish in early 2027; after that they can only stage a publish, which a maintainer approves with 2FA (see "A new package name waits for review" above).
+
+**The forge enforces "tags never move".** GitHub's immutable releases became generally available on 2025-10-28: "Tags for new immutable releases are protected and can't be deleted or moved", the assets are locked, and each release gets a signed attestation. This is the rule of this chapter, written into the platform. Packagist's transparency log does the same job from the other side: a moved tag is now visible in a public record.
+
+**SLSA grew a second track.** SLSA 1.2 keeps the Build levels quoted above and adds a Source track: L1 "Version controlled", L2 "History & Provenance", L3 "Continuous technical controls", L4 "Two-party review". A project where a second person reviews every merge request already has the habit Source L4 asks for.
+
+**SBOMs ship where they mean something.** Kubernetes signs "all binary artifacts (tarballs, SPDX files, standalone binaries)" with keyless Cosign and publishes an SBOM for each release. CPython has published SPDX SBOMs since 3.12.2. curl publishes none for its source tarball, on purpose: "The "normal" curl release does not need an SBOM", because the tarball holds no third-party code. Both answers are honest. An SBOM matters for a binary or a container that bundles other people's code; for a plain source package, a dependency list in the repository says the same thing.
+
+**OSPS Baseline maps the habits of this book.** Its release controls read like a release checklist: "a unique version identifier" (Level 2), "a descriptive log of functional and security modifications" (the release notes, Level 2), assets "signed or accounted for in a signed manifest" (Level 2), instructions to verify a release and a stated end of security updates (Level 3). A project that follows Part II meets most of Level 2.
+
+**Release tools now speak trusted publishing.** semantic-release's npm plugin recommends it and notes that "provenance attestations are automatically generated"; Changesets advises separate steps "to tighten publish permissions"; GoReleaser writes an SBOM per archive with Syft. The tools still differ where this book cares most. release-please, semantic-release and release-plz write the notes from commit subjects. Changesets keeps a sentence a person wrote for each change. Whatever the tool, keep one line at the top of each release that a person wrote for the reader (Chapter 6).
+
+What I take from this for my own releases, in order:
+
+1. Move every CI publish to trusted publishing, then delete the publish token from the CI secrets.
+2. On npm, set each package to "Require two-factor authentication and disallow tokens".
+3. Publish only from a tag, in a protected release environment, never from `pull_request_target` or `workflow_run`.
+4. Turn on immutable releases for every repository that ships from GitHub.
+5. Say in the README or SECURITY.md how a reader verifies a release, for example with `gh attestation verify` or `npm audit signatures`.
+
 ### The comparison
 
 | Project | Tag | Signed artefacts | Release gate |
@@ -477,6 +516,7 @@ Chapter 30 turns this chapter into one method per kind of package: module, theme
 - The drupal.org release node is made in the browser and read back; "a redirect is not a saved node".
 - GitHub releases take the tag as title, are created with `--latest=false`, and get "Latest" set explicitly.
 - npm packages go one at a time, types to core, each after its lock file is committed: the 1.0.0 lesson.
+- Since 2025 the registries move to trusted publishing, npm revoked classic tokens, and GitHub's immutable releases enforce "tags never move". SBOMs belong where code from others is bundled.
 - The first publish of a new npm name can wait for review under `0.0.0-stage`. Publish once, check the registry later, and hold what depends on it.
 - Rust, curl, the ASF and LLVM show the next level: a written runbook, signed tags, signed and reproducible source, and public keys. Sigstore, npm provenance, SLSA and Scorecard make it verifiable by strangers.
 
@@ -496,7 +536,8 @@ Chapter 30 turns this chapter into one method per kind of package: module, theme
 - Pallets: releases and trusted publishing. https://palletsprojects.com/releases
 - Sigstore: overview. https://docs.sigstore.dev/about/overview/
 - npm: generating provenance statements. https://docs.npmjs.com/generating-provenance-statements
-- SLSA: build levels. https://slsa.dev/spec/v1.0/levels
+- SLSA specification (v1.2, Build and Source tracks). https://slsa.dev/spec/
+- SLSA v1.2: source requirements. https://slsa.dev/spec/v1.2/source-requirements
 - GitHub: artifact attestations. https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations
 - OpenSSF Scorecard: checks, including Signed-Releases. https://github.com/ossf/scorecard/blob/main/docs/checks.md
 - Reproducible Builds: the definition. https://reproducible-builds.org/docs/definition/
@@ -510,3 +551,20 @@ Chapter 30 turns this chapter into one method per kind of package: module, theme
 - PyPI: creating a project through a pending trusted publisher. https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/
 - Maven Central: register a namespace. https://central.sonatype.org/register/namespace/
 - npm: staged publishing. https://docs.npmjs.com/staged-publishing
+- npm: trusted publishing. https://docs.npmjs.com/trusted-publishers
+- GitHub changelog: npm classic tokens revoked (2025-12-09). https://blog.github.com/changelog/2025-12-09-npm-classic-tokens-revoked-session-based-auth-and-cli-token-management-now-available/
+- PyPI: attestations. https://docs.pypi.org/attestations/
+- crates.io development update, July 2025 (trusted publishing). https://blog.rust-lang.org/2025/07/11/crates-io-development-update-2025-07/
+- crates.io development update, January 2026. https://blog.rust-lang.org/2026/01/21/crates-io-development-update
+- RubyGems: trusted publishing. https://guides.rubygems.org/trusted-publishing/
+- NuGet: trusted publishing. https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing
+- GitHub changelog: immutable releases (2025-10-28). https://blog.github.com/changelog/2025-10-28-immutable-releases-are-now-generally-available/
+- GitHub: attest build provenance. https://github.com/actions/attest-build-provenance
+- Kubernetes: verify signed artifacts. https://kubernetes.io/docs/tasks/administer-cluster/verify-signed-artifacts/
+- curl and SBOMs (2025-07-09). https://curl.se/mail/archive-2025-07/0008.html
+- OSPS Baseline, version 2026-08-28. https://baseline.openssf.org/versions/2026-08-28-checklist.md
+- semantic-release npm plugin. https://github.com/semantic-release/npm
+- Changesets action. https://github.com/changesets/action
+- GoReleaser: SBOMs. https://goreleaser.com/customization/sbom/
+- Python: SBOMs for release artefacts. https://www.python.org/downloads/metadata/sbom/
+- PEP 770: SBOMs in Python packages. https://peps.python.org/pep-0770/

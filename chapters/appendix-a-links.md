@@ -1482,7 +1482,7 @@ Rust's six-week train is listed under Languages and runtimes, and Kubernetes' re
 
 ### SLSA
 
-- Process and support: https://slsa.dev/spec/v1.0/levels
+- Process and support: https://slsa.dev/spec/
 
 ### SBOM (SPDX and CycloneDX)
 
