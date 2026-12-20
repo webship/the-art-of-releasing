@@ -1,10 +1,8 @@
 # Chapter 9: Post-Release and Back to DEV
 
----
+It is Tuesday morning. Jane Doe tagged ShopDemo 2.4.0 last night, and the release page is up. A user finds the coupon bug in the tracker, still marked "open", and asks whether the fix is in 2.4.0. The branch still pins the versions the release used, so the next merge builds against old packages. The changelog still calls the shipped work "Unreleased".
 
-The release page is up and the registry answers. The work is not done. Every shipped issue still says "open" or "needs review". The branch still requires the versions the release pinned, so the next merge would build against yesterday's packages. The mirror is a commit behind. The changelog still calls the shipped work "Unreleased". Nobody outside the team knows the release exists.
-
-Post-release is the half of the release that the reader sees later: the issue that says "✅ Released" with a link, the changelog that moved forward, the announcement, the branch ready for the next change. This chapter covers it in order. At its centre is the step every versioned release repeats: Back to DEV.
+The tag is not the end of a release. This chapter covers the half that people see later: closed issues with links, a branch ready for the next change, a changelog that moved, and an announcement. At its centre is the step every versioned release repeats: Back to DEV.
 
 ---
 
@@ -18,25 +16,21 @@ The post-release list has nine steps:
 4. **Sync the mirror**, branch and tags.
 5. **Roll the CHANGELOG forward**: `[Unreleased]` becomes the released version and date.
 6. **Update the project page** when the feature set changed.
-7. **Announce**: a release page, the "latest releases" list, the release index.
-8. **Record** the release in the worklog and the task list, with anything deliberately held back.
+7. **Announce** the release.
+8. **Record** the release in the worklog, with anything held back on purpose.
 9. **Clean up** the test and dev builds of the round, keeping the reports.
 
 None of these changes the code that shipped. All of them change what the next person finds.
 
-## Closing the issues
+## Close the issues with a link
 
 A shipped issue says so, in the issue, with a link to the release. A person who finds it a year later should not have to guess from dates whether the fix is in their version.
 
 ### On the drupal.org node queue
 
-On drupal.org, each shipped issue gets three saves:
+On drupal.org, each shipped issue gets three saves. First, the line tag and the release tag are added, the "Update Release Notes" mark flips from ❌ to ✅, and the status moves to Needs review. Second, the issue passes through the maintainers' review queue. Third, the "Release" line flips to ✅ with the release token linked, the status becomes Fixed, the issue is unassigned, and a comment is posted.
 
-1. **Tags.** The line tag and the release tag are added (for example `<line>, <p>-<VER>`), the "Update Release Notes" mark in the Remaining tasks flips from ❌ to ✅, and the status moves to Needs review.
-2. **Review queue.** The issue passes through the maintainers' review queue.
-3. **Fixed.** The "Release" line flips from ❌ to ✅ with the release token linked to the release node, the status becomes Fixed, the issue is unassigned, and a comment is posted.
-
-The Remaining tasks before and after, in the issue summary (the full list is in Chapter 15, Checkpoints):
+The Remaining tasks before and after (Chapter 15, Checkpoints, has the full list):
 
 ```text
 Before:
@@ -54,62 +48,54 @@ The comment is one line:
 ✅ Released <a href="https://www.drupal.org/project/<p>/releases/<VER>"><p>-<VER></a>
 ```
 
-The form is older than the agents that post it. A blog post about a testing command, from August 2022, ended with the same line, "✅ Released behat_ui-4.0.2", linked to the release node. Of all the forms in this book, it is the one that has not changed.
-
-The human lines stay as they are. "Reviewed by a human", "Code review by maintainers", "Full testing and approval", "Credit contributors" and "Review with the product owner" stay ❌ unless the maintainer says otherwise at release close. An agent that closes issues does not tick them. A review claim above an unticked review box is false on its face.
+The human lines stay as they are. "Reviewed by a human", "Code review by maintainers", "Full testing and approval", "Credit contributors" and "Review with the product owner" stay ❌ unless the maintainer says otherwise. An agent that closes issues does not tick them. A review claim above an unticked review box is false on its face.
 
 The status walk is also step 9 of the issue method in Chapter 28.
 
 ### On GitLab work items
 
-Webship's modules keep their issues as GitLab work items on git.drupalcode.org. The close there is two labels, a comment and a close:
+Projects that keep their issues as GitLab work items close them with two labels, a comment and a close:
 
 ```bash
-API="https://git.drupalcode.org/api/v4/projects/project%2Fwebconfig"
-IID=3591752
+API="https://git.drupalcode.org/api/v4/projects/project%2F<project>"
+IID=<work item number>
 
 curl -s --request PUT --header "Authorization: Bearer $TOKEN" \
-  --data-urlencode "add_labels=webconfig-11.0.2,state::fixed" \
+  --data-urlencode "add_labels=<project>-<VER>,state::fixed" \
   --data-urlencode "state_event=close" \
   "$API/issues/$IID"
 
-NODE="https://www.drupal.org/project/webconfig/releases/11.0.2"
+NODE="https://www.drupal.org/project/<project>/releases/<VER>"
 curl -s --request POST --header "Authorization: Bearer $TOKEN" \
-  --data-urlencode "body=✅ Released [webconfig-11.0.2]($NODE)" \
+  --data-urlencode "body=✅ Released [<project>-<VER>]($NODE)" \
   "$API/issues/$IID/notes"
 ```
 
-The comment, as it reads on the work item:
-
-```markdown
-✅ Released [webconfig-11.0.2](https://www.drupal.org/project/webconfig/releases/11.0.2)
-```
-
-Then open the closed item in the browser and take a screenshot: the Closed state, the two labels, the comment. Every commented issue is checked by eye.
+Then open the closed item in the browser and look: the Closed state, the two labels, the comment. Check every commented issue by eye.
 
 ### On GitHub
 
 On GitHub, `Closes #<id>` in the pull request closes the issue at merge. What is left is the Release line of the Checkpoints, ticked with a link:
 
 ```markdown
-- [x] Release: released in https://github.com/webship/patches/releases/tag/<tag>
+- [x] Release: released in https://github.com/<owner>/<repo>/releases/tag/<tag>
 ```
 
 ## Rollups
 
-A distribution or a profile ships many component releases at once. Its release closes its own Plan issue. Then every rolled-up component issue gets the same line, pointing at the rollup:
+A distribution ships many component releases at once. Its release closes its own Plan issue. Then every rolled-up component issue gets the same line, pointing at the rollup:
 
 ```markdown
-✅ Released [webship-11.0.0-rc1](<release node of webship 11.0.0-rc1>)
+✅ Released [<distribution>-<version>](<release node of the rollup>)
 ```
 
-A rollup is checked against the release-node lists and the CHANGELOG, not against labels. People and agents add labels in a hurry, and labels are incomplete. What shipped is what the release pages say shipped since the last rollup. Each rolled-up issue is then tagged `webship-<version>`, so the next rollup can find it.
+Check a rollup against the release pages and the CHANGELOG, not against labels. People and agents add labels in a hurry, and labels are incomplete. What shipped is what the release pages say shipped since the last rollup. Then tag each rolled-up issue `<distribution>-<version>`, so the next rollup can find it.
 
 ## Back to DEV
 
-### The mechanic
+### Why the branch goes back
 
-A distribution requires its sibling packages. During development, the branch follows the development line of each sibling, so a change merged in one is tested with the others the same day. A release does the opposite: it points at released, immutable versions, so the tag installs the same way forever.
+A distribution requires its sibling packages. During development, the branch follows the development line of each sibling, so a change merged in one is tested with the others the same day. A release does the opposite. It points at released versions that never change, so the tag installs the same way forever.
 
 The answer is three commits and a tag:
 
@@ -118,74 +104,33 @@ The answer is three commits and a tag:
 3. The **tag** is written on the release commit. It keeps the pinned state forever.
 4. The **Back to DEV** commit, minutes later, changes them back to `X.Y.x-dev`.
 
-The tag keeps the pinned state, and the locks where a template ships them. The branch returns to dev.
+A large Drupal distribution's 10.1.5 release, on 2026-11-27, shows the rhythm. The release commit `task: #3642043 Release <Distribution> 10.1.5` landed at 07:21. The commit `chore: #3642043 Back to DEV.` landed at 07:27. The same Plan issue number carries both, so the history reads as one act.
 
-The distribution's 10.1.5 release, on 2026-11-27, shows the rhythm. The release commit `task: #3642043 Release <Distribution> 10.1.5` landed at 07:21. The commit `chore: #3642043 Back to DEV.` landed at 07:27. Each changed 22 lines in `composer.json`. The same Plan issue number carries both, so the history reads as one act.
+When several lines are maintained at once, each release on each line needs its own return. In the book's commit standard (Chapter 16, Commit Messages) the subject is `task: #N Back to DEV`. Drupal core uses `task` where Conventional Commits uses `chore`.
 
-### One return per release line
+### What the diff looks like
 
-The first Back to DEV commit in the distribution's history is `Issue #2902802: Back to DEV`, on 2017-08-20. Every release since has its pair of commits. When several lines are maintained at once, each release on each line needs its own return. The subject changed with the commit format (Chapter 16, Commit Messages), from `Issue #N: Back to DEV` to `chore: #N Back to DEV.`. In the book's standard the type is `task`, which Drupal core uses in place of the Conventional Commits `chore`: `task: #N Back to DEV`.
-
-### A real diff: the Webship profile, 11.0.0-rc1
-
-On 2026-07-25 the release-prep commit `task: #3582191 Prepare Webship 11.0.0-rc1` set the released module versions at 17:47 UTC. The tag `11.0.0-rc1` was written on that commit at 17:53 UTC. The Back to DEV commit followed at 18:46 UTC (the subject's dash is replaced with a comma here):
-
-```text
-5fc6778 task: #3582192 Back to DEV, set webship.info.yml version to 11.0.x-dev
-        after 11.0.0-rc1
-
- composer.json    | 28 ++++++++++++++--------------
- webship.info.yml |  2 +-
- 2 files changed, 15 insertions(+), 15 deletions(-)
-```
-
-The `composer.json` part, cut to its first lines:
+For a sample distribution, the Back to DEV diff is small:
 
 ```diff
      "drupal/core": "~11.4.0",
-     "drush/drush": "~13",
--    "drupal/webpatches": "~11.0.0",
--    "drupal/webconfig": "~11.0.0",
--    "drupal/webdev": "~11.0.0",
--    "drupal/webadmin": "~11.0.0",
--    "drupal/websecurity": "~11.0.0",
-+    "drupal/webpatches": "11.0.x-dev",
-+    "drupal/webconfig": "11.0.x-dev",
-+    "drupal/webdev": "11.0.x-dev",
-+    "drupal/webadmin": "11.0.x-dev",
-+    "drupal/websecurity": "11.0.x-dev",
+-    "shopdemo/shopdemo_base": "~2.4.0",
+-    "shopdemo/shopdemo_shop": "~2.4.0",
++    "shopdemo/shopdemo_base": "2.4.x-dev",
++    "shopdemo/shopdemo_shop": "2.4.x-dev",
 ```
-
-And the profile's own version:
 
 ```diff
  core_version_requirement: ~11.4.0
--version: 11.0.0-rc1
-+version: 11.0.x-dev
- package: Webship
+-version: 2.4.0
++version: 2.4.x-dev
 ```
 
-The diff is minimal on purpose. The rule: never reindent, reorder or `composer normalize`. A reformatted file turns a 14-line change into a whole-file diff that nobody can review.
+Keep the diff minimal. Never reindent, reorder or `composer normalize` in a release or Back to DEV commit. A reformatted file turns a ten-line change into a whole-file diff that nobody can review.
 
-### Project templates: the locks stay on the tag
+### Locks stay on the tag
 
-A project template (the package people `composer create-project` from) ships a `composer.lock` on the tag, so a new project starts from a tested set of versions. The branch does not keep it. The Webship Project template's 11.0.0-rc1 shows both halves. The release commit `fix: #3582193 Release Webship Project 11.0.0-rc1` added the lock files:
-
-```text
- composer.lock     | 13629 ++++++++++++++++++++
- patches.lock.json |   353 ++
-```
-
-The Back to DEV commit, 84 minutes later, removed them and returned the one pin:
-
-```text
-9b28024 chore: #3582193 Back to DEV, return webship/webship to 11.0.x-dev
-        after 11.0.0-rc1
-
- composer.json     |     2 +-
- composer.lock     | 13629 --------------------
- patches.lock.json |   353 --
-```
+A project template (the package people `composer create-project` from) ships a `composer.lock` on the tag, so a new project starts from a tested set of versions. The branch does not keep it. The Webship Project template's 11.0.0-rc1 shows both halves: the release commit added `composer.lock` and `patches.lock.json`, and the Back to DEV commit, 84 minutes later, removed them and returned the one pin:
 
 ```diff
          "drupal/core": "~11.4.0",
@@ -193,26 +138,17 @@ The Back to DEV commit, 84 minutes later, removed them and returned the one pin:
 +        "webship/webship": "11.0.x-dev"
 ```
 
-### A variant: stability flags
-
-A site template on its first alpha used stability flags instead of a dev branch name. Its release asked for alphas (`task: #3623277 Use alpha releases of the Webship packages`), and its Back to DEV, on 2026-09-15, asked for dev again:
-
-```diff
--        "drupal/webadmin": "~12.0@alpha",
--        "drupal/webconfig": "~12.0@alpha",
-+        "drupal/webadmin": "~12.0@dev",
-+        "drupal/webconfig": "~12.0@dev",
-```
+A site template on its first alpha can use stability flags instead of a dev branch name. The release asks for `~12.0@alpha`, and the Back to DEV asks for `~12.0@dev` again.
 
 ### Who merges it
 
-Back to DEV goes through a merge request on the same Plan issue, or on a new `task: Back to DEV` issue, like any other change. The maintainer merges it. An agent opens it and stops.
+Back to DEV goes through a merge request, on the same Plan issue or on a new `task: Back to DEV` issue, like any other change. The maintainer merges it. An agent opens it and stops.
 
 ### The same idea in other ecosystems
 
-Drupal core's tags carried the idea for years. A release tag read "Drupal 10.1.8" and "Merged 10.1.8.", and the next commit read "Back to dev.". The pattern is older than any one project, and each ecosystem spells it its own way.
+Drupal core's tags carried the idea for years. A release tag read "Drupal 10.1.8", and the next commit read "Back to dev.". Each ecosystem spells it its own way.
 
-**Maven.** The Maven Release Plugin's `release:prepare` is a Back to DEV built into the tool. It writes two commits: one that sets the release version and is tagged, and one that sets the next development version with the `-SNAPSHOT` suffix.
+**Maven.** The Maven Release Plugin's `release:prepare` writes two commits: one that sets the release version and is tagged, and one that sets the next development version with the `-SNAPSHOT` suffix.
 
 ```text
 [maven-release-plugin] prepare release shopdemo-1.4.0
@@ -220,48 +156,21 @@ Drupal core's tags carried the idea for years. A release tag read "Drupal 10.1.8
 ```
 
 ```diff
-   <groupId>com.example</groupId>
-   <artifactId>shopdemo</artifactId>
 -  <version>1.4.0</version>
 +  <version>1.4.1-SNAPSHOT</version>
 ```
 
-**npm.** The registry needs no development marker, because nobody installs from a branch by name. Some projects still bump the branch to a pre-release, so a build from the branch cannot pass for the release:
+**npm.** Nobody installs from a branch by name, so the registry needs no development marker. Some projects still bump the branch to a pre-release, so a build from the branch cannot pass for the release:
 
 ```bash
 npm version prepatch --preid dev --no-git-tag-version   # 1.4.0 becomes 1.4.1-dev.0
 ```
 
-```diff
- {
-   "name": "@acme/shopdemo",
--  "version": "1.4.0",
-+  "version": "1.4.1-dev.0",
-```
+**Cargo and Python.** Cargo uses a SemVer pre-release (`version = "1.4.1-dev"`). Python's version scheme has a development release segment for exactly this (`version = "1.4.1.dev0"`).
 
-The Workspace does not do this. Its `1.0.x` branch keeps the last released version (`1.0.68` on 2026-12-09) until the next release pull request, because its packages are installed only from npm, by version range.
+Whatever the spelling, the test is the same. A build from the branch must never claim to be the release, and the tag must never change.
 
-**Cargo.** The same choice, with a SemVer pre-release on the branch:
-
-```diff
- [package]
- name = "shopdemo"
--version = "1.4.0"
-+version = "1.4.1-dev"
-```
-
-**Python.** Python's version scheme has a development release segment for exactly this:
-
-```diff
- [project]
- name = "shopdemo"
--version = "1.4.0"
-+version = "1.4.1.dev0"
-```
-
-Whatever the spelling, the test is the same: a build from the branch must never claim to be the release, and the tag must never change.
-
-### Backports are the other direction
+### Backports go the other way
 
 Back to DEV returns a release branch to development. Backports carry fixes the other way, from development to a released line. Django does backports "exclusively by mergers", with the prefix `[A.B.x]` and the body line `Backport of <sha> from main.`:
 
@@ -271,25 +180,25 @@ Back to DEV returns a release branch to development. Backports carry fixes the o
 Backport of <sha> from main.
 ```
 
-The Linux kernel's stable rules say what may travel that way: "It or an equivalent fix must already exist in Linux mainline (upstream)", "It must be obviously correct and tested", and "It cannot be bigger than 100 lines, with context." Both projects keep the origin of every backported line traceable. Back to DEV shows the same respect for the record.
+The Linux kernel's stable rules say what may travel that way: "It or an equivalent fix must already exist in Linux mainline (upstream)", "It must be obviously correct and tested", and "It cannot be bigger than 100 lines, with context." Both projects keep the origin of every backported line traceable.
 
-## Mirror sync
+## Sync the mirror
 
-Webship's Drupal projects are canonical on git.drupalcode.org and mirrored on github.com/webship. After the release and the Back to DEV merge, the mirror catches up, branch and tags:
+Many projects are canonical on one forge and mirrored on another. After the release and the Back to DEV merge, the mirror catches up, branch and tags:
 
 ```bash
-git fetch drupal
-git pull --ff-only drupal 11.0.x
-git push github 11.0.x
-git fetch drupal --tags
-git push github --tags
+git fetch canonical
+git pull --ff-only canonical 2.4.x
+git push mirror 2.4.x
+git fetch canonical --tags
+git push mirror --tags
 ```
 
-`--ff-only` refuses to merge. If the mirror has a commit the canonical branch lacks, something went to the wrong place, and that must be known before the push.
+`--ff-only` refuses to merge. If the mirror has a commit the canonical branch lacks, something went to the wrong place, and you need to know before the push.
 
-## The CHANGELOG roll-forward
+## Roll the changelog forward
 
-A Keep a Changelog file has an `[Unreleased]` section on top. After the release, its items move under the new version and its date, and a fresh `[Unreleased]` stays on top. For GitHub packages this is a small pull request of its own, for example `docs: Add the 11.0.4 changelog entry` (webship/patches #91, merged 2026-11-22).
+A Keep a Changelog file has an `[Unreleased]` section on top. After the release, its items move under the new version and its date, and a fresh `[Unreleased]` stays on top. On a package with protected branches this is a small pull request of its own, such as `docs: Add the 1.4.0 changelog entry`.
 
 ```diff
  ## [Unreleased]
@@ -301,46 +210,32 @@ A Keep a Changelog file has an `[Unreleased]` section on top. After the release,
  - Keep the cart total when a coupon is removed (#412).
 ```
 
-Keep a Changelog's rules apply: "The latest version comes first." "The release date of each version is displayed." Dates in ISO 8601 form. The compare links at the bottom move too:
+Keep a Changelog's rules apply: "The latest version comes first." "The release date of each version is displayed." Dates are in ISO 8601 form. The compare links at the bottom move too:
 
 ```markdown
 [Unreleased]: https://github.com/acme/shopdemo/compare/1.4.0...HEAD
 [1.4.0]: https://github.com/acme/shopdemo/compare/1.3.2...1.4.0
 ```
 
-## The project page
+Chapter 31 covers the changelog roll-forward in full.
 
-When a release changes what the project does, the project page changes with it. Read the old page first: an image or a badge is easy to drop by accident. A project page is edited rarely and read often. A lost badge may go unnoticed for months.
+## Check the project page
 
-## The announcement
+When a release changes what the project does, the project page changes with it. Read the old page first: an image or a badge is easy to drop by accident. A project page is edited rarely and read often, so a lost badge may go unnoticed for months.
 
-The release page is the record. The announcement is for people. Webship releases of the Workspace and webship-js get three things on webship.co:
+## Announce it
 
-- **A release page** with a banner image (made by a script and checked by eye) and the release body in HTML.
-- **An entry in the home page's "latest releases" list**, which shows the newest webship-js, Workspace and book releases.
-- **A one-clause entry in the Workspace's release index** (`core/docs/releases.md`), for example: "1.0.28 (the core: a help guide for using plugins, Nextcloud in the catalogue, the packages the plugins share kept up to date, a note on a setting a plugin no longer has)".
+The release page is the record. The announcement is for people. It can be a release page on the project's website, an entry in a "latest releases" list, a line in a release index, a mail or a blog post.
 
-The website has its own deploy rules, and the announcement follows them: a night window, a verified backup first, no cache rebuild after a content deploy, the cache warmed afterwards. An announcement that takes the site down is worse than a late one.
+If the announcement goes on a website, follow the site's own deploy rules: a quiet window, a verified backup first, the cache warmed afterwards. An announcement that takes the site down is worse than a late one.
 
-The world's announcements carry the same parts in different words. The Rust blog puts the upgrade command in the first screen (`rustup update stable`) and closes with "Many people came together to create Rust 1.100.1. We couldn't have done it without all of you.", linking a permanent thanks page. Greg Kroah-Hartman's stable kernel mails say who must act in one line: "All users of the 6.12 kernel series must upgrade." Debian's point-release announcement says what the release is not: "Please note that the point release does not constitute a new version of Debian 13 but only updates some of the packages included." Debian's public release checklist keeps the post-release work on the list itself, with items such as "Ensure that updates to the release-notes appear on the website" and "Notify the Mirror team of an upcoming Release". Fedora starts earlier: an approved change gets its release-notes ticket at proposal time, so the announcement is not written from memory.
+The world's announcements carry the same parts in different words. The Rust blog puts the upgrade command in the first screen (`rustup update stable`) and closes by thanking the people who made the release, with a link to a permanent thanks page. Greg Kroah-Hartman's stable kernel mails say who must act in one line: "All users of the 6.12 kernel series must upgrade." Debian's point-release announcement says what the release is not: "Please note that the point release does not constitute a new version of Debian 13 but only updates some of the packages included." Debian's release checklist keeps the post-release work on the list itself, with items such as "Ensure that updates to the release-notes appear on the website".
 
-## The record and the cleanup
+## Write it down, then clean up
 
-Every release ends in the worklog: the release order, the versions, and anything held back on purpose, so a later session inherits the reason. A package left out of a train is a decision. Without the note it looks like an accident.
+Every release ends in the worklog: the release order, the versions, and anything held back on purpose, so the next person inherits the reason. A package left out of a train is a decision. Without the note it looks like an accident.
 
 Then the builds go. Test and dev builds are disposable: remove them, keep the reports. Old test sites slow the next round and hide the one site that matters.
-
-## The comparison
-
-| Project | After the tag | The branch after | The announcement |
-|---|---|---|---|
-| Webship | ✅ Released comment per issue | Back to DEV commit | release page, home list, index |
-| Drupal core | release node | "Back to dev." | blog post per minor |
-| Maven projects | release:perform | next -SNAPSHOT | project's own |
-| Django | security and release posts | backports `[A.B.x]` | weblog |
-| Linux stable | mail per release | stable rules | "must upgrade" line |
-| Debian | point-release notes | (packages) | announcement and checklist |
-| Rust | thanks page | next train | blog with upgrade command |
 
 ## A post-release checklist you can copy
 
@@ -359,34 +254,21 @@ Then the builds go. Test and dev builds are disposable: remove them, keep the re
 - [ ] Test and dev builds of the round removed; reports kept.
 ```
 
-Chapter 31 covers the changelog roll-forward in full, and Appendix D holds the Back to DEV merge request and the closing comment as files.
+Appendix D holds the Back to DEV merge request and the closing comment as files.
 
-## Chapter Summary
+## What to take away
 
-- Post-release is what the reader sees later: closed issues with links, a changelog that moved, a branch ready for the next change, and an announcement.
-- Every shipped issue gets a one-line "✅ Released" comment linking the release, and its Release line flips to ✅. The human review lines are never ticked by an agent.
-- Rollup completeness comes from release pages and the CHANGELOG, not from labels.
-- Back to DEV is the core mechanic: the release commit pins, the tag freezes the pinned state and the locks, and the branch returns to dev minutes later.
-- Keep the diff minimal: no reindent, no reorder, no normalise.
-- Maven's `-SNAPSHOT`, npm and Cargo pre-releases and Python's `.dev0` are the same idea in other ecosystems; Drupal core's tags said "Back to dev." for years.
-- Sync the mirror with `--ff-only`, roll the CHANGELOG forward, check the project page against the old one, announce inside the site's rules, write down what was held, and clean up.
+- Close every shipped issue with a one-line "✅ Released" comment that links the release.
+- An agent never ticks the human review lines.
+- Check a rollup against the release pages and the CHANGELOG, not against labels.
+- Back to DEV: the release commit pins, the tag keeps the pinned state, and the branch returns to dev minutes later.
+- A build from the branch must never pass for the release, in any ecosystem.
+- Sync the mirror with `--ff-only`, roll the changelog forward, announce, write down what was held, and clean up.
 
 ## Further reading
 
-- Rajab Natshah, "Web Interactive Command to setup Behat UI for your Drupal project" (2022): the Released line. https://natshah.com/blog/web-interactive-command-setup-behat-ui-your-drupal-project
-- Drupal: the format of the git commit message (commit types). https://www.drupal.org/node/3586390
-- Drupal core on GitHub (mirror of the release tags and commits). https://github.com/drupal/drupal/commits/10.1.x
 - Django: committing code, including backports. https://docs.djangoproject.com/en/dev/internals/contributing/committing-code/
 - Linux kernel: stable kernel rules. https://www.kernel.org/doc/html/latest/process/stable-kernel-rules.html
-- Linux 6.12.12 stable announcement (LWN copy). https://lwn.net/Articles/1007440
-- Debian 13.8 point release announcement. https://www.debian.org/News/2026/20261121
 - Debian: release checklist for trixie. https://wiki.debian.org/Teams/ReleaseTeam/ReleaseCheckList/TrixieCheckList
-- Fedora: Changes policy. https://docs.fedoraproject.org/lt/operations/changes_policy/
-- Rust 1.100.1 announcement. https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/
-- Rust: thanks pages. https://thanks.rust-lang.org/
 - Keep a Changelog 1.1.0. https://keepachangelog.com/en/1.1.0/
-- Semantic Versioning 2.0.0. https://semver.org/
-- Web Config 11.0.2 release node. https://www.drupal.org/project/webconfig/releases/11.0.2
-- Webship patches: CHANGELOG roll-forward pull request #91. https://github.com/webship/patches/pull/91
-- Webship Project template repository. https://github.com/webship/webship-project
-- Webship Workspace releases. https://github.com/webship/workspace/releases
+- Drupal: the format of the git commit message (commit types). https://www.drupal.org/node/3586390

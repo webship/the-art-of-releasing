@@ -1938,3 +1938,198 @@ Every platform below has a webship-js steps pack, a Webship Workspace plugin, or
 - Data Center release notes: https://confluence.atlassian.com/jirasoftware/jira-software-release-notes-776821069.html
 - Cloud: https://www.atlassian.com/software/jira/whats-new
 
+## More sources by chapter
+
+These pages back facts in the chapters that are not listed above.
+
+### Chapter 1: What a Release Is
+
+- WordPress version numbering: https://make.wordpress.org/core/handbook/about/release-cycle/version-numbering/
+
+### Chapter 2: The Reader of a Release Note
+
+- Composer 2.11.3 release: https://github.com/composer/composer/releases/tag/2.11.3
+- Terraform 1.17.3 release: https://github.com/hashicorp/terraform/releases/tag/v1.17.3
+- Storybook 11.0.3 release: https://github.com/storybookjs/storybook/releases/tag/v11.0.3
+- Tailwind CSS 4.3.5 release: https://github.com/tailwindlabs/tailwindcss/releases/tag/v4.3.5
+- WordPress 7.1.3 security and maintenance release: https://wordpress.org/news/2026/10/wordpress-7-1-3-maintenance-and-security-release/
+- Drupal issue summary template: https://www.drupal.org/node/1155816
+- Drupal 11.4.14 security release node: https://www.drupal.org/project/drupal/releases/11.4.14
+
+### Chapter 3: Trust: Calendars, Support Windows and Honest Stability
+
+- Foundation 6.9.0 release: https://github.com/foundation/yeti/releases/tag/v6.9.0
+
+### Chapter 6: Writing the Release Notes
+
+- DDEV v1.25.6: an Installation section in the release: https://github.com/ddev/ddev/releases/tag/v1.25.6
+- PHPUnit 13.5.2: Keep a Changelog sections with an install footer: https://github.com/sebastianbergmann/phpunit/releases/tag/13.5.2
+
+### Chapter 8: The Release: Tag, Package, Publish
+
+- OSPS Baseline, version 2026-08-28: https://baseline.openssf.org/versions/2026-08-28-checklist.md
+- GitHub changelog: immutable releases 2025-10-28: https://blog.github.com/changelog/2025-10-28-immutable-releases-are-now-generally-available/
+- GitHub changelog: npm classic tokens revoked 2025-12-09: https://blog.github.com/changelog/2025-12-09-npm-classic-tokens-revoked-session-based-auth-and-cli-token-management-now-available/
+- crates.io development update, July 2025 trusted publishing: https://blog.rust-lang.org/2025/07/11/crates-io-development-update-2025-07/
+- crates.io development update, January 2026: https://blog.rust-lang.org/2026/01/21/crates-io-development-update
+- Maven Central: register a namespace: https://central.sonatype.org/register/namespace/
+- curl and SBOMs 2025-07-09: https://curl.se/mail/archive-2025-07/0008.html
+- npm: staged publishing: https://docs.npmjs.com/staged-publishing
+- PyPI: attestations: https://docs.pypi.org/attestations/
+- PyPI: creating a project through a pending trusted publisher: https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/
+- GitHub: attest build provenance: https://github.com/actions/attest-build-provenance
+- Changesets action: https://github.com/changesets/action
+- semantic-release npm plugin: https://github.com/semantic-release/npm
+- GoReleaser: SBOMs: https://goreleaser.com/customization/sbom/
+- RubyGems: trusted publishing: https://guides.rubygems.org/trusted-publishing/
+- Kubernetes: verify signed artifacts: https://kubernetes.io/docs/tasks/administer-cluster/verify-signed-artifacts/
+- NuGet: trusted publishing: https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing
+- PEP 770: SBOMs in Python packages: https://peps.python.org/pep-0770/
+- SLSA v1.2: source requirements: https://slsa.dev/spec/v1.2/source-requirements
+- Python: SBOMs for release artefacts: https://www.python.org/downloads/metadata/sbom/
+
+### Chapter 9: Post-Release and Back to DEV
+
+- Drupal core on GitHub mirror of the release tags and commits: https://github.com/drupal/drupal/commits/10.1.x
+
+### Chapter 10: Ladders, Lines and Weekly Trains
+
+- WordPress: proposal for the 2026 major release schedule: https://make.wordpress.org/project/2025/12/18/proposal-2026-major-release-schedule/
+- WordPress: roadmap: https://wordpress.org/about/roadmap/
+- Strapi: v5.65.0 release: https://github.com/strapi/strapi/releases/tag/v5.65.0
+
+### Chapter 12: Releasing for Many Platforms
+
+- Gitea 28.4.0 release: https://github.com/go-gitea/gitea/releases/tag/v28.4.0
+- Kanboard 1.2.58 release: https://github.com/kanboard/kanboard/releases/tag/v1.2.58
+- Vaultwarden 1.37.5 release: https://github.com/dani-garcia/vaultwarden/releases/tag/1.37.5
+- Plane 1.5.1 release: https://github.com/makeplane/plane/releases/tag/v1.5.1
+
+### Chapter 13: Notifications and the Issue Title
+
+- Symfony, Pull requests: the component prefix and the imperative sentence: https://symfony.com/doc/current/contributing/code/pull_requests.html
+- Symfony, Pull request template: the Branch? row: https://raw.githubusercontent.com/symfony/symfony/8.2/.github/PULL_REQUEST_TEMPLATE.md
+- Laravel, Contributions: which branch to target: https://laravel.com/docs/13.x/contributions#which-branch
+- Joomla, Releases: branch-prefixed pull request titles in the generated notes: https://github.com/joomla/joomla-cms/releases/tag/6.2.0
+- Django, Committing code: Fixed #N -- and backport prefixes: https://docs.djangoproject.com/en/dev/internals/contributing/committing-code/
+
+### Chapter 14: The Issue Body and Its Templates
+
+- Drupal, Draft a change record: the Needs change record task: https://drupal.org/contributor-tasks/draft-change-record
+- Drupal, Write tests: the Needs tests task: https://drupal.org/contributor-tasks/write-tests
+- Joomla, Pull request template: https://github.com/joomla/joomla-cms/blob/6.2-dev/.github/PULL_REQUEST_TEMPLATE.md
+- PrestaShop, Pull request template: https://github.com/PrestaShop/PrestaShop/blob/develop/.github/PULL_REQUEST_TEMPLATE.md
+- Magento, Pull request template: https://github.com/magento/magento2/blob/2.4-develop/.github/PULL_REQUEST_TEMPLATE.md
+
+### Chapter 16: Commit Messages
+
+- Drupal, Core commits on the 11.x branch GitHub mirror: https://github.com/drupal/drupal/commits/11.x
+- Python, Committing: squash commits and reverts: https://devguide.python.org/core-team/committing/
+- OpenJDK, Commits on master: https://github.com/openjdk/jdk/commits/master
+- TYPO3, Commit message format: https://docs.typo3.org/m/typo3/guide-contributionworkflow/main/en-us/Appendix/CommitMessage.html
+- WordPress, Commit messages: https://make.wordpress.org/core/handbook/best-practices/commit-messages/
+- MediaWiki, Commit message guidelines: https://www.mediawiki.org/wiki/Gerrit/Commit_message_guidelines
+- Vitest, Release 5.1.2: AI co-authors in release notes: https://github.com/vitest-dev/vitest/releases/tag/v5.1.2
+
+### Chapter 18: Languages and Runtimes
+
+- Stabilize never type: https://github.com/rust-lang/rust/pull/155499
+
+### Chapter 19: CMSs and Web Frameworks
+
+- Django 6.1 release notes: https://docs.djangoproject.com/en/dev/releases/6.1/
+- Django 6.1.4 release notes: https://docs.djangoproject.com/en/dev/releases/6.1.4/
+- Backdrop CMS 1.35.0 release: https://github.com/backdrop/backdrop/releases/tag/1.35.0
+- CakePHP 5.4.5 release: https://github.com/cakephp/cakephp/releases/tag/5.4.5
+- CodeIgniter v4.7.7 release: https://github.com/codeigniter4/CodeIgniter4/releases/tag/v4.7.7
+- Directus v12.7.0 release: https://github.com/directus/directus/releases/tag/v12.7.0
+- laminas-mvc 3.8.0 release: https://github.com/laminas/laminas-mvc/releases/tag/3.8.0
+- Laravel v13.46.0 release: https://github.com/laravel/framework/releases/tag/v13.46.0
+- drupal-mrn: contrib release notes: https://github.com/mglaman/drupal-mrn
+- Payload contributing guide: https://github.com/payloadcms/payload/blob/main/CONTRIBUTING.md
+- Rails v8.1.4.1 release: https://github.com/rails/rails/releases/tag/v8.1.4.1
+- DokuWiki release-2026-07-14: https://github.com/splitbrain/dokuwiki/releases/tag/release-2026-07-14
+- Spring Boot v4.2.0 release: https://github.com/spring-projects/spring-boot/releases/tag/v4.2.0
+- Statamic contributing guide: https://github.com/statamic/cms/blob/6.x/CONTRIBUTING.md
+- Symfony 7.4.25 GitHub release: https://github.com/symfony/symfony/releases/tag/v7.4.25
+- Ghost contributing guide: https://github.com/TryGhost/Ghost/blob/main/.github/CONTRIBUTING.md
+- Umbraco release.yml: https://github.com/umbraco/Umbraco-CMS/blob/main/.github/release.yml
+- Wagtail committing guide: https://github.com/wagtail/wagtail/blob/main/docs/contributing/committing.md
+- Wagtail 8.1 release notes: https://github.com/wagtail/wagtail/blob/main/docs/releases/8.1.md
+- WordPress 7.1 Field Guide: https://make.wordpress.org/core/2026/08/05/wordpress-7-1-field-guide/
+- WordPress 7.1 RC phase: https://make.wordpress.org/core/2026/08/05/wordpress-7-1-release-candidate-phase/
+- NestJS contributing guide: https://raw.githubusercontent.com/nestjs/nest/master/CONTRIBUTING.md
+- Plone news fragments: https://raw.githubusercontent.com/plone/plone.releaser/master/ADD-A-NEWS-ITEM.rst
+- Drupal core release history feed: https://updates.drupal.org/release-history/drupal/current
+- WordPress security: https://wordpress.org/about/security/
+- Django annual release cycle: https://www.djangoproject.com/weblog/2026/aug/10/annual-release-cycle/
+- Getting credit for work on issues: https://www.drupal.org/docs/develop/issues/fields-and-other-parts-of-an-issue/getting-credit-for-work-on-issues
+- Abuse of the contribution credit system: https://www.drupal.org/drupalorg/docs/marketplace/abuse-of-the-contribution-credit-system
+- Making change logs and release notes for contrib: https://www.drupal.org/node/3171848
+- token 8.x-1.15: a drupal-mrn style node: https://www.drupal.org/project/token/releases/8.x-1.15
+
+### Chapter 20: UI Libraries, Developer Tools and Applications
+
+- Bootstrap 6 Alpha 2 post: https://blog.getbootstrap.com/2026/11/23/bootstrap-6-alpha-2/
+- Apple App Review Guidelines: https://developer.apple.com/app-store/review/guidelines/
+- Flathub MetaInfo guidelines: https://docs.flathub.org/docs/for-app-authors/metainfo-guidelines
+- Godot release policy: https://docs.godotengine.org/en/stable/about/release_policy.html
+- O3DE release notes: https://docs.o3de.org/docs/release-notes/
+- DuckDB release calendar: https://duckdb.org/release_calendar
+- F-Droid reproducible builds: https://f-droid.org/docs/Reproducible_Builds/
+- Behat v4.1.1 release: https://github.com/Behat/Behat/releases/tag/v4.1.1
+- Bevy release content fragments: https://github.com/bevyengine/bevy/tree/main/_release-content
+- GitHub CLI releases: https://github.com/cli/cli/releases
+- Cucumber-js v13.3.0 release: https://github.com/cucumber/cucumber-js/releases/tag/v13.3.0
+- Docker Compose v5.8.1 release: https://github.com/docker/compose/releases/tag/v5.8.1
+- Git release notes: https://github.com/git/git/blob/master/Documentation/RelNotes/2.52.0.adoc
+- Godot releases on GitHub: https://github.com/godotengine/godot/releases
+- Jest v30.5.2 release: https://github.com/jestjs/jest/releases/tag/v30.5.2
+- Bulma 1.0.4 release: https://github.com/jgthms/bulma/releases/tag/1.0.4
+- Kubernetes CHANGELOG 1.37: https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md
+- OpenTofu 1.13 changelog: https://github.com/opentofu/opentofu/blob/v1.13/CHANGELOG.md
+- React v19.3.1 release: https://github.com/react/react/releases/tag/v19.3.1
+- Bootstrap v5.3.9 release: https://github.com/twbs/bootstrap/releases/tag/v5.3.9
+- webpack v5.113.0 release: https://github.com/webpack/webpack/releases/tag/v5.113.0
+- Azure CLI support lifecycle: https://learn.microsoft.com/en-us/cli/azure/azure-cli-support-lifecycle
+- SQL Server servicing models: https://learn.microsoft.com/en-us/troubleshoot/sql/releases/servicing-models-sql-server
+- Snapcraft channels and tracks: https://snapcraft.io/docs/explanation/how-snaps-work/channels-and-tracks/
+- Google Play: review times: https://support.google.com/googleplay/android-developer/answer/9859751
+- Unity 6 support: https://unity.com/releases/unity-6/support
+
+### Chapter 21: Operating Systems, Mobile and Browsers
+
+- Debian: trixie freeze dates Phoronix: https://www.phoronix.com/news/Debian-13-Freeze-Dates
+
+### Chapter 22: Big Companies, Foundations and the Public Sector
+
+- @jeremyrickard: https://github.com/jeremyrickard
+- #144357: https://github.com/kubernetes/kubernetes/pull/144357
+
+### Chapter 23: Credit Where It Is Due
+
+- WordPress: Credits API for 7.2: https://api.wordpress.org/core/credits/1.1/?version=7.2
+- Discussed in: https://core.trac.wordpress.org/ticket/66967
+- Django: submitting patches: https://docs.djangoproject.com/en/dev/internals/contributing/writing-code/submitting-patches/
+- Wagtail: CONTRIBUTORS.md: https://github.com/wagtail/wagtail/blob/main/CONTRIBUTORS.md
+- WordPress: Props Bot action: https://github.com/WordPress/props-bot-action
+- Developed in: https://github.com/WordPress/wordpress-develop/pull/16284
+- Linux: kernel test robot report: https://lkml.iu.edu/hypermail/linux/kernel/2512.2/03238.html
+- Drupal: a contribution record: https://new.drupal.org/contribution-record/10101453
+- Drupal: write a release note for an issue: https://www.drupal.org/community/contributor-guide/task/write-a-release-note-for-an-issue
+- Drupal Code of Conduct: https://www.drupal.org/dcoc
+- Drupal: ensuring a fair contribution credit system: https://www.drupal.org/drupalorg/blog/ensuring-a-fair-drupal-contribution-credit-system
+- Drupal: finding an issue to work on, the Novice tag: https://www.drupal.org/node/1319140
+- Drupal: granting credit to issue contributors: https://www.drupal.org/node/52287
+- Microsoft: MSRC Researcher Recognition Program: https://www.microsoft.com/en-us/msrc/researcher-recognition-program
+
+### Chapter 24: Security Releases
+
+- Statamic security policy: unverified AI reports: https://github.com/statamic/cms/blob/6.x/SECURITY.md
+- Wagtail 8.1.1: reporters and fixers on the bullet: https://github.com/wagtail/wagtail/releases/tag/v8.1.1
+- Drupal SA-CORE-2026-019: an advisory with three credit fields: https://www.drupal.org/sa-core-2026-019
+- OMB M-26-05, Adopting a Risk-based Approach to Software and Hardware Security 2: https://www.whitehouse.gov/wp-content/uploads/2026/01/M-26-05-Adopting-a-Risk-based-Approach-to-Software-and-Hardware-Security.pdf
+
+### Chapter 25: Long-Term Support and Release Trains
+
+- Spring Boot generations API: OSS and commercial dates: https://api.spring.io/projects/spring-boot/generations

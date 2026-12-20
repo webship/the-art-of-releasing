@@ -2,9 +2,9 @@
 
 ---
 
-This appendix holds the files Chapters 28 to 30 refer to, ready to copy into a repository, a project's settings or a tracker. Each section is headed by the file's path. The sample names are generic (ShopDemo, acme/shopdemo, Jane Doe); replace them with your own. Every file ends with, or follows, the Checkpoints of Chapter 15, so an issue from a form, a merge request opened by hand and one opened by an AI agent read the same.
+This appendix holds the files Chapters 28 to 30 refer to, ready to copy into a repository, a project's settings or a tracker. Each section is headed by the file's path. Replace the sample names (ShopDemo, acme/shopdemo, Jane Doe) with your own. Every file ends with, or follows, the Checkpoints of Chapter 15, so an issue from a form, a merge request opened by hand and one opened by an AI agent read the same.
 
-The public originals are in the `webship-issue-templates` skill of github.com/webship/ai-agents, and the five GitLab issue templates in its `drupalcode-workitem-manager` agent. The files below match them line for line; the comments, the issue forms for other orders and the release files are added for this book. Copy the files instead of retyping them: a list typed by hand loses lines, as Chapter 15 shows.
+The Checkpoints and the issue templates come from the Webship projects, whose public originals are in github.com/webship/ai-agents. The comments, the extra issue forms and the release files are added for this book. Copy the files instead of retyping them: a list typed by hand loses lines.
 
 ---
 
@@ -204,8 +204,7 @@ contact_links:
 
 ## `.github/pull_request_template.md`
 
-The description shape of Chapter 29: summary, issue link, notes, tests, AI line, Checkpoints last. The first two Checkpoints are ticked: a pull request exists only after its issue and its change. The public file holds the Checkpoints alone; the lines above them are added for this book.
-
+The description shape of Chapter 29: summary, issue link, notes, tests, AI line, Checkpoints last. The first two Checkpoints are ticked: a pull request exists only after its issue and its change.
 ```markdown
 <!-- One paragraph: what changes and why. -->
 
@@ -365,7 +364,7 @@ The same body without the steps. Copy it as `change.md` and `update.md`, changin
 
 ## `.gitlab/merge_request_templates/default.md`
 
-Name the file `default.md` and GitLab pre-fills it into every new merge request. As with the pull request template, the public file holds the Checkpoints alone.
+Name the file `default.md` and GitLab pre-fills it into every new merge request.
 
 ```markdown
 <!-- One paragraph: what changes and why. -->
@@ -822,8 +821,7 @@ No behaviour changes. The pipeline must be green before merge.
 
 ## Further reading
 
-- Webship AI agents, webship-issue-templates: the public originals of these files. https://github.com/webship/ai-agents/blob/main/.claude/skills/webship-issue-templates/SKILL.md
-- Webship AI agents: the agents that use them. https://github.com/webship/ai-agents
+- Webship AI agents: the public originals of the Checkpoints and issue templates. https://github.com/webship/ai-agents
 - Drupal, The format of the Git commit message: the commit types. https://www.drupal.org/node/3586390
 - Conventional Commits 1.0.0. https://www.conventionalcommits.org/en/v1.0.0/
 - GitHub, Repository security advisories: reporting out of public view. https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/repository-security-advisories

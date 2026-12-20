@@ -1,52 +1,48 @@
 # Chapter 27: Templates You Can Copy
 
+A maintainer sits down to cut a first release. She knows what she wants to ship, but every file is a blank page: the issue, the checklist, the note, the changelog, the workflow. She copies a note from a large project, and it does not fit her small library. Two hours later the tag is still not pushed.
+
+This chapter opens Part VII. It is for use, not for reading through. It walks one small release from first commit to published assets, then gives every template the book describes, each short and complete, each with one sentence on when to use it. Copy them, replace the sample names (ShopDemo, acme/shopdemo, Jane Doe, John Doe, editor1, example.com), and keep what fits. The reasons for each one are in the chapter named next to it. The Checkpoints and the issue templates come from the Webship projects; the rest are written for any forge and any ecosystem.
+
 ---
 
-This chapter opens Part VII. It is for use, not for reading through. It walks one small release from its first commit to its published assets, then gives every template the book describes, each short and complete, each with one sentence on when to use it. Copy them, replace the sample names (ShopDemo, acme/shopdemo, Jane Doe, John Doe, editor1, example.com), and keep what fits. The reasons for each one are in the chapter named next to it.
+## One small release, start to finish
 
----
-
-## Case study: Automated Functional Testing Recipes 1.1.2
-
-*Automated Functional Testing Recipes* is the Webship book on webship-js, written in Markdown and published as PDF and EPUB from github.com/webship/automated-functional-testing-recipes. Four releases came out on 2026-12-08: 1.0.86 at 19:32 UTC, 1.1.0 at 19:55, 1.1.1 at 20:12 and 1.1.2 at 20:19. A book release makes a good case because every gate is visible: the text, the build, the page layout, the EPUB validator, and the release with its two assets.
+Take the ShopDemo user guide: a book in Markdown, published as PDF and EPUB. A book makes a good example because every gate is visible: the text, the build, the page layout, the EPUB validator, and the release with its two assets.
 
 ### From commits to the release
 
-The compare view from 1.1.1 to 1.1.2 shows four commits:
+The compare view between two releases shows four commits:
 
-1. **The work.** "Proofread the chapters and check the steps against webship-js 2.0.x": 55 files, 907 lines added and 935 removed. The body lists what changed, and the trailers disclose the tool: `AI-Generated: Yes (written with Claude Code.)` and a `Co-Authored-By:` line.
-2. **The merge** of the proofread into the `1.1.x` branch.
-3. **A follow-up fix.** "Fix two stale API facts after the proofread", two files. The proofread found the last two errors, and they were fixed before the tag.
-4. **The release commit.** "Release 1.1.2: proofread and step checks", with the body "Release 1.1.2 of the book: Markdown, PDF and EPUB." The complete Markdown file is committed with it, so the tag holds the text the assets were built from.
+1. **The work.** `docs: #210 Proofread the chapters and check every command against ShopDemo 2.0.x`. The body lists what changed, and a trailer discloses AI assistance if there was any.
+2. **The merge** of the proofread into the `2.0.x` branch.
+3. **A follow-up fix.** `fix: #211 Correct two stale facts found in the proofread`. The proofread found the last errors, and they were fixed before the tag.
+4. **The release commit.** `task: #212 Release 2.0.3 of the guide`. The built Markdown file is committed with it, so the tag holds the text the assets were built from.
 
-These subjects carry no type prefix. In the standard of Chapter 16, Commit Messages, they would read `docs: Proofread the chapters ...`, `fix: Correct two stale API facts ...` and `task: Release 1.1.2 ...`. The book repository has no issue queue, so there is no `#issue` either. Later book releases should carry the prefixes.
+### Three gates, in order
 
-### The build checks
+First, check the text against the code. Every command in the guide is run against the version it describes; commands that no longer exist are replaced.
 
-The book has three gates before a tag, run in order:
+Second, check the page layout. Build the PDF and look at every page start and end, first with a scan for widows and orphans, then by eye.
 
-1. **The text against the code.** Every webship-js step in the book was checked against the webship-js 2.0.x step definitions. Steps that do not exist were replaced; custom steps were marked as custom.
-2. **The page layout.** The PDF is built, and every page start and end is checked twice: a geometric scan for widows and orphans, then by eye. 1.1.1 fixed 39 widows; 1.1.2 checked the pages "again after the text changes".
-3. **The EPUB validator.** epubcheck must report no errors and no warnings.
+Third, run the EPUB validator. epubcheck must report no errors and no warnings.
 
 ### The release
 
-The release is an annotated tag on `1.1.x` and a GitHub release with two assets uploaded at 20:18 UTC: the PDF (42,207,035 bytes) and the EPUB (12,536,338 bytes). The note opens with one summary sentence, lists what changed, and ends with the two numbers a book reader needs:
+The release is an annotated tag and a release page with two assets: the PDF and the EPUB. The note opens with one summary sentence, lists what changed, and ends with the evidence a book reader needs:
 
 ```markdown
-A full proofread, with every webship-js step in the book checked against the
-webship-js 2.0.x step definitions.
+A full proofread, with every command in the guide checked against ShopDemo 2.0.x.
 
-- Steps that do not exist in webship-js are replaced with real ones; custom steps
-  are marked as custom.
-- Stale facts are corrected (built-in step count, Node.js 24, CI provider configs).
-- Typos and headings: Chapter 3 gets back its missing "3.6 Doc Strings" heading.
+- Commands that no longer exist are replaced with current ones.
+- Stale facts are corrected (supported PHP versions, the install command).
+- Chapter 3 gets back its missing "3.6 Payment methods" heading.
 
-1404 pages. Page starts and ends were checked again after the text changes.
+Page starts and ends were checked again after the text changes.
 The EPUB passes epubcheck with no errors or warnings.
 ```
 
-Three things carry over to any release. The note states evidence (page count, validator result), not adjectives. The line policy is written down: 1.1.0's note says "The 1.0.x branch keeps 1.0.86 as it was." And four releases in one evening were fine, because each had its own complete gate.
+Three habits carry over to any release. State evidence (a validator result), not adjectives. Write the line policy down ("The 1.0.x branch stays as it was."). And several releases in one evening are fine, as long as each has its own complete gate.
 
 ## Release notes in five shapes
 
@@ -277,7 +273,9 @@ Many repositories still carry this as `chore: #1234600 Back to DEV`. `chore` is 
 
 ## The Checkpoints
 
-Use these at the end of every issue and every MR or PR; Chapter 15, Checkpoints, explains each line. They come in two forms. The drupal.org issue summary has fifteen lines, and lines 9 and 10 are never ticked by an AI agent. The task-list form for merge requests, pull requests and GitHub issues has nineteen lines, and lines 13 and 14 are never ticked by an AI agent.
+Use these at the end of every issue and every MR or PR; Chapter 15, Checkpoints, explains each line. They come in two forms.
+
+The drupal.org issue summary form has fifteen lines, and an AI agent never ticks lines 9 and 10. The task-list form, for merge requests, pull requests and GitHub issues, has nineteen lines, and an AI agent never ticks lines 13 and 14.
 
 ### drupal.org form
 
@@ -334,7 +332,7 @@ Use these so every issue arrives in the same shape, as Chapter 14, The Issue Bod
 
 ### GitHub issue form
 
-Save it as `.github/ISSUE_TEMPLATE/fix.yml`; copy it for `feat`, `task` and `docs` with a different title prefix and label. The Webship repositories ship a simpler Markdown file instead, `.github/ISSUE_TEMPLATE/default.md`: the same three sections, then the task-list Checkpoints.
+Save it as `.github/ISSUE_TEMPLATE/fix.yml`; copy it for `feat`, `task` and `docs` with a different title prefix and label. A simpler Markdown file works too, `.github/ISSUE_TEMPLATE/default.md`: the same three sections, then the task-list Checkpoints.
 
 ```yaml
 name: Fix
@@ -713,46 +711,19 @@ In a repository whose history uses the alias, add `"chore"` to the list; the rel
 
 Chapters 28 to 31 set out the methods behind these templates. Appendix D holds them, with the release templates, as files.
 
-## Chapter Summary
+## What to take away
 
-- A release, even of a book, is the same walk: commits with a clear subject, gates in order (text against code, page layout, validator), an annotated tag, and assets with a note that states evidence instead of adjectives.
-- Release notes come in five shapes: one bullet, Added/Changed/Fixed, a bare patch list, a product narrative with "Upgrading from", and the five-section distribution note with its install block and tests footer.
-- The Plan issue, the pre-release checklist, the release-day runbook and the post-release checklist turn a release into a repeatable procedure; the Back to DEV commit closes the loop.
-- The Checkpoints have two forms: fifteen drupal.org lines marked ✅/❌/➖, with lines 9 and 10 for humans only, and nineteen task-list lines for merge requests, pull requests and GitHub issues, with lines 13 and 14 for humans only.
-- Issue forms, commit examples in seven ecosystems, CHANGELOG.md, SECURITY.md and RELEASES.md make the standard visible in the repository itself.
-- A release workflow that gates the tag on green tests, a `.github/release.yml` and a commitlint config let the tools enforce what the checklists ask.
+- Every release, even of a book, is the same walk: clear commits, gates in order, an annotated tag, and a note that states evidence.
+- Pick the note shape that fits the thing released: one bullet, Added/Changed/Fixed, a bare patch list, a product narrative, or the five-section distribution note.
+- The Plan issue, the checklists and the runbook turn a release into a procedure; the Back to DEV commit closes the loop.
+- The Checkpoints end every issue and merge request, and the human-review lines are never ticked by an AI agent.
+- Let the tools enforce the checklists: a tag-gated release workflow, a `release.yml` and a commitlint config.
 
 ## Further reading
 
-- Automated Functional Testing Recipes 1.1.2: the release in the case study. https://github.com/webship/automated-functional-testing-recipes/releases/tag/1.1.2
-- Webship Workspace v1.0.29: the product-narrative shape. https://github.com/webship/workspace/releases/tag/v1.0.29
-- webship/patches 12.0.17: the bare-list shape. https://github.com/webship/patches/releases/tag/12.0.17
-- Web Config 11.0.2: a one-bullet component release. https://www.drupal.org/project/webconfig/releases/11.0.2
 - Keep a Changelog 1.1.0. https://keepachangelog.com/en/1.1.0/
 - Semantic Versioning 2.0.0. https://semver.org/
 - Conventional Commits 1.0.0. https://www.conventionalcommits.org/en/v1.0.0/
-- Drupal's commit message format (November 2025). https://www.drupal.org/node/3586390
-- commitlint. https://commitlint.js.org/
 - GitHub: automatically generated release notes and release.yml. https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes
-- GitHub: commits with multiple authors (Co-authored-by). https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors
-- GitHub: adding a security policy. https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/add-security-policy
-- GitLab changelog trailers. https://docs.gitlab.com/user/project/changelogs/
-- Git SubmittingPatches: trailers. https://git-scm.com/docs/SubmittingPatches
+- commitlint. https://commitlint.js.org/
 - CNCF graduation application: the RELEASES.md requirement. https://github.com/cncf/toc/blob/main/.github/ISSUE_TEMPLATE/template-graduation-application.md
-- Envoy RELEASES.md. https://github.com/envoyproxy/envoy/blob/main/RELEASES.md
-- Prometheus RELEASE.md. https://github.com/prometheus/prometheus/blob/main/RELEASE.md
-- Kubernetes release notes in PRs. https://github.com/kubernetes/community/blob/main/contributors/guide/release-notes.md
-- PHP CONTRIBUTING: commit messages. https://github.com/php/php-src/blob/master/CONTRIBUTING.md
-- Python devguide: pull request lifecycle. https://devguide.python.org/getting-started/pull-request-lifecycle/
-- OpenJDK developers' guide: commit messages and Reviewed-by. https://openjdk.org/guide/
-- Go: contribution guide and commit messages. https://go.dev/doc/contribute
-- Rust forge: release notes. https://forge.rust-lang.org/release/release-notes.html
-- Linux kernel: submitting patches. https://www.kernel.org/doc/html/latest/process/submitting-patches.html
-- CMake maintainer guide. https://github.com/Kitware/CMake/blob/master/Help/dev/maint.rst
-- curl release procedure. https://github.com/curl/curl/blob/master/docs/RELEASE-PROCEDURE.md
-- systemd release steps. https://systemd.io/RELEASE/
-- PEP 101: doing Python releases. https://peps.python.org/pep-0101/
-- SQLite release checklist. https://sqlite.org/src/ext/checklist/index
-- Debian release checklist. https://wiki.debian.org/Teams/ReleaseTeam/ReleaseCheckList/TrixieCheckList
-- Standard for Public Code: version control. https://standard.publiccode.net/criteria/maintain-version-control.html
-- The GDS Way: working with git. https://gds-way.digital.cabinet-office.gov.uk/standards/source-code/working-with-git.html

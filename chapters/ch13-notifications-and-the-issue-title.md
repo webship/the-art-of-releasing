@@ -1,59 +1,40 @@
 # Chapter 13: Notifications and the Issue Title
 
----
+It is Monday morning, and the maintainer of ShopDemo has forty new notifications. One mail subject reads "Small problem I noticed". Another reads "Checkout button stays disabled after a coupon is removed". The second is triaged in five seconds: it names the page, the defect and when it happens. The first has to be opened, read and understood, and everyone who follows the queue pays that cost again.
 
-A release begins long before the tag. It begins when someone writes down that something is wrong or missing. Part III follows that piece of writing: the issue. This chapter is about the first thing anyone sees of it, the title, and where they see it, which is almost never the issue page. Chapter 14 covers the body and its templates, Chapter 15 the Checkpoints at the end of the body, Chapter 16 the commit messages that carry the change into history, and Chapter 17 the question of which standard should govern all of it.
-
-The argument is short. A maintainer meets an issue in a notification: a mail subject, a line in a list, a few words on a phone. The title is the only part everyone reads. If it stands alone, the issue is triaged in seconds. If not, someone has to open it, read it and decide, and every person who follows the queue pays that cost again.
+A release begins long before the tag. It begins when someone writes down that something is wrong or missing. Part III follows that piece of writing: the issue. This chapter is about the first thing anyone sees of it, the title, and where they see it, which is almost never the issue page. Chapter 14 covers the body and its templates, Chapter 15 the Checkpoints at the end of the body, Chapter 16 the commit messages, and Chapter 17 the standard that governs all of it.
 
 ---
 
-## Case study: from issue #1095 to pull request #1100
+## One change, three texts
 
-This is one small change to the Webship Workspace core, from the first notification to the release that will carry it. Every time is UTC, read from github.com/webship/workspace.
-
-**2026-12-07, 20:50: the issue.** Issue #1095 was filed with the title:
+Follow one small change through a project. An issue is filed:
 
 ```text
-The generic web service has no restart policy on Docker Compose and Podman
+The web service has no restart policy on Docker Compose and Podman
 ```
 
-The title names the thing, the defect and where it happens. It asks for nothing. The body followed the repository template: Problem/Motivation, three numbered steps, three bullets of Proposed resolution, and the Checkpoints with only `File an issue about this project` ticked.
-
-**22:50: the pull request.** Two hours later pull request #1100 was opened:
+The title names the thing, the defect and where it happens. It asks for nothing. Two hours later a pull request is opened:
 
 ```text
-Issue #1095: Start the generic web container again when its application
-stops on its own
+Issue #482: Start the web container again when its application stops on its own
 ```
 
-The body opens with `Closes #1095`, says what changes by file and why an earlier decision (#959) no longer holds, and gives the tests with numbers: "`runtime-services.test.js` 14/14 (2 fail without the change); all `runtime-*.test.js` and `dashboard-runtime.test.js` 182/182; `cmd-smoke-test.sh` 308/308". The commit carried `AI-Generated: Yes` and a `Co-Authored-By:` trailer, because AI wrote part of it (Chapter 16).
-
-The Checkpoints at the end of the pull request had five lines ticked: the issue, the change, the regression testing, the automated tests, and the developer documentation. Everything else stayed unticked, including `Reviewed by a human` and `Code review by maintainers`. Those two lines belong to people, not to the agent that drafted the change (Chapter 15).
-
-**23:01: the merge.** The pull request was merged at 23:01:03. Four seconds later GitHub closed issue #1095 by itself, because the body said `Closes #1095`. Everyone following the issue got a notification that it was closed, with the same title they had seen two hours earlier.
-
-**2026-12-08: the release note.** The weekly release draft for Workspace core 1.0.69 lists the change under Changed:
+The body opens with `Closes #482` and lists the tests with numbers. The pull request is merged, and seconds later the forge closes the issue by itself. Everyone following the issue gets a notification, with the same title they saw before. The release note then says it once more, for the user:
 
 ```markdown
-- **The web container of a generic stack restarts on a failure** (#1095, #1100):
-  on Docker Compose and Podman it gets `restart: on-failure`, the policy of the
-  project's own services (#959), through the new `rt_web_restart`.
+- The web container starts again when its application stops on its own (#482).
 ```
 
-**2026-12-11: the release.** Workspace core 1.0.69 shipped with the line shortened again, under Changed: "The generic web container starts again when its application stops on its own (#1095, #1100)." The draft named the setting; the release says what the reader sees. On 2026-12-20 the issue still showed its last two Checkpoints, `Update Release Notes` and `Release`, unticked. The release happened; the record did not catch up. Chapter 9 shows the post-release step that closes that gap.
-
-**What the case shows.** One change was described three times, for three readers:
+One change was described three times, for three readers:
 
 | Where | Text | Reader |
 |---|---|---|
-| Issue title | The generic web service has no restart policy on Docker Compose and Podman | Whoever triages |
-| Pull request title | Issue #1095: Start the generic web container again when its application stops on its own | The reviewer |
-| Release note | The web container of a generic stack restarts on a failure | The user |
+| Issue title | The web service has no restart policy on Docker Compose and Podman | Whoever triages |
+| Pull request title | Issue #482: Start the web container again when its application stops on its own | The reviewer |
+| Release note | The web container starts again when its application stops on its own | The user |
 
-Each wording does its job, but they are three texts. The rule of Chapter 17 makes them one: `fix: #1095 Start the generic web container again when its application stops on its own`, as the pull request title, the commit subject and the release-note line. The Webship GitHub repositories use the older `Issue #N:` prefix in pull request titles, from the drupal.org commit form of 2016 to 2025. The case shows it as it is, not as it will be.
-
-One more honest detail: the Checkpoints on pull request #1100 have fourteen lines, not the template's fifteen. `UX/UI designer responsibilities` was lost in pasting (Chapter 15).
+Each wording does its job, but they are three texts. The rule of Chapter 17 makes them one: `fix: #482 Start the web container again when its application stops on its own`, as the pull request title, the commit subject and the release-note line.
 
 ## What a maintainer sees first
 
@@ -69,65 +50,48 @@ The issue page is the last place an issue is read. Before anyone opens it, the t
 | Release note | One line per change | Whether to upgrade |
 | Search results | Title, maybe a snippet | Whether it is the same bug |
 
-In all of these places the body is absent. Labels, components and versions often are too. The title carries the whole message, or the message does not arrive.
+In all of these places the body is absent. The title carries the whole message, or the message does not arrive.
 
 ### Why the title must stand alone
 
-A GitHub notification mail carries the repository and the issue title in its subject, and the same subject is reused for every later comment. A drupal.org issue mail does the same for every follower. So the title written on the first day is read every later day by everyone who follows the queue, often without the context its author had. A title that depends on that context ("Fix the bug from yesterday", "Follow-up to the meeting") loses its meaning within a week.
+A GitHub notification mail carries the repository and the issue title in its subject, and the same subject is reused for every later comment. A drupal.org issue mail does the same for every follower. So the title written on the first day is read every later day, often without the context its author had. "Fix the bug from yesterday" or "Follow-up to the meeting" loses its meaning within a week.
 
-A title that stands alone has four properties:
+A title that stands alone names the thing in words the reader already knows, states the fact, gives the consequence when the fact alone does not explain it, and fits in one line.
 
-- **It names the thing** in words the reader already knows: the product, the page, the command, the setting.
-- **It states the fact:** what is broken, or what changed.
-- **It gives the consequence** when the fact alone does not explain why it matters.
-- **It fits in one line**, so it survives being cut in a list or on a phone.
+Put the noun the reader recognises first. A phone may show only the first five or six words. "The web service has no restart policy" survives the cut. "Small problem I noticed while testing the plugin" does not.
 
-Put the noun the reader recognises first. A phone may show only the first five or six words, and those words decide whether the notification is opened. "The generic web service has no restart policy" survives the cut. "Small problem I noticed while testing the plugin" does not.
+### Every forge sends the title
 
-### GitHub, GitLab and drupal.org
+On GitHub, people who watch a repository, take part in an issue or are mentioned in it receive notifications. A closing keyword such as `Closes #482` closes the issue at merge, and that close is a notification too. On GitLab (including git.drupalcode.org), the work item title heads each notification and each To-Do entry. On drupal.org, following an issue sends a mail for each new comment, and status changes travel with the title.
 
-The three forges in this book differ in detail, but each sends the title as the headline of every notification:
+A title is not written once and read once. It is written once and read on every notification for the life of the issue.
 
-- **GitHub.** People who watch a repository, take part in an issue or are mentioned in it receive notifications, by mail and in the web inbox. Closing keywords in a pull request body, such as `Closes #1095`, close the issue when the pull request is merged, and that closing is itself a notification. The case study above shows the four-second gap between the merge and the close.
-- **GitLab** (including git.drupalcode.org, where the Webship drupal.org projects keep their work items). The work item title heads each notification and each entry of the To-Do list. The template body is Markdown, and task items in it can be ticked on the page (Chapter 14).
-- **drupal.org node issues.** Following an issue sends a mail for each new comment. Status changes, such as Needs review to Fixed, are recorded on the comments, so the title travels with every step of the status walk described in Chapter 9.
+### Mentions and mirrors
 
-What matters for titles is the same on all three. A title is not written once and read once. It is written once and read on every notification for the life of the issue.
+A mention is a notification aimed at one person. On GitHub, any `@name` in an issue, a pull request or a rendered commit can notify the account of that name.
 
-### @mentions and mirrors
+Drupal's commit-message page warns about one trap. The `By:` trailers in Drupal commits must use drupal.org usernames, never the `@username` form, because mirrors such as GitHub may misparse it. A drupal.org username written as `@name` in a mirrored commit becomes a mention of whichever GitHub account has that name, which may be a stranger.
 
-A mention is a notification aimed at one person. On GitHub, any `@name` in an issue, a pull request or a rendered commit can notify the account of that name. Useful when meant, harmful when not.
-
-Drupal's commit-message page warns about one trap. The `By:` trailers in Drupal commits must use drupal.org usernames, and never the `@username` form, because mirrors such as GitHub may misparse it. A drupal.org username written as `@name` in a commit mirrored to GitHub becomes a mention of whichever GitHub account has that name, which may be a stranger.
-
-Webship repositories are mirrored in both directions, so the rule is strict:
-
-- Write a bare `@name` only for a real account you mean to notify.
-- Put roles, placeholders and code in backticks: `` `@reviewer` ``, `` `@types/node` ``.
-- In commit trailers, use the plain username, never `@`.
-
-A title never contains a mention. It is copied into commit subjects, release notes and mail subjects, and every copy can notify someone by accident.
+So write a bare `@name` only for a real account you mean to notify. Put roles, placeholders and code in backticks: `` `@reviewer` ``, `` `@types/node` ``. In commit trailers, use the plain username. A title never contains a mention: it is copied into commit subjects, release notes and mail subjects, and every copy can notify someone by accident.
 
 ## The title rules
 
-The people and the agents that file issues for Webship follow these rules. Each has a short example. Real titles from a large Drupal distribution appear with the product name replaced by `<Distribution>`.
-
 ### State the fact, not the request
 
-The rule: titles and bodies state the fact, not the request. Name what is broken or what changed, in plain engineering terms. Do not paraphrase the sentence in which someone asked for the change.
+Name what is broken or what changed, in plain engineering terms. Do not paraphrase the sentence in which someone asked for the change.
 
 | Request (avoid) | Fact (use) |
 |---|---|
 | Please look at the installer | The browser installer lands on // after the last step |
-| Can we support Drupal 11.5? | \<Distribution> cannot install on Drupal 11.5 |
-| Make the web container better | The generic web service has no restart policy on Docker Compose and Podman |
-| Do what was asked in the meeting | The shipped list of step packs shows old versions when npm is offline |
+| Can we support Drupal 11.5? | ShopDemo cannot install on Drupal 11.5 |
+| Make the web container better | The web service has no restart policy on Docker Compose and Podman |
+| Do what was asked in the meeting | The list of plugins shows old versions when the registry is offline |
 
 A request tells the maintainer what someone wants. A fact tells them what is true, which is what they need to set priority and to spot a duplicate.
 
 ### Cause and effect in one sentence
 
-When the fact alone does not explain why it matters, add the cause or the effect after a colon or with "because" or "so". Three real titles:
+When the fact alone does not explain why it matters, add the cause or the effect after a colon, or with "because" or "so". Three real titles from a large Drupal distribution:
 
 ```text
 <Distribution> cannot install on Drupal 11.5: core reads the profile recipes key
@@ -136,22 +100,19 @@ Browser installer lands on // because the profile finish_url has a leading slash
 Use caret constraints with ^11.4 || ^12.0 to allow Drupal 11.5 and Drupal 12
 ```
 
-The first states the effect, then the cause. The second states the effect and the cause in one clause. The third states the action and the reason. Each is one sentence a maintainer can act on without opening the issue. Webship titles on drupal.org take the same shape: "templates are not repointed to the theme, so the editor returns HTTP 500".
-
-A good test: if the title, as it stands, could be the first line of the release note, the reader of the note will understand it too.
+Each is one sentence a maintainer can act on without opening the issue. A good test: if the title could be the first line of the release note, the reader of the note will understand it too.
 
 ### Human-readable names, never machine names
 
-Machine names are for code, configuration and paths. Titles are for people. The rule: pull request and issue titles use human-readable names, never machine names. "Webship Landing Page (Paragraphs)", not `webship_landing`. The "Landing page" content type, not `landing_page`.
+Machine names are for code, configuration and paths. Titles are for people.
 
 | Machine name (avoid) | Human-readable name (use) |
 |---|---|
-| `webship_landing` | Webship Landing Page (Paragraphs) |
+| `shopdemo_landing` | ShopDemo Landing Page |
 | `landing_page` | The Landing page content type |
-| `rt_compose_generic_web` | The web service of a generic stack |
-| `webconfig` | Web Config |
+| `rt_compose_web` | The web service of a stack |
 
-The machine name belongs in the body, where a developer needs it to find the code, not in the line every subscriber reads. Use the project's official title, never a nickname.
+The machine name belongs in the body, where a developer needs it to find the code. Use the project's official title, never a nickname.
 
 ### Plan titles
 
@@ -161,59 +122,41 @@ A release has its own issue, the Plan issue (Chapter 5). Its title has one fixed
 Plan: Release <Project> <version>
 ```
 
-Real examples: `Plan: Release Webship 11.0.0-rc1`, `Plan: Release Webship Project 11.0.0-rc1`, and `Plan: Release <Distribution> 11.0.5`. The prefix `Plan:` sets the issue apart in any list. The project and version make the title unique, so a search for the version finds the plan. The smallest Plan issues hold only the release-notes snippet, so the notes are written and reviewed before the tag exists.
+The prefix sets the issue apart in any list, and the version makes the title unique, so a search for the version finds the plan.
 
-### Patch pull request titles copy the upstream title
+### Patch titles copy the upstream title
 
-Webship keeps two patch packages on GitHub, webship/patches and webship/drupal-patches. A pull request there adds, changes or removes a patch for an upstream issue. Its title copies the upstream issue title verbatim, inside a fixed grammar:
+A repository of patches against upstream projects gets a pull request for each patch. Its title copies the upstream issue title word for word, inside a fixed grammar:
 
 ```text
 Add a patch for the <Module> module for <full upstream issue title> (#<id>),
-for Webship <x.y.x>
+for <Product> <x.y.x>
 ```
 
-The verb is Add, Change or Remove. The upstream title is copied as it is: not paraphrased, not shortened, with no `fix:` or `task:` word carried over. The reason is search. Anyone who meets the upstream issue on drupal.org can paste its title into the patch repository and find the pull request at once.
+The verb is Add, Change, Update or Remove. The upstream title is not paraphrased or shortened. Anyone who meets the upstream issue can paste its title into the patch repository and find the pull request at once.
 
 ### The type prefix
 
-On the GitLab work items of drupal.org projects, the title carries the commit type: `{type}: <Short summary>`. Once the work item has a number, the merge request and the commit use `{type}: #<id> <Short summary>`. The types are Drupal core's nine, adopted in November 2025:
-
-| Type | Use it for |
-|---|---|
-| `fix` | A bug fix |
-| `feat` | A new feature |
-| `ci` | CI configuration and scripts |
-| `docs` | Documentation only |
-| `perf` | A change that improves performance |
-| `refactor` | Neither a fix nor a feature |
-| `test` | Adding or correcting tests |
-| `task` | Anything else, such as dependency bumps |
-| `revert` | Reverting a previous commit |
-
-`task` takes the place that `chore` has in plain Conventional Commits. The Webship history still shows `chore` in many titles, for example the work item behind `chore: #3591752 Update Web Config to support Drupal ~11.4.0`. In this book `task` is the standard; `chore` is the Conventional Commits type you will meet in other projects. Chapter 16 covers the types in full.
+On the GitLab work items of drupal.org projects, the title carries the commit type: `{type}: <Short summary>`. Once the work item has a number, the merge request and the commit use `{type}: #<id> <Short summary>`. The types are Drupal core's nine, adopted in November 2025: `fix`, `feat`, `ci`, `docs`, `perf`, `refactor`, `test`, `task` and `revert`. `task` takes the place that `chore` has in plain Conventional Commits. Chapter 16 covers the types in full.
 
 ### Length, case and punctuation
 
-The last rules are small. They make titles look alike across a queue:
+These small rules make titles look alike across a queue:
 
-- One line. Aim for 72 characters or fewer, so the title survives a mail client and `git log --oneline`.
+- One line, 72 characters or fewer, so it survives a mail client and `git log --oneline`.
 - Sentence case: a capital at the start and on proper names only.
 - No full stop at the end.
 - No issue number in the issue title itself. The tracker adds it.
 - No mention, no emoji, no URL.
-- No vague verbs on their own: "fix", "update", "improve" must say what.
-
-The next section turns the verb itself into a rule.
+- No vague verb on its own: "fix", "update", "improve" must say what.
 
 ## The title is an order
 
-A report and a piece of work are two different titles. When someone finds a bug, the first title states the fact: "Login form rejects user@example.com addresses with a plus sign". When the work is agreed, the title becomes an order: "Fix the login form to accept email addresses with a plus sign". From then on the title is not a description of a problem. It is an instruction to whoever picks the issue up.
+A report and a piece of work are two different titles. When someone finds a bug, the first title states the fact: "Login form rejects user@example.com addresses with a plus sign". When the work is agreed, the title becomes an order: "Fix the login form to accept email addresses with a plus sign". From then on it is an instruction to whoever picks the issue up.
 
-Write that instruction as if ordering a robot. The robot is often real: an AI agent reads the issue, makes the change, writes the commit and opens the merge request. A person who picks up the same issue reads it the same way. If the title is an exact order, both do the same thing. If it is vague, both guess, and they guess differently.
+Write that instruction as if ordering a robot. The robot is often real: an AI agent reads the issue, makes the change, writes the commit and opens the merge request. A person reads it the same way. If the title is an exact order, both do the same thing. If it is vague, both guess, and they guess differently.
 
 The shape is always the same: the verb first, then the object, then the scope.
-
-Older titles were often written in the past tense, as records of what had been done. Two from 2024, with the numbers left out, read "Issue #N: Added Schema.org Blueprints module to the distribution core" and "Issue #N: Initialized the AI module with default requirements, and recipes" (product name replaced). The order form came with the commit types and the agents. A 2026 post about agents puts the difference in two sentences, comparing a long request with a short command: "The first is a request. The second invokes a skill that already knows" what to do. A title written as an order is the second kind.
 
 ```text
 Fix        the checkout button     after a coupon is removed
@@ -228,30 +171,18 @@ Four verbs carry almost all the work. Each has one meaning, one commit type and 
 
 | Verb | It means | Commit type | Release-note section |
 |---|---|---|---|
-| Add | Something that did not exist now exists: a feature, a page, a setting, a test, a CI job | `feat` (or `test`, `ci`) | Added |
+| Add | Something that did not exist now exists | `feat` (or `test`, `ci`) | Added |
 | Change | Something that exists now behaves or is arranged differently | `refactor`, `perf` or `task` | Changed |
-| Update | A dependency, a version, a patch or a generated file moves to a newer state; the project's own behaviour is not the point | `task` | Updated |
+| Update | A dependency, version, patch or generated file moves to a newer state | `task` | Updated |
 | Fix | Something that should work does not, and now does | `fix` | Fixed |
 
-People miss the difference between Change and Update. Change is about the project's own behaviour: what a user or a developer will notice. Update is about something the project depends on: a library, a core version, a lock file. "Update the payment library from 3.1.0 to 3.2.1" is an update even if the library's own fixes change behaviour; the release note names them in the same line. "Change the payment step to ask for the billing address first" is a change.
+People miss the difference between Change and Update. Change is about the project's own behaviour: what a user or developer will notice. Update is about something the project depends on: a library, a core version, a lock file. "Update the payment library from 3.1.0 to 3.2.1" is an update. "Change the payment step to ask for the billing address first" is a change.
 
-The Webship patch packages use the same grammar for their pull requests, with one more core verb for the end of a patch's life:
-
-```text
-Add a patch for the Drupal Canvas module on feat: #3585221 Fall back to
-  active version when stored component version is not available
-Change a patch for the Drupal Canvas module on feat: #3584713 Add Allow Edit
-  Global Regions permission
-Update patches for the Redirect module after redirect 8.x-1.10 was released
-Remove a patch for the Dashboards module on fix: #3542888 PHP 8.4 Support
-Remove all patches for The Gin Admin theme after Gin 5.0.12 was released
-```
-
-Add when a patch is needed, Change when it is re-rolled or replaced, Update when it is refreshed after an upstream release, Remove when upstream has released the fix. These verbs cover the whole life of a patch, and anyone can read a module's patch history from the titles alone.
+The same verbs cover the whole life of a patch: Add when a patch is needed, Change when it is replaced, Update when it is re-rolled after an upstream release, Remove when upstream has released the fix.
 
 ### The variants
 
-Each core verb has a few variants. A variant is right when it is more exact than the core verb. It is wrong when it is only another word for the same thing: two titles for the same kind of work then look different, and nobody can search for them together.
+Each core verb has a few variants. A variant is right when it is more exact than the core verb. It is wrong when it is only another word for the same thing, because two titles for the same kind of work then look different and nobody can search for them together.
 
 | Core | Variant | Use it when | Avoid |
 |---|---|---|---|
@@ -285,28 +216,25 @@ One family stands beside the four, because the release note needs its own sectio
 | Disable | A feature stays in the code but is switched off by default | Changed |
 | Revert | A previous commit is undone; quote its title | Reverted, or the section of the original |
 
-And a few verbs name work that is not a change to the product itself: Document (`docs`), Test (`test`), Release and Plan (the Plan issue of Chapter 5, titled `Plan: Release <Project> <version>`).
+A few verbs name work that is not a change to the product itself: Document (`docs`), Test (`test`), Release and Plan.
 
-Some verbs never start a title: "Look into", "Investigate", "Check", "Handle" alone, "Improve" alone, "Work on", "Various", "Misc". They do not say what will be different when the issue is closed, so neither a person nor an agent can tell when the work is done.
+Some verbs never start a title: "Look into", "Investigate", "Check", "Work on", "Various", "Misc", and "Handle" or "Improve" alone. They do not say what will be different when the issue is closed, so neither a person nor an agent can tell when the work is done.
 
-### The rules
+### Five rules for an order
 
-1. **Present-tense imperative.** "Fix", not "Fixed", "Fixes" or "Fixing". The title is the order; the past tense comes later.
-2. **One action per issue.** "Add a Wishlist page and fix the cart total" is two issues. One action means one commit type, one release-note section and one revert if it goes wrong.
-3. **No trailing period.** A title is a line, not a sentence in a paragraph.
+1. **Present-tense imperative.** "Fix", not "Fixed", "Fixes" or "Fixing".
+2. **One action per issue.** "Add a Wishlist page and fix the cart total" is two issues: two commit types, two release-note sections, two reverts if they go wrong.
+3. **No trailing period.**
 4. **A specific object.** "Fix the login" is not specific; "Fix the login redirect loop after a password reset" is.
-5. **A measurable scope.** When the scope is a number, give the number: the versions, the time, the count. "Update the payment library from 3.1.0 to 3.2.1", not "Update the payment library".
+5. **A measurable scope.** When the scope is a number, give it: "Update the payment library from 3.1.0 to 3.2.1".
 
 A test for an order: give the title to someone who has never seen the project and ask what they would do. If they would ask a question first, the title is not finished.
 
 ### Good and bad orders
 
-The same failures appear in every ecosystem. Some examples, each with a better order:
-
 | Ecosystem | Weak title | Order |
 |---|---|---|
 | Any | Login broken!! | Fix the login redirect loop after a password reset |
-| Any | Problem with login | Fix the login form to accept addresses with a plus sign |
 | Any | Fixed the login | Fix the login redirect loop after a password reset |
 | npm package | Dependencies | Update express from 4.21.2 to 5.1.0 |
 | Python | Support new Python | Add support for Python 3.14 |
@@ -317,9 +245,7 @@ The same failures appear in every ecosystem. Some examples, each with a better o
 
 ### The life of one line
 
-This is why the grammar matters. The words of the order do not stay in the issue. They travel, and at the end they change tense.
-
-The issue title is the order, in the imperative. The commit subject repeats it with the type and the number. The merge request carries the same title. When the release is cut, the same words move under a past-tense heading of the release note: Added, Changed, Updated, Fixed, Removed. The heading says the work is done; the line says what it was.
+The words of the order do not stay in the issue. The commit subject repeats them with the type and the number, and the merge request carries the same title. When the release is cut, the same words move under a past-tense heading of the release note.
 
 | The order (issue) | The record (release-note section) |
 |---|---|
@@ -329,24 +255,8 @@ The issue title is the order, in the imperative. The commit subject repeats it w
 | Fix, Correct, Prevent, Handle | Fixed |
 | Remove, Delete, Drop | Removed |
 | Deprecate | Deprecated |
-| Document, Test | Documentation, Tests (or left out of a user's note) |
 
-Projects differ in how far the tense moves. On drupal.org, a large Drupal distribution keeps the commit subject word for word under a past-tense heading, "Fixes since 11.0.4", so a reader can search the issue queue with the line. A Keep a Changelog file moves the line itself into the past, or into a plain description under "### Fixed". Either way the reader sees what was done, and the maintainer can trace every line back to the order that started it.
-
-The same line, followed through three ecosystems.
-
-**A Drupal module on drupal.org and GitLab work items:**
-
-```text
-Work item #3601234   Fix the coupon total when a coupon is removed from the cart
-Commit               fix: #3601234 Fix the coupon total when a coupon is removed
-                     from the cart
-Release node         ### Fixes since 2.3.1:
-                     - fix: #3601234 Fix the coupon total when a coupon is
-                       removed from the cart
-```
-
-**An npm package on GitHub, with a Keep a Changelog file:**
+Projects differ in how far the tense moves. A Drupal release node can keep the commit subject word for word under a heading such as "Fixes since 2.3.1", so a reader can search the issue queue with the line. A Keep a Changelog file moves the line itself into the past.
 
 ```text
 Issue #482           Fix the coupon total when a coupon is removed from the cart
@@ -358,77 +268,32 @@ CHANGELOG.md         ## [2.4.1] - 2026-12-09
                        removed from the cart (#482).
 ```
 
-**A Python package with news fragments (towncrier style):**
+With news fragments (towncrier style), the fragment carries the past tense:
 
 ```text
 Issue #91            Update the HTTP client from 0.27 to 0.28
 Commit               task: #91 Update the HTTP client from 0.27 to 0.28
 changes/91.updated   Updated the HTTP client from 0.27 to 0.28.
-Release notes        Updated
-                     - Updated the HTTP client from 0.27 to 0.28. (#91)
 ```
 
-In each case nobody wrote the release-note line from scratch. It was written once, as an order, when the work was defined. The release only changed its tense or put a past-tense heading over it. That is the saving: the note is as good as the titles, and the titles were checked when the work began.
+Nobody wrote the release-note line from scratch. It was written once, as an order, when the work was defined. The order tells the robot what to do; the past tense tells the reader what was done.
 
-The order tells the robot what to do; the past tense tells the reader what was done.
+## How others title their work
 
-## Beside: how others title their work
+Many projects have written down how a one-line summary should look. They agree on the essentials: name the area, state the change, keep it short.
 
-Many projects have written down how a one-line summary should look. They differ in detail and agree on the essentials: name the area, state the change, keep it short.
+**Go** asks for a first line prefixed by the affected package, written to complete the sentence "This change modifies Go to _____", as in `math: improve Sin, Cos and Tan precision for very large arguments`. Its security policy asks reporters for the mail subject `Vulnerability: {package name}: {one-line summary}`, a title designed for the inbox.
 
-### Go: the subject completes a sentence
+**MediaWiki** asks for `component: Short subject line`, under 80 characters, in the imperative, with no task IDs or URLs in the subject. Its good example is `rdbms: Avoid infinite loop on null input`; its bad one is `Fix crash`, which is true of thousands of commits.
 
-Go's contribution guide asks for a first line prefixed by the main affected package, written so it completes the sentence "This change modifies Go to _____". The example is `math: improve Sin, Cos and Tan precision for very large arguments`. There is no leading capital, because the line continues a sentence.
+**Deno**'s pull request template asks for `type(scope): message`, such as `feat(cli): add --env-file flag to deno run`, and names `fix #7123` as a bad title. A number is not a description.
 
-Go applies the same discipline to security reports. Its security policy asks reporters to use the mail subject:
+**Projects with several branches** say which branch a change targets. Symfony puts the component in brackets (`[HttpClient] Add support for streaming large responses`) and the branch in a `Branch?` row of the template. Laravel and Joomla put the branch in the title (`[6.2] Deprecate CMS Crypt package`). Django puts it on backport commits only (`[1.3.x] Fixed #17028 -- ...`).
 
-```text
-Vulnerability: {package name}: {one-line summary}
-```
-
-That subject is a title written for a notification. The security team can sort reports by package before opening a mail. It is a clear case of a subject line designed for the inbox.
-
-### MediaWiki: a good subject and a bad one
-
-MediaWiki's commit message guidelines ask for `component: Short subject line`, under 80 characters (aiming for 50 to 70), in the imperative, with no full stop and no task IDs or URLs in the subject. They give a pair of examples:
-
-| MediaWiki calls it | Subject |
-|---|---|
-| Good | `rdbms: Avoid infinite loop on null input` |
-| Bad | `Fix crash` |
-
-"Fix crash" is true of thousands of commits, so it says nothing about this one. The good subject names the component, the defect and the input that triggers it.
-
-### Deno: a bad title named in the template
-
-Deno's pull request template asks for titles in `type(scope): message` form, such as `fix(ext/net): fix race condition in TCP listener` or `feat(cli): add --env-file flag to deno run`. It names `fix #7123` as a bad title. A number is not a description. It sends the reader to another page to learn what the change is.
-
-### Symfony, Laravel, Joomla and Django: where the branch goes
-
-Projects that maintain several branches must say which branch a change targets. They put it in different places:
-
-| Project | Form | Example |
-|---|---|---|
-| Symfony | Component in brackets, branch in the template | `[HttpClient] Add support for streaming large responses` |
-| Laravel | Target branch in brackets | `[13.x]` at the start of the PR title |
-| Joomla | Target branch in brackets | `[6.2] Deprecate CMS Crypt package` |
-| Django backports | Branch prefix on the commit | `[1.3.x] Fixed #17028 -- Changed ...` |
-
-Symfony asks for "a capitalized, imperative sentence with no trailing period" after the component, and keeps the branch in a `Branch?` row of the pull request template. Laravel and Joomla put the branch in the title. Django puts the branch on backport commits only, which are made "exclusively by mergers".
-
-The Webship way is closer to Symfony's: the branch goes in the issue fields and the pull request base, not in the title. A Webship Plan title carries a version instead, and the version implies the line.
-
-### Kubernetes: the title and the note are separate texts
-
-Kubernetes commits use `area: summary`. But Kubernetes does not reuse the title as the release note. Every pull request must answer "Does this PR introduce a user-facing change?" with a release-note block, written "in the past tense" and kept "relevant to the end user". The guide's example is "Fixed a bug that prevents dry-run from being honored for the pod/eviction sub-resource." A pull request without the block gets the bot label `do-not-merge/release-note-label-needed`.
-
-So Kubernetes keeps two texts on purpose: a title for reviewers and a note for users. The book's rule (Chapter 17) keeps one summary for all three places, and lets the release note add a sentence when users need more. Both avoid the real failure: a release note rebuilt from titles never written for users.
-
-### A comparison
+**Kubernetes** keeps the title and the note apart. Every pull request answers "Does this PR introduce a user-facing change?" with a release-note block written "in the past tense". A pull request without it gets the label `do-not-merge/release-note-label-needed`. The book's rule (Chapter 17) keeps one summary for all three places instead. Both avoid the real failure: a release note rebuilt from titles never written for users.
 
 | Project | Title or subject form | Issue or branch in the subject |
 |---|---|---|
-| Webship (work items) | `type: Summary` | Number added by MR and commit |
 | Drupal core | `type: #id Summary` | Issue number |
 | Go | `pkg: lowercase change` | No, `Fixes #N` in the body |
 | MediaWiki | `component: Subject` | No, `Bug: T123` footer |
@@ -439,8 +304,6 @@ So Kubernetes keeps two texts on purpose: a title for reviewers and a note for u
 | Linux kernel | `subsystem: summary phrase` | No, `Closes:` tags |
 
 ## Good and bad titles
-
-The two tables collect the rules into examples. They use generic sample names (ShopDemo, editor1), so you copy the pattern, not the project.
 
 ### Issue titles
 
@@ -455,7 +318,7 @@ The two tables collect the rules into examples. They use generic sample names (S
 | URGENT!!! site down | Tone, no fact | Site returns HTTP 500 after enabling the Search module on PHP 8.5 |
 | Follow-up to yesterday | Needs context | Editor1 cannot publish drafts after the permissions change in 2.4.0 |
 
-### Commit and pull request titles in the recommended form
+### Commit and pull request titles
 
 | Bad | Good |
 |---|---|
@@ -466,37 +329,21 @@ The two tables collect the rules into examples. They use generic sample names (S
 | `feat: new things` | `feat: #501 Add a Wishlist page for signed-in customers` |
 | `Merge branch 'main' into fix` | Not a summary; rebase or let the forge write the merge |
 
-Each good title can become the release-note line with no rewriting. That is the test from the rules above.
+Each good title can become the release-note line with no rewriting.
 
-## Chapter Summary
+## What to take away
 
-- A maintainer meets an issue as a notification: a mail subject, a list line, a phone banner. The title is the only part everyone reads, so it must stand alone.
-- Issue #1095 to pull request #1100 shows a complete path: an issue that states a fact, a pull request that states the action with test counts, a merge that closed the issue in four seconds, and a release note drafted on 2026-12-08 and shipped in Workspace core 1.0.69 on 2026-12-11.
-- State the fact, not the request. Give cause and effect in one sentence when the fact alone does not explain why it matters.
+- People meet an issue as a notification, so the title must stand alone.
+- State the fact, not the request, with cause and effect in one sentence when needed.
 - Use human-readable names, never machine names, and never a mention.
-- Once the work is agreed, the title is an order, as if to a robot or an AI agent: verb first, then the object, then the scope. Add, Change, Update and Fix carry almost all of it, with Remove beside them; a variant is right only when it is more exact.
-- Imperative, one action, no trailing period, a specific object, a measurable scope.
-- The order's words travel to the commit and the release note, where they sit under a past-tense heading: Added, Changed, Updated, Fixed, Removed. The order tells the robot what to do; the past tense tells the reader what was done.
-- Plan issues use `Plan: Release <Project> <version>`. Patch pull requests copy the upstream title verbatim.
-- Work items carry the type: `type: Summary`, and then `type: #id Summary` in the merge request and the commit. `task` is the standard, in place of `chore`.
-- Go's `Vulnerability: {package}: {summary}`, MediaWiki's "Fix crash" as a bad subject, and Deno's bad title `fix #7123` show the same lesson from three directions: write for the person who reads only the line.
+- Once the work is agreed, the title is an order: verb first, then the object, then the scope.
+- Add, Change, Update and Fix carry almost all the work, with Remove beside them.
+- The order's words travel to the commit and the release note, where a past-tense heading says the work is done.
 
 ## Further reading
 
-- Rajab Natshah, "Stop Teleprompter-ing Your AI Provider and Create Subagents, Skills & Commands" (2026). https://natshah.com/blog/stop-teleprompter-ing-your-ai-provider-and-create-subagents-skills-commands
-- Rajab Natshah, "Employing the Use of AI with the Concept of Smart Neural Networks (SNN)" (2023, edited later): the older title form. https://natshah.com/blog/employing-use-artificial-intelligence-ai-concept-smart-neural-networks-snn
-- Webship Workspace issue #1095: the issue in the case study. https://github.com/webship/workspace/issues/1095
-- Webship Workspace pull request #1100: the pull request in the case study. https://github.com/webship/workspace/pull/1100
-- Web Config 11.0.2: a Webship release node with a typed one-line entry. https://www.drupal.org/project/webconfig/releases/11.0.2
-- Drupal, The format of the Git commit message: commit types, `By:` trailers and the `@username` warning. https://www.drupal.org/node/3586390
-- Go, Contribution guide: the package prefix and "This change modifies Go to". https://go.dev/doc/contribute
-- Go, Security policy: the "Vulnerability: {package name}: {one-line summary}" subject. https://go.dev/doc/security/policy
-- MediaWiki, Commit message guidelines: good and bad subjects. https://www.mediawiki.org/wiki/Gerrit/Commit_message_guidelines
-- Deno, Pull request template: `type(scope): message` and the bad title `fix #7123`. https://github.com/denoland/deno/blob/main/.github/PULL_REQUEST_TEMPLATE.md
-- Symfony, Pull requests: the component prefix and the imperative sentence. https://symfony.com/doc/current/contributing/code/pull_requests.html
-- Symfony, Pull request template: the `Branch?` row. https://raw.githubusercontent.com/symfony/symfony/8.2/.github/PULL_REQUEST_TEMPLATE.md
-- Laravel, Contributions: which branch to target. https://laravel.com/docs/13.x/contributions#which-branch
-- Joomla, Releases: branch-prefixed pull request titles in the generated notes. https://github.com/joomla/joomla-cms/releases/tag/6.2.0
-- Django, Committing code: `Fixed #N --` and backport prefixes. https://docs.djangoproject.com/en/dev/internals/contributing/committing-code/
-- Kubernetes, Release notes guide: the user-facing change block. https://github.com/kubernetes/community/blob/main/contributors/guide/release-notes.md
-- Linux kernel, Submitting patches: the subsystem prefix and summary length. https://www.kernel.org/doc/html/latest/process/submitting-patches.html
+- Drupal: the format of the Git commit message. https://www.drupal.org/node/3586390
+- Go: contribution guide. https://go.dev/doc/contribute
+- MediaWiki: commit message guidelines. https://www.mediawiki.org/wiki/Gerrit/Commit_message_guidelines
+- Kubernetes: release notes guide. https://github.com/kubernetes/community/blob/main/contributors/guide/release-notes.md
+- Linux kernel: submitting patches. https://www.kernel.org/doc/html/latest/process/submitting-patches.html

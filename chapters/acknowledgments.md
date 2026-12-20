@@ -38,7 +38,7 @@ Thank you to the colleagues who planned, reviewed, tested and credited releases 
 
 Thank you to Mohammed Razem, for the room to practise this craft for many years, and for showing by example that giving back to the projects we depend on is part of the job.
 
-Thank you to Tasneem Natshah and Shaimaa Natshah, my co-authors on *Automated Functional Testing Recipes*. Tasneem published the webship-js 1.x releases from 2022 to 2026; the testing chapters of this book stand on that work.
+Thank you to Tasneem Natshah and Shaimaa Natshah, my co-authors on *Automated Functional Testing Recipes*. Tasneem published the releases of the test tool those recipes use; the testing chapters of this book stand on that work.
 
 <div class="page-break"></div>
 
@@ -47,14 +47,14 @@ Thank you to Tasneem Natshah and Shaimaa Natshah, my co-authors on *Automated Fu
 The book has seven parts and five appendices.
 
 - **Part I, Why Releases Matter**, defines a release, its readers, and the trust a calendar and an honest note build.
-- **Part II, The Method**, is the core of the book: how to release software, from the Plan issue to Back to DEV, and how every part is tested before the tag. It ends with the platforms Webship tests.
+- **Part II, The Method**, is the core of the book: how to release software, from the Plan issue to Back to DEV, and how every part is tested before the tag. It ends with releasing for many platforms.
 - **Part III, Issues and Commits**, covers notifications, issue titles, issue bodies, Checkpoints and commit messages, and answers a question honestly: is there an international standard for them?
 - **Part IV, How the World Releases**, sets the method beside languages, CMSs, frameworks, developer tools, applications, operating systems, mobile platforms, big companies, foundations and the public sector. It describes patterns, not encyclopedias.
 - **Part V, Credit and Community**, is about thanking people properly.
 - **Part VI, Security, Support and Recovery**, covers security releases, long-term support, release trains, rollbacks and metrics.
 - **Part VII, Methods and Templates You Can Copy**, collects the templates in one place and sets out each method step by step: the issue, the work item, the merge request, the release of every kind of package, and the changelog. Each method is also written as an AI agent, so a person and a robot follow the same steps. Appendix D holds the templates as files you can copy.
 
-Read Part II first if you want the method. Read Part IV first if you want to compare ecosystems. Every chapter ends with a summary and its sources. Appendix A lists the release notes, process, security and changelog links of many projects, all checked in December 2026.
+Read Part II first if you want the method. Read Part IV first if you want to compare ecosystems. Every chapter ends with what to take away and a short list of further reading. Appendix A lists the release notes, process, security and changelog links of many projects, all checked in December 2026.
 
 ### A note on facts and dates
 
@@ -73,5 +73,3 @@ The release work for a large Drupal distribution is described without its produc
 ### Editions and errors
 
 The book is released the way it recommends releasing software. Each edition is a tagged release with its own notes, a PDF and an EPUB: https://github.com/webship/the-art-of-releasing/releases. Please report errors and suggestions as issues at https://github.com/webship/the-art-of-releasing/issues.
-
-Webship.co offers this book and *Automated Functional Testing Recipes* as part of its help and services: https://webship.co

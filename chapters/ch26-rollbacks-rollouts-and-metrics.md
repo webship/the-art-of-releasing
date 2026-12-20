@@ -1,18 +1,18 @@
 # Chapter 26: Rollbacks, Staged Rollouts and Release Metrics
 
----
+It is Tuesday morning. Jane Doe tagged ShopDemo 2.0.6 an hour ago, and the first report arrives: checkout fails for stores with a custom tax plugin. Her first thought is to delete the tag and push it again with the fix. But the package registry has already served 2.0.6, and lock files around the world already point at its commit. The only way out is forward.
 
-Every release plan needs a second page: what happens when the release is wrong. A library cannot be removed from every machine that installed it. An app cannot be pulled back from every phone. A pushed tag belongs to everyone who fetched it. So recovery is mostly design done before the release: small changes, staged exposure, a switch that turns one change off, a plain known-issues block, and a review that produces a rule. This chapter covers those parts. It ends with five numbers, computed from git tags and CI, that tell you whether your releases are getting better.
+Every release plan needs a second page: what happens when the release is wrong. A library cannot be removed from every machine that installed it. An app cannot be pulled back from every phone. So recovery is mostly design done before the release: small changes, staged exposure, a switch that turns one change off, a plain known-issues block, and a review that produces a rule. This chapter covers those parts and ends with five numbers, computed from git tags and CI, that show whether releases are getting better.
 
 ---
 
 ## A tag cannot be taken back
 
-Release agents carry one sentence on this: "Re-release = a NEW tag, never `git tag -f`". The reason is practical: "Packagist rejects moved tags". A moved tag also breaks every lock file that recorded the old commit, every mirror that fetched it, and every reader who compared what they installed with the note.
+The rule fits in one line: a re-release is a new tag, never `git tag -f`. Packagist rejects moved tags. A moved tag also breaks every lock file that recorded the old commit, every mirror that fetched it, and every reader who compared what they installed with the note.
 
-The rule reaches further than tags. When webship/patches re-rolled two Entity Embed patches for Entity Embed 1.8.0 (PR #85, 2026-11-22), the new files went in under new names, and the old ones stayed: "The 2026-07-26 files stay as they are, because 12.0.16 and earlier point at them." Anything a released version points to is part of that release.
+The rule reaches further than tags. Anything a released version points to is part of that release. When a patch file must be re-rolled, the new file goes in under a new name, and the old one stays, because older releases still point at it.
 
-The standards agree. Semantic Versioning says that if you ship a breaking change in a minor by mistake, you fix it, release a new minor that restores compatibility, never modify the released version, and document it. Keep a Changelog keeps a withdrawn version in the history with a mark rather than deleting it:
+The standards agree. Semantic Versioning says that if a breaking change ships in a minor by mistake, release a new minor that restores compatibility, never modify the released version, and document it. Keep a Changelog keeps a withdrawn version in the history with a mark:
 
 ```markdown
 ## [0.0.5] - 2014-12-13 [YANKED]
@@ -32,23 +32,21 @@ There are two ways out of a bad release. Rolling back returns users to the last 
 | Libraries and packages | users pin the previous version | new patch release | fix forward, say how to pin |
 | Distributions and templates | users stay on the previous tag | new patch release, same day | fix forward |
 
-Microsoft's Known Issue Rollback is the most precise rollback in the research for this book: "A KIR rolls back a specific change that was applied as part of a nonsecurity Windows Update release. All other changes that were made as a part of that release remain intact." It is applied automatically for consumers and through Group Policy in enterprises. It works only because the change shipped behind a switch.
+Microsoft's Known Issue Rollback is the most precise rollback of all: "A KIR rolls back a specific change that was applied as part of a nonsecurity Windows Update release. All other changes that were made as a part of that release remain intact." It works only because the change shipped behind a switch.
 
-On mobile there is no rollback. Google's Play Console says so: when you halt a staged rollout, "no additional users will receive the app version in your existing staged rollout", but nobody who already updated goes back. Google advises watching crashes and feedback and fixing a bad bundle by shipping a new release. Staging is a pause button, not an undo button.
+On mobile there is no rollback. When you halt a staged rollout on Google Play, "no additional users will receive the app version in your existing staged rollout", but nobody who already updated goes back. Staging is a pause button, not an undo button.
 
-For distributions, recipes, modules, Composer packages, npm packages and books, fixing forward is the only honest option. The note says how to hold back until the fix lands: pin the previous version, or wait for the next tag.
+For distributions, modules, Composer packages, npm packages and books, fixing forward is the only honest option. The note says how to hold back until the fix lands: pin the previous version, or wait for the next tag.
 
 ## Blue/green and canary releases
 
 These two techniques belong to services. A release manager should still know them, because they shape what "small" means.
 
-**Blue/green.** Martin Fowler describes "two production environments, as identical as possible." One serves traffic while the other receives the new release; then the router switches. "Blue-green deployment also gives you a rapid way to rollback": if anything goes wrong, you switch the router back to the blue environment.
+**Blue/green.** Martin Fowler describes "two production environments, as identical as possible." One serves traffic while the other receives the new release; then the router switches. If anything goes wrong, the router switches back.
 
-**Canary.** Fowler: "Canary release is a technique to reduce the risk of introducing a new software version in production by slowly rolling out the change to a small subset of users". The name comes from miners' canaries. Google's SRE workbook defines it more tightly: "We define canarying as a partial and time-limited deployment of a change in a service and its evaluation." It adds a rule that is easy to break under pressure: "We strongly advise running only one canary deployment at a time." The canary and a control group are compared on a few user-facing metrics, such as error rate and latency.
+**Canary.** Fowler again: "Canary release is a technique to reduce the risk of introducing a new software version in production by slowly rolling out the change to a small subset of users". Google's SRE workbook adds a rule that is easy to break under pressure: "We strongly advise running only one canary deployment at a time." The canary and a control group are compared on a few user-facing metrics, such as error rate and latency. Tools such as Netflix's Kayenta make that comparison statistical, so a test decides whether to widen a rollout.
 
-**Automated canary analysis.** Netflix's Kayenta compares canary and baseline clusters statistically before promotion, so a test decides whether to widen a rollout, not someone watching a dashboard.
-
-All three teach what trains teach in Chapter 25, Long-Term Support and Release Trains: the smaller the change, the cheaper the recovery. Chrome gave that reason when it moved to two-week releases in September 2026: "their smaller scope minimizes disruption and simplifies post-release debugging."
+Both teach what trains teach in Chapter 25: the smaller the change, the cheaper the recovery.
 
 ## Staged rollouts
 
@@ -61,40 +59,39 @@ A staged rollout exposes a release to a growing share of users and stops when so
 | Chrome | early stable for a small share, then stable | fix before it reaches all users |
 | AWS | alpha, beta, gamma, one-box, waves by region | bake time; automatic rollback on alarms |
 | Azure | canary, pilot, then region by region | bake time; automatic rollback |
-| Windows Insider | Controlled Feature Rollout to a subset | feature off; safeguard holds for devices |
 | Meta | employees, a small percentage, everyone | feature flags (Gatekeeper) |
 
-Three details from the sources matter. Apple warns that "apps and app updates in phased release can be manually downloaded from the App Store by anyone at any time", so a phased release limits exposure, not access. Google's percentage "won't increase automatically", and users are "chosen at random for each new release rollout". AWS describes gamma as "as production-like as possible, including the same deployment configuration, the same monitoring and alarms", and its change reviews ask questions such as "Can this change be deployed to Prod without triggering any alarms?"
+One detail matters. Apple warns that "apps and app updates in phased release can be manually downloaded from the App Store by anyone at any time". A phased release limits exposure, not access.
 
 Bake time is the part people skip. It is the wait after each stage, long enough for slow problems (a memory leak, a nightly job, a weekly report) to show before the next stage.
 
-### The staged rollout of a library
+### Staging a library release
 
-A package maintainer has no percentage dial. The same idea applies in three forms:
+A package maintainer has no percentage dial. The same idea still applies, in three forms.
 
-1. **The pre-release ladder is a rollout by audience.** `-dev`, alpha, beta, rc, stable: each step reaches readers who chose more risk. The distribution has kept this ladder for every major: 13 alphas, 17 betas and 1 rc for 8.x-4; 3 alphas, 2 betas and 1 rc for 11.0, then 11.0.0 stable on 2026-09-08. Windows does the same for its monthly patch with the optional "D week" preview.
-2. **Release one package at a time, and let the registry serve it before a dependant goes out.** For npm, wait until `npm view <pkg>@<ver> version` answers; for Packagist, read the p2 metadata, not the CDN.
-3. **Test the downstream before tagging.** Rust's Crater builds every crate on crates.io for each new beta; Debian's autopkgtest runs reverse dependencies. For webship-js, the same check loads every step pack against the new core before the tag.
+The pre-release ladder is a rollout by audience. `-dev`, alpha, beta, rc, stable: each step reaches readers who chose more risk.
 
-## Feature flags and their carrying cost
+Publish one package at a time, and let the registry serve it before a dependant goes out. For npm, wait until `npm view <pkg>@<ver> version` answers; for Packagist, read the metadata, not the CDN.
 
-A feature flag separates deploying code from releasing a behaviour. ITIL 4 keeps the ideas apart: release management is "to make new and changed services and features available for use", deployment is moving components into an environment, and change enablement is authorising the risk. A flag lets the code deploy while the feature stays unreleased.
+Test the downstream before tagging. Rust's Crater builds every crate on crates.io for each new beta, and Debian's autopkgtest runs reverse dependencies. A framework with plugins can load every plugin against the new core before the tag.
 
-Fowler lists four kinds of toggle: release, experiment, ops and permissioning. Google's SRE book describes flag frameworks that "roll out many changes in parallel, each to a few servers, users, entities, or datacenters" and can "independently revert each such change immediately". Windows uses Controlled Feature Rollout for Insiders and gives the Experimental channel a Feature flags page. Rust uses compile-time feature flags as the gate between nightly and stable.
+## Feature flags and their cost
 
-Flags are not free. Fowler's sentence: "Savvy teams view their Feature Toggles as inventory which comes with a carrying cost." Every flag is a branch in the code, a test matrix, and a question in a bug report ("which flags were on?"). Remove release toggles once the feature is out. Give every flag an owner and a removal issue on the day it is added.
+A feature flag separates deploying code from releasing a behaviour. The code deploys; the feature stays off until someone turns it on. Google's SRE book describes flag frameworks that can "independently revert each such change immediately".
 
-Flags also do not excuse silence. Spotify told a user that "we really don't post or share release notes anymore since features are rolled out and changed/improved often." Users answered: "Surely as paying customers we have a right to know what software is being installed on our devices." A rollout is a reason to describe the rollout, not to say nothing.
+Flags are not free. Fowler's sentence: "Savvy teams view their Feature Toggles as inventory which comes with a carrying cost." Every flag is a branch in the code, a test matrix, and a question in a bug report ("which flags were on?"). Give every flag an owner and a removal issue on the day it is added, and remove release flags once the feature is out.
 
-## Known issues, said plainly
+Flags also do not excuse silence. When a music app stopped publishing release notes because features "are rolled out and changed/improved often", its users answered: "Surely as paying customers we have a right to know what software is being installed on our devices." A rollout is a reason to describe the rollout, not to say nothing.
 
-The cheapest recovery tool is a sentence that admits what is broken. Windows puts a Known issues block in every KB article, each with Symptoms, Workaround and Next steps; KB5135566 (8 December 2026) lists "Files synced through Autodesk Desktop Connector might become unreadable". Apple's developer notes pair each known issue with a "**Workaround:**" line. Android's notes save their own tracker from duplicates: "These issues are already known, so there's no need to file additional reports". Drupal core's minor release nodes carry a "Known issues" heading of their own.
+## Say plainly what is broken
 
-Honesty also covers what a release is not. Debian's point releases say: "Please note that the point release does not constitute a new version of Debian 13 but only updates some of the packages included." Fedora treats a delay as a normal, announced outcome: "due to outstanding blocker bugs F44 Final was declared NO-GO in today's Go/No-GO meeting", with a new target of 28 April 2026.
+The cheapest recovery tool is a sentence that admits what is broken. Windows puts a Known issues block in every KB article, each with Symptoms, Workaround and Next steps. Apple's developer notes pair each known issue with a "**Workaround:**" line. Android's notes save their own tracker from duplicates: "These issues are already known, so there's no need to file additional reports".
 
-And it covers taking something back. Zoom's release notes for the Workplace app record, in the November 30, 2026 block (iOS 7.2.6), that two new FIPS policies were pulled and "will return in an upcoming release". A retraction in the release note, where the announcement was, is how trust survives a mistake.
+Honesty also covers what a release is not, and when it is late. Debian's point releases say: "Please note that the point release does not constitute a new version of Debian 13 but only updates some of the packages included." Fedora treats a delay as a normal, announced outcome: "due to outstanding blocker bugs F44 Final was declared NO-GO in today's Go/No-GO meeting".
 
-The block to add when a release has one:
+It covers taking something back, too. When a feature is pulled after it was announced, say so in the release notes, where the announcement was. That is how trust survives a mistake.
+
+The block to add when a release has a known issue:
 
 ```markdown
 ### Known issues
@@ -105,58 +102,35 @@ The block to add when a release has one:
   **Next step:** a fix is tracked in #1234567 and ships in the next patch release.
 ```
 
-## Honest notes when a release is held
+## Write down why a release is held
 
-A release that does not happen also needs a note, where the next person will look.
+A release that does not happen also needs a note, where the next person will look. Prepare the draft, write at the top that nothing is tagged yet, and list the merged changes with the `git log` range behind the list. On release day, check the range again: anything merged since the draft must be added. A later session can then check the list instead of trusting it.
 
-The Webship weekly releases due on 2026-12-13 were prepared as drafts on 2026-12-08, and the folder opens with the rule in bold: "**Nothing is tagged, published, released or moved in Jira.** ... Re-check both lists on release day: any PR merged after 2026-12-08 must be added." The drafts list every merged pull request since the last tag, with the `git log` range behind the list, so a later session can check it instead of trusting it.
-
-Release agents carry the same instinct as a written rule: "Record the release order and anything deliberately held in the task list ... so a later session inherits the reason."
-
-When a release goes out with a limitation, the note names it. The distribution's 11.0.0 stable release has a section that explains why it still needs `minimum-stability: dev`: four upstream packages had no stable release. It names each package, its newest release, and the upstream issue that asks for a stable. Its pre-releases were just as direct, with the product name replaced:
+When a release goes out with a limitation, the note names it. A large Drupal distribution's 11.0.0 note explained why it still needed `minimum-stability: dev`: some upstream packages had no stable release. It named each package, its newest release and the upstream issue that asks for a stable. Its pre-releases were just as direct:
 
 ```text
 ### Only for testing!. Do not use in production or live sites yet!.
-### No Update/Upgrade path at this time yet!. An update path will be managed when
-the stable <Distribution> 10.0.0 goes out!.
 ```
 
-The punctuation is of its time; the honesty is the point. A reader who knows the limits plans around them. A reader who finds them alone stops trusting the next note.
+A reader who knows the limits plans around them. A reader who finds them alone stops trusting the next note.
 
-## Rules carry their origin
+## Keep each rule next to its reason
 
-Most release rules began as an incident. Keep the incident next to the rule, because a rule without its reason is the first to be dropped when time is short. Some of them:
+Most release rules began as an incident. Keep the incident next to the rule, because a rule without its reason is the first to be dropped when time is short.
 
 | Rule | Its origin |
 |---|---|
-| "A redirect is not a saved node." | a release node that looked saved and was not |
-| "Re-running one failed job proves nothing (stale dependency lock); trigger a genuinely new pipeline." | a green re-run on an old lock |
-| "an overall-green pipeline is not a green build" | lint jobs marked `allow_failure` hid red results |
-| "A 404 from the Composer metadata endpoint proves nothing ... Ask the file server for the release archive." | packaging judged from the wrong endpoint |
-| "Packagist rejects moved tags" | a re-release attempted by moving a tag |
-| "an image or a badge is easy to drop by accident" | a project page edited without checking the old one |
+| "A redirect is not a saved node." | a release page that looked saved and was not |
+| "Re-running one failed job proves nothing; trigger a genuinely new pipeline." | a green re-run on an old lock |
+| "An overall-green pipeline is not a green build." | lint jobs marked `allow_failure` hid red results |
+| "A 404 from the metadata endpoint proves nothing; ask for the release archive." | packaging judged from the wrong endpoint |
+| "Never move a released tag." | a re-release attempted by moving a tag |
 
-### The uncommitted locks of the 1.0.0 round
+One more example shows the full cycle. A project released its core and its plugins together, all at 1.0.0. The round left the plugins' lock files uncommitted and published some packages before the registry served the ones they depended on. Every plugin's CI went red. The repair release came the next morning, and its note told readers exactly what had changed in the procedure: each package released one at a time, the lock regenerated and committed, and the registry allowed to serve each package before a dependant was pushed. The rule became a gate in the release checklist (Chapter 8, The Release: Tag, Package, Publish).
 
-Webship Workspace 1.0.0 shipped on 2026-11-09 together with its plugins, all versioned together. The round left the plugins' lock files uncommitted and published some packages before the registry served the ones they depended on. Every plugin's CI went red from its 1.0.0 commit.
+## Review the release without blame
 
-1.0.1 followed the same day and made the core's CI green again (#113, #115, #117). 1.0.2 came the next morning (2026-11-10, 09:45 UTC). Its note is the postmortem, written for the reader:
-
-```text
-Every plugin package is at 1.0.2 as well, released one at a time the way
-`core/docs/releases.md` now describes: the version and the sibling ranges bumped,
-the lock file regenerated and committed with `package.json`, the registry allowed
-to serve each package before a dependent was pushed. The CI of the plugins, red
-since their 1.0.0 commits for exactly those two reasons, is green again (#119).
-```
-
-The same note records the testing round that preceded it: 1137 unit tests passing, 309 smoke tests passing, 164 browser scenarios passing with 9 precondition skips, and every plugin's own suite. The rule it produced is now part of the release procedure: `npm publish` one package at a time, after `npm install` regenerated the lock and the lock was committed, and only once `npm view` answers for the package a dependant needs. Chapter 8, The Release: Tag, Package, Publish, uses it as a gate.
-
-## Post-release reviews and blameless postmortems
-
-Google's SRE book defines a postmortem as "a written record of an incident, its impact, the actions taken to mitigate or resolve it, the root cause(s), and the follow-up actions to prevent the incident from recurring." It must be blameless: "A blamelessly written postmortem assumes that everyone involved in an incident had good intentions". Its triggers include "On-call engineer intervention (release rollback, rerouting of traffic, etc.)". So a rollback always earns a review.
-
-Public retrospectives exist too. LWN's development statistics for each kernel release work as one: they count commits and developers and name the first-time contributors.
+Google's SRE book defines a postmortem as "a written record of an incident, its impact, the actions taken to mitigate or resolve it, the root cause(s), and the follow-up actions to prevent the incident from recurring." It must be blameless: "A blamelessly written postmortem assumes that everyone involved in an incident had good intentions". A rollback is one of its triggers, so a rollback always earns a review.
 
 Keep a release review short and end it with the rule, so the next release can use it:
 
@@ -191,7 +165,7 @@ Stores on 2.0.6 with a custom tax plugin could not complete an order.
 "An interface change is never a patch release." Origin: this review.
 ```
 
-## Release metrics: DORA's five
+## Five numbers worth watching
 
 DORA defines five software delivery performance metrics in two groups. In its own words:
 
@@ -205,14 +179,9 @@ DORA defines five software delivery performance metrics in two groups. In its ow
 
 ### Translating them for a project that releases
 
-DORA speaks of deployments. A library, a distribution or a book has releases, so:
+DORA speaks of deployments. A library, a distribution or a book has releases. So a deployment is a release tag, and lead time runs from each commit's date to the date of the first tag that contains it.
 
-- **A deployment** is a release tag.
-- **Lead time** runs from each commit's date to the date of the tag that first contains it.
-- **A failed release** is one followed quickly by a repair release.
-- **A repair release** is a tag whose commits are all `fix:` or `revert:` and that comes within a short window (two days here) of the tag before it. The one commit format of Chapter 16, Commit Messages, lets a script detect it.
-- **Recovery time** is the gap between a failed release and its repair.
-- **Rework rate** is the share of releases that are repair releases.
+A repair release is a tag whose commits are all `fix:` or `revert:` and that comes within a short window (two days here) of the tag before it. The commit format of Chapter 16 lets a script detect it. The release before a repair counts as failed, and the gap between them is the recovery time. The rework rate is the share of releases that are repairs.
 
 ### A small script
 
@@ -295,7 +264,7 @@ if __name__ == "__main__":
     main()
 ```
 
-The script is simple on purpose. State its limits with its numbers: it cannot see a failure fixed inside a larger release, and a held release (never tagged) does not appear at all. Those live in the holding note described earlier.
+The script is simple on purpose. State its limits with its numbers: it cannot see a failure fixed inside a larger release, and a held release (never tagged) does not appear at all.
 
 ### Adding CI to the picture
 
@@ -308,63 +277,26 @@ gh run list --repo acme/shopdemo --event push --limit 200 \
         | [.createdAt, .headBranch, .conclusion] | @tsv'
 ```
 
-Branch pipelines that turn red between releases, as the `12.0.x` runs of webship/patches did on 2026-11-30 and 2026-12-07 when upstream moved again, are the early warning: the next release will be a repair, and you know before any user does.
+A branch pipeline that turns red between releases, because an upstream package moved, is the early warning. The next release will be a repair, and you know before any user does.
 
-### What the numbers say, and what they do not
+### Read the two groups together
 
-Throughput is easy to show. Through its 1.0.0 ladder and ten testing rounds, Webship Workspace went from v1.0.0-beta2 (2026-11-09) to v1.0.68 (2026-12-06), and webship-js moved from 2.0.7 to 2.0.20 in the same weeks. Both cores then moved to a weekly release. That lowers deployment frequency on purpose: a weekly train gives readers a rhythm, and on a fixed day a repair release outside the train stands out.
+Throughput is easy to show and easy to inflate. A high release count with a high rework rate is noise. A weekly train may lower the release count on purpose, and that is a good sign: readers get a rhythm, and a repair release outside the train stands out. Publish throughput only beside the instability numbers and the reviews that explain them, and let each review add a rule.
 
-Publish numbers like these only beside the instability metrics and the reviews that explain them. A high release count with a high rework rate is noise. Measure both groups, read them together, and let each review add a rule.
+## What to take away
 
-## Chapter Summary
-
-- A tag is immutable, and so is anything a released version points to. Recovery is always a new release: "Re-release = a NEW tag, never `git tag -f`".
-- Roll back where you control the runtime (blue/green, Known Issue Rollback); fix forward where you do not (packages, app stores, distributions), and tell readers how to hold back.
-- Stage exposure: Apple's 7-day phased release, Google Play's manual percentages and halt, Chrome's early stable, AWS one-box and waves with bake time and alarms, Azure's rings. For a library, the pre-release ladder, one-package-at-a-time publishing and downstream tests are the staged rollout.
-- Feature flags separate deploy from release and carry a cost; remove them on a schedule.
-- Say what is broken (Known issues with symptom, workaround and next step), what a release is not (Debian), when it is held (Fedora, the Webship weekly drafts) and what was taken back (Zoom).
-- Rules carry their origin. The 1.0.0 round's uncommitted locks became a publishing rule, and the 1.0.2 note told readers so.
-- Measure with DORA's five metrics, computed from tags, commit types and CI, and read throughput and instability together.
+- A released tag, and anything it points to, never changes; recovery is always a new release.
+- Roll back where you control the runtime; fix forward where you do not, and tell readers how to hold back.
+- Stage exposure with bake time; for a library, the pre-release ladder and one-package-at-a-time publishing are the staged rollout.
+- Feature flags carry a cost: give each one an owner and a removal date.
+- Say plainly what is broken, what is held and what was taken back.
+- Keep each rule next to the incident that produced it, and measure throughput and instability together.
 
 ## Further reading
 
-- Semantic Versioning 2.0.0: never modify a released version. https://semver.org/
-- Keep a Changelog 1.1.0: yanked versions. https://keepachangelog.com/en/1.1.0/
-- webship/patches PR #85: re-rolled files under new names. https://github.com/webship/patches/pull/85
 - Microsoft Known Issue Rollback. https://learn.microsoft.com/troubleshoot/windows-server/installing-updates-features-roles/known-issue-rollback
-- Windows release health: known issues and safeguard holds. https://learn.microsoft.com/en-us/windows/release-health/
-- Windows KB5135566: a Known issues block. https://support.microsoft.com/help/5135566
-- Windows Insider flighting: Controlled Feature Rollout and feature flags. https://learn.microsoft.com/en-us/windows-insider/flighting
-- Windows release cycle: the D-week preview. https://learn.microsoft.com/en-us/windows/deployment/update/release-cycle
-- Martin Fowler, BlueGreenDeployment. https://martinfowler.com/bliki/BlueGreenDeployment.html
 - Martin Fowler, CanaryRelease. https://martinfowler.com/bliki/CanaryRelease.html
 - Martin Fowler, Feature Toggles. https://martinfowler.com/articles/feature-toggles.html
 - Google SRE workbook: canarying releases. https://sre.google/workbook/canarying-releases/
-- Google SRE book: reliable product launches and flag frameworks. https://sre.google/sre-book/reliable-product-launches/
 - Google SRE book: postmortem culture. https://sre.google/sre-book/postmortem-culture/
-- Kayenta: automated canary analysis. https://github.com/spinnaker/kayenta
-- Netflix Tech Blog: automated canary analysis with Kayenta. https://netflixtechblog.com/automated-canary-analysis-at-netflix-with-kayenta-3260bc7acc69
-- Apple: release a version update in phases. https://developer.apple.com/help/app-store-connect/update-your-app/release-a-version-update-in-phases
-- Google Play: staged rollouts and halting. https://support.google.com/googleplay/android-developer/answer/6346149
-- Chromium release cycle: early stable. https://chromium.googlesource.com/chromium/src/+/main/docs/process/release_cycle.md
-- Chrome two-week release cycle: smaller scope. https://developer.chrome.com/blog/chrome-two-week-release
-- AWS: automating safe, hands-off deployments. https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments
-- AWS: going faster with continuous delivery. https://builder.aws.com/content/3F08Mhh186qOa4VhG19egs06NJa/going-faster-with-continuous-delivery
-- Azure Well-Architected: safe deployments. https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/safe-deployments
-- Azure blog: advancing safe deployment practices. https://azure.microsoft.com/en-us/blog/advancing-safe-deployment-practices/
-- Meta: rapid release at massive scale. https://engineering.fb.com/2017/08/31/web/rapid-release-at-massive-scale/
-- Rust Crater: testing every crate. https://rustc-dev-guide.rust-lang.org/tests/crater.html
-- Debian CI (autopkgtest). https://ci.debian.net/doc/
-- ITIL 4 release management (courseware). https://www.oreilly.com/library/view/itil-4-create/9781787783393/xhtml/Chap10.html
-- Axelos: release management is different to change enablement. https://axelos.com/resource-hub/blog/release-management-its-different-to-change-enablement
-- Spotify community thread on release notes. https://community.spotify.com/forum/en/discussion/comment/3001451#Comment_3001451
-- Android 16 release notes: "already known". https://developer.android.com/about/versions/16/release-notes
-- iOS 26 release notes (JSON): Known Issues with Workaround. https://developer.apple.com/tutorials/data/documentation/ios-ipados-release-notes/ios-ipados-26-release-notes.json
-- Drupal 11.4.0 release node: Known issues. https://www.drupal.org/project/drupal/releases/11.4.0
-- Debian 13.8 point release. https://www.debian.org/News/2026/20261121
-- Fedora test-announce: the F44 No-Go. https://lists.fedoraproject.org/archives/list/test-announce@lists.fedoraproject.org/latest
-- Zoom Workplace release notes: the retraction. https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061222
-- LWN: Linux 6.18 development statistics. https://lwn.net/SubscriberLink/1046966/f957408bbdd4d388/
 - DORA metrics. https://dora.dev/guides/dora-metrics/
-- Webship Workspace v1.0.29: a product note with "Upgrading from". https://github.com/webship/workspace/releases/tag/v1.0.29
-- webship-js 2.0.11: what a testing round found. https://github.com/webship/webship-js/releases/tag/2.0.11

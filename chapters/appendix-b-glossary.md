@@ -6,7 +6,7 @@ These terms are used across the book. Each entry gives the meaning the book uses
 
 ## A
 
-**Acceptance testing.** Testing that a release does what its users need, end to end, usually in a real browser or on a real install. In this book it means automated functional acceptance tests written in Gherkin and run with a tool such as webship-js (Chapter 11).
+**Acceptance testing.** Testing that a release does what its users need, end to end, usually in a real browser or on a real install. In this book it means automated functional acceptance tests written in Gherkin and run with a tool such as Behat, Cucumber or webship-js (Chapter 11).
 
 **Advisory.** A published notice about a security problem: what is affected, how serious it is, which versions fix it, and who reported and fixed it. Examples are Drupal SAs, Debian DSAs, Ubuntu USNs and GitHub GHSAs (Chapter 24).
 
@@ -76,7 +76,7 @@ These terms are used across the book. Each entry gives the meaning the book uses
 
 **Deprecation.** A notice that something still works but will be removed in a later version. Good notes list deprecations even when nothing else is listed.
 
-**Dev release.** A release node or version that points at a moving branch, such as `11.0.x-dev`. Each new major of the distribution in this book opens with one on the day its branch starts.
+**Dev release.** A release node or version that points at a moving branch, such as `11.0.x-dev`.
 
 **DORA metrics.** Five measures of software delivery from the DORA research programme: change lead time, deployment frequency, failed deployment recovery time, change fail rate and deployment rework rate (Chapter 26).
 
@@ -176,7 +176,7 @@ These terms are used across the book. Each entry gives the meaning the book uses
 
 **Release notes snippet.** The section of a Drupal issue summary that holds the release-note line for that change, written while the change is fresh.
 
-**Release of record.** The one place a project treats as the authoritative release. For the distribution it is the drupal.org release node; for webship-js and the Workspace core, the GitHub release.
+**Release of record.** The one place a project treats as the authoritative release. For the distribution it is the drupal.org release node; for many GitHub projects, the GitHub release.
 
 **Release train.** A release model in which versions leave on a fixed schedule and a feature that is not ready waits for the next one. Rust, Chrome, Firefox and OpenJDK use it.
 
@@ -204,7 +204,7 @@ These terms are used across the book. Each entry gives the meaning the book uses
 
 **Staged rollout.** Increasing the share of users who get an update in steps, watching for problems between them. Google Play's version can be halted but not reversed.
 
-**Step pack.** A package of webship-js step definitions for one platform, such as WordPress, Odoo or Joomla. Webship publishes one for many platforms.
+**Step pack.** A package of webship-js step definitions for one platform, such as WordPress or Joomla.
 
 **Support window.** The period during which a line receives fixes, often split into a bugfix phase and a security-only phase. It should be printed on the release.
 
@@ -222,11 +222,11 @@ These terms are used across the book. Each entry gives the meaning the book uses
 
 ## W
 
-**webship-js.** The Webship test tool that runs Gherkin features in real browsers with Playwright and Cucumber-js. Its releases from 2.0.6 on follow the note form described in Chapter 2.
+**webship-js.** A test tool that runs Gherkin features in real browsers with Playwright and Cucumber-js.
 
-**Webship Workspace.** The Webship development and testing workspace, with a web dashboard and plugins. It is container-based: DDEV by default, and Docker Compose, Lando, Docksal, Podman and Kubernetes through plugins.
+**Webship Workspace.** A container-based development and testing workspace with a web dashboard and plugins, DDEV by default.
 
-**Work item.** An issue in a GitLab project, as used on git.drupalcode.org by the Webship Drupal projects. Its number is per project, so it is linked by its own URL.
+**Work item.** An issue in a GitLab project, as used on git.drupalcode.org by many Drupal projects. Its number is per project, so it is linked by its own URL.
 
 ## Y
 

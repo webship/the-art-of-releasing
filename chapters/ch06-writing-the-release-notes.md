@@ -2,15 +2,17 @@
 
 ---
 
-A release note has one job: to let a reader decide what to do about this version, and then do it. Install it, update to it, wait for the next one, or read further. Every line in the note serves that decision, or it goes.
+A site owner opens the ShopDemo 2.4.0 note on her phone between two meetings. She has two minutes. She needs to know whether to update tonight, whether anything will break, and what to type. The first screen shows a heading, "Changes", and thirty bullets in commit order. She closes the tab and decides to wait. The release was safe and the update was one command, but the note never said so.
 
-This chapter is about the note itself. It starts with the five-section note, and why "Updates" has a section of its own. Then it gives the form for each other kind of package, and the parts around the list: the install block, "Who is this release for?", "At a glance", the test footer and the credits. Beside each part is what other projects do. The chapter ends with worked notes in PHP, Python, Rust, npm, Go and Java.
+A release note has one job: to let a reader decide what to do about this version, and then do it. Every line serves that decision, or it goes.
+
+This chapter starts with the five-section note, and why "Updates" has a section of its own. Then it gives the form for each kind of package, and the parts around the list. It ends with worked notes in PHP, Python, Rust, npm, Go and Java.
 
 ---
 
-## The reader decides
+## Decision first, record last
 
-Drupal's guidance for core release notes puts the job in one sentence: each snippet should "explain what changed, who is affected, and what (if anything) the affected users need to do as a result." Keep a Changelog puts it in five words: "Changelogs are _for humans_, not machines."
+Drupal's guidance for core release notes puts the job in one sentence: each snippet should "explain what changed, who is affected, and what (if anything) the affected users need to do as a result."
 
 Three readers come to a note, and each reads a different part:
 
@@ -20,11 +22,11 @@ Three readers come to a note, and each reads a different part:
 | The person doing the update | "Upgrading from", the install block | Steps, or "Nothing to do." |
 | The person tracing a change | The bullets | Issue number, type, who |
 
-So write the note top down: the decision first, the steps next, the record last. Chapter 2, The Reader of a Release Note, describes these readers in full.
+So write the note top down: the decision first, the steps next, the record last. Chapter 2 describes these readers in full.
 
 ## The five sections
 
-From 8.x-4.05 (2017-07-09), every major note of a large Drupal distribution has the same five headings, each ending "since \<previous>":
+A large Drupal distribution has used the same five headings in every major note for years, each ending "since \<previous>":
 
 ```markdown
 ### Highlighted important changes since <previous>:
@@ -44,35 +46,28 @@ Each heading has a fixed meaning:
 | Updates | Version bumps of core and dependencies | `task` |
 | Fixes | Bug fixes | `fix` |
 
-"Since \<previous>" is a link to the previous release node. A reader who skipped three releases walks back three links.
+Make "since \<previous>" a link to the previous release. A reader who skipped three releases walks back three links.
 
-### Why "Updates" is its own section
+### Why "Updates" gets its own section
 
-In a distribution, dependency movement is most of the work. A typical patch release of a Drupal distribution moves core, a dozen contributed modules, some JavaScript libraries and the patches on top of them. Under "Changed", those lines bury the two behaviour changes a site builder must know. Left out, they leave the site builder unable to tell why a module behaves differently after the update.
+In a distribution, dependency movement is most of the work. A typical patch release moves core, a dozen modules, some JavaScript libraries and the patches on top of them. Under "Changed", those lines bury the two behaviour changes a site builder must know. Left out, they leave the site builder unable to tell why a module behaves differently.
 
-So every bump is a named line, in a fixed grammar:
+So make every bump a named line, in a fixed grammar:
 
 ```text
 Updated **Password Policy** module from ~3.0 to ~4.0 and removed committed patches
 Updated **OpenAPI for JSON:API** module from `3.0.2` to `3.0.4` and kept needed patches
 ```
 
-The name is bold, the versions are code, and "from A to B" shows the size of the move. The tail does the patch bookkeeping. "Removed committed patches" tells a reader with local copies of those patches to remove them. "Kept needed patches" tells them nothing upstream changed for their patches.
+The name is bold, the versions are code, and "from A to B" shows the size of the move. The tail does the patch bookkeeping. "Removed committed patches" tells a reader with local copies to remove them. "Kept needed patches" tells them nothing changed for their patches.
 
-Security advisories ride in the same line. When a dependency had an advisory, the bump names and links it:
+When a dependency had a security advisory, the bump names and links it. When the update matters to everyone, the line moves up into "Highlighted".
 
-```text
-Updated [Custom Permissions] module from 8.1.0 to 8.1.1, as [Custom Permissions
-module had a - Moderately critical - Access bypass - SA-CONTRIB-2017-083]
-```
-
-And when the update matters to everyone, the line moves up into "Highlighted".
-
-Other projects make the same split in their own words. Docker Desktop's release notes have a section called "Updates" beside "Bug fixes and enhancements". Cypress has "Dependency Updates". npm's generated notes have "Dependencies". Keep a Changelog has no such section, and projects that follow it put bumps under "Changed" or leave them out. Where dependencies are most of the work, a section of their own keeps the rest readable.
+Other projects make the same split. Docker Desktop's notes have a section called "Updates". Cypress has "Dependency Updates". Where dependencies are most of the work, a section of their own keeps the rest readable.
 
 ### When there are only two changes
 
-The skeleton is a tool, not a rule. In November 2026 the patch releases of three lines had one to three changes each, and the notes dropped the headings:
+The skeleton is a tool, not a rule. A patch release with one change needs one line, not four empty headings around it:
 
 ```text
 fix: #3641667 <Distribution> cannot install on Drupal 11.5: core reads the profile
@@ -80,185 +75,140 @@ recipes key as a flat list; the browser installer keeps its session token after 
 account step.
 ```
 
-Four empty headings around one line tell the reader nothing the line does not.
+## A form for each kind of package
 
-## The form for each kind of package
+Different packages have different readers. Give each kind its own note form, and write it into its release checklist.
 
-Webship releases several kinds of packages, and each has a note form written into its release checklist. The forms differ because their readers differ.
+### One bullet for a small module
 
-### One bullet for a component
-
-A Webship component module or theme is released when one or two of its issues are done. Its note on drupal.org is a list, one bullet per shipped issue, nothing else:
+A small module or theme is often released when one or two of its issues are done. Its note is a list, one bullet per shipped issue, nothing else:
 
 ```text
 <type>: #<iid> <exact issue title>
 ```
 
-Only `#<iid>` is a link, to the work item. There is no heading, no short description and no Plan or Back to DEV line. Chapter 4 walks through one such release, Web Config 11.0.2.
-
-The reader of a component note is usually a site maintainer who arrived from the update report. One line with a type and an issue number is enough: is it a fix, a feature or an update, and where do I read more.
+Link only the issue number. The reader usually arrived from an update report. One line with a type and an issue number tells them what kind of change it is, and where to read more.
 
 ### Added, Changed, Fixed for templates
 
-Site templates and project templates have a reader who builds a new site from them. Their notes use one plain intro sentence, then only the sections that have entries:
+A site template or project template has a reader who builds a new site from it. Open with one plain sentence, then only the sections that have entries:
 
 ```markdown
-Cucumber Starter 1.0.1 keeps the recipe in step with the Cucumber module release round.
+ShopDemo Starter 1.0.1 keeps the recipe in step with the ShopDemo 2.4 release.
 
 ### Changed
 
-- task: #101 Require the Cucumber modules at their 1.0.1 releases
+- task: #101 Require the ShopDemo modules at their 2.4.0 releases
 
 ### Fixed
 
 - fix: #102 Set the front page after the default content is imported
 ```
 
-The issue numbers above are placeholders. The intro sentence is the real one from Cucumber Starter 1.0.1. The bullets are `type: #id Summary`, written in the imperative, and the sections are the three of Keep a Changelog that these packages need.
-
 ### A bare list for patch packages
 
-The Webship patch packages, `webship/patches` and `webship/drupal-patches`, are Composer metapackages of patches. Their reader is a build that just failed, or a maintainer who wants to know which patch moved. The note is the tag as title and a list as body. Each bullet starts with Add, Change or Remove, names the patch, links the upstream issue and ends with the pull request. The rule reads: "No `### Added` / `### Fixed` headings, no summary paragraphs, no 'why this matters' prose."
-
-The whole body of `webship/drupal-patches` 11.4.1 (2026-10-01) is one line:
+A Composer package of patches has a reader whose build just failed, or who wants to know which patch moved. The note is the tag as title and a list as body. Each bullet starts with Add, Change or Remove, names the patch, links the upstream issue and ends with the pull request. No headings, no summary, no "why this matters". The whole body of webship/drupal-patches 11.4.1 is one line:
 
 ```text
 - fix: Remove the Drupal Core patch for #3465033 from Drupal 11.4.9 on (#14)
 ```
 
-A bullet from `webship/patches` 12.0.17 (2026-11-22) shows the same form with more to say:
+The narrative behind it lives in the changelog and the issue.
 
-```text
-- Remove the AI Validations Drupal 12 patch (`RequirementSeverity`): ai_validations
-  1.4.1 carries the change, and the file no longer applied, which stopped
-  `composer create-project drupal/webship_project:12.0.x-dev` (#84)
-```
+### A narrative for tools people run every day
 
-The cause and the consequence are in the bullet. The narrative behind it lives in CHANGELOG.md and the issue.
+A tool or application people use daily needs more parts, in a fixed order:
 
-### A narrative and "Upgrading from" for the Workspace and webship-js
-
-The Workspace core and webship-js are products people run every day. Their notes have more parts, in a fixed order:
-
-1. `## What changed since <prev>`: one paragraph or a few bold bullets, each one sentence of outcome for a person.
+1. `## What changed since <prev>`: one paragraph or a few bold bullets, each one sentence of outcome.
 2. `### Upgrading from <prev>`: what to do. Often "Nothing to do."
 3. `### Added`, `### Changed`, `### Fixed`: a bold lead clause, then the detail, with `(#issue, #PR)` pairs.
-4. Optionally `### Behaviour change for …`.
+4. Optionally, `### Behaviour change for …`.
 5. The install line, last.
 
-From the Workspace 1.0.29 note (2026-11-21), abridged:
-
 ```markdown
-## What changed since 1.0.28
+## What changed since 2.3.2
 
-Recordings of a test run when you ask for them, a test report that lists its failure
-screenshots again, row menus that no longer cut a warning short, …
+A CSV export on the order list, and a cart that survives a renewed session.
 
-### Upgrading from 1.0.28
+### Upgrading from 2.3.2
 
-`.ddev/` did not change, so the updater restarts the app as usual.
+Nothing to do.
 
 ### Fixed
 
-- **A fresh workspace's first commands are readable.** Their code box keeps the code
-  colours: 12.7 to 1, where it was 1.14 to 1 (#683, #684).
+- **The cart survives a renewed session.** Items stay in the cart when the
+  session token is renewed (#124, #131).
 
-Install or update: `npm install -g @webship.co/workspace@1.0.29`, then
-`webship-workspace update ~/workspace`.
+Install or update: `npm install -g @acme/shopdemo-cli@2.4.0`
 ```
 
-The "Upgrading from" section of webship-js 2.0.20 (2026-11-28) is two short lines: "Nothing to do. A scenario that failed on a strict match where only one field was visible now passes." "Nothing to do" is a real answer, and the one the reader hopes for. The note says it plainly instead of leaving the reader to guess.
-
-When a release does change behaviour, the note gives it a heading of its own. webship-js 2.0.6 has `### Behaviour change for a11y gates`: "The impact gate is now cumulative: … Suites that gated on serious alone get stricter".
+"Nothing to do" is a real answer, and the one the reader hopes for. Say it plainly instead of leaving the reader to guess. When a release does change behaviour, give it a heading of its own.
 
 ## The parts around the list
 
 ### The install block
 
-From 2018 the distribution's notes open with the command that installs exactly this version. In the 11.0 line it is the DDEV sequence:
+Open or close the note with the command that installs exactly this version. The reader should not have to leave the note to find it:
 
 ```bash
-ddev config --project-type=drupal11 --docroot=web --php-version=8.4
-ddev start
-ddev composer create-project "<vendor>/<distribution>_project:~11"
-ddev launch
+composer create-project "acme/shopdemo-project:2.4.0" my-shop
 ```
 
-The Workspace and webship-js notes end with their install line instead. Either way, the reader does not leave the note to find the command. DDEV's own GitHub releases do the same with an "Installation" section of per-system commands, and PHPUnit's notes end with "Learn how to install or update PHPUnit 13.5 in the documentation."
+DDEV's GitHub releases have an "Installation" section of per-system commands. PHPUnit's notes end with a link to the install and update guide.
 
-### "Who is this release for?"
+### Who it is for, and at a glance
 
-Some releases are not for everyone. 9.2.0 of the distribution was an upgrade bridge, and its note said so first:
+Some releases are not for everyone. A line that exists only to upgrade old sites should say so first (Chapter 2). One sentence saves a reader from installing the wrong line.
 
-```text
-<Distribution> 9.2.0 is for upgrading existing 9.1.x (Drupal ~10.6) sites to
-Drupal ~11.4. It is not for starting new projects, start a new project on the
-latest ~11.0.0.
-```
-
-One sentence saves a reader from installing the wrong line.
-
-### "At a glance"
-
-"At a glance" is five or six plain sentences of consequence, before any list. From 11.0.0: "Every first-party dependency in the profile is pinned to a released version. No `x-dev` constraint remains." From the 9.2 line: "Plan an upgrade and QA window, and regression-test the existing flows, sign-in, content authoring, media, Layout Builder, blog, webforms, SEO."
+"At a glance" is five or six plain sentences of consequence, before any list. For example: "Plan an upgrade and QA window, and regression-test the existing flows, sign-in, content authoring, media, Layout Builder, blog, webforms, SEO."
 
 ### Honest stability statements
 
-When a stable release still depends on unstable upstream packages, the note says so and names them. The 11.0.0 note has a section on why the release still needs `minimum-stability: dev`: four upstream packages, each with its newest release and the upstream issue that asks for a stable one. Pre-releases carry the warnings: "Only for testing!" and "No Update/Upgrade path at this time yet!".
+When a stable release still depends on unstable upstream packages, the note names them (Chapter 3). Pre-releases carry their warnings.
 
-### The footer that links the tests
+### Link the tests
 
-From 2017 to 2026 the distribution's notes ended with four headings: how to update from the previous version, the updated CHANGELOG, the automated functional testing suite, and its Gherkin features. A reader who wants to know what was checked can open the features and read them in plain language:
+A note can link the update guide, the changelog and the automated test suite in a short footer:
 
 ```markdown
-### Updating <Distribution> 10.1.4 to 10.1.5
+### Updating ShopDemo 2.3.2 to 2.4.0
 [UPDATE.md](…)
-
-### Updated Change log file
-[CHANGELOG.md](…)
 
 ### Automated Functional Testing
 [tests/README.md](…)
-
-### Gherkin features
-[tests/features/README.md](…)
 ```
 
-The Webship notes carry the same evidence in another form: a pipeline badge and an "Automated Functional Testing" badge at the top, or a sentence about the testing round in the body. Chapter 11, Testing Every Part, describes what those tests are.
+A reader who wants to know what was checked can open the features and read them. A pipeline badge at the top, or a sentence about the testing in the body, does the same job. Chapter 11 describes those tests.
 
 ### Credits
 
-People are named in the line that holds their work. The form has moved with the commit format:
+Name people in the line that holds their work:
 
-| Years | Credit form |
-|---|---|
-| 2016 to 2017 | `Issue #N by <name>: Summary` |
-| 2018 to 2024 | `Issue [#N] by [name](https://www.drupal.org/u/<name>): Summary` |
-| 2025 onward | `type: #N Summary By: [name](https://www.drupal.org/u/<name>)` |
+```text
+fix: #124 Keep the cart when a session token is renewed By: [Jane Doe](https://www.drupal.org/u/<name>)
+```
 
-The credit of record stays where the platform keeps it, the drupal.org contribution record for drupal.org projects. The note repeats it so a reader sees it. Chapter 23, Credit Where It Is Due, compares this with Rust, curl, PostgreSQL and others.
+The credit of record stays where the platform keeps it. The note repeats it so a reader sees it. Chapter 23 compares the forms projects use.
 
 ### Never "AI-Generated" in a note
 
-Disclose AI help in the commit and the merge request, with one line: `AI-Generated: Yes`. Never put that line in a release note. The note describes the release for its reader. The commit and the merge request record how the change was made, for the reviewer and for history. A process line in the note is a sentence no reader acts on. The release checklist states the rule the same way: never an "AI-Generated" line in a release note.
+Disclose AI help in the commit and the merge request, with one line: `AI-Generated: Yes`. Never put that line in a release note. The note describes the release for its reader. The commit and the merge request record how the change was made, for the reviewer.
 
-### Written for the reader, not copied from the pull request
+### Not copied from the pull request
 
-The pull request and the release note are written for two different people. The pull request is for the reviewer who decides whether to merge: it carries the proof, the tables of local runs, the questions, `Closes #N`, the AI disclosure and the Checkpoints. The release note is for the user who decides whether to upgrade. On a busy night it is tempting to paste the first into the second. Some Webship pack releases did that, and Chapter 12 shows the result: a note of sixty lines, with sentences addressed to a reviewer and process lines no user can act on.
+The pull request and the release note are written for two different people. The pull request is for the reviewer who decides whether to merge: it carries the proof, the local runs, `Closes #N`, the AI disclosure and the Checkpoints. The note is for the user who decides whether to upgrade.
 
-The cure is a short edit, not a new text:
+On a busy night it is tempting to paste the first into the second. The cure is a short edit, not a new text:
 
-- Keep the one line of proof the user cares about: what was tested, on which versions, with what result.
+- Keep the one line of proof the user cares about.
 - Link the pull request for anyone who wants the rest.
-- Remove every line addressed to a reviewer, a bot or a tool: `Closes #N`, "from your review", the Checkpoints, the disclosure line.
+- Remove every line addressed to a reviewer, a bot or a tool.
 - Turn each order into the record: the issue said "Fix", the note says it under "Fixed" (Chapter 13).
 - End with how to install or upgrade.
 
-A generic before and after:
-
 ```markdown
 Before:
-  Closes #124. As discussed in your review, I moved the token check into
+  Closes #124. As discussed in your review, the token check moved into
   the session service. Local runs: 212 scenarios green on Chromium.
   AI-Generated: Yes
   - [x] Testing to ensure no regression
@@ -271,9 +221,9 @@ After:
   Install: `composer require acme/shopdemo:^2.4`
 ```
 
-## Beside the world
+## What other projects do well
 
-The parts above have counterparts in many projects. The table names the ones most worth copying.
+The parts above have counterparts in many projects. These are the ones most worth copying.
 
 | Project | Part | What it adds |
 |---|---|---|
@@ -282,25 +232,14 @@ The parts above have counterparts in many projects. The table names the ones mos
 | PostgreSQL | "Migration to Version N" first | What breaks, before what is new |
 | GCC | "Caveats" at the top | Incompatible changes first |
 | Redis | "Update urgency:" line | Triage in one line |
-| curl | Counters block and full credits | Scale and every helper named |
 | Go | One sentence per minor release | A whole patch release in a line |
 | Terraform | A precise "NOTES:" paragraph | Even "nothing to see" is exact |
 
-### Keep a Changelog
+**Keep a Changelog** 1.1.0 defines six section types: `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed` and `Security`. It asks for an `Unreleased` section at the top, ISO dates, and yanked versions kept with `[YANKED]`. Its one rule to keep if you keep no other: "If you do nothing else, list deprecations, removals, and any breaking changes in your changelog." The five sections of this chapter map onto it closely; "Updates" is a split of Changed.
 
-Keep a Changelog 1.1.0 defines six section types, `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed` and `Security`, and asks to "Keep an `Unreleased` section at the top", to date each version in ISO 8601, and to keep yanked versions listed with `[YANKED]`. It names the habit to avoid: "Using commit log diffs as changelogs is a bad idea: they're full of noise." And the one rule to keep if you keep no other: "If you do nothing else, list deprecations, removals, and any breaking changes in your changelog."
+**Kubernetes** asks for the past tense and an "action required" marker for upgrade steps. Past tense or imperative is a house choice. Choose one and keep it.
 
-The five sections of this chapter map onto it closely: Added and Fixed are the same; Changed is the same; Updates is a split of Changed; Highlighted is the editor's pick across all of them.
-
-### Kubernetes: past tense and "action required"
-
-Kubernetes asks authors to "Write your release notes in the past tense" and to "Keep your release notes relevant to the end user". Upgrade steps carry "action required". The guide's example: "Fixed a bug that prevents dry-run from being honored for the pod/eviction sub-resource." Each line in the compiled CHANGELOG credits its pull request, author and SIG.
-
-Past tense or imperative is a house choice. Webship bullets use the imperative of the commit subject, because the bullet is the commit subject. Choose one and keep it.
-
-### PostgreSQL: Migration first
-
-Each PostgreSQL major release's notes have an Overview, then "Migration to Version N" with all the incompatibilities, then the changes, then Acknowledgments. Every item ends with the authors in parentheses. Incompatible items carry a paragraph that tells the reader what to do. From PostgreSQL 19:
+**PostgreSQL** puts "Migration to Version N", with every incompatibility, before the changes. Each incompatible item tells the reader what to do:
 
 ```text
 Change JIT to be disabled by default (Jelte Fennema-Nio)
@@ -309,27 +248,17 @@ Change JIT to be disabled by default (Jelte Fennema-Nio)
   sites that are doing many large analytical queries to manually enable JIT.
 ```
 
-### GCC: Caveats
+**GCC** opens each series with "Caveats". From GCC 16: "The so-called "json" format for -fdiagnostics-format= has been removed in this release. Users seeking machine-readable diagnostics from GCC should use SARIF." The removal and its replacement come in the same breath.
 
-GCC's per-series changes page opens with "Caveats", the incompatible changes, before anything new. From GCC 16: "The so-called "json" format for -fdiagnostics-format= has been removed in this release. Users seeking machine-readable diagnostics from GCC should use SARIF." The removal and its replacement are in the same breath.
-
-### Redis: Update urgency
-
-Every Redis release note opens with an urgency level, such as LOW, MODERATE, HIGH, CRITICAL or SECURITY:
+**Redis** opens every note with an urgency level:
 
 ```text
 Update urgency: `SECURITY`: There are security fixes in the release.
 ```
 
-An operator with forty services can triage from that one line. It is the shortest form of "Who is this release for?".
+An operator with many services can triage from that one line.
 
-### curl: counters and credits
-
-curl's RELEASE-NOTES has a fixed shape: a counters block, the changes, the bugfixes, a full credits list under "This release would not have looked like this without help…", and numbered references. The counters for 8.24.0 include "Public curl releases: 277" and "Contributors: 3948". Every reporter and helper is named, bots included.
-
-### Go: the Release History sentence
-
-Go's Release History gives each minor release one sentence that separates security fixes from bug fixes and links the milestone:
+**Go** gives each minor release one sentence that separates security fixes from bug fixes:
 
 ```text
 go1.27.5 (released 2026-12-08) includes security fixes to the encoding/json,
@@ -337,17 +266,13 @@ encoding/json/v2, mime, mime/multipart, and net/http packages, as well as bug fi
 to cgo, the go command, the compiler, …
 ```
 
-It is the shortest complete note in this chapter: what kind, which areas, and where to read more.
-
-### Terraform: a precise "nothing to see"
-
-Terraform 1.17.3 had nothing a user would notice. Its note still says exactly what changed: "This patch release contains dependency bumps ([#39564]) and upgrades the version of Go used to build the Terraform binary to Go 1.26.11 ([#39540])." That is the opposite of "Bug fixes and performance improvements", the phrase a whole site exists to collect from app stores. A release with nothing to see still has something to say. The precise sentence costs no more than the empty one.
+**Terraform** 1.17.3 had nothing a user would notice. Its note still says exactly what changed: dependency bumps and a new Go version for the build, each with its pull request. A release with nothing to see still has something to say, and the precise sentence costs no more than the empty one.
 
 ## From commit type to section
 
-When the commit subjects are typed, the sorting is mostly mechanical. This is the mapping Webship uses, with the Keep a Changelog section beside it:
+When commit subjects are typed, the sorting is mostly mechanical:
 
-| Commit type | Webship section | Keep a Changelog |
+| Commit type | Five-section note | Keep a Changelog |
 |---|---|---|
 | `feat` | Added | Added |
 | `fix` | Fixes | Fixed |
@@ -359,9 +284,9 @@ When the commit subjects are typed, the sorting is mostly mechanical. This is th
 
 The mapping drafts the note. A person finishes it: picks the Highlighted lines, rewrites any bullet that only its author understands, and drops the lines no reader needs.
 
-## Worked examples in several ecosystems
+## Worked examples in six ecosystems
 
-The examples below use generic names. Each follows the same rules: the decision first, the steps next, the record last; one sentence per bullet; issue numbers on every line; names where people helped.
+Each example follows the same rules: the decision first, the steps next, the record last; one sentence per bullet; issue numbers on every line; names where people helped.
 
 ### A PHP package on Packagist
 
@@ -429,7 +354,7 @@ Update: `cargo update -p shopdemo`, then build with `--features csv` if you want
 
 ### An npm package
 
-Changesets or release-please can draft it. The person finishes it.
+Changesets or release-please can draft it. A person finishes it.
 
 ```markdown
 ## @acme/shopdemo 2.4.0
@@ -485,15 +410,7 @@ ShopDemo 3.2.0 is for every 3.x user. It needs Java 21 or later.
 - The cart is kept when a session token is renewed (#124). John Doe
 ```
 
-```xml
-<dependency>
-  <groupId>com.example</groupId>
-  <artifactId>shopdemo</artifactId>
-  <version>3.2.0</version>
-</dependency>
-```
-
-## A checklist for the note
+## Read it once more
 
 Before publishing a note, read it against these questions:
 
@@ -508,35 +425,21 @@ Before publishing a note, read it against these questions:
 9. Are the tests linked, or the testing described?
 10. Is there no bookkeeping line, no "bug fixes and performance improvements", and no "AI-Generated" line?
 
-Chapter 31 covers the changelog that stands beside the note: who reads which, one file per branch, and a draft generated from git history.
+Chapter 31 covers the changelog that stands beside the note.
 
-## Chapter Summary
+## What to take away
 
-- A release note lets a reader decide and act: the decision first, the steps next, the record last.
-- The five sections, Highlighted, Added, Changed, Updates and Fixes, keep the same names and order from note to note. "Updates" is its own section because in a distribution dependency movement is most of the work, and each bump is a named "from A to B" line with its patch bookkeeping and advisory.
-- Each package type has its own form: one bullet for components, Added/Changed/Fixed for templates, a bare verb-first list for patches, a narrative with "Upgrading from" for the Workspace and webship-js.
-- The install block, "Who is this release for?", "At a glance", honest stability statements, the footer that links the tests, and inline credits are parts a reader uses.
-- "AI-Generated: Yes" goes in commits and merge requests, never in a release note.
-- Keep a Changelog, Kubernetes, PostgreSQL, GCC, Redis, curl, Go and Terraform each show one part done well; the worked examples above apply them in PHP, Python, Rust, npm, Go and Java.
+- Write the decision first, the steps next, and the record last.
+- Keep five fixed sections, and give dependency bumps their own "Updates" section with "from A to B" lines.
+- Give each kind of package its own note form, and drop empty headings when one bullet is enough.
+- Put the install command, "Upgrading from" and links to the tests in the note itself.
+- Edit a pull request into a note; never paste it, and never add an "AI-Generated" line.
 
 ## Further reading
 
 - Keep a Changelog 1.1.0: the shared section vocabulary. https://keepachangelog.com/en/1.1.0/
-- Semantic Versioning 2.0.0. https://semver.org/
 - Drupal: writing release notes for core releases. https://www.drupal.org/node/3306655
-- Kubernetes: the contributor guide to release notes. https://github.com/kubernetes/community/blob/main/contributors/guide/release-notes.md
 - PostgreSQL 19 release notes. https://www.postgresql.org/docs/19/release-19.html
 - GCC 16 changes, with Caveats first. https://gcc.gnu.org/gcc-16/changes.html
-- Redis releases, each with its update urgency. https://github.com/redis/redis/releases
-- curl: the changes page. https://curl.se/changes.html
 - Go: the Release History. https://go.dev/doc/devel/release
-- Terraform 1.17.3: a precise note for a dependency release. https://github.com/hashicorp/terraform/releases/tag/v1.17.3
-- Docker Desktop release notes: a section called Updates. https://docs.docker.com/desktop/release-notes/
-- Cypress changelog: a Dependency Updates section. https://docs.cypress.io/app/references/changelog
-- PHPUnit 13.5.2: Keep a Changelog sections with an install footer. https://github.com/sebastianbergmann/phpunit/releases/tag/13.5.2
-- DDEV v1.25.6: an Installation section in the release. https://github.com/ddev/ddev/releases/tag/v1.25.6
-- Webship Workspace 1.0.29. https://github.com/webship/workspace/releases/tag/v1.0.29
-- webship-js 2.0.6: a "Behaviour change" section. https://github.com/webship/webship-js/releases/tag/2.0.6
-- webship/patches 12.0.17. https://github.com/webship/patches/releases/tag/12.0.17
-- webship/drupal-patches 11.4.1. https://github.com/webship/drupal-patches/releases/tag/11.4.1
-- Bad release notes: the "bug fixes and performance improvements" anti-pattern. https://mjtsai.com/blog/2019/03/12/bad-release-notes
+- Redis releases, each with its update urgency. https://github.com/redis/redis/releases
