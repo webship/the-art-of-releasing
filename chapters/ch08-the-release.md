@@ -278,12 +278,14 @@ The loop sketches the order. In practice I run one package at a time and read ea
 
 ### A new package name waits for review
 
-The first publish of a new package name is different. In late 2026 npm held the first version of several new Webship step packs for review. `npm publish` printed the usual line, `+ @webship-js/<platform>-steps@2.0.0`, but the registry showed only a placeholder, `0.0.0-stage`, described as a "Temporary package placeholder for staged publishing". `dist-tags.latest` pointed at the placeholder, and `npm view @webship-js/<platform>-steps@2.0.0` answered 404 until the review passed. Then 2.0.0 appeared, with nothing more to do.
+The first publish of a new package name is different. In late 2026 npm held the first version of several new Webship step packs for review. `npm publish` printed the usual line, `+ @webship-js/<platform>-steps@2.0.0`, but the registry showed only a placeholder, `0.0.0-stage`, described as a "Temporary package placeholder for staged publishing". `dist-tags.latest` pointed at the placeholder, and `npm view @webship-js/<platform>-steps@2.0.0` answered 404 until the review passed. Then 2.0.0 appeared.
+
+npm documents this as staged publishing: "npm publishes a placeholder version of the package with the version `0.0.0-stage`", and "the staged version and its contents are not publicly available until a maintainer approves". The approval needs two-factor authentication, and it is possible only after the malware scan is complete. Since 2026 a maintainer can also stage on purpose, with `npm stage publish` from CI and `npm stage approve` by hand.
 
 Three rules came out of it:
 
 1. **Publish once.** The version number is taken from the moment `npm publish` succeeds. Publishing again to "fix" the missing version only fails, and a new version number to work around it leaves a gap in the history for no reason.
-2. **Check the registry later, not in a tight loop.** For a new name, the `until npm view` loop above can wait for hours. Read the registry document instead, and come back to it:
+2. **Check the registry later, not in a tight loop.** For a new name, the `until npm view` loop above can wait for hours. Look at `npm stage list` too: if a staged version waits for approval, approve it once, with 2FA. Read the registry document instead, and come back to it:
 
 ```bash
 curl -s https://registry.npmjs.org/@webship-js%2F<platform>-steps \
@@ -507,3 +509,4 @@ Chapter 30 turns this chapter into one method per kind of package: module, theme
 - Webship patches releases. https://github.com/webship/patches/releases
 - PyPI: creating a project through a pending trusted publisher. https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/
 - Maven Central: register a namespace. https://central.sonatype.org/register/namespace/
+- npm: staged publishing. https://docs.npmjs.com/staged-publishing

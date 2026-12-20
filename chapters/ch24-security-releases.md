@@ -167,9 +167,9 @@ A note on my own repositories: as of 2026-12-09 none of the four Webship reposit
 
 Two ISO standards cover this ground. ISO/IEC 29147:2018 covers receiving vulnerability reports and publishing remediation information; ISO/IEC 30111:2019 covers the internal handling process in between. Both were reconfirmed as current (2024 and 2025). Neither prescribes the layout of an advisory. As Chapter 17, The Standards Question, sets out, standards ask that the process exists and leave the format to practice.
 
-The law is moving faster than the standards. The EU Cyber Resilience Act brings legal obligations for products with digital elements: vulnerability handling, security updates for the support period, and reporting exploited vulnerabilities to ENISA, with the reporting duties applying from 2026. For a maintainer this turns three habits into evidence: a published support period (Chapter 25, Long-Term Support and Release Trains), a confidential intake (SECURITY.md), and a record of when each fix shipped (the release notes and the tag).
+The law is moving faster than the standards. The EU Cyber Resilience Act brings legal obligations for products with digital elements: vulnerability handling, security updates for the support period, and reporting exploited vulnerabilities to ENISA, with the reporting duties applying since 11 September 2026 and the full rules from 11 December 2027. For a maintainer this turns three habits into evidence: a published support period (Chapter 25, Long-Term Support and Release Trains), a confidential intake (SECURITY.md), and a record of when each fix shipped (the release notes and the tag).
 
-In the United States, CISA's Known Exploited Vulnerabilities catalog drives federal patch deadlines, and NIST SP 800-218 (the SSDF) is the secure-development framework federal suppliers attest to.
+In the United States, CISA's Known Exploited Vulnerabilities catalog drives federal patch deadlines, and NIST SP 800-218 (the SSDF) is the secure-development framework of reference. Since OMB memo M-26-05 (23 January 2026) the self-attestation form is no longer required everywhere: each agency "may choose to use" it, or ask for an SBOM in the contract.
 
 ## Credit in security work
 
@@ -344,3 +344,4 @@ server until you can.
 - EU Cyber Resilience Act. https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act
 - CISA Known Exploited Vulnerabilities catalog. https://www.cisa.gov/known-exploited-vulnerabilities-catalog
 - NIST SP 800-218 (SSDF). https://csrc.nist.gov/pubs/sp/800/218/final
+- OMB M-26-05, Adopting a Risk-based Approach to Software and Hardware Security (2026-01-23). https://www.whitehouse.gov/wp-content/uploads/2026/01/M-26-05-Adopting-a-Risk-based-Approach-to-Software-and-Hardware-Security.pdf

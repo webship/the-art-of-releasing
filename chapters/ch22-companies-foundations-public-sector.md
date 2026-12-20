@@ -334,7 +334,7 @@ The U.S. Web Design System publishes its releases on GitHub. CISA's Known Exploi
 
 ### The European Union
 
-The Cyber Resilience Act brings legal duties for products with digital elements: vulnerability handling, security updates for the support period, and reporting exploited vulnerabilities to ENISA, with the reporting duties applying from 2026. For a vendor in its scope, security releases and support periods are now law, not only good practice. The EU also hosts code.europa.eu; Germany has opencode.de and France has code.gouv.fr.
+The Cyber Resilience Act brings legal duties for products with digital elements: vulnerability handling, security updates for the support period, and reporting exploited vulnerabilities to ENISA, with the reporting duties applying since 11 September 2026 and the full rules from 11 December 2027. For a vendor in its scope, security releases and support periods are now law, not only good practice. The EU also hosts code.europa.eu; Germany has opencode.de and France has code.gouv.fr.
 
 ### The UN and its agencies
 
