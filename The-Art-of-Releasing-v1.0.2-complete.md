@@ -199,7 +199,7 @@ webship-js is the Webship test tool that runs Gherkin features in a real browser
 
 From the first finding to the package on npm took about three hours and forty minutes; from the first issue of the release, about five hours. From the release issue to npm took under thirty minutes. By then nothing was left to decide.
 
-One honest note. Under the title rule this book recommends (see Chapter 16, Commit Messages), the release issue would read `task: #392 Release webship-js 2.0.11`. The rule settled later; the record keeps the old title.
+One honest note. Under the title rules this book recommends (see Chapter 5, The Plan Issue, and Chapter 16, Commit Messages), the release issue would read `Plan: Release webship-js 2.0.11`, and the release commit `task: #392 Release webship-js 2.0.11`. The rules settled later; the record keeps the old title.
 
 ## A release is a promise
 
@@ -409,7 +409,7 @@ Drupal's security policy draws the same line from the other side: alpha, beta an
 
 ### Sort pre-releases by number, not by text
 
-One small trap needs a rule. My release checklist for recipes carries it: "Each component's first not-yet-released pre-release ... do NOT string-sort, `beta10` < `beta2` lexically." A list sorted as text puts `beta10` before `beta2`. SemVer avoids this with dot-separated numeric identifiers (`1.0.0-beta.10`), and tools that compare versions properly do the rest. A script that picks "the latest tag" with a plain `sort` will one day pick the wrong one:
+One small trap needs a rule: never sort pre-release tags as text. A list sorted as text puts `beta10` before `beta2`. SemVer avoids this with dot-separated numeric identifiers (`1.0.0-beta.10`), and tools that compare versions properly do the rest. A script that picks "the latest tag" with a plain `sort` will one day pick the wrong one:
 
 ```bash
 # Wrong: text order puts 11.0.0-beta10 before 11.0.0-beta2
@@ -730,7 +730,8 @@ After:   Updated the payment library from 4.2.0 to 4.2.3 (security fix,
          GHSA-xxxx-xxxx-xxxx). Cart pages load in 0.8 s, down from 1.9 s,
          on a cart of 50 items (#123).
 ```
- The distribution's notes have done this for years with lines such as "Updated **OpenAPI for JSON:API** module from `3.0.2` to `3.0.4` and kept needed patches". For a distribution, dependency movement is most of the work, which is why its notes give "Updates" a section of its own (Chapter 4, Thirteen Years of Release Notes).
+
+The distribution's notes have done this for years with lines such as "Updated **OpenAPI for JSON:API** module from `3.0.2` to `3.0.4` and kept needed patches". For a distribution, dependency movement is most of the work, which is why its notes give "Updates" a section of its own (Chapter 4, Thirteen Years of Release Notes).
 
 ## Quantify
 
@@ -813,7 +814,7 @@ Different packages have different readers, so at Webship each package type has i
 | Step pack, plugin | test writer | the same shape, shorter |
 | Book | reader | one sentence, bullets, page count, epubcheck |
 
-A module release node is a single typed bullet, such as `chore: #3591752 Update Web Config to support Drupal ~11.4.0`. Under this book's type list that line would begin with `task:`; `chore` is the common Conventional Commits alias for the same kind of change (see Chapter 16). A patch release on GitHub is a list and nothing else, such as "`fix: Remove the Drupal Core patch for #3465033 from Drupal 11.4.9 on (#14)`". The rule for patch releases is written down: "No `### Added` / `### Fixed` headings, no summary paragraphs, no 'why this matters' prose." The narrative belongs in the changelog and the issue.
+A module release node is a single typed bullet, such as `chore: #3591752 Update Web Config to support Drupal ~11.4.0`. Under this book's type list that line would begin with `task:`, the type Drupal's list uses in place of the Conventional Commits `chore` (see Chapter 16). A patch release on GitHub is a list and nothing else, such as "`fix: Remove the Drupal Core patch for #3465033 from Drupal 11.4.9 on (#14)`". The rule for patch releases is written down: "No `### Added` / `### Fixed` headings, no summary paragraphs, no 'why this matters' prose." The narrative belongs in the changelog and the issue.
 
 One line never appears in any of these notes: `AI-Generated: Yes`. It belongs in commits and in merge or pull requests, where reviewers need it. A release note is for the reader of the release, and it describes the release, not how each change was written.
 
@@ -1311,7 +1312,7 @@ Web Config is one of the fourteen `web*` component modules of Webship, a Drupal 
 chore: #3591752 Update Web Config to support Drupal ~11.4.0
 ```
 
-The book's standard type for this kind of change is `task` (see Chapter 16, Commit Messages), so under that standard the line reads `task: #3591752 Update Web Config to support Drupal ~11.4.0`. `chore` is the common Conventional Commits alias for the same thing. The Webship history uses it for the ~11.4.0 updates.
+The book's standard type for this kind of change is `task` (see Chapter 16, Commit Messages), so under that standard the line reads `task: #3591752 Update Web Config to support Drupal ~11.4.0`. `chore` is the Conventional Commits type that Drupal's list replaces with `task`. The Webship history uses it for the ~11.4.0 updates.
 
 **3. The plan.** Before any tag, the round was written down: the release set (fourteen modules and one theme, with two projects deliberately left out), the versions (three components to 11.0.1, the rest to 11.0.2), and the order (components first, then the profile rollup, then the project template). The profile's own Plan issue, "Plan: Release Webship 11.0.0-rc1", later rolled up 69 component issues, this one among them. Chapter 5, The Plan Issue, walks through that issue.
 
@@ -1723,7 +1724,7 @@ The rollup for the Webship profile, "Plan: Release Webship 11.0.0-rc1" (work ite
 1. **The install snippet:** how to create a site on exactly this version.
 2. **A documentation link.**
 3. **The release notes, twice:** readable Markdown, and a copy-ready HTML block for the drupal.org release node, which takes HTML.
-4. **The Checkpoints**, the fifteen lines that run from "File an issue about this project" to "Release" (see Chapter 15, Checkpoints).
+4. **The Checkpoints**, from "File an issue" to "Release" (see Chapter 15, Checkpoints).
 
 The notes follow the five-section skeleton of Chapter 4, adapted to work items. The published note for 11.0.0-rc1 begins like this, with the long dash of the original replaced by a comma:
 
@@ -1961,7 +1962,7 @@ https://example.com/docs/shopdemo
 /milestone %"X.Y.Z"
 ```
 
-The two review lines, "Reviewed by a human" and "Code review by maintainers", are ticked only by the human who did the review. An AI agent that drafts a Plan issue leaves them unticked.
+Both templates carry the book's fifteen-line Checkpoints list (Chapter 15). The Webship `.gitlab` issue templates and the list the agents append to merge and pull requests are longer; Chapter 15 maps them. The two review lines, "Reviewed by a human" and "Code review by maintainers", are ticked only by the human who did the review. An AI agent that drafts a Plan issue leaves them unticked.
 
 ### A label script for the completeness check
 
@@ -2594,7 +2595,7 @@ The reason is traceability. A release note is a list of issues. A change with no
 
 Every change arrives as a merge request or pull request from a fork: an issue fork on git.drupalcode.org, a GitHub fork or a feature branch. Nobody pushes to a release branch. On git.drupalcode.org, where regular forks are blocked, the issue fork is the only route, and for a project whose queue is turned off a same-project branch is the exception, with the issue filed on the parent project's queue.
 
-The merge request description has a fixed order: the issue link, what changes, the tests with numbers, and the Checkpoints as the last section. Workspace pull request #1100 (December 2026) is a typical one. It opens with `Closes #1095`, describes the change file by file, lists what stays unchanged, and gives its tests as counts:
+The merge request description has a fixed order: a summary of what changes and why, the issue link, the notes with the tests and their numbers, the AI line, and the Checkpoints as the last section. Workspace pull request #1100 (December 2026) is a typical one. It puts `Closes #1095` first, then the summary, describes the change file by file, lists what stays unchanged, and gives its tests as counts:
 
 ```text
 Locally: runtime-services.test.js 14/14 (2 fail without the change);
@@ -2606,7 +2607,7 @@ cmd-smoke-test.sh 308/308.
 
 ## Gate 3: honest Checkpoints
 
-The fifteen Checkpoints run from "File an issue about this project" to "Release" (see Chapter 15, Checkpoints). A line is ticked only when the thing is done, and only with named proof:
+The Checkpoints run from "File an issue" to "Release": fifteen lines in a drupal.org issue summary, nineteen in a merge request, a pull request or a GitHub issue (see Chapter 15, Checkpoints). A line is ticked only when the thing is done, and only with named proof. The table uses the drupal.org names:
 
 | Line | Proof before ticking |
 |---|---|
@@ -2615,7 +2616,7 @@ The fifteen Checkpoints run from "File an issue about this project" to "Release"
 | Accessibility and Readability | An axe run; phpcs, phpstan, eslint, stylelint, cspell results |
 | Update Release Notes | The drafted snippet in the issue |
 
-"Comment, then tick." "Never tick from intent." Two lines are never ticked by an AI agent: "Reviewed by a human" and "Code review by maintainers". On pull request #1100 the first five lines are ticked and the rest are not, including both review lines. A review claim above an unticked review box would be false, so the description makes none.
+"Comment, then tick." "Never tick from intent." Two lines are never ticked by an AI agent: "Reviewed by a human" ("Reviewed by human" in the task-list form) and "Code review by maintainers". Pull request #1100 carries an older fourteen-line form of the list; its first five lines are ticked and the rest are not, including both review lines. A review claim above an unticked review box would be false, so the description makes none.
 
 ## Gate 4: green locally before pushing
 
@@ -2657,7 +2658,7 @@ Before the tag, the release has a Plan issue, `Plan: Release <Project> <version>
 
 ## Gate 7: the completeness check
 
-For a rollup, every closed issue since the last released rollup is either in the note or deliberately left out, judged from the released notes and the CHANGELOG, not from labels, because "labels are incomplete". Chapter 5 shows the check, and the two issues it removed from the Webship 11.0.0-rc1 rollup.
+For a rollup, every closed issue since the last released rollup is either in the note or deliberately left out, judged from the released notes and the CHANGELOG, not from labels, which are incomplete. Chapter 5 shows the check, and the two issues it removed from the Webship 11.0.0-rc1 rollup.
 
 ## Gate 8: the release-prep merge request
 
@@ -2668,7 +2669,7 @@ Packages that carry their own version, such as the distribution profile and the 
 3. **`CHANGELOG.md`:** the `[Unreleased]` section becomes the new version.
 4. **`AGENTS.md`:** the instructions for AI agents working in the repository: read the CHANGELOG first, add an Unreleased entry per change, keep the commit format, never bump or tag without approval.
 
-The pin change is a minimal diff. "NEVER reindent, reorder, or `composer normalize`." The reviewer must be able to see that only the versions moved:
+The pin change is a minimal diff: never reindent, reorder or normalize the file. The reviewer must be able to see that only the versions moved:
 
 ```diff
    "require": {
@@ -2842,8 +2843,8 @@ jobs:
       matrix:
         node: [24, 26]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
       - run: npm ci
@@ -2856,8 +2857,8 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: npm ci
@@ -3020,7 +3021,7 @@ gh run view "$RUN_ID" --repo acme/shopdemo --json jobs \
 Three more rules came from real incidents:
 
 - **A re-run job proves nothing.** "Re-running one failed job proves nothing (stale dependency lock); trigger a genuinely new pipeline." A retried job reuses the earlier job's inputs. A new pipeline resolves the dependencies again, which is what a user will do.
-- **Identify a merge-request pipeline by its id, never by its SHA.** Several pipelines can share a commit; only the id names the one I watched.
+- **Identify a merge-request pipeline by its id, never by its SHA.** A merge-request pipeline runs on a synthetic merge commit, so its SHA never equals the branch head; only the id names the one I watched.
 - **Gate on the commit, not the branch.** If anything merged after the pipeline I read, I read again.
 
 A new pipeline is one command:
@@ -3056,7 +3057,7 @@ A real one, from the Webship profile's 11.0.0-rc1. The release-prep commit set t
 
 ```text
 tag 11.0.0-rc1
-Tagger: Rajab Natshah <rajabn@gmail.com>
+Tagger: Rajab Natshah <email>
 
 webship 11.0.0-rc1
 
@@ -3082,7 +3083,7 @@ gh api repos/acme/shopdemo/git/refs --method POST \
 
 ### Tag names follow the registry
 
-The tag name is not a matter of taste. Each registry reads it in its own way. Drupal projects and Composer packages at Webship use bare tags (`11.0.2`). webship/patches uses `11.0.N`, where only the last segment moves. webship/drupal-patches keeps one branch per Drupal core MAJOR.MINOR, with SemVer inside the minor (`11.4.0`, `11.4.1`). The npm packages (the Workspace, its plugins, the step packs) use a `v` prefix (`v1.0.68`). Go modules require the `v` prefix. LLVM writes `llvmorg-23.1.7`; curl writes `curl-8_24_0`. Whatever the scheme, write it down once and keep it.
+The tag name is not a matter of taste. Each registry reads it in its own way. Drupal projects and Composer packages at Webship use bare tags (`11.0.2`). webship/patches uses `11.0.N` and `12.0.N`, where only the last segment moves. webship/drupal-patches keeps one branch per Drupal core MAJOR.MINOR, with SemVer inside the minor (`11.4.0`, `11.4.1`). The npm packages (the Workspace, its plugins, the step packs) use a `v` prefix (`v1.0.68`). Go modules require the `v` prefix. LLVM writes `llvmorg-23.1.7`; curl writes `curl-8_24_0`. Whatever the scheme, write it down once and keep it.
 
 ### Tags never move
 
@@ -3153,7 +3154,7 @@ For a Drupal project, the release of record is the release node on drupal.org, n
 1. Open `/node/add/project-release/<project nid>`, choose the tag, press Next.
 2. For a stable release without security advisory coverage, tick the box that confirms it.
 3. Set the body (a Full HTML textarea) to the notes written in the Plan issue. Leave the short description empty.
-4. Release type: "Bug fixes" for a pre-release, "New features" only when the release adds one, and never "Security update". A dependency's advisory rides inside a routine release, with the SA link in the body (see Chapter 24, Security Releases).
+4. Release type: left unchecked for a maintenance or compatibility update, "New features" only when the release adds one, and never "Security update". A dependency's advisory rides inside a routine release, with the SA link in the body (see Chapter 24, Security Releases).
 5. Save. If drupal.org warns that the node was "changed by another user", it is the packaging daemon writing the archive hashes at the same moment; re-apply the body and save again.
 6. **Read the node back.** "A redirect is not a saved node." I open `/project/<p>/releases/<VER>` and check the body, the links and the tag.
 
@@ -3174,7 +3175,7 @@ Only the number is a link, to the work item. The type and the title are the comm
 
 Where the repository is GitHub-first (webship/patches, webship/drupal-patches, the Workspace, webship-js, the step packs), the GitHub release is the release page. Three rules:
 
-- **The title is the tag and nothing else.** `1.0.68`, not "Version 1.0.68: Umami".
+- **The title is the version and nothing else.** `1.0.68` for the tag `v1.0.68`, not "Version 1.0.68: Umami".
 - **Create it with `--latest=false`, then set Latest explicitly.** GitHub picks "Latest" by its own sorting, and in webship/drupal-patches the `12.0.x` tags sort above `11.4.x` even when 11.4.x is the line most sites use. Setting it on purpose records the intent.
 - **Pre-releases are marked as pre-releases.** The Webship project template mirror gets a GitHub pre-release for every alpha, beta and rc.
 
@@ -3245,12 +3246,14 @@ The loop sketches the order. In practice I run one package at a time and read ea
 
 ### A new package name waits for review
 
-The first publish of a new package name is different. In late 2026 npm held the first version of several new Webship step packs for review. `npm publish` printed the usual line, `+ @webship-js/<platform>-steps@2.0.0`, but the registry showed only a placeholder, `0.0.0-stage`, described as a "Temporary package placeholder for staged publishing". `dist-tags.latest` pointed at the placeholder, and `npm view @webship-js/<platform>-steps@2.0.0` answered 404 until the review passed. Then 2.0.0 appeared, with nothing more to do.
+The first publish of a new package name is different. In late 2026 npm held the first version of several new Webship step packs for review. `npm publish` printed the usual line, `+ @webship-js/<platform>-steps@2.0.0`, but the registry showed only a placeholder, `0.0.0-stage`, described as a "Temporary package placeholder for staged publishing". `dist-tags.latest` pointed at the placeholder, and `npm view @webship-js/<platform>-steps@2.0.0` answered 404 until the review passed. Then 2.0.0 appeared.
+
+npm documents this as staged publishing: "npm publishes a placeholder version of the package with the version `0.0.0-stage`", and "the staged version and its contents are not publicly available until a maintainer approves". The approval needs two-factor authentication, and it is possible only after the malware scan is complete. Since 2026 a maintainer can also stage on purpose, with `npm stage publish` from CI and `npm stage approve` by hand.
 
 Three rules came out of it:
 
 1. **Publish once.** The version number is taken from the moment `npm publish` succeeds. Publishing again to "fix" the missing version only fails, and a new version number to work around it leaves a gap in the history for no reason.
-2. **Check the registry later, not in a tight loop.** For a new name, the `until npm view` loop above can wait for hours. Read the registry document instead, and come back to it:
+2. **Check the registry later, not in a tight loop.** For a new name, the `until npm view` loop above can wait for hours. Look at `npm stage list` too: if a staged version waits for approval, approve it once, with 2FA. Read the registry document instead, and come back to it:
 
 ```bash
 curl -s https://registry.npmjs.org/@webship-js%2F<platform>-steps \
@@ -3287,7 +3290,7 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist/
@@ -3388,8 +3391,8 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
@@ -3474,6 +3477,7 @@ Chapter 30 turns this chapter into one method per kind of package: module, theme
 - Webship patches releases. https://github.com/webship/patches/releases
 - PyPI: creating a project through a pending trusted publisher. https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/
 - Maven Central: register a namespace. https://central.sonatype.org/register/namespace/
+- npm: staged publishing. https://docs.npmjs.com/staged-publishing
 
 
 ---
@@ -3549,7 +3553,9 @@ API="https://git.drupalcode.org/api/v4/projects/project%2Fwebconfig"
 IID=3591752
 
 curl -s --request PUT --header "Authorization: Bearer $TOKEN" \
-  "$API/issues/$IID?add_labels=webconfig-11.0.2,state::fixed&state_event=close"
+  --data-urlencode "add_labels=webconfig-11.0.2,state::fixed" \
+  --data-urlencode "state_event=close" \
+  "$API/issues/$IID"
 
 NODE="https://www.drupal.org/project/webconfig/releases/11.0.2"
 curl -s --request POST --header "Authorization: Bearer $TOKEN" \
@@ -3596,7 +3602,7 @@ The answer is three commits and a tag:
 3. The **tag** is written on the release commit. It keeps the pinned state forever.
 4. The **Back to DEV** commit, minutes later, changes them back to `X.Y.x-dev`.
 
-"The tag keeps the pinned state and the locks, the branch returns to dev."
+The tag keeps the pinned state, and the locks where a template ships them. The branch returns to dev.
 
 The distribution's 10.1.5 release, on 2026-11-27, shows the rhythm. The release commit `task: #3642043 Release <Distribution> 10.1.5` landed at 07:21. The commit `chore: #3642043 Back to DEV.` landed at 07:27. Each changed 22 lines in `composer.json`. The same Plan issue number carries both, so the history reads as one act.
 
@@ -3612,7 +3618,7 @@ The first Back to DEV commit in the distribution's history is `Issue #2902802: B
 | 2020 | 16 | 2025 | 22 |
 | 2021 | 13 | 2026 | 19 |
 
-In 2018 three lines were maintained at once, and each release needed its own return. The subject changed with the commit format (Chapter 16, Commit Messages), from `Issue #N: Back to DEV` to `chore: #N Back to DEV.`. In the book's standard the type is `task` (Drupal core's replacement for `chore`, which remains the common Conventional Commits alias): `task: #N Back to DEV`.
+In 2018 three lines were maintained at once, and each release needed its own return. The subject changed with the commit format (Chapter 16, Commit Messages), from `Issue #N: Back to DEV` to `chore: #N Back to DEV.`. In the book's standard the type is `task`, which Drupal core uses in place of the Conventional Commits `chore`: `task: #N Back to DEV`.
 
 ### A real diff: the Webship profile, 11.0.0-rc1
 
@@ -3993,7 +3999,7 @@ Drupal ~11.4. It is not for starting new projects: start a new project on the
 latest ~11.0.0.
 ```
 
-Webship's patch packages make the line structure part of the repository. webship/patches uses one supported branch and tags `11.0.N`, where only the last segment increments. webship/drupal-patches keeps one branch per Drupal core MAJOR.MINOR (11.4.x and 12.0.x), with SemVer inside the minor (`11.4.0`, `11.4.1`), and sets the "Latest" GitHub release explicitly on the newest 11.4.x tag, because the 12.0.x tags would otherwise sort above it (Chapter 8, The Release).
+Webship's patch packages make the line structure part of the repository. webship/patches keeps one branch per line (11.0.x and 12.0.x) and tags `11.0.N` and `12.0.N`, where only the last segment increments. webship/drupal-patches keeps one branch per Drupal core MAJOR.MINOR (11.4.x, 11.5.x and 12.0.x), with SemVer inside the minor (`11.4.0`, `11.4.1`), and sets the "Latest" GitHub release explicitly, because GitHub's own sorting would otherwise choose it (Chapter 8, The Release).
 
 The world does the same. Laravel shipped 12.x and 13.x on the same day, 2026-12-08 (v12.76.0 and v13.46.0). Umbraco released 17 LTS (17.8.3) and 18 (18.3.3) on Tuesday 2026-12-08. Python keeps five branches in bugfix or security status, each with a named release manager. Kubernetes "maintains release branches for the most recent three minor releases", 1.37, 1.36 and 1.35 as of December 2026. GCC ships point releases on several active branches (GCC 16.2 on 2026-08-07, GCC 13.5 on 2026-09-11).
 
@@ -4248,10 +4254,11 @@ My evidence rule for the Checkpoints (Chapter 15) is the same rule in a table. E
 | Checkpoint | The proof it needs |
 |---|---|
 | Testing to ensure no regression | a named green workflow run |
-| Automated unit coverage | phpunit (or runner) counts |
-| Automated functional coverage | scenario and step counts |
-| Accessibility and Readability | phpcs, phpstan, eslint, stylelint, cspell results; an axe run |
-| Update Release Notes | the drafted snippet in the issue |
+| Automated unit testing coverage | phpunit (or runner) test and assertion counts |
+| Automated functional testing coverage | scenario and step counts |
+| Readability | phpcs, phpstan, eslint, stylelint, cspell results |
+| Accessibility | an axe run naming its ruleset |
+| Release notes snippet | the drafted snippet in the issue |
 
 "Comment, then tick." "Never tick from intent."
 
@@ -4493,9 +4500,9 @@ A round is not a test suite. It is a person, or an agent under a person's direct
 
 ## A human in the browser before every merge
 
-Automated tests check what someone thought to check. A person sees the rest: a misaligned button, a confusing message, a page that passes every assertion and is still wrong. My rule since 2026-11-22: "I check each PR in the MCP browser myself before merging." Release nodes and closed issues are shown in the browser too (Chapter 8 and Chapter 9).
+Automated tests check what someone thought to check. A person sees the rest: a misaligned button, a confusing message, a page that passes every assertion and is still wrong. My rule since 2026-11-22: I check each pull request in the browser myself before merging. Release nodes and closed issues are shown in the browser too (Chapter 8 and Chapter 9).
 
-This is also why two Checkpoints lines are never ticked by an agent: "Reviewed by a human" and "Code review by maintainers". An agent can run every suite and attach every count. It cannot be the human.
+This is also why two Checkpoints lines are never ticked by an agent: "Reviewed by human" ("Reviewed by a human" on drupal.org) and "Code review by maintainers". An agent can run every suite and attach every count. It cannot be the human.
 
 ## Patch packages: the Test patches gate
 
@@ -4607,7 +4614,7 @@ The lesson I take from these gates: test your downstream users' code as well as 
 
 I learned the method of this part on one distribution. It has to work on more than one. Since November 2026 Webship has released a steps pack, a Workspace plugin or both for more than a hundred platforms: content management systems, shops, trackers, help desks, frameworks, UI libraries, self-hosted applications and hosted services. Each platform has its own way of releasing, and each Webship package that tests it has to be released too.
 
-This chapter closes Part II with that work. It shows how a small team releases more than 300 packages and keeps the rules of the earlier chapters, and what more than a hundred upstream projects taught me by the way they release. Every number here was read on 2026-12-09 with `gh`, `npm view` and the platforms' own pages, and will move.
+This chapter closes Part II with that work. It shows how a small team releases more than 300 packages and keeps the rules of the earlier chapters, and what more than a hundred upstream projects taught me by the way they release. Every number here was read on 2026-12-09 with `gh`, `npm view` and the platforms' own pages, the inventory again on 2026-12-20, and all of them will move.
 
 ---
 
@@ -4626,7 +4633,7 @@ On 2026-12-09, when this chapter was first written, the webship organisation on 
 | Workspace plugins | 193 | 184 | 9 |
 | Total | 327 | 317 | 10 |
 
-Together they carry 1,674 GitHub releases, up from 887 eleven days earlier. Many first releases came on 2026-12-19 and 2026-12-20: on those two days 21 packs released `2.0.0` and 25 plugins released `1.0.0`. The first was `diffy-steps` 2.0.0 on 2026-08-01; most came after 2026-11-09. Of the 103 platforms, 97 have both a pack and a plugin. Five hosted services have a pack only, because there is nothing to install locally: Diffy, Shopify, Squarespace, Webflow and HubSpot CMS. Drupal core has both, but its plugin is called `workspace-drupal`.
+Together they carry 1,674 GitHub releases, up from 887 eleven days earlier. Many first releases came on 2026-12-19 and 2026-12-20: on those two days 21 packs released `2.0.0` and 25 plugins released `1.0.0`. The first was `diffy-steps` 2.0.0 on 2026-08-01; most came after 2026-11-09. On 2026-12-09, of the 103 platforms, 97 had both a pack and a plugin. Five hosted services have a pack only, because there is nothing to install locally: Diffy, Shopify, Squarespace, Webflow and HubSpot CMS. Drupal core has both, but its plugin is called `workspace-drupal`.
 
 The other 60 or so plugins add no platform. They add a container runtime (Docker, Lando, Docksal, Podman, Kubernetes), a database engine (MariaDB, MySQL, PostgreSQL, SQLite), a hosting provider, a Git forge, a tracker, a workspace folder or a feature such as screens or the IDE. They release the same way as the platform plugins, so this chapter treats them together.
 
@@ -4636,7 +4643,7 @@ The unreleased repositories need a sentence. On 2026-12-09, five platforms had e
 merged 2026-12-08, not released (owner: no release for now)
 ```
 
-Merged is not released. A merge says the code is ready. A release says someone decided users should have it now. All ten were released between 2026-12-17 and 2026-12-19, each when I said so. Chapter 7 made that a gate for one project. With more than 300 packages it is the only thing that keeps a release from being an accident.
+Merged is not released. A merge says the code is ready. A release says someone decided users should have it now. All ten were released between 2026-12-17 and 2026-12-19, each when I said so; the ten repositories without a release on 2026-12-20 are other ones. Chapter 7 made that a gate for one project. With more than 300 packages it is the only thing that keeps a release from being an accident.
 
 ## Where every platform sits
 
@@ -4692,7 +4699,7 @@ A fleet release is where a short note is right. The reader needs one fact, the n
 
 ### npm and GitHub, minutes apart
 
-The npm tarball is the artefact. No pack or plugin release attaches a file on GitHub, and every package is published by hand after the merge, not by a CI job. In all 246 repositories that carry a `package.json`, the version in the repository, the latest GitHub release and the version on npm were the same on the day I checked. The ten packages missing from npm are exactly the ten held ones.
+The npm tarball is the artefact. No pack or plugin release attaches a file on GitHub, and every package is published by hand after the merge, not by a CI job. On 2026-12-09, in all 246 repositories that carried a `package.json`, the version in the repository, the latest GitHub release and the version on npm were the same. The ten packages missing from npm are exactly the ten held ones.
 
 The order of the two changed, and the change is a lesson. In November the GitHub release came first. `drupal-core-steps` 2.0.0 was released on GitHub at 06:16:34 UTC on 2026-11-09 and reached npm at 06:17:29. In December npm came first. `metabase-steps` 2.0.0 reached npm at 20:56:35 UTC on 2026-12-07 and GitHub at 21:00:22, and the plugin followed it to npm at 21:02:05. When npm goes first, the GitHub release never announces a version that cannot be installed yet. For four minutes in November it could.
 
@@ -4706,7 +4713,7 @@ is on npm)
 
 One more npm habit came from a surprise. The first publish of a new package name waits for review on npm. It shows as `0.0.0-stage`, and `npm view` answers 404 until npm releases it. My rule: never publish again while it waits.
 
-Two things are missing, and the book should say so. Tags are annotated but not signed, and no package carries npm provenance attestations. Chapter 22 shows what signing and provenance give a reader. For Webship they are open work.
+Two things are missing, and the book should say so. Tags are annotated but not signed, and no package carries npm provenance attestations. Chapter 8 shows what signing and provenance give a reader. For Webship they are open work.
 
 ## The proof before the release
 
@@ -4718,11 +4725,7 @@ A pack is not released because its code looks right. It is released because a re
 4. Run the suite.
 5. On any failure, go back to the browser.
 
-One sentence of that checklist carries the rest:
-
-```text
-A step for a screen you did not open in the MCP browser is not allowed.
-```
+One rule carries the rest: no step is written for a screen I have not first opened in a real browser.
 
 The release gate is written just as plainly: the full suite green against the real install, twice in a row; a dry run with no undefined and no ambiguous steps; every documented example matching a step; CI green on the default branch; and a set of assertions that must fail, confirmed to fail with a helpful message. The suite must also leave the site as it found it:
 
@@ -5170,7 +5173,7 @@ The verb is Add, Change or Remove. The upstream title is copied as it is: not pa
 
 ### The type prefix
 
-On drupal.org work items, the title carries the commit type: `{type}: <Short summary>`. Once the work item has a number, the merge request and the commit use `{type}: #<id> <Short summary>`. The types are Drupal core's nine, adopted in November 2025:
+On the GitLab work items of drupal.org projects, the title carries the commit type: `{type}: <Short summary>`. Once the work item has a number, the merge request and the commit use `{type}: #<id> <Short summary>`. The types are Drupal core's nine, adopted in November 2025:
 
 | Type | Use it for |
 |---|---|
@@ -5184,7 +5187,7 @@ On drupal.org work items, the title carries the commit type: `{type}: <Short sum
 | `task` | Anything else, such as dependency bumps |
 | `revert` | Reverting a previous commit |
 
-`task` takes the place that `chore` has in plain Conventional Commits. The Webship history still shows `chore` in many titles, for example the work item behind `chore: #3591752 Update Web Config to support Drupal ~11.4.0`. In this book `task` is the standard and `chore` is the common alias you will meet in other projects. Chapter 16 covers the types in full.
+`task` takes the place that `chore` has in plain Conventional Commits. The Webship history still shows `chore` in many titles, for example the work item behind `chore: #3591752 Update Web Config to support Drupal ~11.4.0`. In this book `task` is the standard; `chore` is the Conventional Commits type you will meet in other projects. Chapter 16 covers the types in full.
 
 ### Length, case and punctuation
 
@@ -5232,12 +5235,13 @@ People miss the difference between Change and Update. Change is about the projec
 The patch packages I keep use the same grammar for their pull requests, with one more core verb for the end of a patch's life:
 
 ```text
-Add a patch for the Redirect module on Drupal 11.4 compatibility (#3607821)
-Change a patch for the Canvas module on feat: #3584713 Add an Edit Global
-  Regions permission
-Update patches for the Redirect module after Redirect 8.x-1.10 was released
-Remove a patch for the Dashboards module on fix: #3542888 PHP 8.4 support
-Remove all patches for the Gin Admin theme after Gin 5.0.12 was released
+Add a patch for the Drupal Canvas module on feat: #3585221 Fall back to
+  active version when stored component version is not available
+Change a patch for the Drupal Canvas module on feat: #3584713 Add Allow Edit
+  Global Regions permission
+Update patches for the Redirect module after redirect 8.x-1.10 was released
+Remove a patch for the Dashboards module on fix: #3542888 PHP 8.4 Support
+Remove all patches for The Gin Admin theme after Gin 5.0.12 was released
 ```
 
 Add when a patch is needed, Change when it is re-rolled or replaced, Update when it is refreshed after an upstream release, Remove when upstream has released the fix. These verbs cover the whole life of a patch, and anyone can read a module's patch history from the titles alone.
@@ -5471,7 +5475,7 @@ Each good title can become the release-note line with no rewriting. That is the 
 - Imperative, one action, no trailing period, a specific object, a measurable scope.
 - The order's words travel to the commit and the release note, where they sit under a past-tense heading: Added, Changed, Updated, Fixed, Removed. The order tells the robot what to do; the past tense tells the reader what was done.
 - Plan issues use `Plan: Release <Project> <version>`. Patch pull requests copy the upstream title verbatim.
-- Work items carry the type: `type: Summary`, and then `type: #id Summary` in the merge request and the commit. `task` is the standard; `chore` is the common alias.
+- Work items carry the type: `type: Summary`, and then `type: #id Summary` in the merge request and the commit. `task` is the standard, in place of `chore`.
 - Go's `Vulnerability: {package}: {summary}`, MediaWiki's "Fix crash" as a bad subject, and Deno's bad title `fix #7123` show the same lesson from three directions: write for the person who reads only the line.
 
 ## Further reading
@@ -5758,14 +5762,15 @@ The comments in the template are instructions to the reporter. They do not rende
 
 ### The pull request body
 
-A Webship pull request body has four parts, always in this order:
+A Webship pull request body has five parts, always in this order:
 
 1. `Closes #<id>`, so the merge closes the issue and notifies its followers.
 2. What changes, in two or three plain sentences, then the detail by file when it helps.
 3. The proof: what was run and what it gave, with numbers.
-4. The Checkpoints, as the last section.
+4. `AI-Generated: Yes`, when AI wrote part of the change.
+5. The Checkpoints, as the last section.
 
-The repository template says it in one comment:
+The agents that open pull requests write the same parts with the summary first: summary, `Closes #<id>`, test notes, then the Checkpoints. Either way, the Checkpoints come last. The Workspace repository template says it in one comment:
 
 ```markdown
 Closes #
@@ -6121,7 +6126,7 @@ Chapter 28 turns these templates into a step-by-step method, and Appendix D hold
 
 ---
 
-Every issue and every merge request I open ends with the same list. It starts with "File an issue about this project" and ends with "Release". In between are the steps a change has to pass through before a user can rely on it: the change itself, testing, documentation, design, accessibility, review, credit, the product owner, the release note.
+Every issue and every merge request I open ends with a list of checkpoints. It starts with filing the issue and ends with "Release". In between are the steps a change has to pass through before a user can rely on it: the change itself, testing, documentation, design, accessibility, review, credit, the product owner, the release note.
 
 The list is called the Checkpoints. On drupal.org it sits under Remaining tasks. It is not a form to fill in once. It is the life of the issue on one page, edited as the work moves, so anyone who opens the issue sees in ten seconds what is done, what is waiting and what does not apply. This chapter gives the fifteen lines, the marks, the evidence that earns each tick, the two lines no machine may tick, and the Release line that closes the loop. Then it sets the list beside the release checklists of Fedora, Debian, systemd, Google, Kubernetes and the OpenSSF.
 
@@ -6129,7 +6134,7 @@ The list is called the Checkpoints. On drupal.org it sits under Remaining tasks.
 
 ## The fifteen lines
 
-The book's standard wording, used on drupal.org issues and in the GitHub templates of the Webship repositories:
+The book's standard wording, as it ships in the GitHub issue and pull request templates of the Webship Workspace repository. The drupal.org issue summary template has the same fifteen lines in shorter words (see "One list, four wordings" below):
 
 1. File an issue about this project
 2. Addition/Change/Update/Fix to this project
@@ -6241,6 +6246,8 @@ What counts as evidence, line by line:
 | Accessibility | An axe-core run naming the ruleset, plus the accessible names of new controls, read by hand where axe cannot see (inside a shadow DOM) |
 | Developer Documentation | The file and section that changed |
 | User Guide Documentation | The user-facing text, in the order the interface asks for it |
+| Performance | Every interval, observer and poll the change adds, each with its bound; queries and requests added per page |
+| Security | Escaping, CSRF and access rules per route, permissions, and where secrets are not |
 | Update Release Notes | The drafted snippet itself, in the issue |
 
 Two traps are in the rules because they happened. First, a green suite is not coverage: a suite can stay green through a real defect, and then the coverage line stays unticked. Second, an accessibility tool that reads only the light DOM will pass a control with no accessible name inside a shadow root.
@@ -6315,19 +6322,25 @@ The last line closes the loop between the issue and the release. When a release 
 2. The Release line is ticked and linked to the release node.
 3. A comment says so, in one line, with the link.
 
-On drupal.org the Remaining tasks line becomes, for example:
+On a drupal.org node issue the Remaining tasks line becomes, for example:
 
 ```text
-✅ Release webconfig-11.0.2
+✅ Release <project>-<version>
 ```
 
-with the version linked to the release node, and the comment reads:
+with the version linked to the release node. The comment is HTML, because a drupal.org issue is HTML:
+
+```html
+✅ Released <a href="https://www.drupal.org/project/<project>/releases/<version>"><project>-<version></a>
+```
+
+The status then moves to Fixed through the walk described in Chapter 9.
+
+On a GitLab work item, such as the Web Config issue of Chapter 4, the release adds the labels `webconfig-11.0.2` and `state::fixed`, posts the comment in Markdown and closes the item:
 
 ```markdown
 ✅ Released [webconfig-11.0.2](https://www.drupal.org/project/webconfig/releases/11.0.2)
 ```
-
-On a GitLab work item the same release adds the labels `webconfig-11.0.2` and `state::fixed`, posts the same comment and closes the item. On a drupal.org node issue the status moves to Fixed through the walk described in Chapter 9.
 
 The link is the point. Anyone who finds the issue later, perhaps by searching for its error, sees which release fixed it and opens that release in one click. Anyone who reads the release note can follow the issue number back to the problem, the steps and the evidence. The release note and the issue queue become one record.
 
@@ -6350,25 +6363,26 @@ By the end of an issue, to make sure that all ❌ are ✅
 
 Three things in that list have not moved since. The first line is "File an issue" and the last is "Release", so the list is the life of the issue. "Credit contributors" and "Update Release Notes" are lines of their own, not afterthoughts for release night. And ➖ is a third state, so a line that does not apply is still answered. For some projects the post gives a finer list, with Performance, Security and a "Release notes snippet" line of their own. That finer list is the ancestor of the longer `.gitlab` lists in the table below. Line 9 of the book's list, "Reviewed by a human", came later, with the AI agents.
 
-## One list, three wordings
+## One list, four wordings
 
 The fifteen lines are this book's standard. In practice, to be honest, the wording still differs by place:
 
 | Where | Lines | How it differs |
 |---|---|---|
-| drupal.org issues, the GitHub repository templates | 15 | The standard wording above |
-| Webship `.gitlab` issue templates | 18 | Unit and functional split; Readability, Accessibility, Performance and Security separate; one Documentation line; "Reviewed by human" |
-| The GitHub pull request list my agents use | 19 | As the `.gitlab` list, with Developer and User Guide Documentation split and "Release notes snippet" |
+| Webship Workspace GitHub issue and pull request templates | 15 | The standard wording above |
+| drupal.org issue summary template (Remaining tasks) | 15 | The same lines, shorter: "File an issue", "Addition/Change/Update/Fix", "Developer Documentation support", "User Guide Documentation support" |
+| Webship `.gitlab` work-item templates (update, addition, change, fix) | 18 | The second line names the kind of change; unit and functional split; Readability, Accessibility, Performance and Security separate; one Documentation line; "Reviewed by human"; "Release Notes" |
+| The list the agents append to every merge and pull request, also shipped as the `default.md` templates in `.gitlab` and `.github` | 19 | As the `.gitlab` list, with "Addition/Change/Update/Fix", Developer and User Guide Documentation split, and "Release notes snippet" |
 
 And one pull request, #1100, used fourteen lines: the UX/UI line was lost in pasting. Lists drift when people copy them by hand, and when agents written at different times copy them.
 
 The longer lists are not wrong. Performance and Security on their own lines ask two questions the fifteen-line list folds into "Testing" and "Full testing and approval". But one list beats three, as one commit format beats three: people learn it once, tools can check it, and a reader compares two issues at a glance. The book standardises on the fifteen lines, for three reasons:
 
-- It is the list that ships in the drupal.org template and in the Webship GitHub repository templates, so it is the one most people see.
+- Its fifteen lines are the lines of the drupal.org template, so it is the one most people see, and it ships in the Workspace GitHub templates.
 - Each line is a step of the work, not a sub-skill, so it fits every kind of project.
 - The extra questions of the longer lists fit inside the evidence: a performance figure and a security note belong in the evidence comment for lines 3 and 11.
 
-I intend to bring the `.gitlab` templates and the pull request list to the same fifteen lines. Until then, this table is the honest map.
+Each list is copied as it is, in its own place. This table is the map: on a drupal.org issue use the fifteen lines; on a merge request or a pull request use the nineteen lines that ship in the `default.md` templates (Chapter 27 and Appendix D hold both).
 
 ## A Checkpoints life
 
@@ -6467,32 +6481,32 @@ The Webship list is the only one in the table that lives on every issue. That is
 
 ## Templates you can copy
 
-For a drupal.org issue (HTML), as it is filed:
+For a drupal.org issue (HTML), the Remaining tasks of the Webship drupal.org template, as an issue is filed:
 
 ```html
 <h3 id="summary-remaining-tasks">Remaining tasks</h3>
 <ul>
-  <li>✅ File an issue about this project</li>
-  <li>❌ Addition/Change/Update/Fix to this project</li>
-  <li>❌ Testing to ensure no regression</li>
-  <li>➖ Automated unit/functional testing coverage</li>
-  <li>➖ Developer Documentation support on feature change/addition</li>
-  <li>➖ User Guide Documentation support on feature change/addition</li>
-  <li>➖ UX/UI designer responsibilities</li>
-  <li>➖ Accessibility and Readability</li>
-  <li>❌ Reviewed by a human</li>
-  <li>❌ Code review by maintainers</li>
-  <li>❌ Full testing and approval</li>
-  <li>❌ Credit contributors</li>
-  <li>❌ Review with the product owner</li>
-  <li>❌ Update Release Notes</li>
-  <li>❌ Release</li>
+    <li>✅ File an issue</li>
+    <li>❌ Addition/Change/Update/Fix</li>
+    <li>❌ Testing to ensure no regression</li>
+    <li>➖ Automated unit/functional testing coverage</li>
+    <li>➖ Developer Documentation support</li>
+    <li>➖ User Guide Documentation support</li>
+    <li>➖ UX/UI designer responsibilities</li>
+    <li>➖ Accessibility and Readability</li>
+    <li>❌ Reviewed by a human</li>
+    <li>❌ Code review by maintainers</li>
+    <li>❌ Full testing and approval</li>
+    <li>❌ Credit contributors</li>
+    <li>❌ Review with the product owner</li>
+    <li>❌ Update Release Notes</li>
+    <li>❌ Release</li>
 </ul>
 ```
 
-The ➖ lines above are my defaults for a new issue. Change each to ❌ as soon as the work turns out to need it.
+The ➖ lines above are the template's defaults for a new issue. Change each to ❌ as soon as the work turns out to need it.
 
-For GitHub and GitLab (Markdown), the list from Chapter 14, ending every issue and every merge request:
+For GitHub and GitLab (Markdown), the book's standard list, as in the Workspace templates of Chapter 14:
 
 ```markdown
 ### Checkpoints
@@ -6513,6 +6527,31 @@ For GitHub and GitLab (Markdown), the list from Chapter 14, ending every issue a
 - [ ] Release
 ```
 
+The list the agents append to every merge and pull request, with the first two lines ticked because the issue and the change exist when the request opens:
+
+```markdown
+### Checkpoints:
+- [x] File an issue
+- [x] Addition/Change/Update/Fix
+- [ ] Testing to ensure no regression
+- [ ] Automated unit testing coverage
+- [ ] Automated functional testing coverage
+- [ ] UX/UI designer responsibilities
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Developer Documentation
+- [ ] User Guide Documentation
+- [ ] Reviewed by human
+- [ ] Code review by maintainers
+- [ ] Full testing and approval
+- [ ] Credit contributors
+- [ ] Review with the product owner
+- [ ] Release notes snippet
+- [ ] Release
+```
+
 ## Chapter Summary
 
 - The Checkpoints are fifteen lines, from "File an issue about this project" to "Release", in the order of the work. They end every issue and every merge request.
@@ -6520,7 +6559,7 @@ For GitHub and GitLab (Markdown), the list from Chapter 14, ending every issue a
 - A tick needs evidence: a named green run, test and assertion counts, scenario and step counts, lint results, an axe run, the drafted snippet. "Comment, then tick." "Never tick from intent."
 - "Reviewed by a human" and "Code review by maintainers" are never ticked by AI, and no text may claim a review that the boxes do not show.
 - The Release line is ticked at close and linked to the release node, with a one-line "✅ Released" comment. The issue and the release note become one record.
-- The wording still differs by place (15 lines on drupal.org and in the GitHub templates, 18 in the Webship `.gitlab` templates, 19 in the list my agents use for GitHub pull requests). The book standardises on 15.
+- The wording still differs by place (15 lines in the Workspace GitHub templates and, in shorter words, in the drupal.org template; 18 in the Webship `.gitlab` work-item templates; 19 in the list the agents append to merge and pull requests). The book standardises on 15.
 - Fedora, Debian, systemd, Google, Kubernetes and the OpenSSF keep their checklists at the release, launch or project level. The Webship list lives on every change, and feeds the release-level gates of Chapter 7.
 
 ## Further reading
@@ -6644,7 +6683,7 @@ AI-Generated: Yes
 
 The merge request title is the same string as the subject. Since the switch, the typed subjects in that history break down as 59 `chore`, 40 `feat`, 37 `task`, 21 `fix`, 2 `docs` and 1 `ci`.
 
-I have to be honest about the first number. Drupal's list of types has no `chore`: `task` takes its place. My written rules say `task`, and my practice used `chore` 59 times, mostly for updates and "Back to DEV". In this book `task` is the standard, and `chore` is the common Conventional Commits alias you will meet elsewhere. If your project already uses `chore`, keep it consistent. If you are starting, use `task`.
+I have to be honest about the first number. Drupal's list of types has no `chore`: `task` takes its place. My written rules say `task`, and my practice used `chore` 59 times, mostly for updates and "Back to DEV". In this book `task` is the standard; `chore` is the Conventional Commits type you will meet elsewhere. If your project already uses `chore`, keep it consistent. If you are starting, use `task`.
 
 ### On GitHub: the same summary, with trailers
 
@@ -7413,7 +7452,7 @@ Instead of a UN standard, the book recommends one rule set, built from the commu
 
 **1. One summary in three places.** The same summary serves as the issue title, the commit subject and the release-note line. In the tracker the title is `type: Summary`, and the tracker adds the number. In the merge request title and the commit subject it is `type: #issue Summary`. In the release note it is the same line, with the issue linked.
 
-**2. Drupal's nine types.** `fix`, `feat`, `ci`, `docs`, `perf`, `refactor`, `test`, `task`, `revert`. `task` replaces `chore`, which is the common Conventional Commits alias. A breaking change adds `!` after the type, or a `BREAKING CHANGE:` footer, and goes at the top of the release note.
+**2. Drupal's nine types.** `fix`, `feat`, `ci`, `docs`, `perf`, `refactor`, `test`, `task`, `revert`. `task` replaces the Conventional Commits `chore`. A breaking change adds `!` after the type, or a `BREAKING CHANGE:` footer, and goes at the top of the release note.
 
 **3. A body that answers three questions.** What problem the change solves, why this way, and what else was considered, as Git's SubmittingPatches asks. Not a ticket link instead of text.
 
@@ -7436,13 +7475,13 @@ fixed checkout bug
 It names no type, no issue and no behaviour. Nobody can build a release note from it. The issue title, in the tracker:
 
 ```text
-fix: Checkout button stays disabled after a coupon is removed
+fix: Re-enable the checkout button after a coupon is removed
 ```
 
 The commit, after the issue became #482:
 
 ```text
-fix: #482 Checkout button stays disabled after a coupon is removed
+fix: #482 Re-enable the checkout button after a coupon is removed
 
 Removing a coupon recalculated the total but never re-ran the form
 validation, so the button kept the state from the coupon check. Re-run the
@@ -7461,7 +7500,7 @@ The changelog entry:
 
 ### Fixed
 
-- Checkout button stays disabled after a coupon is removed
+- The checkout button is enabled again after a coupon is removed
   ([#482](https://example.com/shopdemo/issues/482)). Thanks editor1 for
   the report.
 ```
@@ -9829,7 +9868,7 @@ The U.S. Web Design System publishes its releases on GitHub. CISA's Known Exploi
 
 ### The European Union
 
-The Cyber Resilience Act brings legal duties for products with digital elements: vulnerability handling, security updates for the support period, and reporting exploited vulnerabilities to ENISA, with the reporting duties applying from 2026. For a vendor in its scope, security releases and support periods are now law, not only good practice. The EU also hosts code.europa.eu; Germany has opencode.de and France has code.gouv.fr.
+The Cyber Resilience Act brings legal duties for products with digital elements: vulnerability handling, security updates for the support period, and reporting exploited vulnerabilities to ENISA, with the reporting duties applying since 11 September 2026 and the full rules from 11 December 2027. For a vendor in its scope, security releases and support periods are now law, not only good practice. The EU also hosts code.europa.eu; Germany has opencode.de and France has code.gouv.fr.
 
 ### The UN and its agencies
 
@@ -10090,19 +10129,19 @@ On 2026-11-27 I released three lines of the distribution on the same day: 11.0.5
 **4. The commit.** The commit subject is the issue title in the commit-type form, and the trailers list the people:
 
 ```text
-fix: #NNNNNNN The distribution cannot install on Drupal 11.5
+fix: #123 Restore the install of the distribution on Drupal 11.5
 
 By: jane-doe
 By: john-doe
 By: editor1
 ```
 
-My own release commit that day reads `task: #3642043 Release <Distribution> 10.1.5`, with the body `By: rajab natshah`. Six minutes later, `chore: #3642043 Back to DEV.` returned the branch to development (`task` is the type the book recommends; `chore` is the common Conventional Commits alias I used then).
+My own release commit that day reads `task: #3642043 Release <Distribution> 10.1.5`, with the body `By: rajab natshah`. Six minutes later, `chore: #3642043 Back to DEV.` returned the branch to development (`task` is the type the book recommends; `chore`, the Conventional Commits type, is the one I used then).
 
 **5. The release-note line.** The bullet on the release node ends with the credit, linked to each profile:
 
 ```markdown
-- fix: #NNNNNNN The distribution cannot install on Drupal 11.5
+- fix: #123 Restore the install of the distribution on Drupal 11.5
   By: [jane-doe](https://www.drupal.org/u/jane-doe)
 ```
 
@@ -10129,7 +10168,7 @@ It tells the truth about who did the work. A release note that lists changes wit
 After:
 
 ```markdown
-- fix: #482 Checkout button stays disabled after a coupon is removed
+- fix: #482 Re-enable the checkout button after a coupon is removed
   By: [jane-doe](https://example.com/u/jane-doe),
   [john-doe](https://example.com/u/john-doe)
 ```
@@ -10415,7 +10454,7 @@ Tools carry these trailers into release notes. Vitest generates its notes from C
 My rule is different, on purpose. `AI-Generated: Yes` belongs in the commit and in the merge request or pull request. It never appears in a release note. A commit in my form:
 
 ```text
-fix: #NNNNNNN Keep the session token after the account step
+fix: #123 Keep the session token after the account step
 
 By: jane-doe
 AI-Generated: Yes
@@ -10711,9 +10750,9 @@ A note on my own repositories: as of 2026-12-09 none of the four Webship reposit
 
 Two ISO standards cover this ground. ISO/IEC 29147:2018 covers receiving vulnerability reports and publishing remediation information; ISO/IEC 30111:2019 covers the internal handling process in between. Both were reconfirmed as current (2024 and 2025). Neither prescribes the layout of an advisory. As Chapter 17, The Standards Question, sets out, standards ask that the process exists and leave the format to practice.
 
-The law is moving faster than the standards. The EU Cyber Resilience Act brings legal obligations for products with digital elements: vulnerability handling, security updates for the support period, and reporting exploited vulnerabilities to ENISA, with the reporting duties applying from 2026. For a maintainer this turns three habits into evidence: a published support period (Chapter 25, Long-Term Support and Release Trains), a confidential intake (SECURITY.md), and a record of when each fix shipped (the release notes and the tag).
+The law is moving faster than the standards. The EU Cyber Resilience Act brings legal obligations for products with digital elements: vulnerability handling, security updates for the support period, and reporting exploited vulnerabilities to ENISA, with the reporting duties applying since 11 September 2026 and the full rules from 11 December 2027. For a maintainer this turns three habits into evidence: a published support period (Chapter 25, Long-Term Support and Release Trains), a confidential intake (SECURITY.md), and a record of when each fix shipped (the release notes and the tag).
 
-In the United States, CISA's Known Exploited Vulnerabilities catalog drives federal patch deadlines, and NIST SP 800-218 (the SSDF) is the secure-development framework federal suppliers attest to.
+In the United States, CISA's Known Exploited Vulnerabilities catalog drives federal patch deadlines, and NIST SP 800-218 (the SSDF) is the secure-development framework of reference. Since OMB memo M-26-05 (23 January 2026) the self-attestation form is no longer required everywhere: each agency "may choose to use" it, or ask for an SBOM in the contract.
 
 ## Credit in security work
 
@@ -10888,6 +10927,7 @@ server until you can.
 - EU Cyber Resilience Act. https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act
 - CISA Known Exploited Vulnerabilities catalog. https://www.cisa.gov/known-exploited-vulnerabilities-catalog
 - NIST SP 800-218 (SSDF). https://csrc.nist.gov/pubs/sp/800/218/final
+- OMB M-26-05, Adopting a Risk-based Approach to Software and Hardware Security (2026-01-23). https://www.whitehouse.gov/wp-content/uploads/2026/01/M-26-05-Adopting-a-Risk-based-Approach-to-Software-and-Hardware-Security.pdf
 
 
 ---
@@ -11842,7 +11882,7 @@ Title: Plan: Release ShopDemo 2.0.7
 
 ### Checkpoints
 
-(the GitHub task-list Checkpoints from this chapter)
+(the task-list Checkpoints from this chapter)
 ```
 
 ### On GitLab
@@ -11888,8 +11928,8 @@ git push origin 2.0.7
 # 3. Wait for the tag pipeline, then create the release with the notes.
 gh release create 2.0.7 --title 2.0.7 --notes-file notes-2.0.7.md --verify-tag
 
-# 4. Verify packaging at the registry, not at the web page.
-composer show acme/shopdemo 2.0.7 --all | head -5
+# 4. Verify packaging at the registry metadata, not at the web page.
+curl -s https://repo.packagist.org/p2/acme/shopdemo.json | grep -c '"version":"2.0.7"'
 ```
 
 For npm packages, publish one package at a time, and only after the one before it answers:
@@ -11925,7 +11965,7 @@ The comment on each issue, one line with the link:
 Use this after each release of a branch that pins exact versions on its tag, to return the branch to development constraints.
 
 ```text
-task: #1234600 Back to DEV.
+task: #1234600 Back to DEV
 
 - Return the acme/* requirements from 2.0.7 to ~2.0.0.
 - Remove composer.lock and patches.lock.json from the branch; the 2.0.7 tag keeps
@@ -11934,23 +11974,23 @@ task: #1234600 Back to DEV.
 By: editor1
 ```
 
-Many repositories, mine among them, carry this as `chore: #1234600 Back to DEV.`; `chore` is the common Conventional Commits alias for `task`.
+Many repositories, mine among them, still carry this as `chore: #1234600 Back to DEV`. `chore` is the Conventional Commits word; on drupal.org, `task` replaces it.
 
-## The 15 Checkpoints
+## The Checkpoints
 
-Use these at the end of every issue and every MR or PR; Chapter 15, Checkpoints, explains each line. Lines 9 and 10 are never ticked by an AI agent.
+Use these at the end of every issue and every MR or PR; Chapter 15, Checkpoints, explains each line. They come in two forms. The drupal.org issue summary has fifteen lines, and lines 9 and 10 are never ticked by an AI agent. The task-list form for merge requests, pull requests and GitHub issues has nineteen lines, and lines 13 and 14 are never ticked by an AI agent.
 
 ### drupal.org form
 
 Use this inside the "Remaining tasks" of a drupal.org issue summary, marking each line ✅ done, ❌ not yet, or ➖ not applicable.
 
 ```text
-✅ File an issue about this project
-✅ Addition/Change/Update/Fix to this project
+✅ File an issue
+✅ Addition/Change/Update/Fix
 ✅ Testing to ensure no regression
 ✅ Automated unit/functional testing coverage
-✅ Developer Documentation support on feature change/addition
-➖ User Guide Documentation support on feature change/addition
+✅ Developer Documentation support
+➖ User Guide Documentation support
 ➖ UX/UI designer responsibilities
 ➖ Accessibility and Readability
 ❌ Reviewed by a human
@@ -11962,27 +12002,30 @@ Use this inside the "Remaining tasks" of a drupal.org issue summary, marking eac
 ❌ Release
 ```
 
-### GitHub task-list form
+### Task-list form
 
-Use this as the last section of a GitHub issue or PR body.
+Use this as the last section of a merge request, a pull request or a GitHub issue body. A line that does not apply is struck through, because a task list has no ➖.
 
 ```markdown
-### Checkpoints
-
-- [x] File an issue about this project
-- [x] Addition/Change/Update/Fix to this project
+### Checkpoints:
+- [x] File an issue
+- [x] Addition/Change/Update/Fix
 - [x] Testing to ensure no regression
-- [x] Automated unit/functional testing coverage
-- [x] Developer Documentation support on feature change/addition
-- [ ] User Guide Documentation support on feature change/addition
+- [x] Automated unit testing coverage
+- [ ] ~Automated functional testing coverage~
 - [ ] UX/UI designer responsibilities
-- [ ] Accessibility and Readability
-- [ ] Reviewed by a human
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [x] Developer Documentation
+- [ ] User Guide Documentation
+- [ ] Reviewed by human
 - [ ] Code review by maintainers
 - [ ] Full testing and approval
 - [ ] Credit contributors
 - [ ] Review with the product owner
-- [ ] Update Release Notes
+- [ ] Release notes snippet
 - [ ] Release
 ```
 
@@ -11992,7 +12035,7 @@ Use these so every issue arrives in the same shape, as Chapter 14, The Issue Bod
 
 ### GitHub issue form
 
-Save it as `.github/ISSUE_TEMPLATE/fix.yml`; copy it for `feat`, `task` and `docs` with a different title prefix and label.
+Save it as `.github/ISSUE_TEMPLATE/fix.yml`; copy it for `feat`, `task` and `docs` with a different title prefix and label. The Webship repositories ship a simpler Markdown file instead, `.github/ISSUE_TEMPLATE/default.md`: the same three sections, then the task-list Checkpoints.
 
 ```yaml
 name: Fix
@@ -12032,31 +12075,54 @@ body:
 
 ### GitLab issue template
 
-Save it as `.gitlab/issue_templates/fix.md`; GitLab offers it in the description template list.
+Save it as `.gitlab/issue_templates/fix.md`; GitLab offers it in the description template list. The `fix` template is the only one with a Steps to reproduce block. The `update`, `addition` and `change` templates differ only in the second Checkpoint: "Update for used third party components", "Addition for a new supported feature" and "Change to current code or configurations".
 
-```markdown
-## Problem/Motivation
+````markdown
+### Problem/Motivation
 
-## Steps to reproduce
-
-1.
-2.
-3.
-
-## Proposed resolution
-
-## Version
-
-### Checkpoints
-
-- [ ] File an issue about this project
-- [ ] Addition/Change/Update/Fix to this project
-- [ ] Testing to ensure no regression
-
-/label ~"type::fix"
+#### Steps to reproduce
+```
+  Given 
+   When 
+   Then 
 ```
 
-Keep the full 15 Checkpoints in the real file; the three lines above only show where they go.
+### Proposed resolution
+
+
+### Checkpoints
+- [x] File an issue
+- [ ] Fix bugs in code
+- [ ] Testing to ensure no regression
+- [ ] Automated unit testing coverage
+- [ ] Automated functional testing coverage
+- [ ] UX/UI designer responsibilities
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Documentation
+- [ ] Reviewed by human
+- [ ] Code review by maintainers
+- [ ] Full testing and approval
+- [ ] Credit contributors
+- [ ] Review with the product owner
+- [ ] Release Notes
+- [ ] Release
+
+
+### API changes
+
+
+### Data model changes
+
+
+### Release notes snippet
+
+/label ~"type::fix"
+````
+
+The last line is a GitLab quick action, my own addition: it labels the issue on creation.
 
 Appendix D holds these, and the rest of the templates, as repository files.
 
@@ -12244,8 +12310,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -12256,7 +12322,7 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Check the tag is in CHANGELOG.md
         run: grep -q "^## \[${GITHUB_REF_NAME}\]" CHANGELOG.md
       - name: Create the release from the notes file
@@ -12353,7 +12419,7 @@ Chapters 28 to 31 set out the methods behind these templates. Appendix D holds t
 - A release, even of a book, is the same walk: commits with a clear subject, gates in order (text against code, page layout, validator), an annotated tag, and assets with a note that states evidence instead of adjectives.
 - Release notes come in five shapes: one bullet, Added/Changed/Fixed, a bare patch list, a product narrative with "Upgrading from", and the five-section distribution note with its install block and tests footer.
 - The Plan issue, the pre-release checklist, the release-day runbook and the post-release checklist turn a release into a repeatable procedure; the Back to DEV commit closes the loop.
-- The 15 Checkpoints have two forms, drupal.org ✅/❌/➖ and GitHub task lists; lines 9 and 10 are for humans only.
+- The Checkpoints have two forms: fifteen drupal.org lines marked ✅/❌/➖, with lines 9 and 10 for humans only, and nineteen task-list lines for merge requests, pull requests and GitHub issues, with lines 13 and 14 for humans only.
 - Issue forms, commit examples in seven ecosystems, CHANGELOG.md, SECURITY.md and RELEASES.md make the standard visible in the repository itself.
 - A release workflow that gates the tag on green tests, a `.github/release.yml` and a commitlint config let the tools enforce what the checklists ask.
 
@@ -12533,7 +12599,7 @@ The verb you chose in step 4 picks the template. On the Webship GitLab projects 
 | Fix | `fix.md` | Fix bugs in code |
 | Document | `documentation.md` | Add/Change/Fix Documentation |
 
-On GitHub and on drupal.org one default template serves every verb, and the second Checkpoint line reads `Addition/Change/Update/Fix to this project`. Only the fix template carries steps to reproduce, and on the GitLab projects they are written as Gherkin.
+On GitHub and on drupal.org one default template serves every verb, and the second Checkpoint line reads `Addition/Change/Update/Fix`. Only the fix template carries steps to reproduce, and on the GitLab projects they are written as Gherkin.
 
 Keep the template whole. Content from a chat or a mail goes into its sections; it never replaces them.
 
@@ -12555,7 +12621,7 @@ Disclose AI where it wrote a real part of the text or code. Drupal's credit page
 
 ### Step 7: tick the first Checkpoint only
 
-A new issue has one thing done: it exists. Tick `File an issue about this project` (✅ on drupal.org, `- [x]` elsewhere) and leave every other line open. Mark a line ➖ only once, when it truly does not apply, such as the user guide line for a change in CI. On GitHub, where checkboxes have no third state, strike the line through instead.
+A new issue has one thing done: it exists. Tick `File an issue` (✅ on drupal.org, `- [x]` elsewhere) and leave every other line open. Mark a line ➖ only once, when it truly does not apply, such as the user guide line for a change in CI. On GitHub, where checkboxes have no third state, strike the line through instead.
 
 ### Step 8: propose, then create
 
@@ -12602,7 +12668,7 @@ gh issue create --repo webship/workspace \
 gh issue view 1093 --repo webship/workspace --json title,state,url
 ```
 
-One detail: the Checkpoints in #1093 have fourteen lines, not fifteen. `UX/UI designer responsibilities` is missing, the same drift Chapter 15 records for #1100. A list typed by hand, or by an agent with an old copy, loses lines. Appendix D carries the file to paste instead.
+One detail: the Checkpoints in #1093 have fourteen lines, in an older wording, where the public GitHub template has nineteen. `UX/UI designer responsibilities` is missing, the same drift Chapter 15 records for #1100. A list typed by hand, or by an agent with an old copy, loses lines. Appendix D carries the file to paste instead.
 
 ### Worked example on drupal.org: a node-queue issue
 
@@ -12632,8 +12698,8 @@ Editor1 sees a total of 90.00 instead of 100.00 after removing SAVE10.</p>
 <p>Recalculate the order total in <code>CouponRemoveForm::submitForm()</code>.</p>
 <h3 id="summary-remaining-tasks">Remaining tasks</h3>
 <ul>
-  <li>✅ File an issue about this project</li>
-  <li>❌ Addition/Change/Update/Fix to this project</li>
+  <li>✅ File an issue</li>
+  <li>❌ Addition/Change/Update/Fix</li>
   <li>❌ Testing to ensure no regression</li>
 </ul>
 ```
@@ -12974,7 +13040,7 @@ Closes #482
 **Tests:** DuplicatorTest 6/6 (2 fail without the change).
 ```
 
-Two things never appear. The first is any claim of review, such as "reviewed by a human before submission". Nothing is reviewed when a merge request opens, and that sentence would sit above an unticked `Reviewed by a human` box: false in public, and contradicted by the page itself. The second is any secret: no token, no password, no internal host name, no forge plumbing such as a numeric project id.
+Two things never appear. The first is any claim of review, such as "reviewed by a human before submission". Nothing is reviewed when a merge request opens, and that sentence would sit above an unticked `Reviewed by human` box: false in public, and contradicted by the page itself. The second is any secret: no token, no password, no internal host name, no forge plumbing such as a numeric project id.
 
 Write literal characters. A GitLab or GitHub description is Markdown and never interprets an HTML entity, so `&gt;` is shown as `&gt;`. And never HTML in a merge request: HTML belongs only in a drupal.org issue node (Chapter 28).
 
@@ -12992,7 +13058,7 @@ gh pr create --repo acme/shopdemo --base 2.4.x --head janedoe:482-keep-alt-text 
 glab mr create --repo acme/shopdemo --head janedoe/shopdemo \
   --source-branch 482-keep-alt-text --target-branch 2.4.x \
   --title "fix: #482 Keep alt text when a product is duplicated" \
-  --description-file mr.md --draft
+  --description "$(cat mr.md)" --draft
 ```
 
 A draft says "not ready for review"; mark it ready when the pipeline is green and the agent-owned Checkpoints are earned. Then read the merge request back from the forge: the target project, the target branch, the title, the last line of the description. Report its full URL.
@@ -13004,16 +13070,18 @@ A tick is a claim someone else will rely on. Earn it one line at a time, with na
 | Line | Evidence that earns the tick |
 |---|---|
 | Testing to ensure no regression | A named green pipeline with its job list, and a check on a real site for what the suite cannot see |
-| Automated unit/functional testing coverage | Test and assertion counts; scenario and step counts; the new tests named |
-| Accessibility and Readability | An axe-core run with its ruleset; phpcs, phpstan, eslint, stylelint, cspell results |
-| Developer Documentation support | The file and section changed |
-| Update Release Notes | The drafted line itself |
+| Automated unit testing coverage | Test and assertion counts; the new tests named |
+| Automated functional testing coverage | Scenario and step counts from the functional lanes |
+| Readability | phpcs, phpstan, eslint, stylelint, cspell results |
+| Accessibility | An axe-core run with its ruleset, and the accessible names of the new controls |
+| Developer Documentation | The file and section changed |
+| Release notes snippet | The drafted snippet itself, in the issue |
 
 Two traps from real work. A green suite is not coverage: a suite can stay green through a real defect, and then the coverage line stays unticked, with a sentence saying why. And an accessibility tool that reads only the light DOM passes a control that has no accessible name inside a shadow root; read those by hand.
 
-The evidence goes where the owner reads it: in my merge requests, the Tests line of the description. I write a separate evidence comment only when the maintainer wants one, because a comment notifies every follower.
+The agents post the evidence as a comment of its own, then tick the line. In my own merge requests the evidence goes where the owner reads it, the Tests line of the description, and a separate comment only when the maintainer wants one, because a comment notifies every follower.
 
-Two lines are never ticked by an AI agent, on any forge, for any reason: `Reviewed by a human` and `Code review by maintainers`. The agents leave every other sign-off to people too: the UX/UI line, `Full testing and approval`, `Credit contributors`, `Review with the product owner` and `Release`. When the agent-owned lines are done, it lists the human-owned ones still open, says what is ready for each, and stops. Silence is not approval, and it does not chase.
+Two lines are never ticked by an AI agent, on any forge, for any reason: `Reviewed by human` (`Reviewed by a human` on drupal.org) and `Code review by maintainers`. The agents leave every other sign-off to people too: the UX/UI line, `Full testing and approval`, `Credit contributors`, `Review with the product owner` and `Release`. When the agent-owned lines are done, it lists the human-owned ones still open, says what is ready for each, and stops. Silence is not approval, and it does not chase.
 
 ## Step 11: review in a browser
 
@@ -13025,7 +13093,7 @@ A diff in a terminal is not the merge request the maintainer sees. Since 2026-11
 4. Open the running application where the change shows, and use it.
 5. Compare the head commit on the page with the commit that passed locally.
 
-An agent can open the page for me, but it cannot do this step for me. The step is the reason `Reviewed by a human` exists.
+An agent can open the page for me, but it cannot do this step for me. The step is the reason `Reviewed by human` exists.
 
 ## Step 12: merge
 
@@ -13034,7 +13102,7 @@ Agents never merge. Green CI, maintainer rights on a token and an obviously corr
 Merge exactly what was reviewed. Both command-line tools can refuse a merge if the branch moved after the review:
 
 ```bash
-gh pr merge 482 --repo acme/shopdemo --merge --delete-branch \
+gh pr merge 483 --repo acme/shopdemo --merge --delete-branch \
   --match-head-commit 4f2c9e1
 glab mr merge 17 --repo acme/shopdemo --sha 4f2c9e1 --remove-source-branch
 ```
@@ -13102,7 +13170,7 @@ git push -u origin 482-keep-alt-text
 glab mr create --repo acme/shopdemo --head janedoe/shopdemo \
   --source-branch 482-keep-alt-text --target-branch 2.4.x \
   --title "fix: #482 Keep alt text when a product is duplicated" \
-  --description-file mr.md --draft
+  --description "$(cat mr.md)" --draft
 ```
 
 The description, `mr.md`:
@@ -13121,25 +13189,29 @@ without the change). axe-core on the product page: 0 violations.
 
 AI-Generated: Yes (drafted the fix and its test)
 
-### Checkpoints
-- [x] File an issue about this project
-- [x] Addition/Change/Update/Fix to this project
+### Checkpoints:
+- [x] File an issue
+- [x] Addition/Change/Update/Fix
 - [x] Testing to ensure no regression
-- [x] Automated unit/functional testing coverage
-- [ ] Developer Documentation support on feature change/addition
-- [ ] User Guide Documentation support on feature change/addition
+- [x] Automated unit testing coverage
+- [ ] Automated functional testing coverage
 - [ ] UX/UI designer responsibilities
-- [ ] Accessibility and Readability
-- [ ] Reviewed by a human
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Developer Documentation
+- [ ] User Guide Documentation
+- [ ] Reviewed by human
 - [ ] Code review by maintainers
 - [ ] Full testing and approval
 - [ ] Credit contributors
 - [ ] Review with the product owner
-- [ ] Update Release Notes
+- [ ] Release notes snippet
 - [ ] Release
 ```
 
-`Accessibility and Readability` stays open although axe-core passed: the line also covers readability, and nobody has run the linters for it yet. An open line with a reason beats a tick that must be taken back.
+`Accessibility` stays open although axe-core passed: the evidence names no ruleset and no accessible names yet. `Readability` waits for the linters. An open line with a reason beats a tick that must be taken back.
 
 When the pipeline on the merge request is green, she marks it ready with `glab mr update 17 --ready`, and a maintainer reviews it in the browser and merges it.
 
@@ -13187,7 +13259,7 @@ The merge request is created on the fork, but its target must be the canonical p
 
 ## The agent form
 
-The method above is also three agents and one skill in github.com/webship/ai-agents:
+The method above is also two agents and two skills in github.com/webship/ai-agents:
 
 | File | Owns |
 |---|---|
@@ -13203,7 +13275,7 @@ Each agent follows the twelve steps: confirm the host, ensure the issue, fork an
 - force-push, rebase or reset a branch someone else owns;
 - rewrite the title or description of a merge request it did not open;
 - open a merge request without an issue, or on a closed issue;
-- tick `Reviewed by a human` or `Code review by maintainers`;
+- tick `Reviewed by human` or `Code review by maintainers`;
 - claim a review that has not happened.
 
 Here the titles of Chapter 28 pay off. The issue title is an order in the imperative. The agent turns it into a branch slug, a commit subject and a merge request title with the type and the number added, and the maintainer reads the same words at each step. Nothing is rewritten, so nothing is rewritten wrongly.
@@ -13353,7 +13425,7 @@ The release node is a list, one bullet per shipped issue, only the number linked
 </ul>
 ```
 
-Four rules go with that list. The bullets are ordered by importance, not by date. They never list the release plumbing, only the real change issues shipped. The release type is "Bug fixes" for a pre-release and "New features" only when a feature ships, and never "Security update", because security releases are human-only. And a project without security advisory coverage must tick "This release will not be covered for security advisories" before pressing Next, or drupal.org refuses a stable release.
+The agent adds three rules. The list never carries the release plumbing (no short description, no heading, no Plan or Back to DEV line), only the real change issues shipped. The release-type checkboxes stay unchecked for a maintenance or compatibility update, and "Security update" is never ticked, because security releases are human-only. And a project without security advisory coverage must tick "This release will not be covered for security advisories" before pressing Next, or drupal.org refuses a stable release. One rule is my own: the bullets are ordered by importance, not by date.
 
 The close cycle depends on where the issues live. On GitLab work items the public agent does it through the API, in two calls per issue:
 
@@ -13409,7 +13481,7 @@ fi
 
 Then three pipelines, not one: the merge request pipeline, the branch pipeline on the merged head, and the tag pipeline. They run on different commits and sometimes different job sets. A merge request pipeline can read all green while path-filtered jobs sit `manual` and never run; the branch pipeline on the same content runs them all. A `manual` job is not failed, but it is not passed either. I gate the tag on the branch pipeline of the merged head.
 
-Pre-release numbers need care in a recipe train. Each component takes its next unreleased pre-release: an alpha component goes to `beta1`, a component already at `beta2` goes to `beta3`, and the next free number is read from the server with a version-aware sort, because "`beta10` < `beta2` lexically".
+Pre-release numbers need care in a recipe train. Each component takes its next unreleased pre-release: an alpha component goes to `beta1`, a component already at `beta2` goes to `beta3`, and the next free number is read from the server with a version-aware sort, because as plain text `beta10` sorts before `beta2`.
 
 Recipe notes follow the Added, Changed, Fixed form, with one plain sentence on top. The public agent's example:
 
@@ -13466,7 +13538,7 @@ A patches package is a Composer package that carries no code, only a list of pat
 
 The scheme:
 
-- **One branch per target line.** webship/drupal-patches keeps one branch per Drupal core MAJOR.MINOR (`11.4.x`, `12.0.x`), with SemVer inside the minor (`11.4.0`, `11.4.1`). webship/patches uses `11.0.N` and `12.0.N`, where only the last segment moves.
+- **One branch per target line.** webship/drupal-patches keeps one branch per Drupal core MAJOR.MINOR (`11.4.x`, `11.5.x`, `12.0.x`), with SemVer inside the minor (`11.4.0`, `11.4.1`). webship/patches uses `11.0.N` and `12.0.N`, where only the last segment moves.
 - **The gate is the patches applying.** The `Test patches` workflow checks that the patch files exist and apply with composer-patches. "A red branch usually means a patch no longer applies."
 - **The body is a list, and nothing else.** "No `### Added` / `### Fixed` headings, no summary paragraphs, no 'why this matters' prose." The narrative belongs in CHANGELOG.md and in the issue.
 
@@ -13488,7 +13560,7 @@ gh release create "$NEXT" --repo "$R" --title "$NEXT" \
 gh release edit "$NEXT" --repo "$R" --latest     # Latest, set on purpose
 ```
 
-The `--latest=false` then `--latest` pair has a reason. On webship/drupal-patches, `12.0.x` tags sort above `11.4.x` tags, "so GitHub's default would wrongly mark a `12.0.x` placeholder tag as Latest". Every release is created without the flag, and Latest is set on the current core line explicitly. In December 2026 the Latest release of webship/drupal-patches is 11.4.1 (2026-10-01), while 12.0.0 (published the same day) is not.
+The `--latest=false` then `--latest` pair has a reason. On webship/drupal-patches, `12.0.x` tags sort above `11.4.x` tags, "so GitHub's default would wrongly mark a `12.0.x` placeholder tag as Latest". Every release is created without the flag, and Latest is set on the current core line explicitly. On webship/drupal-patches, 11.4.1 and 12.0.0 were both published on 2026-10-01, and 11.4.1 was the one set as Latest. On 2026-12-19, 12.0.1 was published and is the Latest release today.
 
 Packagist then has to answer. Both Webship packages publish through the GitHub webhook, and the check reads the p2 metadata, never the CDN page. A package without the webhook needs a manual update call that only the account owner can make. The agent asks the person to run it instead of holding the token.
 
@@ -13527,10 +13599,10 @@ for name, line in [("drupal/core", "11.4."), ("acme/shopdemo", "3.0.")]:
 
 A distribution profile is released after everything it requires, and its release note gathers the notes of all of them. The Webship 11.0.0-rc1 rollup carried 69 issues. The method, as the public capstone agent writes it:
 
-1. **The Plan issue**, `Plan: Release Webship <version>`, tagged with the release label. Its body holds the install snippet, the notes in Markdown and a copy-ready HTML block, and the Checkpoints.
+1. **The Plan issue**, `Plan: Release Webship <version>`, tagged with the release label. Its body holds the install snippet, the docs link, the notes in Markdown and a copy-ready HTML block, and the Checkpoints.
 2. **The completeness check.** Which closed issues belong? Those not already shipped in a *released* rollup, judged from the actual release-node issue lists (and the CHANGELOG sections), not just from the labels, which are incomplete. Chapter 5 shows a script for it.
 3. **Label every rolled-up issue** with the rollup's release label, enforced by parsing every issue link out of the notes.
-4. **The release-prep merge request**: the profile's component pins from `x-dev` to `~X.Y.0`, the version in `composer.json` and `.info.yml`, the README badges, the CHANGELOG section. Where a committed `version:` trips the coding standard (`Drupal.InfoFiles.AutoAddedKeys`), a `phpcs.xml.dist` lowers that one rule, with a comment.
+4. **The release-prep merge request**: the profile's component pins from `x-dev` to `~X.Y.0`, the README badges, the CHANGELOG section, and a committed `version:` in the `.info.yml` when the maintainer wants one. Where a committed `version:` trips the coding standard (`Drupal.InfoFiles.AutoAddedKeys`), a `phpcs.xml.dist` lowers that one rule, with a comment.
 5. **The owner merges.** Then the merged-commit pipeline, the tag, the tag pipeline, the release node.
 6. **"✅ Released" on every rolled-up issue**, not only on the profile's own.
 7. **Back to DEV**: the version and every pin return to `x-dev`.
@@ -13643,7 +13715,7 @@ The public Webship agents, one per method:
 
 Four habits make an agent safe to run.
 
-**The human gates are written as hard rules** that no relayed message can lift: the owner says go, the owner merges, security releases stay human, and the two review lines of the Checkpoints are never ticked (Chapter 15, Checkpoints). The one carve-out is narrow and named: the Back to DEV merge request may merge itself on a green pipeline, because its diff is mechanical. It does not widen.
+**The human gates are written as hard rules** that no relayed message can lift: the owner says go, the owner merges, security releases stay human, and the two review lines of the Checkpoints are never ticked (Chapter 15, Checkpoints). There is no carve-out: even the Back to DEV merge request, whose diff is mechanical, is opened, watched to green and left for the owner to merge.
 
 **Only one release agent at a time.** A release agent tags, pushes to two remotes, publishes release nodes and walks issue statuses. Two on one project can move a tag, publish a node twice, or race each other's Back-to-DEV, and the damage is public and hard to reverse.
 
@@ -13742,7 +13814,7 @@ uses Semantic Versioning.
 [11.4.1]: https://example.com/acme/shopdemo-patches/compare/11.4.0...11.4.1
 ```
 
-The header is also where a branch file first goes wrong. A new branch cut from an old one brings the old branch's CHANGELOG.md, name and all. As of December 2026, the `12.0.x` branch of webship/patches lists `12.0.17` down to its first 12.0 tags under a header that still reads "Changelog: webship/patches (`11.0.x`)". The entries are right; the title is a copy. When I cut a branch, the header changes in the same commit.
+The header is also where a branch file first goes wrong. A new branch cut from an old one brings the old branch's CHANGELOG.md, name and all. As of December 2026, the `12.0.x` branch of webship/patches lists its 12.0 work under a header that still reads "Changelog: webship/patches (`11.0.x`)". The entries are right; the title is a copy. When I cut a branch, the header changes in the same commit.
 
 ## `[Unreleased]` on top, and the roll-forward
 
@@ -14092,7 +14164,7 @@ Each category opens with a short table of release methods, then one block per pr
 |---|---|
 | webship-js | Weekly releases since 2026-12-07; outcome summary, upgrade note, Added/Changed/Fixed |
 | Webship Workspace | Weekly core releases since 2026-12-07; same note shape plus a webship.co page |
-| webship/patches | Tag `11.0.N`, last segment only; body is one bullet per merged PR |
+| webship/patches | Tags `11.0.N` and `12.0.N`, last segment only; body is one bullet per merged PR |
 | webship/drupal-patches | One branch per core minor, SemVer within it; one bullet per PR |
 | The first book | GitHub release with summary, bullets, page count and epubcheck result |
 | Commit format | `type: #issue Summary`, as Drupal core adopted it in November 2025 |
@@ -16070,7 +16142,7 @@ These terms are used across the book. Each entry gives the meaning the book uses
 
 **Changesets.** A tool and a practice in which each pull request adds a small file declaring the version bump and the note line. The release collects them.
 
-**Checkpoints.** The fifteen-line checklist that ends every issue and merge or pull request in my practice, from "File an issue about this project" to "Release", marked ✅, ❌ or ➖. The two review lines are never ticked by AI (Chapter 15).
+**Checkpoints.** The checklist that ends every issue and merge or pull request in my practice, from "File an issue" to "Release": fifteen lines marked ✅, ❌ or ➖ in a drupal.org issue summary, nineteen task-list lines in a merge request, a pull request or a GitHub issue. The two review lines are never ticked by AI (Chapter 15).
 
 **CNA.** CVE Numbering Authority: an organisation allowed to assign CVE IDs. GitHub, the PSF and the Linux kernel CVE team are examples.
 
@@ -16228,7 +16300,7 @@ These terms are used across the book. Each entry gives the meaning the book uses
 
 **Staged rollout.** Increasing the share of users who get an update in steps, watching for problems between them. Google Play's version can be halted but not reversed.
 
-**Step pack.** A package of webship-js step definitions for one platform, such as WordPress, Odoo or Joomla. About a hundred platforms have one.
+**Step pack.** A package of webship-js step definitions for one platform, such as WordPress, Odoo or Joomla. More than a hundred platforms have one.
 
 **Support window.** The period during which a line receives fixes, often split into a bugfix phase and a security-only phase. It should be printed on the release.
 
@@ -16336,9 +16408,9 @@ These are the texts behind the book, grouped by subject. Each is worth reading i
 
 ---
 
-This appendix holds the files Chapters 28 to 30 refer to, ready to copy into a repository, a project's settings or a tracker. Each section is headed by the file's path. The sample names are generic (ShopDemo, acme/shopdemo, Jane Doe); replace them with your own. Every file ends with, or follows, the fifteen Checkpoints of Chapter 15, so an issue from a form, a merge request opened by hand and one opened by an AI agent read the same.
+This appendix holds the files Chapters 28 to 30 refer to, ready to copy into a repository, a project's settings or a tracker. Each section is headed by the file's path. The sample names are generic (ShopDemo, acme/shopdemo, Jane Doe); replace them with your own. Every file ends with, or follows, the Checkpoints of Chapter 15, so an issue from a form, a merge request opened by hand and one opened by an AI agent read the same.
 
-The public originals are in the `webship-issue-templates` skill of github.com/webship/ai-agents. Copy the files instead of retyping them: a list typed by hand loses lines, as Chapter 15 shows.
+The public originals are in the `webship-issue-templates` skill of github.com/webship/ai-agents, and the five GitLab issue templates in its `drupalcode-workitem-manager` agent. The files below match them line for line; the comments, the issue forms for other orders and the release files are my own additions. Copy the files instead of retyping them: a list typed by hand loses lines, as Chapter 15 shows.
 
 ---
 
@@ -16346,15 +16418,15 @@ The public originals are in the `webship-issue-templates` skill of github.com/we
 
 | File | Forge | What it does |
 |---|---|---|
-| `docs/checkpoints.md` | Any | The fifteen lines in three forms |
+| `docs/checkpoints.md` | Any | The Checkpoints in their forms |
 | `.github/ISSUE_TEMPLATE/fix.md` | GitHub | A bug report with steps |
 | `.github/ISSUE_TEMPLATE/addition.md` | GitHub | Add, Change, Update and Remove orders |
 | `.github/ISSUE_TEMPLATE/config.yml` | GitHub | Turns off blank issues, sends security reports to vulnerability reporting |
 | `.github/pull_request_template.md` | GitHub | The pull request body |
-| `.gitlab/issue_templates/Fix.md` | GitLab | A bug report with Gherkin steps |
-| `.gitlab/issue_templates/Addition.md` | GitLab | The other orders |
-| `.gitlab/merge_request_templates/Default.md` | GitLab | The merge request body |
-| `issue-summary-template.html` | drupal.org | The project's Custom issue summary template |
+| `.gitlab/issue_templates/fix.md` | GitLab | A bug report with Gherkin steps |
+| `.gitlab/issue_templates/addition.md` | GitLab | The other orders, and `documentation.md` |
+| `.gitlab/merge_request_templates/default.md` | GitLab | The merge request body |
+| `drupal-org-custom-issue-summary-template.html` | drupal.org | The project's Custom issue summary template |
 | `submission-guidelines.html` | drupal.org | The project's Submission guidelines |
 | `.gitmessage` | Any | The commit message template |
 | `tracker/work-item.md` | A tracker | A ticket body |
@@ -16369,38 +16441,42 @@ The public originals are in the `webship-issue-templates` skill of github.com/we
 
 ## `docs/checkpoints.md`
 
-The fifteen lines, in the three forms they take. Lines 9 and 10 are never ticked by an AI agent.
+The Checkpoints, in the forms they take. The list for merge requests, pull requests and GitHub issues has nineteen lines; lines 13 and 14 are never ticked by an AI agent. The GitLab issue templates further down carry their own lists, with one line per order in second place. The drupal.org issue summary has fifteen lines; lines 9 and 10 are never ticked by an AI agent.
 
-As a Markdown task list, for GitHub and GitLab, on a new issue:
+As a Markdown task list, for a GitHub or GitLab issue (only the first line ticked) and for a merge or pull request (the first two ticked):
 
 ```markdown
-### Checkpoints
-- [x] File an issue about this project
-- [ ] Addition/Change/Update/Fix to this project
+### Checkpoints:
+- [x] File an issue
+- [ ] Addition/Change/Update/Fix
 - [ ] Testing to ensure no regression
-- [ ] Automated unit/functional testing coverage
-- [ ] Developer Documentation support on feature change/addition
-- [ ] User Guide Documentation support on feature change/addition
+- [ ] Automated unit testing coverage
+- [ ] Automated functional testing coverage
 - [ ] UX/UI designer responsibilities
-- [ ] Accessibility and Readability
-- [ ] Reviewed by a human
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Developer Documentation
+- [ ] User Guide Documentation
+- [ ] Reviewed by human
 - [ ] Code review by maintainers
 - [ ] Full testing and approval
 - [ ] Credit contributors
 - [ ] Review with the product owner
-- [ ] Update Release Notes
+- [ ] Release notes snippet
 - [ ] Release
 ```
 
 As marks, for a drupal.org issue summary (✅ done, ❌ not done, ➖ not applicable):
 
 ```text
-✅ File an issue about this project
-❌ Addition/Change/Update/Fix to this project
+✅ File an issue
+❌ Addition/Change/Update/Fix
 ❌ Testing to ensure no regression
 ➖ Automated unit/functional testing coverage
-➖ Developer Documentation support on feature change/addition
-➖ User Guide Documentation support on feature change/addition
+➖ Developer Documentation support
+➖ User Guide Documentation support
 ➖ UX/UI designer responsibilities
 ➖ Accessibility and Readability
 ❌ Reviewed by a human
@@ -16412,10 +16488,10 @@ As marks, for a drupal.org issue summary (✅ done, ❌ not done, ➖ not applic
 ❌ Release
 ```
 
-A line that does not apply, on a forge whose checkboxes have no third state:
+A line that does not apply, on a forge whose checkboxes have no third state, is struck through:
 
 ```markdown
-- [ ] ~~User Guide Documentation support on feature change/addition~~
+- [ ] ~User Guide Documentation~
 ```
 
 ## `.github/ISSUE_TEMPLATE/fix.md`
@@ -16448,21 +16524,25 @@ assignees: ''
 
 <!-- One or two sentences naming the file, setting or behaviour that changes. -->
 
-### Checkpoints
-- [x] File an issue about this project
-- [ ] Addition/Change/Update/Fix to this project
+### Checkpoints:
+- [x] File an issue
+- [ ] Addition/Change/Update/Fix
 - [ ] Testing to ensure no regression
-- [ ] Automated unit/functional testing coverage
-- [ ] Developer Documentation support on feature change/addition
-- [ ] User Guide Documentation support on feature change/addition
+- [ ] Automated unit testing coverage
+- [ ] Automated functional testing coverage
 - [ ] UX/UI designer responsibilities
-- [ ] Accessibility and Readability
-- [ ] Reviewed by a human
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Developer Documentation
+- [ ] User Guide Documentation
+- [ ] Reviewed by human
 - [ ] Code review by maintainers
 - [ ] Full testing and approval
 - [ ] Credit contributors
 - [ ] Review with the product owner
-- [ ] Update Release Notes
+- [ ] Release notes snippet
 - [ ] Release
 ```
 
@@ -16494,21 +16574,25 @@ assignees: ''
 
 <!-- The intended outcome in one or two sentences. -->
 
-### Checkpoints
-- [x] File an issue about this project
-- [ ] Addition/Change/Update/Fix to this project
+### Checkpoints:
+- [x] File an issue
+- [ ] Addition/Change/Update/Fix
 - [ ] Testing to ensure no regression
-- [ ] Automated unit/functional testing coverage
-- [ ] Developer Documentation support on feature change/addition
-- [ ] User Guide Documentation support on feature change/addition
+- [ ] Automated unit testing coverage
+- [ ] Automated functional testing coverage
 - [ ] UX/UI designer responsibilities
-- [ ] Accessibility and Readability
-- [ ] Reviewed by a human
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Developer Documentation
+- [ ] User Guide Documentation
+- [ ] Reviewed by human
 - [ ] Code review by maintainers
 - [ ] Full testing and approval
 - [ ] Credit contributors
 - [ ] Review with the product owner
-- [ ] Update Release Notes
+- [ ] Release notes snippet
 - [ ] Release
 ```
 
@@ -16526,7 +16610,7 @@ contact_links:
 
 ## `.github/pull_request_template.md`
 
-The description shape of Chapter 29: summary, issue link, notes, tests, AI line, Checkpoints last. The first two Checkpoints are ticked: a pull request exists only after its issue and its change.
+The description shape of Chapter 29: summary, issue link, notes, tests, AI line, Checkpoints last. The first two Checkpoints are ticked: a pull request exists only after its issue and its change. The public file holds the Checkpoints alone; the lines above them are my additions.
 
 ```markdown
 <!-- One paragraph: what changes and why. -->
@@ -16541,79 +16625,85 @@ Closes #
 <!-- Keep this line when AI wrote part of the change; delete it otherwise. -->
 AI-Generated: Yes
 
-### Checkpoints
-- [x] File an issue about this project
-- [x] Addition/Change/Update/Fix to this project
+### Checkpoints:
+- [x] File an issue
+- [x] Addition/Change/Update/Fix
 - [ ] Testing to ensure no regression
-- [ ] Automated unit/functional testing coverage
-- [ ] Developer Documentation support on feature change/addition
-- [ ] User Guide Documentation support on feature change/addition
+- [ ] Automated unit testing coverage
+- [ ] Automated functional testing coverage
 - [ ] UX/UI designer responsibilities
-- [ ] Accessibility and Readability
-- [ ] Reviewed by a human
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Developer Documentation
+- [ ] User Guide Documentation
+- [ ] Reviewed by human
 - [ ] Code review by maintainers
 - [ ] Full testing and approval
 - [ ] Credit contributors
 - [ ] Review with the product owner
-- [ ] Update Release Notes
+- [ ] Release notes snippet
 - [ ] Release
 ```
 
-## `.gitlab/issue_templates/Fix.md`
+## `.gitlab/issue_templates/fix.md`
 
-GitLab shows the task items as real checkboxes. The steps to reproduce are a Gherkin skeleton, so they can become the fix's automated test.
+GitLab shows the task items as real checkboxes. The steps to reproduce are a Gherkin skeleton, so they can become the fix's automated test. `fix` is the only template with a Steps to reproduce block.
 
 ~~~markdown
 ### Problem/Motivation
 
 #### Steps to reproduce
-
-```gherkin
-Given I am logged in as a user with the "editor" role
- When I
- Then I should see
+```
+  Given 
+   When 
+   Then 
 ```
 
 ### Proposed resolution
 
 
 ### Checkpoints
-- [x] File an issue about this project
-- [ ] Addition/Change/Update/Fix to this project
+- [x] File an issue
+- [ ] Fix bugs in code
 - [ ] Testing to ensure no regression
-- [ ] Automated unit/functional testing coverage
-- [ ] Developer Documentation support on feature change/addition
-- [ ] User Guide Documentation support on feature change/addition
+- [ ] Automated unit testing coverage
+- [ ] Automated functional testing coverage
 - [ ] UX/UI designer responsibilities
-- [ ] Accessibility and Readability
-- [ ] Reviewed by a human
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Documentation
+- [ ] Reviewed by human
 - [ ] Code review by maintainers
 - [ ] Full testing and approval
 - [ ] Credit contributors
 - [ ] Review with the product owner
-- [ ] Update Release Notes
+- [ ] Release Notes
 - [ ] Release
 
+
 ### API changes
-* N/A
+
 
 ### Data model changes
-* N/A
+
 
 ### Release notes snippet
-* N/A
 ~~~
 
-## `.gitlab/issue_templates/Addition.md`
+## `.gitlab/issue_templates/addition.md`
 
-The same body without the steps. Copy it as `Change.md`, `Update.md` and `Documentation.md`; the title form for each is in the table.
+The same body without the steps. Copy it as `change.md` and `update.md`, changing only the second Checkpoint. The title form for each is in the table.
 
-| File | Title on the work item | Commit type |
-|---|---|---|
-| `Addition.md` | `feat: Add ...` | `feat` |
-| `Change.md` | `refactor: Change ...` or `task: Change ...` | `refactor` or `task` |
-| `Update.md` | `task: Update ...` | `task` |
-| `Documentation.md` | `docs: Document ...` | `docs` |
+| File | Second Checkpoint | Title on the work item | Commit type |
+|---|---|---|---|
+| `addition.md` | Addition for a new supported feature | `feat: Add ...` | `feat` |
+| `change.md` | Change to current code or configurations | `refactor: Change ...` or `task: Change ...` | `refactor` or `task` |
+| `update.md` | Update for used third party components | `task: Update ...` | `task` |
+| `documentation.md` | Add/Change/Fix Documentation | `docs: Document ...` | `docs` |
 
 ```markdown
 ### Problem/Motivation
@@ -16622,35 +16712,66 @@ The same body without the steps. Copy it as `Change.md`, `Update.md` and `Docume
 
 
 ### Checkpoints
-- [x] File an issue about this project
-- [ ] Addition/Change/Update/Fix to this project
+- [x] File an issue
+- [ ] Addition for a new supported feature
 - [ ] Testing to ensure no regression
-- [ ] Automated unit/functional testing coverage
-- [ ] Developer Documentation support on feature change/addition
-- [ ] User Guide Documentation support on feature change/addition
+- [ ] Automated unit testing coverage
+- [ ] Automated functional testing coverage
 - [ ] UX/UI designer responsibilities
-- [ ] Accessibility and Readability
-- [ ] Reviewed by a human
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Documentation
+- [ ] Reviewed by human
 - [ ] Code review by maintainers
 - [ ] Full testing and approval
 - [ ] Credit contributors
 - [ ] Review with the product owner
-- [ ] Update Release Notes
+- [ ] Release Notes
 - [ ] Release
 
 ### API changes
-* N/A
+
 
 ### Data model changes
-* N/A
+
 
 ### Release notes snippet
-* N/A
 ```
 
-## `.gitlab/merge_request_templates/Default.md`
+`documentation.md` has a shorter list, with no testing, performance or security lines:
 
-Name the file `Default.md` and GitLab pre-fills it into every new merge request.
+```markdown
+### Problem/Motivation
+
+### Proposed resolution
+
+
+### Checkpoints
+- [x] File an issue
+- [ ] Add/Change/Fix Documentation
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Reviewed by human
+- [ ] Copywriting Review by maintainers
+- [ ] Credit contributors
+- [ ] Review with the product owner
+- [ ] Release Notes
+- [ ] Release
+
+### API changes
+
+
+### Data model changes
+
+
+### Release notes snippet
+```
+
+## `.gitlab/merge_request_templates/default.md`
+
+Name the file `default.md` and GitLab pre-fills it into every new merge request. As with the pull request template, the public file holds the Checkpoints alone.
 
 ```markdown
 <!-- One paragraph: what changes and why. -->
@@ -16664,25 +16785,29 @@ Closes #
 <!-- Keep this line when AI wrote part of the change; delete it otherwise. -->
 AI-Generated: Yes
 
-### Checkpoints
-- [x] File an issue about this project
-- [x] Addition/Change/Update/Fix to this project
+### Checkpoints:
+- [x] File an issue
+- [x] Addition/Change/Update/Fix
 - [ ] Testing to ensure no regression
-- [ ] Automated unit/functional testing coverage
-- [ ] Developer Documentation support on feature change/addition
-- [ ] User Guide Documentation support on feature change/addition
+- [ ] Automated unit testing coverage
+- [ ] Automated functional testing coverage
 - [ ] UX/UI designer responsibilities
-- [ ] Accessibility and Readability
-- [ ] Reviewed by a human
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Developer Documentation
+- [ ] User Guide Documentation
+- [ ] Reviewed by human
 - [ ] Code review by maintainers
 - [ ] Full testing and approval
 - [ ] Credit contributors
 - [ ] Review with the product owner
-- [ ] Update Release Notes
+- [ ] Release notes snippet
 - [ ] Release
 ```
 
-## `issue-summary-template.html`
+## `drupal-org-custom-issue-summary-template.html`
 
 For a project on the drupal.org node queue: paste it into the project's edit form, Issue settings, **Custom issue summary template**. It is HTML because a drupal.org issue node is HTML. Only the first mark starts done.
 
@@ -16695,41 +16820,41 @@ For a project on the drupal.org node queue: paste it into the project's edit for
 
 <h3 id="summary-remaining-tasks">Remaining tasks</h3>
 <ul>
-  <li>✅ File an issue about this project</li>
-  <li>❌ Addition/Change/Update/Fix to this project</li>
-  <li>❌ Testing to ensure no regression</li>
-  <li>➖ Automated unit/functional testing coverage</li>
-  <li>➖ Developer Documentation support on feature change/addition</li>
-  <li>➖ User Guide Documentation support on feature change/addition</li>
-  <li>➖ UX/UI designer responsibilities</li>
-  <li>➖ Accessibility and Readability</li>
-  <li>❌ Reviewed by a human</li>
-  <li>❌ Code review by maintainers</li>
-  <li>❌ Full testing and approval</li>
-  <li>❌ Credit contributors</li>
-  <li>❌ Review with the product owner</li>
-  <li>❌ Update Release Notes</li>
-  <li>❌ Release</li>
+    <li>✅ File an issue</li>
+    <li>❌ Addition/Change/Update/Fix</li>
+    <li>❌ Testing to ensure no regression</li>
+    <li>➖ Automated unit/functional testing coverage</li>
+    <li>➖ Developer Documentation support</li>
+    <li>➖ User Guide Documentation support</li>
+    <li>➖ UX/UI designer responsibilities</li>
+    <li>➖ Accessibility and Readability</li>
+    <li>❌ Reviewed by a human</li>
+    <li>❌ Code review by maintainers</li>
+    <li>❌ Full testing and approval</li>
+    <li>❌ Credit contributors</li>
+    <li>❌ Review with the product owner</li>
+    <li>❌ Update Release Notes</li>
+    <li>❌ Release</li>
 </ul>
 
 <h3 id="summary-ui-changes">User interface changes</h3>
 <ul>
-  <li>N/A</li>
+    <li>N/A</li>
 </ul>
 
 <h3 id="summary-api-changes">API changes</h3>
 <ul>
-  <li>N/A</li>
+    <li>N/A</li>
 </ul>
 
 <h3 id="summary-data-model-changes">Data model changes</h3>
 <ul>
-  <li>N/A</li>
+    <li>N/A</li>
 </ul>
 
 <h3 id="summary-release-notes">Release notes snippet</h3>
 <ul>
-  <li>N/A</li>
+    <li>N/A</li>
 </ul>
 ```
 
@@ -16798,21 +16923,25 @@ A ticket body for a tracker such as Jira. The body is the request; findings, ver
 <!-- The intended outcome in one or two sentences, and what is still to be
      decided, by whom. -->
 
-### Checkpoints
-- [x] File an issue about this project
-- [ ] Addition/Change/Update/Fix to this project
+### Checkpoints:
+- [x] File an issue
+- [ ] Addition/Change/Update/Fix
 - [ ] Testing to ensure no regression
-- [ ] Automated unit/functional testing coverage
-- [ ] Developer Documentation support on feature change/addition
-- [ ] User Guide Documentation support on feature change/addition
+- [ ] Automated unit testing coverage
+- [ ] Automated functional testing coverage
 - [ ] UX/UI designer responsibilities
-- [ ] Accessibility and Readability
-- [ ] Reviewed by a human
+- [ ] Readability
+- [ ] Accessibility
+- [ ] Performance
+- [ ] Security
+- [ ] Developer Documentation
+- [ ] User Guide Documentation
+- [ ] Reviewed by human
 - [ ] Code review by maintainers
 - [ ] Full testing and approval
 - [ ] Credit contributors
 - [ ] Review with the product owner
-- [ ] Update Release Notes
+- [ ] Release notes snippet
 - [ ] Release
 
 ### API changes
@@ -16949,7 +17078,7 @@ The Plan issue of Chapter 5. Title: `Plan: Release ShopDemo 2.4.0`.
 
 ### Checkpoints
 
-(the fifteen lines, from docs/checkpoints.md)
+(the task-list Checkpoints, from docs/checkpoints.md)
 ```
 
 ## `release/notes-module.md`
@@ -16975,27 +17104,29 @@ Sub-themes: rebuild the CSS after updating; the colour tokens moved to
 
 ## `release/notes-template.md`
 
-A recipe, a site template or a library: Added, Changed, Fixed, in the past tense.
+A recipe, a site template or a library: one plain intro sentence, then Added, Changed and Fixed, only the sections that have entries. Each bullet is `type: #id Summary`, in the imperative.
 
 ```markdown
+ShopDemo Starter 2.4.0 adds a Wishlist page and keeps the recipe in step with ShopDemo 2.4.0.
+
 ### Added
 
-- A Wishlist page for signed-in customers (#501).
+- feat: #501 Add a Wishlist page for signed-in customers
 
 ### Changed
 
-- The product list sorts newest first by default (#505).
+- refactor: #505 Sort the product list newest first by default
 
 ### Fixed
 
-- The coupon total is correct again when a coupon is removed (#482).
+- fix: #482 Fix the coupon total when a coupon is removed from the cart
 ```
 
 ## `release/notes-distribution.md`
 
 A distribution roll-up: the five sections of Chapter 6, an install block and the tests footer.
 
-```markdown
+````markdown
 ### Highlighted important changes since 2.3.0:
 
 - The checkout supports saved cards (#520).
@@ -17018,7 +17149,9 @@ A distribution roll-up: the five sections of Chapter 6, an install block and the
 
 ### Install
 
+```bash
 composer create-project example/shopdemo-project:~2.4.0 my-shop
+```
 
 ### Updating ShopDemo 2.3.0 to 2.4.0
 
@@ -17027,15 +17160,16 @@ composer create-project example/shopdemo-project:~2.4.0 my-shop
 ### Automated Functional Testing
 
 [tests/README.md](https://example.com/shopdemo/blob/2.4.0/tests/README.md)
-```
+````
 
 ## `release/notes-patches.md`
 
-A patches package: a bare list of what the release adds, changes or removes, with the upstream issue titles copied as they are.
+A patches package: a bare list of what the release adds, changes or removes. Each bullet names the patch, links the upstream issue with its title copied as it is, and ends with the pull request. No headings and no summary paragraph.
 
 ```markdown
-- Add a patch for the Redirect module for Drupal 11.4 compatibility (#3607821)
-- Remove a patch for the Dashboards module after Dashboards 2.1.9 was released
+- Add the Cart patch for [#123](https://www.example.com/i/123): Keep the cart when a customer signs in (#41)
+- Remove the Tax patch for [#124](https://www.example.com/i/124): Tax 1.5.1 carries the fix (#43)
+- docs: Update CHANGELOG.md with the 2.4.0 release (#44)
 ```
 
 ## `release/notes-project-template.md`
@@ -17058,7 +17192,7 @@ The fields of a release page, whatever the forge calls it.
 ```text
 Tag:            2.4.0 (annotated, on the commit with the green pipeline)
 Title:          2.4.0
-Type:           New features | Bug fixes (pre-releases: Bug fixes)
+Type:           none for a maintenance update; New features when one ships
 Pre-release:    yes for alpha, beta and rc
 Latest:         only the newest release of the supported line
 Notes:          from release/notes-<kind>.md
@@ -17081,14 +17215,15 @@ The Back to DEV merge request, only for packages whose version lives in a file. 
 Return the branch to development after the 2.4.0 release.
 
 - `version` in composer.json and shopdemo.info.yml: `2.4.0` to `2.4.x-dev`
-- Exact pins of sibling packages: `2.4.0` back to `~2.4` / `2.4.x-dev`
+- Sibling pins: `~2.4.0` back to `2.4.x-dev`
+- For a project template: remove composer.lock and patches.lock.json; the 2.4.0 tag keeps them
 - CHANGELOG.md: a fresh `[Unreleased]` section on top
 
 No behaviour changes. The pipeline must be green before merge.
 
 ### Checkpoints
 
-(the fifteen lines, from docs/checkpoints.md)
+(the task-list Checkpoints, from docs/checkpoints.md)
 ```
 
 ## Further reading
