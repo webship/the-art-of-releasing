@@ -92,16 +92,16 @@ The distribution also has 41 GitHub releases, 13 of them empty or only GitHub's 
 
 ### Webship on GitHub
 
-The Webship organisation on GitHub holds 350 repositories. 256 of them have releases, 1,091 GitHub releases in all, as of December 2026.
+On 2026-12-20 the Webship organisation on GitHub held 412 public repositories. 338 of them have releases, 1,893 GitHub releases in all.
 
 | Repository | Releases | Range |
 |---|---|---|
-| workspace | 71 | v1.0.0-beta2 (2026-11-09) to v1.0.68 (2026-12-06) |
-| webship-js | 70 | 1.0.0 (2022-05-21) to 2.0.20 (2026-11-28) |
-| patches | 26 | |
-| drupal-core-steps | 17 | v2.0.0-beta1 to v2.2.7 |
+| workspace | 77 | v1.0.0-beta2 (2026-11-09) to v1.0.74 (2026-12-19) |
+| webship-js | 71 | 1.0.0 (2022-05-21) to 2.0.21 (2026-12-12) |
+| patches | 30 | to 12.0.21 (2026-12-19) |
+| drupal-core-steps | 22 | v2.0.0-beta1 to v2.3.2 (2026-12-19) |
 
-Since 2026-12-07 webship-js and the Workspace core release once a week. Step packs and plugins release when they are ready. About a hundred platforms now have a webship-js step pack and a Webship Workspace plugin, and each is proved on a real install and tested in CI before it is released (see Chapter 12, The Platforms We Test).
+Since 2026-12-07 webship-js and the Workspace core release once a week. Step packs and plugins release when they are ready. More than a hundred platforms now have a webship-js step pack and a Webship Workspace plugin, and each is proved on a real install and tested in CI before it is released (see Chapter 12, The Platforms We Test).
 
 ## The timeline of the note style
 

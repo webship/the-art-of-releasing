@@ -169,7 +169,7 @@ A release train leaves on a date. A change that is ready rides it; a change that
 
 ### The Webship weekly train
 
-Since 2026-12-07 the owner's rule is: "webship-js and the Workspace core release once a week; packs/plugins when ready." The first weekly is due about 2026-12-13. Its drafts were prepared on 2026-12-08 without tagging anything:
+Since 2026-12-07 the owner's rule is: "webship-js and the Workspace core release once a week; packs/plugins when ready." The first weekly releases came on 2026-12-11 (Workspace core 1.0.69) and 2026-12-12 (webship-js 2.0.21). Their drafts were prepared on 2026-12-08 without tagging anything:
 
 - **Workspace core 1.0.69**: four pull requests merged into `1.0.x` since v1.0.68.
 - **webship-js 2.0.21**: 29 commits merged into `2.0.x` since 2.0.20, all of them loading another step pack in the pack check.

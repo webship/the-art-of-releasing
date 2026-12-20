@@ -10,7 +10,7 @@ Beside that method stands the rest of the software world: how languages (PHP, Py
 
 ## Status
 
-**1.0.0-alpha1 is the first draft, published as a pre-release.** Please report errors and suggestions as issues.
+**1.0.0-alpha1 is the current release.** Each edition is a tagged release with its notes, a PDF and an EPUB. Please report errors and suggestions as issues.
 
 ## Read the book
 

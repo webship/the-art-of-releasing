@@ -70,8 +70,8 @@ My release work for a large Drupal distribution, which I have released since 201
 - `type: #issue Summary` is the commit and title format the book recommends; Chapter 16 explains it.
 - The marks ✅, ❌ and ➖ mean done, not done, and not applicable, as they appear in real issues.
 
-### This is a first draft
+### Editions and errors
 
-This edition, 1.0.0-alpha1, is a pre-release. Like any alpha, it is published so that readers can find what is wrong. Please report errors as issues at https://github.com/webship/the-art-of-releasing/issues.
+The book is released the way it recommends releasing software. Each edition is a tagged release with its own notes, a PDF and an EPUB: https://github.com/webship/the-art-of-releasing/releases. Please report errors and suggestions as issues at https://github.com/webship/the-art-of-releasing/issues.
 
 Webship.co offers this book and *Automated Functional Testing Recipes* as part of its help and services: https://webship.co

@@ -172,7 +172,7 @@ Test users were given the same names as the manual testing users, so a failing s
 
 In 2025 and 2026 the suite moved to the project template and runs as webship-js: Playwright with Cucumber-js, on GitLab CI. The old Behat suite and its CircleCI configuration were removed from the profile only after "all 44 .feature files ... have been copied verbatim ... so removing them from the profile loses no test coverage". The Webship profile made the same move in its own history: `feat: #3582189 Migrate automated testing from NightwatchJS to Playwright with CucumberJS` (2026-04-01).
 
-webship-js is now a product of its own, with 70 GitHub releases from 1.0.0 (2022-05-21) to 2.0.20 (2026-11-28), and about a hundred platforms with step packs and Workspace plugins, each proved on a real install and tested in CI (Chapter 12, The Platforms We Test).
+webship-js is now a product of its own, with 71 GitHub releases from 1.0.0 (2022-05-21) to 2.0.21 (2026-12-12), and more than a hundred platforms with step packs and Workspace plugins, each proved on a real install and tested in CI (Chapter 12, The Platforms We Test).
 
 A feature reads as the product's promise. A sample in webship-js steps:
 

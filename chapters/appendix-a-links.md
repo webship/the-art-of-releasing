@@ -962,7 +962,7 @@ Each category opens with a short table of release methods, then one block per pr
 
 - Release notes: https://support.microsoft.com/help/5135566 ; https://learn.microsoft.com/en-us/windows/release-health/ ; https://learn.microsoft.com/en-us/windows/release-health/release-information
 - Process and support: https://learn.microsoft.com/en-us/windows/deployment/update/release-cycle ; https://learn.microsoft.com/en-us/windows-insider/flighting ; https://learn.microsoft.com/troubleshoot/windows-server/installing-updates-features-roles/known-issue-rollback (browser only)
-- Security: https://msrc.microsoft.com/update-guide/acknowledgement (browser only) ; https://www.microsoft.com/en-us/msrc/cvd (browser only) ; https://www.microsoft.com/en-us/msrc/faqs-security-update-guide (browser only) ; https://www.microsoft.com/security/blog/2025/03/13/how-msrc-coordinates-vulnerability-research-and-disclosure-while-building-community/ (browser only)
+- Security: https://msrc.microsoft.com/update-guide/acknowledgement (browser only) ; https://www.microsoft.com/en-us/msrc/cvd (browser only) ; https://www.microsoft.com/en-us/msrc/faqs-security-update-guide (browser only)
 
 ### macOS
 
@@ -1408,7 +1408,7 @@ Rust's six-week train is listed under Languages and runtimes, and Kubernetes' re
 
 ### ISO/IEC 20000-1 and 20000-2
 
-- Process and support: https://www.iso.org/standard/70636.html (browser only) ; https://standards.iteh.ai/catalog/standards/iso/903ab242-c4e0-41ca-b2fb-a5cbac49ea20/iso-iec-20000-1-2018 (browser only) ; https://www.bsigroup.com/globalassets/localfiles/en-ca/Resources%20ca/IT%20service/iso-iec-20000-1-mapping-guide-standard-3yr.pdf (browser only) ; https://iteh.es/catalog/standards/iso/6f20b9c3-c68b-48c9-bcad-af2f5e27ec6a/iso-iec-20000-2-2019 (browser only)
+- Process and support: https://www.iso.org/standard/70636.html (browser only) ; https://standards.iteh.ai/catalog/standards/iso/903ab242-c4e0-41ca-b2fb-a5cbac49ea20/iso-iec-20000-1-2018 (browser only) ; https://www.bsigroup.com/globalassets/localfiles/en-ca/Resources%20ca/IT%20service/iso-iec-20000-1-mapping-guide-standard-3yr.pdf (browser only) ; https://en.wikipedia.org/wiki/ISO/IEC_20000
 
 ### ITIL 4
 

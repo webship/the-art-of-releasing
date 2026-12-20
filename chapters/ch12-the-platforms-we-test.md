@@ -2,9 +2,9 @@
 
 ---
 
-The method of this part was learned on one distribution. It has to work on more than one. Since November 2026 Webship has released a steps pack, a Workspace plugin or both for 103 platforms: content management systems, shops, trackers, help desks, frameworks, UI libraries, self-hosted applications and hosted services. Each of those platforms has its own way of releasing, and each Webship package that tests it has to be released too.
+The method of this part was learned on one distribution. It has to work on more than one. Since November 2026 Webship has released a steps pack, a Workspace plugin or both for more than a hundred platforms: content management systems, shops, trackers, help desks, frameworks, UI libraries, self-hosted applications and hosted services. Each of those platforms has its own way of releasing, and each Webship package that tests it has to be released too.
 
-This chapter closes Part II with that work. It shows how a small team releases 266 packages without losing the rules of the earlier chapters, and what 103 upstream projects taught me about releasing by the way they release themselves. Every number here was read on 2026-12-09 with `gh`, `npm view` and the platforms' own pages, and will move.
+This chapter closes Part II with that work. It shows how a small team releases more than 300 packages without losing the rules of the earlier chapters, and what more than a hundred upstream projects taught me about releasing by the way they release themselves. Every number here was read on 2026-12-09 with `gh`, `npm view` and the platforms' own pages, and will move.
 
 ---
 
@@ -15,25 +15,25 @@ Two kinds of package carry the platforms:
 - A **steps pack** is an npm package of webship-js step definitions for one platform: `@webship-js/<platform>-steps`, in the repository `github.com/webship/<platform>-steps`. It lets a test say "the shop" or "the tracker" in plain Gherkin and drive the real screens.
 - A **Workspace plugin** is an npm package that adds the platform to Webship Workspace: `@webship.co/workspace-<platform>`, in `github.com/webship/workspace-<platform>`. It builds a local site of the platform, gives it a menu in the dashboard and runs the pack's features against it.
 
-On 2026-12-09 the webship organisation on GitHub held 103 pack repositories and 163 plugin repositories. The numbers in full:
+On 2026-12-09, when this chapter was first written, the webship organisation on GitHub held 103 pack repositories and 163 plugin repositories, for 103 platforms. By 2026-12-20 the numbers had grown:
 
 | Kind | Repositories | Released | Not released |
 |---|---|---|---|
-| Steps packs | 103 | 93 | 10 |
-| Workspace plugins | 163 | 143 | 20 |
-| Total | 266 | 236 | 30 |
+| Steps packs | 134 | 133 | 1 |
+| Workspace plugins | 193 | 184 | 9 |
+| Total | 327 | 317 | 10 |
 
-Together they carry 887 GitHub releases. The first was `diffy-steps` 2.0.0 on 2026-08-01; most came after 2026-11-09. Of the 103 platforms, 97 have both a pack and a plugin. Five hosted services have a pack only, because there is nothing to install locally: Diffy, Shopify, Squarespace, Webflow and HubSpot CMS. Drupal core has both, but its plugin is called `workspace-drupal`.
+Together they carry 1,674 GitHub releases, up from 887 eleven days earlier. Many first releases came on 2026-12-19 and 2026-12-20: on those two days 21 packs released `2.0.0` and 25 plugins released `1.0.0`. The first was `diffy-steps` 2.0.0 on 2026-08-01; most came after 2026-11-09. Of the 103 platforms, 97 have both a pack and a plugin. Five hosted services have a pack only, because there is nothing to install locally: Diffy, Shopify, Squarespace, Webflow and HubSpot CMS. Drupal core has both, but its plugin is called `workspace-drupal`.
 
 The other 60 or so plugins add no platform. They add a container runtime (Docker, Lando, Docksal, Podman, Kubernetes), a database engine (MariaDB, MySQL, PostgreSQL, SQLite), a hosting provider, a Git forge, a tracker, a workspace folder or a feature such as screens or the IDE. They are released the same way as the platform plugins, so the rest of this chapter treats them together.
 
-The unreleased repositories are worth a sentence. Five platforms have empty repositories created ahead of the work: CakePHP, Contao, Open Journal Systems, Shopware and Umbraco. Five more were merged on 2026-12-08 and held: DokuWiki, Hugo, Matomo, Statamic and the Rust edition of Laravel. Their queue rows say it in the owner's words:
+The unreleased repositories are worth a sentence. On 2026-12-09, five platforms had empty repositories created ahead of the work: CakePHP, Contao, Open Journal Systems, Shopware and Umbraco. Five more were merged on 2026-12-08 and held: DokuWiki, Hugo, Matomo, Statamic and the Rust edition of Laravel. Their queue rows said it in the owner's words:
 
 ```text
 merged 2026-12-08, not released (owner: no release for now)
 ```
 
-Merged is not released. A merge says the code is ready; a release says someone decided users should have it now. Chapter 7 made that a gate for one project. With 266 packages it is the only thing that keeps a release from being an accident.
+Merged is not released. A merge says the code is ready; a release says someone decided users should have it now. All ten were released between 2026-12-17 and 2026-12-19, each when its owner said so. Chapter 7 made that a gate for one project. With more than 300 packages it is the only thing that keeps a release from being an accident.
 
 ## Where every platform sits
 
@@ -230,7 +230,7 @@ Nothing in those notes is false. The proof is good proof. But each line has the 
 
 ## How the platforms release themselves
 
-Testing 103 platforms means reading 103 ways of releasing. The CMS, framework and UI library families are covered in Part IV. This section is about the long tail: the trackers, help desks, self-hosted applications, shops and hosted services that rarely appear in a book about releases. They are where I found most of the habits I would copy.
+Testing more than a hundred platforms means reading as many ways of releasing. The CMS, framework and UI library families are covered in Part IV. This section is about the long tail: the trackers, help desks, self-hosted applications, shops and hosted services that rarely appear in a book about releases. They are where I found most of the habits I would copy.
 
 ### Several lines on one day
 
@@ -348,7 +348,7 @@ Chapter 30 gives the release methods behind these packages, and Chapter 31 the c
 
 ## Chapter Summary
 
-- Webship releases 103 pack repositories and 163 plugin repositories for 103 platforms: 236 released, 887 GitHub releases, versions on npm matching GitHub everywhere on 2026-12-09.
+- On 2026-12-20 Webship had 134 pack repositories and 193 plugin repositories: 317 released, 1,674 GitHub releases (887 on 2026-12-09).
 - Packs are on 2.0.x because they peer against webship-js 2.0; plugins are on 1.0.x because they peer against the Workspace core 1.0. The version says which product a package belongs with.
 - Merged is not released: ten packages were merged and held by the owner's word.
 - A pack is released only after the platform was installed, walked by hand in a browser, and run by the suite twice in a row against the real install, with assertions that must fail confirmed to fail.

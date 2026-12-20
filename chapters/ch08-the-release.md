@@ -276,6 +276,24 @@ done
 
 The loop is a sketch of the order; in practice I run it one package at a time and read each result before the next.
 
+### A new package name waits for review
+
+The first publish of a new package name is not like the others. In late 2026 npm held the first version of several new Webship step packs for review. `npm publish` printed the usual line, `+ @webship-js/<platform>-steps@2.0.0`, but the registry showed only a placeholder, `0.0.0-stage`, described as a "Temporary package placeholder for staged publishing". `dist-tags.latest` pointed at the placeholder, and `npm view @webship-js/<platform>-steps@2.0.0` answered 404 until the review passed. Then 2.0.0 appeared, with nothing more to do.
+
+Three rules came out of it:
+
+1. **Publish once.** The version number is taken from the moment `npm publish` succeeds. Publishing again to "fix" the missing version only fails, and a new version number to work around it leaves a gap in the history for no reason.
+2. **Check the registry later, not in a tight loop.** For a new name, the `until npm view` loop above can wait for hours. Read the registry document instead, and come back to it:
+
+```bash
+curl -s https://registry.npmjs.org/@webship-js%2F<platform>-steps \
+  | jq '{latest: ."dist-tags".latest, versions: (.versions | keys)}'
+```
+
+3. **Hold what depends on it.** A Workspace plugin whose CI installs the new pack from npm stays red until the pack is visible. Its release waits; its notes already say which pack version it needs.
+
+Other registries have their own first-time gates: a new crate name is claimed on its first `cargo publish`, a new PyPI project can be set up with a pending trusted publisher before it exists, and Maven Central asks the publisher to prove the namespace first. Treat the first release of a new name as its own small project, and give it time.
+
 ## Publishing in other ecosystems
 
 The steps are the same everywhere: a clean tree, a tag, a build from that tag, a signed or attested upload, and a check that the registry answers. Only the commands change.
@@ -457,6 +475,7 @@ Chapter 30 turns this chapter into one method per kind of package: module, theme
 - The drupal.org release node is made in the browser and read back; "a redirect is not a saved node".
 - GitHub releases take the tag as title, are created with `--latest=false`, and get "Latest" set explicitly.
 - npm packages go one at a time, types to core, each after its lock file is committed: the 1.0.0 lesson.
+- The first publish of a new npm name can wait for review under `0.0.0-stage`. Publish once, check the registry later, and hold what depends on it.
 - Rust, curl, the ASF and LLVM show the next level: a written runbook, signed tags, signed and reproducible source, and public keys. Sigstore, npm provenance, SLSA and Scorecard make it verifiable by strangers.
 
 ## Further reading
@@ -486,3 +505,5 @@ Chapter 30 turns this chapter into one method per kind of package: module, theme
 - Webship Workspace v1.0.68 release. https://github.com/webship/workspace/releases/tag/v1.0.68
 - Web Config 11.0.2 release node. https://www.drupal.org/project/webconfig/releases/11.0.2
 - Webship patches releases. https://github.com/webship/patches/releases
+- PyPI: creating a project through a pending trusted publisher. https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/
+- Maven Central: register a namespace. https://central.sonatype.org/register/namespace/

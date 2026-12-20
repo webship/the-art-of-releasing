@@ -298,7 +298,9 @@ During the 1.0.0 ladder and the ten testing rounds that followed, Webship Worksp
 
 So since 2026-12-07 the rule is: **webship-js and the Workspace core release once a week; step packs and plugins release when they are ready.** The cores are what everyone installs, and they get a rhythm. A pack or a plugin is used by the people of one platform, and it goes out when its own work is done and proved.
 
-The first weekly releases show how the rhythm works. On 2026-12-08 the notes for Workspace core 1.0.69 (four merged pull requests since v1.0.68) and webship-js 2.0.21 (29 commits since 2.0.20) were drafted, with the release page body, the banner and the line for `releases.md`. Nothing was tagged. The releases are due about 2026-12-13, and anything merged before then will be added on release day. That is a small train: the date is fixed, and what is ready rides it.
+The first weekly releases show how the rhythm works. On 2026-12-08 the notes for Workspace core 1.0.69 (four merged pull requests since v1.0.68) and webship-js 2.0.21 (29 commits since 2.0.20) were drafted, with the release page body, the banner and the line for `releases.md`. Nothing was tagged that day. Anything merged before release day was added. Workspace 1.0.69 shipped on 2026-12-11 and webship-js 2.0.21 on 2026-12-12. That is a small train: the date is set, and what is ready rides it.
+
+The record also shows that a rhythm is easier to state than to keep. Between 2026-12-11 and 2026-12-19 the Workspace core published six releases, 1.0.69 to 1.0.74, while webship-js kept to one. A fix that users need does not wait for the train. The rule still holds as the default, and every extra release has its own note.
 
 Weekly is not unusual. In 2026 Chrome moved to two weeks, Firefox's calendar shows two weeks, and Laravel releases minor and patch versions weekly. What matters is not the length of the interval but that it is published and kept.
 
